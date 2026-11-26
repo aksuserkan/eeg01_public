@@ -92,7 +92,7 @@ Her faz kendi dosyasında (`phases/phase_<N>.md`): görevler, çıktılar, kabul
 |---|---|---|---|---|
 | 1 | Ortam, veri indirme + QC, bölmeler | [phase_1.md](phases/phase_1.md) | 0.5 g | TAMAMLANDI (Faz 2 onayı bekleniyor) |
 | 2 | Dört temsil + birim testleri + örnek figür | [phase_2.md](phases/phase_2.md) | 2 g | TAMAMLANDI (Faz 3 onayı bekleniyor) |
-| 3 | Temiz önbellek + D2 dönüşüm benchmark'ı | [phase_3.md](phases/phase_3.md) | 0.5 g | BEKLEMEDE |
+| 3 | Temiz önbellek + D2 dönüşüm benchmark'ı | [phase_3.md](phases/phase_3.md) | 0.5 g | TAMAMLANDI (Faz 4 onayı bekleniyor) |
 | 4 | D1: 120 eğitim + D2 eğitim/inference | [phase_4.md](phases/phase_4.md) | 1–2 g | BEKLEMEDE |
 | 5 | D3 gürültü önbelleği + değerlendirme | [phase_5.md](phases/phase_5.md) | 1 g | BEKLEMEDE |
 | 6 | İstatistik, tablolar, figürler | [phase_6.md](phases/phase_6.md) | 1 g | BEKLEMEDE |
