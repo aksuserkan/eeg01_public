@@ -1,0 +1,15 @@
+# Python 3.11. Kesin sürümler reports/env.txt içinde (scripts/00_env.py üretir).
+numpy
+scipy
+pandas
+scikit-learn
+statsmodels
+PyWavelets
+ts2vg
+matplotlib
+pillow
+pyyaml
+requests
+pytest
+torch
+torchvision

@@ -1,0 +1,50 @@
+# Ortak hiperparametreler ve yollar. Protokol değişikliği için önce kullanıcıya sor.
+paths:
+  code_root: /home/serkan/git/eeg02
+  data_root: /mnt/data/datasets/eeg02   # EEG02_DATA_ROOT ortam değişkeni ezer
+
+data:
+  fs: 173.61
+  n_samples: 4096          # 4096/4097 -> 4096'ya kırp
+  sets: [Z, O, N, F, S]
+  bonn_urls:
+    base: https://www.ukbonn.de
+    Z: /site/assets/files/21874/z.zip
+    O: /site/assets/files/21872/o.zip
+    N: /site/assets/files/21871/n.zip
+    F: /site/assets/files/21870/f.zip
+    S: /site/assets/files/21875/s.zip
+  labels:
+    P3: {Z: 0, O: 0, N: 1, F: 1, S: 2}   # Healthy / Interictal / Ictal
+    P2: {N: 0, F: 0, S: 1}               # Interictal / Ictal (Z,O hariç)
+
+preprocess:
+  bandpass_hz: [0.5, 85.0]
+  order: 4                 # Butterworth, sıfır-fazlı (sosfiltfilt)
+
+qc:
+  dup_xcorr_threshold: 0.98   # maks. normalize çapraz-korelasyon; üstü yakın-duplikat
+
+splits:
+  repeats: [0, 1, 2]       # bölme tohumu r
+  n_folds: 5
+  val_fraction: 0.15
+
+train:
+  model: resnet18
+  pretrained: imagenet
+  image_size: 224
+  optimizer: adamw
+  lr: 1.0e-4
+  weight_decay: 1.0e-4
+  schedule: cosine
+  warmup_epochs: 1
+  batch_size: 32
+  max_epochs: 60
+  early_stopping_patience: 10   # iç val macro-F1
+  dropout: 0.25
+  loss: weighted_ce             # ağırlıklar yalnız eğitim fold'undan
+  augmentation: none
+  amp: true
+  deterministic: true
+  seed_base: 42                 # eğitim tohumu = 42 + r

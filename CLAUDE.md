@@ -1,0 +1,111 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+# EEG02: Graf Tabanlı EEG Temsillerinin Karşılaştırılması
+
+Bu dosya, bu projede çalışan Claude oturumları için kalıcı kurallardır. Ayrıntılı plan: `todo.md` (indeks + ortak kurallar), faz işleri `phases/`.
+
+## Mevcut durum
+
+- Depoda şu an yalnızca `CLAUDE.md` ve `todo.md` var; `src/`, `scripts/`, `configs/`, `tests/` henüz yazılmadı (aşağıdaki yapı hedef düzendir). Henüz git deposu değil (`git init` yapılmadı); "commit hash kaydet" kuralı için depo başlatılmalıdır.
+- `todo.md` hâlâ **TASLAK** ve onay bekliyor (§0 onay listesi). Onaylanana kadar deney çalıştırma yok.
+- Build/lint/test komutları henüz tanımlı değil. Kod eklendiğinde buraya yaz (tek test: `pytest tests/<dosya>::<test>`; scriptler `scripts/NN_*.py` sırasıyla çalışır: indirme → bölmeler → önbellek → eğitim → ...).
+- Faz görevleri `phases/phase_1..8.md` içindedir; sızıntı gerekçeleri (L1–L12), ortak hiperparametreler (§4), kontrol listesi (§9) ve kaynaklar (§10) `todo.md` içindedir.
+
+## Proje
+
+- Makale: *A Comparative Evaluation of Graph-Based EEG Representations for Epileptic Seizure Classification* (SCI dergi).
+- Temel: Aksu, Akgül, Dinç (2025) Connectogram bildirisi; Türker & Aksu (2022) Appl. Acoust.
+- Karşılaştırılan temsiller: **Connectogram, NVG, HVG, RP**. Veri seti: **Bonn** (Z, O, N, F, S).
+- Kullanıcıyla iletişim **Türkçe**. Kod, yorumlar, figür etiketleri ve makale metni **İngilizce**.
+
+## Çalışma kuralları
+
+1. **Onay olmadan deney başlatma.** `todo.md` onaylanmadan eğitim, toplu önbellek üretimi veya benchmark çalıştırma. Kod yazmak ve küçük birim testleri serbest.
+2. **Fazlar ayrı dosyadadır:** `phases/phase_1.md` … `phase_8.md` (indeks: `todo.md` "Faz indeksi"). Token tasarrufu için oturumda yalnızca CLAUDE.md + çalışılan faz dosyasını oku; `todo.md`'den yalnızca faz dosyasının işaret ettiği bölümleri oku. Faz bitince o dosyanın **sonundaki `## Rapor` bölümünü** doldur (yapılanlar, çıktı yolları, sayılar, sapmalar, beklenmedik bulgular), kullanıcıya özetle ve **sonraki faz için açık onay bekle**; onaysız sonraki faza geçme. Onay gelince faz dosyasının ve `todo.md` indeksinin `Durum` alanını güncelle.
+3. Protokolü (bölmeler, hiperparametreler, temsil parametreleri) sessizce değiştirme. Değişiklik gerekiyorsa önce sor, sonra `todo.md`'yi ve bu dosyayı güncelle.
+4. Sonuçları olduğu gibi raporla. Beklenenden düşük skorları "düzeltmek" için test verisine bakarak ayar yapma.
+5. `bonn/raw/` salt okunurdur. Hiçbir dosyayı değiştirme veya silme.
+
+## Dizinler
+
+İki ayrı kök vardır. Kod ile veri/sonuçları karıştırma.
+
+**Kod (git deposu):** `/home/serkan/git/eeg02/` — CLAUDE.md ve todo.md depo kökünde durur. Scriptler buradan çalıştırılır.
+
+```
+/home/serkan/git/eeg02/
+├── CLAUDE.md  todo.md  README.md  requirements.txt
+├── phases/phase_{1..8}.md     # faz görevleri + sonunda Rapor
+├── configs/common.yaml        # ortak hiperparametreler, yollar
+├── src/eeg02/
+│   ├── reps/{connectogram,nvg,hvg,rp}.py
+│   └── data.py splits.py noise.py train.py eval.py bench.py stats.py
+├── scripts/                   # 01_download.py, 02_splits.py, 03_cache.py, 04_train.py, ...
+└── tests/                     # birim testleri + sızıntı assert'leri
+```
+
+**Veri, modeller, sonuçlar:** `/mnt/data/datasets/eeg02/` — kod deposuna veri, checkpoint veya sonuç yazılmaz (`.gitignore`).
+
+```
+/mnt/data/datasets/eeg02/
+├── bonn/raw/{Z,O,N,F,S}/   ham veri (salt okunur)   bonn/meta.csv   bonn/qc/
+├── splits/                 rep{r}_fold{k}.json (dondurulmuş)
+├── cache/{method}/{clean,snr30,snr20,snr10_s{seed}}/
+├── runs/{P3,P2}/{method}/rep{r}_fold{k}/   checkpoint (.pt), log, config kopyası, oof_pred.csv
+├── results/  figures/
+└── reports/                env.txt, hardware.txt, paper/
+```
+
+- Yollar kodda sabit yazılmaz. `configs/common.yaml` içindeki `paths.code_root` ve `paths.data_root` değerleri kullanılır; `EEG02_DATA_ROOT` ortam değişkeni bunları ezebilir.
+- Her çalıştırma, kod deposunun commit hash'ini `runs/.../` altına kaydeder. Commit edilmemiş değişiklikle deney çalıştırılırsa bu durum logda uyarı olarak belirtilir.
+
+## Veri
+
+- Bonn resmi sayfası (ukbonn.de, Lehnertz grubu Downloads): `Z.zip O.zip N.zip F.zip S.zip`. SHA-256 kaydet.
+- 173.61 Hz, segment başı 4096/4097 örnek → **4096'ya kırp**.
+- Ön işleme (örnek başına, tüm yöntemlerde aynı): 0.5–85 Hz bant geçiren filtre.
+- Etiketler: **P3** = Z,O→0 Healthy · N,F→1 Interictal · S→2 Ictal (ana deney). **P2** = N,F→0 · S→1 (destekleyici; Z,O hariç).
+
+## Sızıntı protokolü (ihlal edilemez)
+
+- **Örnek birimi = 23.6 s'lik orijinal segment** (`seg_id`). Bir segmentten türeyen her şey aynı fold'da olmalı. Alt pencereleme eklenirse `StratifiedGroupKFold(groups=seg_id)` kullan.
+- **Önce böl, sonra türet.** `splits/` ham veriden bir kez üretilir, dondurulur ve tüm yöntem ile deneylerde aynen kullanılır.
+- **Çevrimdışı çoğaltma yok.** Gürültü/jump çoğaltması kullanılırsa yalnızca bölmeden sonra ve yalnızca eğitim kısmına uygulanır.
+- **Geometrik augmentation yok** (flip, döndürme, transpoz).
+- Normalizasyon örnek başına yapılır. Veri seti düzeyindeki istatistikler (RP τ, sınıf ağırlıkları vb.) **yalnızca eğitim fold'undan** hesaplanır.
+- Model seçimi (early stopping, LR) yalnızca eğitim fold'undan ayrılan **iç validation** (%15, stratified) ile yapılır. **Test fold'u hiçbir karar için kullanılmaz.**
+- Connectogram parametreleri bildiriden alınır ve sabittir. Testten bakarak hiçbir temsil parametresi seçilmez.
+- Kodda otomatik kontroller (assert) bulunmalı: train/val/test `seg_id` kesişimi boş olmalı, gürültü yalnızca test segmentlerine eklenmeli.
+- Makalede değerlendirme "segment-level, subject-dependent" olarak tanımlanır. Bonn'da hasta kimliği yoktur.
+
+## Temsiller (her biri kendi tanımıyla)
+
+Arayüz: `transform(x: float[4096]) -> uint8[224,224,3]`
+
+- **Connectogram:** bit-depth=4, windowSize=2, jump=[1,3,5]→RGB, neighDiffThreshold=-1, winLength=128, hopLength=64, min-max normalizasyonu.
+- **NVG / HVG:** `ts2vg`, tüm segment, yönsüz ve ağırlıksız; 4096² komşuluk matrisi → alan havuzlama ile 224×224 → 3 kanala kopyala.
+- **RP:** m=3, τ (eğitim fold'unda AMI ile ya da a priori τ=1), Öklid uzaklığı, sabit recurrence rate %10, ikili → alan havuzlama ile 224×224 → 3 kanal.
+
+## Ortak hiperparametreler (`configs/common.yaml`)
+
+ResNet18 (ImageNet ağırlıkları, tam fine-tune) · 224×224, ImageNet mean/std · AdamW lr=1e-4, wd=1e-4 · cosine + 1 epoch warm-up · batch 32 · en fazla 60 epoch, early stopping sabrı 10 (val macro-F1) · ağırlıklı CE · dropout 0.25 · augmentation yok · AMP + deterministik mod · 3 tekrar × stratified 5-fold (bölme tohumu r∈{0,1,2}, eğitim tohumu 42+r).
+Tüm yöntemler aynı hiperparametreleri ve aynı ayar bütçesini kullanır.
+
+## Deneyler
+
+- **D1 Performans:** Accuracy, Macro-F1, Ictal Recall (+ balanced acc., κ, P2 için AUC); ortalama ± std (15 çalıştırma). İstatistik: düzeltilmiş tekrarlı k-fold t-testi (Nadeau-Bengio) + Holm, McNemar (OOF), Friedman + post-hoc.
+- **D2 Maliyet:** tek çekirdek CPU, 10 ısınma + 100 ölçüm, medyan/IQR. Ölçülenler: dönüşüm süresi, ham/PNG bellek ve disk kullanımı, eğitim süresi, CNN ve uçtan uca inference. Donanım bilgisi `reports/hardware.txt` dosyasına yazılır.
+- **D3 Gürültü:** yalnızca test segmentlerine, ham sinyale örnek başına SNR ile beyaz Gaussian gürültü (temiz, 30, 20, 10 dB), 5 gerçekleşme. Ardından aynı ön işleme ve temsil zinciri uygulanır. Modeller yeniden eğitilmez; D1 checkpoint'leri kullanılır.
+
+## Kod standartları
+
+- Python 3.11, PyTorch. Ortam ve sürümler `reports/env.txt` dosyasına yazılır.
+- Her çalıştırma config'i, commit hash'ini ve tohumları `runs/.../` içine kaydeder. Bir sonuç dosyası yalnızca kod ve config ile yeniden üretilebilmeli.
+- Uzun işler devam ettirilebilir (resumable) olmalı: tamamlanmış fold'ları atla.
+- Tablolar `results/*.csv`, figürler `figures/*.pdf|png` (300 dpi) olarak kaydedilir.
+
+## Makale yapısı
+
+Abstract · 1 Introduction · 2 Related Work · 3 Materials and Methods · 4 Experimental Results · 5 Discussion · 6 Conclusion. Taslak `reports/paper/` altında tutulur. Önceki bildirinin %98.67 sonucu farklı protokolle elde edildiği için doğrudan karşılaştırılmaz ve bu fark metinde açıkça belirtilir. Kaynak künyeleri eklenmeden önce doğrulanır.
