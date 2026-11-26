@@ -3,16 +3,16 @@
 **Durum:** TAMAMLANDI — Faz 2 onayı bekleniyor · **Önkoşul:** `todo.md` §0 onayı · **Okunacaklar:** CLAUDE.md (Veri, Sızıntı), `todo.md` §2.2 (L1, L2, L9)
 
 ## Görevler
-- [ ] `git init`, `.gitignore` (veri/checkpoint/sonuç hariç), `README.md`, `requirements.txt`.
-- [ ] `configs/common.yaml`: `paths.code_root`, `paths.data_root` (`EEG02_DATA_ROOT` ezer), tüm ortak hiperparametreler (todo.md §4), tohumlar.
-- [ ] Ortam: Python 3.11, PyTorch+torchvision, ts2vg, numpy, scipy, pywt, scikit-learn, statsmodels, pandas, matplotlib → sürümler `reports/env.txt`; donanım → `reports/hardware.txt`.
-- [ ] `scripts/01_download.py`: Z/O/N/F/S zip'leri resmi Bonn sayfasından (ukbonn.de, Lehnertz grubu Downloads) → `bonn/raw/`; SHA-256 kaydet.
-- [ ] `src/eeg02/data.py` yükleyici: örnek sayısını kontrol et (4096 mı 4097 mi), **4096'ya kırp**; `meta.csv` (`seg_id`, `set`, `class3`: Z,O→0 N,F→1 S→2; `class2`: N,F→0 S→1, Z,O→hariç).
-- [ ] Ortak ön işleme: 0.5–85 Hz bant geçiren (4. derece sıfır-fazlı Butterworth veya wavelet; seçileni yaz), örnek başına. Başka ortak işlem yok.
-- [ ] L9 duplikat kontrolü (SHA-256 + maks. normalize çapraz-korelasyon) → `bonn/qc/`; eşik üstü çiftler aynı fold'a zorlanır.
-- [ ] L10(b) referansı için genlik istatistikleri (std, min, max) + lojistik regresyon *kodu* (çalıştırma Faz 4'de).
-- [ ] `scripts/02_splits.py` + `splits.py`: `StratifiedKFold(5, shuffle, random_state=r)`, r∈{0,1,2}; iç val `train_test_split(stratify, 0.15, random_state=r)`. P3 ve P2 için ayrı dosyalar → `splits/rep{r}_fold{k}.json`, dondurulur.
-- [ ] `tests/`: train/val/test `seg_id` kesişimi boş; fold kapsama (her segment her tekrarda tam 1 kez test); P2'de Z,O yok; bölme dosyaları deterministik.
+- [x] `git init`, `.gitignore` (veri/checkpoint/sonuç hariç), `README.md`, `requirements.txt`.
+- [x] `configs/common.yaml`: `paths.code_root`, `paths.data_root` (`EEG02_DATA_ROOT` ezer), tüm ortak hiperparametreler (todo.md §4), tohumlar.
+- [x] Ortam: Python 3.11, PyTorch+torchvision, ts2vg, numpy, scipy, pywt, scikit-learn, statsmodels, pandas, matplotlib → sürümler `reports/env.txt`; donanım → `reports/hardware.txt`.
+- [x] `scripts/01_download.py`: Z/O/N/F/S zip'leri resmi Bonn sayfasından (ukbonn.de, Lehnertz grubu Downloads) → `bonn/raw/`; SHA-256 kaydet.
+- [x] `src/eeg02/data.py` yükleyici: örnek sayısını kontrol et (4096 mı 4097 mi), **4096'ya kırp**; `meta.csv` (`seg_id`, `set`, `class3`: Z,O→0 N,F→1 S→2; `class2`: N,F→0 S→1, Z,O→hariç).
+- [x] Ortak ön işleme: 0.5–85 Hz bant geçiren (4. derece sıfır-fazlı Butterworth veya wavelet; seçileni yaz), örnek başına. Başka ortak işlem yok.
+- [x] L9 duplikat kontrolü (SHA-256 + maks. normalize çapraz-korelasyon) → `bonn/qc/`; eşik üstü çiftler aynı fold'a zorlanır.
+- [x] L10(b) referansı için genlik istatistikleri (std, min, max) + lojistik regresyon *kodu* (çalıştırma Faz 4'de).
+- [x] `scripts/02_splits.py` + `splits.py`: `StratifiedKFold(5, shuffle, random_state=r)`, r∈{0,1,2}; iç val `train_test_split(stratify, 0.15, random_state=r)`. P3 ve P2 için ayrı dosyalar → `splits/rep{r}_fold{k}.json`, dondurulur.
+- [x] `tests/`: train/val/test `seg_id` kesişimi boş; fold kapsama (her segment her tekrarda tam 1 kez test); P2'de Z,O yok; bölme dosyaları deterministik.
 
 ## Çıktılar
 `bonn/raw/` + SHA-256, `bonn/meta.csv`, `bonn/qc/`, `splits/*.json`, `reports/env.txt`, `reports/hardware.txt`, geçen testler.
