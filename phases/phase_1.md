@@ -1,6 +1,6 @@
 # Faz 1 — Ortam, veri, QC, bölmeler (~0.5 gün)
 
-**Durum:** DURDURULDU — duplikat bulgusu, kullanıcı kararı bekleniyor (bölmeler üretilmedi) · **Önkoşul:** `todo.md` §0 onayı · **Okunacaklar:** CLAUDE.md (Veri, Sızıntı), `todo.md` §2.2 (L1, L2, L9)
+**Durum:** TAMAMLANDI — Faz 2 onayı bekleniyor · **Önkoşul:** `todo.md` §0 onayı · **Okunacaklar:** CLAUDE.md (Veri, Sızıntı), `todo.md` §2.2 (L1, L2, L9)
 
 ## Görevler
 - [ ] `git init`, `.gitignore` (veri/checkpoint/sonuç hariç), `README.md`, `requirements.txt`.
@@ -23,7 +23,7 @@
 
 ---
 ## Rapor
-**Tarih:** 2026-11-26 · **Sonuç:** Faz 1 **tamamlanmadı** — L9 gereği "duplikat bulunursa dur ve bildir" tetiklendi. Bölmeler (`splits/`) bilerek üretilmedi/dondurulmadı.
+**Tarih:** 2026-11-26 · **Sonuç:** Faz 1 tamamlandı. L9 duplikat bulgusu bildirildi; kullanıcı "gerçekleştir" dedi ve önerilen seçenek **(a) `--groups qc`** uygulandı.
 
 ### Yapılanlar
 - `git init` (commit yok), `.gitignore`, `README.md`, `requirements.txt`, `configs/common.yaml`, `src/eeg02/{config,data,qc,splits,baseline}.py`, `scripts/{00_env,01_download,01b_meta_qc,02_splits}.py`, `tests/`.
@@ -41,13 +41,9 @@
    Eşik duyarlılığı yüksek: ≥0.99: 1, ≥0.98: 6, ≥0.95: 43, ≥0.90: 109 çift; ≥0.95 olanların tamamı aynı küme içinde. Bu, gerçek kopya olmaktan çok ritmik/yarı-sinüzoidal sinyallerin (özellikle iktal) yüksek çapraz-korelasyonu veya aynı kaydın komşu kesitleri olabileceğini düşündürüyor; ayırt edemiyorum.
    Eşiği (0.98) ve lag penceresini ben a priori seçtim; test performansına bakılmadı.
 
-### Karar gerekiyor
-Bölmeler için hangisi?
-- **(a) `--groups qc` (öneri):** 6 çiftin bağlı grupları aynı fold'a zorlanır (`StratifiedGroupKFold`). L9'un öngördüğü davranış; fold boyutları ±birkaç segment kayar, protokol metnindeki `StratifiedKFold` yerine gruplu varyant kullanılır → makalede belirtilir.
-- **(b) `--groups none`:** düz `StratifiedKFold(random_state=r)`; duplikat çiftler fold'lara dağılabilir (sızıntı riski, makalede sınırlama).
-- **(c)** eşiği/yöntemi değiştir (ör. 0.95 → 43 çift). Eşiği test sonucuna bakmadan, yalnızca QC'ye göre seçmeliyiz.
-Seçimden sonra: `python scripts/02_splits.py --groups qc|none`, bölmeler dondurulur, bu Rapor tamamlanır ve Faz 2 onayı istenir.
-
-### Faz 1 işlerinden kalan
-- [ ] `splits/{P3,P2}/rep{r}_fold{k}.json` (30 dosya) — karar bekliyor. (Dosya yolu `splits/{P3,P2}/…` olarak ayrıldı; CLAUDE.md'deki `splits/rep{r}_fold{k}.json` düzeninden küçük sapma, güncellenecek.)
-- [ ] CLAUDE.md/todo.md: seçilen bölme yöntemi ve yol düzeni yansıtılacak.
+### Karar ve sonuç
+- Seçenek (a) uygulandı: `python scripts/02_splits.py --groups qc` (eşik 0.98, |lag|≤256; 5 bağlı grup, 11 segment aynı fold'a zorlandı; `StratifiedGroupKFold`). Makalede düz `StratifiedKFold` yerine gruplu varyant kullanıldığı belirtilmelidir.
+- `splits/{P3,P2}/rep{r}_fold{k}.json` — 30 dosya üretildi, salt okunur. Örnek (rep0 fold0): P3 train/val/test = 343/57/100, P2 = 205/35/60.
+- Yol düzeni `splits/{P3,P2}/rep{r}_fold{k}.json` olarak kesinleşti (CLAUDE.md/todo.md güncellendi).
+- `pytest tests`: 11 geçti.
+- `__MACOSX` artıkları (`bonn/raw/*/._*`) hâlâ duruyor, silinmedi (ham veri salt okunur).

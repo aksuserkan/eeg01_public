@@ -51,7 +51,7 @@ Bu dosya, bu projede çalışan Claude oturumları için kalıcı kurallardır. 
 ```
 /mnt/data/datasets/eeg02/
 ├── bonn/raw/{Z,O,N,F,S}/   ham veri (salt okunur)   bonn/meta.csv   bonn/qc/
-├── splits/                 rep{r}_fold{k}.json (dondurulmuş)
+├── splits/{P3,P2}/         rep{r}_fold{k}.json (dondurulmuş, gruplu: --groups qc)
 ├── cache/{method}/{clean,snr30,snr20,snr10_s{seed}}/
 ├── runs/{P3,P2}/{method}/rep{r}_fold{k}/   checkpoint (.pt), log, config kopyası, oof_pred.csv
 ├── results/  figures/

@@ -39,7 +39,7 @@
 ```
 /mnt/data/datasets/eeg02/
 ├── bonn/raw/{Z,O,N,F,S}/   ham veri (salt okunur)   bonn/meta.csv   bonn/qc/
-├── splits/                 rep{r}_fold{k}.json (dondurulmuş)
+├── splits/{P3,P2}/         rep{r}_fold{k}.json (dondurulmuş, gruplu: --groups qc)
 ├── cache/{method}/{clean,snr30,snr20,snr10_s{seed}}/
 ├── runs/{P3,P2}/{method}/rep{r}_fold{k}/   checkpoint (.pt), log, config kopyası, oof_pred.csv
 ├── results/  figures/
@@ -90,7 +90,7 @@ Her faz kendi dosyasında (`phases/phase_<N>.md`): görevler, çıktılar, kabul
 
 | Faz | İş | Dosya | Süre | Durum |
 |---|---|---|---|---|
-| 1 | Ortam, veri indirme + QC, bölmeler | [phase_1.md](phases/phase_1.md) | 0.5 g | DURDURULDU (duplikat kararı bekleniyor) |
+| 1 | Ortam, veri indirme + QC, bölmeler | [phase_1.md](phases/phase_1.md) | 0.5 g | TAMAMLANDI (Faz 2 onayı bekleniyor) |
 | 2 | Dört temsil + birim testleri + örnek figür | [phase_2.md](phases/phase_2.md) | 2 g | BEKLEMEDE |
 | 3 | Temiz önbellek + D2 dönüşüm benchmark'ı | [phase_3.md](phases/phase_3.md) | 0.5 g | BEKLEMEDE |
 | 4 | D1: 120 eğitim + D2 eğitim/inference | [phase_4.md](phases/phase_4.md) | 1–2 g | BEKLEMEDE |
