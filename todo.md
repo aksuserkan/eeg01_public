@@ -97,7 +97,7 @@ Her faz kendi dosyasında (`phases/phase_<N>.md`): görevler, çıktılar, kabul
 | 5 | D3 gürültü önbelleği + değerlendirme | [phase_5.md](phases/phase_5.md) | 1 g | TAMAMLANDI |
 | 6 | İstatistik, tablolar, figürler | [phase_6.md](phases/phase_6.md) | 1 g | TAMAMLANDI |
 | 7 | Makale taslağı (`reports/paper/`) | [phase_7.md](phases/phase_7.md) | 4–5 g | TAMAMLANDI |
-| 8 | İç gözden geçirme, dil, dergi formatı | [phase_8.md](phases/phase_8.md) | 2 g | DEVAM EDİYOR |
+| 8 | İç gözden geçirme, dil, dergi formatı | [phase_8.md](phases/phase_8.md) | 2 g | TAMAMLANDI |
 
 Protokoller: **P3** = Healthy(Z,O)/Interictal(N,F)/Ictal(S), 500 segment (ana). **P2** = Interictal(N,F)/Ictal(S), 300 segment (destekleyici). Toplam eğitim: 4 yöntem × 2 protokol × 3 tekrar × 5 fold = 120.
 
