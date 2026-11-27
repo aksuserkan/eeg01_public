@@ -8,7 +8,7 @@ from importlib import metadata
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from eeg02.config import data_root, load_config  # noqa: E402
+from eeg02.config import docs_root, load_config  # noqa: E402
 
 PKGS = ["numpy", "scipy", "pandas", "scikit-learn", "statsmodels", "PyWavelets", "ts2vg", "matplotlib",
         "pillow", "PyYAML", "requests", "pytest", "torch", "torchvision"]
@@ -19,7 +19,7 @@ def sh(cmd: str) -> str:
 
 
 def main() -> None:
-    out = data_root(load_config()) / "reports"
+    out = docs_root(load_config()) / "reports"
     out.mkdir(parents=True, exist_ok=True)
     env = [f"python {sys.version.split()[0]}", f"platform {platform.platform()}"]
     env += [f"{p}=={metadata.version(p)}" for p in PKGS]

@@ -16,8 +16,16 @@ def load_config(path: str | os.PathLike | None = None) -> dict:
     env = os.environ.get("EEG02_DATA_ROOT")
     if env:
         cfg["paths"]["data_root"] = env
+    env_docs = os.environ.get("EEG02_DOCS_ROOT")
+    if env_docs:
+        cfg["paths"]["docs_root"] = env_docs
     return cfg
 
 
 def data_root(cfg: dict) -> Path:
     return Path(cfg["paths"]["data_root"])
+
+
+def docs_root(cfg: dict) -> Path:
+    """Reports, results/, figures/ and the paper live here (inside the code repo), not under data_root."""
+    return Path(cfg["paths"].get("docs_root") or _CODE_ROOT / "docs")

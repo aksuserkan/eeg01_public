@@ -1,0 +1,16 @@
+{
+ "test_train_ratio": {
+  "P3": 0.25,
+  "P2": 0.25
+ },
+ "n_runs": 15,
+ "alpha": 0.05,
+ "t_test": "corrected repeated k-fold t-test (Nadeau & Bengio 2003; Bouckaert & Frank 2004), df=n-1",
+ "multiple_comparisons": "Holm over 6 method pairs within each protocol x metric (x SNR / x repeat)",
+ "mcnemar": "exact binomial, two-sided, OOF per repeat (each segment tested once per repeat)",
+ "friedman": "blocks = 15 runs (rep x fold), Iman-Davenport F, Nemenyi CD q_0.05(k=4)=2.569, Holm z post-hoc",
+ "git": {
+  "commit": "efa097cf659898b300bc7c8b87a4cfeb11ada75e",
+  "dirty": true
+ }
+}

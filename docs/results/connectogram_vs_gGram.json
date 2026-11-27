@@ -1,0 +1,7 @@
+{
+ "n_segments": 500,
+ "mean_abs_diff_median": 0.0059694421750181555,
+ "mean_abs_diff_max": 0.010666789864093786,
+ "frac_columns_changed_median": 0.783068783068783,
+ "identical_segments": 0
+}

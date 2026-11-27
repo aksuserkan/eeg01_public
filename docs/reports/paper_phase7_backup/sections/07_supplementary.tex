@@ -1,0 +1,37 @@
+\section*{Supplementary Material}
+\renewcommand{\thetable}{S\arabic{table}}
+\setcounter{table}{0}
+
+\subsection*{S1. Fold-level results}
+Tables~\ref{tab:s_p3} and \ref{tab:s_p2} list the macro-F1 of every run. Accuracy and ictal recall per fold are given in \texttt{results/tables/tableS1\_fold\_level\_\{P3,P2\}.csv}.
+
+\begin{table}[h]
+\centering
+\caption{Fold-level macro-F1, P3 (100 test segments per fold).}
+\label{tab:s_p3}
+\small
+\input{\tabdir/tableS1_fold_f1_P3.tex}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Fold-level macro-F1, P2 (60 test segments per fold).}
+\label{tab:s_p2}
+\small
+\input{\tabdir/tableS1_fold_f1_P2.tex}
+\end{table}
+
+\subsection*{S2. Code and data availability}
+The Bonn EEG data are publicly available from the University of Bonn \cite{andrzejak2001}. The code (representations, splits, training, evaluation, statistics, tables and figures), the frozen fold files and the configuration will be released at \tocheck{repository URL / DOI}. The scripts run in order: download and QC, splits, image cache, cost benchmark, training, evaluation, noise cache and evaluation, report. Each step can be resumed, and each writes its configuration, seeds and code commit hash next to its outputs.
+
+\subsection*{S3. Reproducibility checklist}
+\begin{itemize}
+  \item Archive checksums (SHA-256) of the Bonn data; truncation to 4096 samples; near-duplicate screening (threshold 0.98, $|\text{lag}|\le256$) with its groups.
+  \item Frozen split files for P3 and P2 (3 repetitions $\times$ 5 folds; train/validation/test segment lists), used unchanged by all methods and experiments.
+  \item One configuration file holding all preprocessing, representation and training parameters (Tables~\ref{tab:rep_params} and \ref{tab:hyper}); split seed $r$, training seed $42+r$, deterministic mode.
+  \item Automated assertions: disjoint train/validation/test segment sets in every run; noisy images only for test segments in D3.
+  \item The test fold is used once per run, with the checkpoint selected on inner-validation macro-F1; training logs record the validation curve and the selected epoch.
+  \item Clean predictions re-computed in D3 match the D1 predictions exactly (0 label differences in 120 runs; maximum absolute probability difference $3.0\times10^{-8}$).
+  \item Software versions and hardware description stored with the results (Python 3.11, PyTorch 2.13, torchvision 0.28, ts2vg 1.2.5; AMD Ryzen 5 7600X, NVIDIA RTX 5060 Ti).
+  \item All tables and figures are generated from the stored per-run results by scripts; no number in the paper is entered by hand.
+\end{itemize}

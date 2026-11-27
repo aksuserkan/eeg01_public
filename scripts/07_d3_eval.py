@@ -23,7 +23,7 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 import torch  # noqa: E402
 
-from eeg02.config import data_root, load_config  # noqa: E402
+from eeg02.config import data_root, docs_root, load_config  # noqa: E402
 from eeg02.eval import fold_metrics  # noqa: E402
 from eeg02.noise import N_REALIZATIONS, SNRS_DB, assert_noise_only_test, subdir  # noqa: E402
 from eeg02.splits import assert_no_leak, load_split  # noqa: E402
@@ -36,7 +36,8 @@ LEVELS = ["10", "20", "30", "clean"]  # ordinal x-axis for the degradation curve
 
 cfg = load_config()
 root = data_root(cfg)
-res = root / "results"
+docs = docs_root(cfg)
+res = docs / "results"
 gi = git_info(cfg)
 if gi["dirty"]:
     print("WARNING: uncommitted changes; commit hash refers to HEAD only", file=sys.stderr)

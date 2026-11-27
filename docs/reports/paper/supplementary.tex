@@ -1,0 +1,27 @@
+% Supplementary Material for the EEG02 manuscript (compiled separately; cross-references to main.tex via xr).
+% Build after main.tex: pdflatex supplementary && bibtex supplementary && pdflatex supplementary && pdflatex supplementary
+\documentclass[onecolumn,11pt]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{xr-hyper}
+\usepackage[hidelinks]{hyperref}
+\externaldocument[main-]{main}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\newcommand{\tabdir}{../../results/tables}
+\newcommand{\tocheck}[1]{\textcolor{red}{[CHECK: #1]}}
+\begin{document}
+\title{Supplementary Material for ``A Comparative Evaluation of Graph-Based EEG Representations for Epileptic Seizure Classification''}
+\author{Serkan~Aksu, Bayram~Akg\"ul, and Fatih~Din\c{c}}
+\maketitle
+\input{sections/07_supplementary}
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+\end{document}

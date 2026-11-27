@@ -29,14 +29,15 @@ import matplotlib.ticker  # noqa: E402,F401
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
-from eeg02.config import data_root, load_config  # noqa: E402
+from eeg02.config import data_root, docs_root, load_config  # noqa: E402
 from eeg02.splits import load_split  # noqa: E402
 from eeg02.stats import corrected_resampled_ttest, friedman_posthoc, holm, mcnemar_exact  # noqa: E402
 from eeg02.train import run_dir  # noqa: E402
 
 cfg = load_config()
 root = data_root(cfg)
-RES, FIG = root / "results", root / "figures"
+docs = docs_root(cfg)
+RES, FIG = docs / "results", docs / "figures"
 TAB = RES / "tables"
 TAB.mkdir(parents=True, exist_ok=True)
 FIG.mkdir(exist_ok=True)

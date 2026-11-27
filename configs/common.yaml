@@ -1,7 +1,8 @@
 # Ortak hiperparametreler ve yollar. Protokol değişikliği için önce kullanıcıya sor.
 paths:
   code_root: /home/serkan/git/eeg02
-  data_root: /mnt/data/datasets/eeg02   # EEG02_DATA_ROOT ortam değişkeni ezer
+  data_root: /mnt/data/datasets/eeg02   # EEG02_DATA_ROOT ortam değişkeni ezer; yalnız büyük veri (ham veri, önbellek, runs/checkpoint)
+  docs_root: /home/serkan/git/eeg02/docs # raporlar, results/, figures/, makale (git içinde); EEG02_DOCS_ROOT ezer
 
 data:
   fs: 173.61

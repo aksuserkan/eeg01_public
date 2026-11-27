@@ -1,0 +1,110 @@
+check,expected,ok
+D1 P3 connectogram macro-F1,0.948\pm0.018,True
+D1 P3 nvg macro-F1,0.905\pm0.028,True
+D1 P3 hvg macro-F1,0.923\pm0.031,True
+D1 P3 rp macro-F1,0.929\pm0.024,True
+D1 P2 connectogram macro-F1,0.959\pm0.029,True
+D1 P2 nvg macro-F1,0.885\pm0.063,True
+D1 P2 hvg macro-F1,0.911\pm0.040,True
+D1 P2 rp macro-F1,0.967\pm0.021,True
+D1 P3 conn acc,0.946\pm0.018,True
+D1 P3 rp ictal recall,0.950\pm0.050,True
+D1 P3 connectogram ictal recall,0.933\pm0.041,True
+D1 P3 hvg ictal recall,0.850\pm0.071,True
+D1 P3 nvg ictal recall,0.817\pm0.086,True
+D1 P2 rp AUC,0.996\pm0.005,True
+D1 P2 connectogram AUC,0.993\pm0.009,True
+D1 P2 nvg ictal recall,0.777\pm0.131,True
+D1 P3 amp LR F1,0.648\pm0.042,True
+D1 P2 amp LR F1,0.936\pm0.036,True
+D1 P3 amp LR ictal recall,recall $0.910$,True
+P3 Connectogram best accuracy_mean,connectogram,True
+P3 Connectogram best macro_f1_mean,connectogram,True
+P3 Connectogram best balanced_acc_mean,connectogram,True
+P3 Connectogram best kappa_mean,connectogram,True
+P3 RP best ictal recall,rp,True
+P2 RP best accuracy_mean,rp,True
+P2 RP best macro_f1_mean,rp,True
+P2 RP best ictal_recall_mean,rp,True
+P2 RP best balanced_acc_mean,rp,True
+P2 RP best kappa_mean,rp,True
+P2 RP best roc_auc_mean,rp,True
+OOF NVG/HVG ictal->interictal,(41 and 35 of the 300,True
+OOF RP interictal->healthy,"(53 of 600, against 25--29",True
+no Holm-significant pair D1,none,True
+smallest adjusted p (other metrics),smallest adjusted $p$ = 0.19,True
+unadj t P3 connectogram-nvg,"$\Delta=+0.043$, $p=0.046$",True
+unadj t P2 connectogram-nvg,"$\Delta=+0.075$, $p=0.045$",True
+unadj t P2 nvg-rp,"$\Delta=+0.083$, $p=0.040$",True
+exactly 3 unadjusted macro-F1 p<0.05,3,True
+Friedman P3,"$\chi^2=18.04$, $p=4.3\times10^{-4}$; Iman--Davenport $F=9.37$",True
+Friedman P2,"$\chi^2=27.54$, $p=4.5\times10^{-6}$",True
+Friedman p mantissas,"4.3e-4, 4.5e-6",True
+rank P3 connectogram,Connectogram 1.53,True
+rank P3 nvg,NVG 3.53,True
+rank P3 hvg,HVG 2.47,True
+rank P3 rp,RP 2.47,True
+rank P2 connectogram,Connectogram 1.87,True
+rank P2 nvg,NVG 3.53,True
+rank P2 hvg,HVG 3.13,True
+rank P2 rp,RP 1.47,True
+CD,CD = 1.21,True
+P3 posthoc only conn-nvg,1 pair,True
+P3 posthoc p,1.3e-4,True
+P2 posthoc four pairs,4,True
+P2 posthoc bound,"Holm-adjusted $p\le0.022$), while (max=0.02163)",True
+McNemar P3 only conn-nvg rep0,1,True
+McNemar P3 p,adjusted $p=0.009$,True
+McNemar P2 counts,"{('connectogram', 'nvg'): 3, ('nvg', 'rp'): 3, ('connectogram', 'hvg'): 1, ('hvg', 'rp'): 1, ('connectogram', 'rp'): 0}",True
+D2 transform connectogram,0.60~ms per segment (IQR 0.02),True
+D2 value connectogram,0.60~ms per segment (IQR 0.02),True
+D2 transform hvg,HVG 1.78~ms,True
+D2 value hvg,HVG 1.78~ms,True
+D2 transform nvg,NVG 5.87~ms (IQR 2.14,True
+D2 value nvg,NVG 5.87~ms (IQR 2.14,True
+D2 transform rp,RP 99.94~ms (IQR 13.70),True
+D2 value rp,RP 99.94~ms (IQR 13.70),True
+ratios ~3/10/170,"{'hvg': np.float64(3.0), 'nvg': np.float64(9.8), 'rp': np.float64(166.6)}",True
+D2 peak RAM,reached 144~MB against 1.5--4.0~MB,True
+D2 native KB,(597~KB and 207~KB),True
+D2 conn native KB,only 47~KB,True
+D2 PNG,(3.8--6.1~KB,True
+D2 PNG conn/rp,against 23.9~KB for the Connectogram and 75.7~KB for RP,True
+D2 train s,4.3--5.7~s on average (0.26--0.30~s per epoch,True
+D2 CNN CPU,27.4--30.5~ms per image,True
+D2 e2e CPU,"28.9~ms (Connectogram), 29.8~ms (HVG), 33.5~ms (NVG) and 131.1~ms (RP)",True
+D2 e2e GPU,"1.87, 3.02, 6.46 and 101.9~ms end to end",True
+D2 GPU CNN,(1.1~ms for the CNN),True
+D2 4.5x,about 4.5 times the end-to-end latency,True
+NVG numpy vs ts2vg,61.7,True
+NVG ts2vg,4.87,True
+D3 30dB HVG,"HVG, from 0.923 to 0.910",True
+D3 20dB HVG,0.834\pm0.048,True
+D3 10dB RP,0.763\pm0.053$ ($\Delta\mathrm{F1}=0.167$,True
+D3 10dB NVG/Conn,fell to $0.593$ and $0.581$,True
+D3 10dB HVG,HVG to $0.382$ ($\Delta\mathrm{F1}=0.541$,True
+abstract 10dB,$0.763$ versus $0.382$--$0.593$,True
+D3 P2 10dB,"0.901 (RP), 0.878 (Connectogram), 0.784 (NVG) and 0.758 (HVG)",True
+D3 P2 NVG recall,NVG $0.777\rightarrow0.871$,True
+AUC_F1 RP,"0.899\pm0.027$; relative to its clean score, 0.967",True
+AUC_F1 others,"Connectogram ($0.881$), NVG ($0.846$) and HVG ($0.799$)",True
+D3 P3 20dB only conn-hvg,1,True
+D3 P3 20dB p,$p=0.035$,True
+D3 P3 10dB all but conn-nvg,5,True
+D3 P3 30dB none,0,True
+D3 P3 10dB bound,$p<0.015$ (max=0.01419),True
+"D3 dF1 RP vs all, HVG vs all",3+3,True
+D3 dF1 RP bound,adjusted $p<0.023$) and HVG (max=0.02239),True
+D3 dF1 HVG bound,adjusted $p<0.026$) (max=0.02557),True
+"D3 P2 30dB conn>nvg, rp>nvg",2,True
+D3 P2 20dB four pairs,4,True
+D3 P2 20dB bound,"Holm-adjusted $p<0.013$), as on clean (max=0.01248)",True
+D3 P2 10dB none,0,True
+D3 P2 dF1 none,0,True
+shift interictal->healthy,"to 70.1\% (Connectogram), 67.1\% (NVG), 97.4\% (HVG) and 50.4\% (RP)",True
+shift ictal->healthy,"rose to 47.3\%, 42.1\%, 65.9\% and 9.0\%",True
+shift clean,from 4--9\% on clean,True
+P2 false ictal,from 1.7--3.3\% to 12.7--27.4\%,True
+gGram diff,0.60,True
+gGram diff max,1.07,True
+table3 rows,5 methods,True

@@ -18,7 +18,7 @@ import pandas as pd  # noqa: E402
 import torch  # noqa: E402
 
 from eeg02 import bench  # noqa: E402
-from eeg02.config import data_root, load_config  # noqa: E402
+from eeg02.config import data_root, docs_root, load_config  # noqa: E402
 from eeg02.data import load_signals  # noqa: E402
 from eeg02.reps import transform  # noqa: E402
 from eeg02.train import build_model, run_dir, to_input  # noqa: E402
@@ -26,6 +26,7 @@ from eeg02.train import build_model, run_dir, to_input  # noqa: E402
 bench.set_single_core()
 torch.set_num_threads(1)
 cfg = load_config(); root = data_root(cfg)
+docs = docs_root(cfg)
 ids, X = load_signals(cfg, preprocessed=True)
 meas = [X[i] for i in range(0, 500, 5)]
 warm = [X[i] for i in range(2, 50, 5)]
@@ -90,5 +91,5 @@ out = []
 for P in ("P3", "P2"):
     for m in methods:
         out.append(dict(protocol=P, method=m, **tr[(P, m)], **inf.loc[m].to_dict()))
-pd.DataFrame(out).to_csv(root / "results" / "d2_train_infer.csv", index=False)
+pd.DataFrame(out).to_csv(docs / "results" / "d2_train_infer.csv", index=False)
 print(pd.DataFrame(out).round(3).to_string())

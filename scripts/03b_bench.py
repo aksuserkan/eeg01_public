@@ -22,7 +22,7 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
 from eeg02 import bench  # noqa: E402
-from eeg02.config import data_root, load_config  # noqa: E402
+from eeg02.config import data_root, docs_root, load_config  # noqa: E402
 from eeg02.data import load_signals  # noqa: E402
 from eeg02.reps import METHODS  # noqa: E402
 
@@ -32,6 +32,7 @@ LABEL = {"connectogram": "Connectogram", "nvg": "NVG", "hvg": "HVG", "rp": "RP"}
 def main() -> None:
     bench.set_single_core()
     cfg = load_config(); root = data_root(cfg)
+    docs = docs_root(cfg)
     ids, X = load_signals(cfg, preprocessed=True)
     meas = [X[i] for i in range(0, 500, 5)]
     warm = [X[i] for i in range(2, 50, 5)]
@@ -50,8 +51,8 @@ def main() -> None:
         r["uint8_rgb_kb"] = 224 * 224 * 3 / 1024
         rows.append(r)
     df = pd.DataFrame(rows)
-    (root / "results").mkdir(exist_ok=True); (root / "figures").mkdir(exist_ok=True)
-    df.to_csv(root / "results" / "d2_transform.csv", index=False)
+    (docs / "results").mkdir(exist_ok=True); (docs / "figures").mkdir(exist_ok=True)
+    df.to_csv(docs / "results" / "d2_transform.csv", index=False)
 
     # implementation-language comparison: ts2vg (C) vs pure NumPy NVG
     t_c, t_py, same = [], [], []
@@ -61,7 +62,7 @@ def main() -> None:
         t_c.append((b - a) / 1e6); t_py.append((c - b) / 1e6); same.append(e1 == e2)
     impl = dict(ts2vg_nvg_edges_ms_median=float(np.median(t_c)), numpy_nvg_edges_ms_median=float(np.median(t_py)),
                 edge_sets_identical=[bool(s) for s in same], n_segments=5)
-    (root / "results" / "d2_impl_language.json").write_text(json.dumps(impl, indent=2))
+    (docs / "results" / "d2_impl_language.json").write_text(json.dumps(impl, indent=2))
     print(json.dumps(impl))
 
     # figure: log-scale bars
@@ -76,7 +77,7 @@ def main() -> None:
     for a in ax: a.tick_params(axis="x", rotation=20)
     fig.tight_layout()
     for ext in ("png", "pdf"):
-        fig.savefig(root / "figures" / f"d2_transform.{ext}", dpi=300)
+        fig.savefig(docs / "figures" / f"d2_transform.{ext}", dpi=300)
     pd.set_option("display.width", 250); pd.set_option("display.max_columns", 50)
     print(df.round(3).T)
 

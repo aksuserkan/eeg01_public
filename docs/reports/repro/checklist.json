@@ -1,0 +1,49 @@
+{
+ "checks": {
+  "C1": {
+   "desc": "fold files, seeds, config and commit hash archived in reports/repro",
+   "passed": true,
+   "failures": []
+  },
+  "C2": {
+   "desc": "test fold never used for any decision (from logs)",
+   "passed": true,
+   "failures": []
+  },
+  "C3": {
+   "desc": "all derivatives of a segment in one fold (asserted)",
+   "passed": true,
+   "failures": []
+  },
+  "C4": {
+   "desc": "noise only on test segments (asserted)",
+   "passed": true,
+   "failures": []
+  },
+  "C5": {
+   "desc": "same folds, hyperparameters and tuning budget across methods",
+   "passed": true,
+   "failures": []
+  }
+ },
+ "counts": {
+  "C3_splits_checked": 30,
+  "C3_cache_dirs": 64,
+  "C4_conditions_checked": 1920,
+  "runs": 120,
+  "split_files": 30
+ },
+ "commits": [
+  "f639beea4f354528fa53f6af6a75c47f2047d512"
+ ],
+ "any_dirty": true,
+ "n_dirty": 102,
+ "audit_head": "1b1b09bb172ad98a31e9b1e4716a29d668068860",
+ "training_code_diff_vs_run_commit": {
+  "f639beea4f354528fa53f6af6a75c47f2047d512": ""
+ },
+ "stopped_by": {
+  "patience": 120
+ },
+ "n_train_configs": 1
+}

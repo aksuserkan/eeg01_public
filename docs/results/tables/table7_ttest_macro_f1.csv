@@ -1,0 +1,13 @@
+protocol,Pair,mean_diff,t,p,p_holm,sig_0.05
+P3,Connectogram − NVG,0.0429,2.1895,0.046,0.276,False
+P3,Connectogram − HVG,0.0245,1.2184,0.2432,0.8762,False
+P3,Connectogram − RP,0.0186,1.4371,0.1727,0.8634,False
+P3,NVG − HVG,-0.0184,-0.9252,0.3705,0.8762,False
+P3,NVG − RP,-0.0243,-1.2867,0.2191,0.8762,False
+P3,HVG − RP,-0.0059,-0.2816,0.7824,0.8762,False
+P2,Connectogram − NVG,0.0747,2.204,0.0448,0.2396,False
+P2,Connectogram − HVG,0.0487,1.9109,0.0767,0.2396,False
+P2,Connectogram − RP,-0.0082,-0.759,0.4604,0.9209,False
+P2,NVG − HVG,-0.026,-0.6741,0.5112,0.9209,False
+P2,NVG − RP,-0.0829,-2.2646,0.0399,0.2396,False
+P2,HVG − RP,-0.0569,-2.0597,0.0585,0.2396,False

@@ -28,7 +28,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from eeg02.config import data_root, load_config  # noqa: E402
+from eeg02.config import data_root, docs_root, load_config  # noqa: E402
 from eeg02.noise import N_REALIZATIONS, SNRS_DB, subdir  # noqa: E402
 from eeg02.reps import METHODS  # noqa: E402
 from eeg02.splits import assert_no_leak, load_split, protocol_frame, split_path  # noqa: E402
@@ -43,7 +43,8 @@ def sha256(p: Path) -> str:
 def main() -> None:
     cfg = load_config()
     root = data_root(cfg)
-    out = root / "reports" / "repro"
+    docs = docs_root(cfg)
+    out = docs / "reports" / "repro"
     (out / "splits").mkdir(parents=True, exist_ok=True)
     reps, K = cfg["splits"]["repeats"], cfg["splits"]["n_folds"]
     patience, max_ep = cfg["train"]["early_stopping_patience"], cfg["train"]["max_epochs"]
