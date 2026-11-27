@@ -1,12 +1,12 @@
 # Faz 7 — Makale taslağı (4–5 gün)
 
-**Durum:** BEKLEMEDE · **Önkoşul:** Faz 6 raporu onaylandı · **Okunacaklar:** CLAUDE.md (Makale yapısı), `todo.md` §2.2 (L12), §10, `results/`, `figures/`
+**Durum:** DEVAM EDİYOR · **Önkoşul:** Faz 6 raporu onaylandı · **Okunacaklar:** CLAUDE.md (Makale yapısı), `todo.md` §2.2 (L12), §10, `results/`, `figures/`
 
 Metin **İngilizce**, taslak `reports/paper/` altında. Başlık: *A Comparative Evaluation of Graph-Based EEG Representations for Epileptic Seizure Classification*.
 
 ## Bölümler
-- [ ] **Abstract** (~250 kelime): problem, 4 temsil, ortak protokol (ResNet18, 3×5-fold), 3 deney, ana sayısal bulgular, sızıntı farkındalığı.
-- [ ] **1 Introduction:** epilepsi ve otomatik tespit; zaman serisi→graf/görüntü; adil karşılaştırma eksikliği ve EEG'de sızıntı; katkılar: (i) dört temsilin aynı protokolde karşılaştırması, (ii) hesaplama maliyeti, (iii) gürültü dayanıklılığı, (iv) sızıntıya karşı kontrollü protokol + modalite karıştırıcısını azaltan 2 sınıflı deney.
+- [x] **Abstract** (~250 kelime): problem, 4 temsil, ortak protokol (ResNet18, 3×5-fold), 3 deney, ana sayısal bulgular, sızıntı farkındalığı.
+- [x] **1 Introduction:** epilepsi ve otomatik tespit; zaman serisi→graf/görüntü; adil karşılaştırma eksikliği ve EEG'de sızıntı; katkılar: (i) dört temsilin aynı protokolde karşılaştırması, (ii) hesaplama maliyeti, (iii) gürültü dayanıklılığı, (iv) sızıntıya karşı kontrollü protokol + modalite karıştırıcısını azaltan 2 sınıflı deney.
 - [ ] **2 Related Work:** görünürlük grafları ve EEG (Lacasa 2008, Luque 2009, Zhu 2014, Supriya 2016, Wang 2017); RP+CNN (Eckmann 1987, Marwan 2007, Hatami 2018); Connectogram (Türker & Aksu 2022, bildiri) ve çok katmanlı ağlar (Zou 2019); Bonn çalışmaları ve sızıntı (Brookshire 2024, Saeb 2017, Kapoor & Narayanan 2023).
 - [ ] **3 Materials and Methods:** Bonn ve sınırlamalar; ön işleme; temsiller (tanım+denklem+parametre tablosu); ortak görüntü boyutu; CNN ve eğitim (hiperparametre tablosu); değerlendirme protokolü ve sızıntı önlemleri (şema figürü); D1–D3 tasarımı; istatistik.
 - [ ] **4 Experimental Results:** P3, P2, hesaplama maliyeti, gürültü, (varsa) ablasyonlar.
