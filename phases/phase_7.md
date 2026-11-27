@@ -26,7 +26,7 @@ Metin **İngilizce**, taslak `reports/paper/` altında. Başlık: *A Comparative
 **Tarih:** 2026-11-27 · **Sonuç:** Tüm bölümler (Abstract–6 Conclusion + Ek materyal) İngilizce LaTeX taslağı olarak yazıldı; `pdflatex` + `bibtex` hatasız derleniyor (23 sayfa, tanımsız atıf/referans yok, ~7 800 kelime). Protokol, deney veya sonuç değişmedi; yeni eğitim/değerlendirme çalıştırılmadı.
 
 ### Çıktılar (`/mnt/data/datasets/eeg02/reports/paper/`)
-- `main.tex` (genel `article` sınıfı; dergi şablonu Faz 8'de), `sections/00_abstract … 07_supplementary.tex`, `refs.bib` (38 künye, her birinin üstünde doğrulama notu), `numbers.md` (metindeki her sayının `results/` kaynağı), `main.pdf`.
+- `main.tex` (genel `article` sınıfı; dergi şablonu Faz 8'de), `sections/00_abstract … 07_supplementary.tex`, `refs.bib` (37 künye, her birinin üstünde doğrulama notu), `numbers.md` (metindeki her sayının `results/` kaynağı), `main.pdf`.
 - Tablolar `\input{../../results/tables/*.tex}` ile doğrudan otomatik üretilen dosyalardan alınıyor (Tablo 3–7, 5, 6, S1–S2); elle sayı yazılmadı. Figürler `figures/*.pdf`. Yeni figür: protokol şeması (TikZ, Fig. 2). Elle yazılan tablolar yalnız parametreler: temsil parametreleri (Tablo 1) ve hiperparametreler (Tablo 2).
 - Not: taslak CLAUDE.md dizin düzenine uygun olarak veri kökünde, **git dışında**. Sürüm takibi isterseniz depoya (ör. `paper/`) taşınabilir.
 
@@ -41,7 +41,7 @@ P3 macro-F1: Connectogram 0.948 ± 0.018, RP 0.929, HVG 0.923, NVG 0.905; P2: RP
 CLAUDE.md ve faz dosyası önceki bildirinin sonucunu **%98.67** olarak veriyor; ancak yereldeki bildiri kaynakları (`/mnt/data/yedek/.../ICADA2025/eeg_connectogram.{tex,pdf}`) **%91.00** (ResNet50, 3 sınıf) diyor. Metinde %98.67 yazıldı ve kırmızı `[CHECK]` ile işaretlendi. Hangi sürümün (yayımlanan bildiri?) ve hangi sayının atıf yapılacağını onaylayın. Bildiride görülen protokol farkları metne yazıldı: bölmeden önce sinyal düzeyinde Gauss gürültüsüyle ×2 ve üç jump setiyle ×3 çevrimdışı çoğaltma (3000 görüntü), geometrik augmentation, tek train/test bölmesi.
 
 ### Künye doğrulaması
-- **Doğrulandı (36):** Crossref DOI kaydı veya yayıncının kendi kaydıyla (JMLR BibTeX: Cawley 2010, Demšar 2006; arXiv: Loshchilov ICLR 2019; PyPI: ts2vg 1.2.5) cilt/sayı/sayfa/yıl/yazarlar teyit edildi. todo.md §10'daki tüm künyeler doğru çıktı.
+- **Doğrulandı (35 tam, 1 kısmi — Hatami):** Crossref DOI kaydı veya yayıncının kendi kaydıyla (JMLR BibTeX: Cawley 2010, Demšar 2006; arXiv: Loshchilov ICLR 2019; PyPI: ts2vg 1.2.5) cilt/sayı/sayfa/yıl/yazarlar teyit edildi. todo.md §10'daki tüm künyeler doğru çıktı.
 - **Doğrulanamayanlar (işaretli):**
   1. `aksu2025` — bildiri kitabı adı, sayfa, yayıncı, DOI bilinmiyor (yalnız yazar el yazmasıyla karşılaştırıldı). Konferans adı "ICADA 2025" tahmini → `[CHECK]`.
   2. `holm1979` — Scand. J. Stat. 6(2):65–70; Crossref'te kaydı yok, JSTOR'dan kontrol edilmeli.
