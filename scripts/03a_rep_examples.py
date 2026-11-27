@@ -19,7 +19,7 @@ import matplotlib  # noqa: E402
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-from eeg02.config import data_root, load_config  # noqa: E402
+from eeg02.config import data_root, docs_root, load_config  # noqa: E402
 from eeg02.data import crop, list_segments, load_raw, preprocess  # noqa: E402
 from eeg02.reps import METHODS, connectogram  # noqa: E402
 
@@ -30,8 +30,9 @@ EXAMPLES = [("Healthy (Z001)", "Z001"), ("Interictal (N001)", "N001"), ("Ictal (
 def main() -> None:
     cfg = load_config()
     root = data_root(cfg)
-    (root / "figures").mkdir(exist_ok=True)
-    (root / "results").mkdir(exist_ok=True)
+    docs = docs_root(cfg)
+    (docs / "figures").mkdir(exist_ok=True)
+    (docs / "results").mkdir(exist_ok=True)
     segs = {sid: p for sid, _, p in list_segments(cfg)}
     n = cfg["data"]["n_samples"]
     load = lambda sid: preprocess(crop(load_raw(segs[sid]), n), cfg)  # noqa: E731
@@ -49,7 +50,7 @@ def main() -> None:
                 ax[i, j].set_ylabel({"connectogram": "Connectogram", "nvg": "NVG", "hvg": "HVG", "rp": "RP"}[name])
     fig.tight_layout()
     for ext in ("png", "pdf"):
-        fig.savefig(root / "figures" / f"rep_examples.{ext}", dpi=300)
+        fig.savefig(docs / "figures" / f"rep_examples.{ext}", dpi=300)
 
     # --- ham çıktı boyutları
     rows = []
@@ -58,7 +59,7 @@ def main() -> None:
         raw_px = int(np.prod(shp))
         rows.append(dict(method=name, raw_shape="x".join(map(str, shp)), raw_elements=raw_px,
                          raw_bytes_uint8=raw_px, final_shape="224x224x3", final_bytes=224 * 224 * 3))
-    pd.DataFrame(rows).to_csv(root / "results" / "rep_raw_sizes.csv", index=False)
+    pd.DataFrame(rows).to_csv(docs / "results" / "rep_raw_sizes.csv", index=False)
 
     # --- Connectogram: yazarların gGram kodu ile sapma (500 segment; yalnızca sinyal, etiket yok)
     spec = importlib.util.spec_from_file_location("gGramSlice", ORIGINAL)
@@ -75,7 +76,7 @@ def main() -> None:
         d_cols.append(d.any(axis=0).mean())
     out = dict(n_segments=len(segs), mean_abs_diff_median=float(np.median(d_mean)), mean_abs_diff_max=float(np.max(d_mean)),
               frac_columns_changed_median=float(np.median(d_cols)), identical_segments=int(sum(m == 0 for m in d_mean)))
-    (root / "results" / "connectogram_vs_gGram.json").write_text(json.dumps(out, indent=1))
+    (docs / "results" / "connectogram_vs_gGram.json").write_text(json.dumps(out, indent=1))
     print(pd.DataFrame(rows).to_string(index=False)); print(out)
 
 

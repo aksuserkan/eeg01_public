@@ -1,0 +1,17 @@
+# CPU
+CPU(s):                                  12
+Model name:                              AMD Ryzen 5 7600X 6-Core Processor
+Thread(s) per core:                      2
+Core(s) per socket:                      6
+CPU(s) scaling MHz:                      78%
+CPU max MHz:                             5457,1050
+CPU min MHz:                             427,3640
+L3 cache:                                32 MiB (1 instance)
+# RAM
+total        used        free      shared  buff/cache   available
+Mem:            30Gi       8,4Gi        13Gi       121Mi        10Gi        22Gi
+# GPU
+name, memory.total [MiB], driver_version
+NVIDIA GeForce RTX 5060 Ti, 16311 MiB, 615.71.09
+# Kernel
+7.3.0-11-generic

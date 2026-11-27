@@ -1,0 +1,12 @@
+{
+  "ts2vg_nvg_edges_ms_median": 4.871764,
+  "numpy_nvg_edges_ms_median": 61.709033,
+  "edge_sets_identical": [
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "n_segments": 5
+}

@@ -10,9 +10,18 @@ __pycache__/
 *.npz
 *.zip
 *.png
-runs/
-cache/
-results/
-figures/
-bonn/
-splits/
+/runs/
+/cache/
+/results/
+/figures/
+/bonn/
+/splits/
+
+# docs/: raporlar, results/, figures/, makale git içinde tutulur (küçük dosyalar)
+!docs/**/*.png
+!docs/**/*.zip
+docs/**/*.aux
+docs/**/*.log
+docs/**/*.blg
+docs/**/*.out
+docs/**/*.synctex.gz

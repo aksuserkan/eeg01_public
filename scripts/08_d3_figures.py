@@ -19,12 +19,13 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from PIL import Image  # noqa: E402
 
-from eeg02.config import data_root, load_config  # noqa: E402
+from eeg02.config import data_root, docs_root, load_config  # noqa: E402
 from eeg02.noise import subdir  # noqa: E402
 
 cfg = load_config()
 root = data_root(cfg)
-fig_dir = root / "figures"
+docs = docs_root(cfg)
+fig_dir = docs / "figures"
 fig_dir.mkdir(exist_ok=True)
 METHODS = ["connectogram", "nvg", "hvg", "rp"]
 NAMES = {"connectogram": "Connectogram", "nvg": "NVG", "hvg": "HVG", "rp": "RP"}
@@ -36,7 +37,7 @@ XLAB = ["Clean", "30 dB", "20 dB", "10 dB"]
 plt.rcParams.update({"font.size": 9, "axes.spines.top": False, "axes.spines.right": False})
 
 # --- SNR vs Macro-F1
-s = pd.read_csv(root / "results" / "d3_noise_summary.csv", dtype={"snr": str})
+s = pd.read_csv(docs / "results" / "d3_noise_summary.csv", dtype={"snr": str})
 fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.2), sharey=True)
 x = np.arange(len(LEVELS))
 for ax, P, title in zip(axes, ("P3", "P2"), ("P3 (Healthy / Interictal / Ictal)", "P2 (Interictal / Ictal)")):

@@ -17,7 +17,7 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from eeg02.config import data_root, load_config  # noqa: E402
+from eeg02.config import data_root, docs_root, load_config  # noqa: E402
 
 M4 = ["connectogram", "nvg", "hvg", "rp"]
 
@@ -33,8 +33,9 @@ def pm(mean: float, sd: float) -> str:
 def main() -> None:
     cfg = load_config()
     root = data_root(cfg)
-    R = root / "results"
-    tex = "\n".join(p.read_text() for p in sorted((root / "reports" / "paper" / "sections").glob("*.tex")))
+    docs = docs_root(cfg)
+    R = docs / "results"
+    tex = "\n".join(p.read_text() for p in sorted((docs / "reports" / "paper" / "sections").glob("*.tex")))
     flat = re.sub(r"\s+", " ", tex)
     rows: list[dict] = []
 
@@ -212,7 +213,7 @@ def main() -> None:
     rows.append(dict(check="table3 rows", expected="5 methods", ok=len(t3) == 5))
 
     out = pd.DataFrame(rows)
-    out.to_csv(root / "reports" / "repro" / "number_check.csv", index=False)
+    out.to_csv(docs / "reports" / "repro" / "number_check.csv", index=False)
     bad = out[~out.ok]
     print(f"{len(out)} checks, {len(bad)} failed")
     if len(bad):

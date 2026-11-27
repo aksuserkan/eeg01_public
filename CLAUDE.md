@@ -28,10 +28,11 @@ Bu dosya, bu projede çalışan Claude oturumları için kalıcı kurallardır. 
 4. Sonuçları olduğu gibi raporla. Beklenenden düşük skorları "düzeltmek" için test verisine bakarak ayar yapma.
 5. `bonn/raw/` salt okunurdur. Hiçbir dosyayı değiştirme veya silme.
 6. **Her görev adımından sonra:** faz dosyasındaki ilgili görev kutusunu işaretle (`- [ ]` → `- [x]`), değişiklikleri faz dalında (`phase-N`) commit'le ve `main`'e merge et. Faz sonunda tüm kutuların işaretli, `main`'in güncel olduğunu doğrula. (Push yalnız kullanıcı isteyince.)
+7. **Raporlar ve dökümanlar `docs/` altında oluşturulur** (kod deposu içinde, git ile izlenir): ilerleme raporları, `results/` tabloları, `figures/`, makale (`docs/reports/paper/`), ortam/donanım bilgisi, denetim çıktıları ve ek materyal paketi. Veri kökü `/mnt/data/datasets/eeg02/`'ye rapor/döküman yazılmaz; orada yalnız büyük veri durur (ham veri, önbellek, checkpoint'li `runs/`, eğitim logları). Kodda yol `docs_root(cfg)` ile alınır.
 
 ## Dizinler
 
-İki ayrı kök vardır. Kod ile veri/sonuçları karıştırma.
+İki ayrı kök vardır: kod + dökümanlar (git) ve büyük veri. İkisini karıştırma.
 
 **Kod (git deposu):** `/home/serkan/git/eeg02/` — CLAUDE.md ve todo.md depo kökünde durur. Scriptler buradan çalıştırılır.
 
@@ -44,10 +45,14 @@ Bu dosya, bu projede çalışan Claude oturumları için kalıcı kurallardır. 
 │   ├── reps/{connectogram,nvg,hvg,rp}.py
 │   └── data.py splits.py noise.py train.py eval.py bench.py stats.py
 ├── scripts/                   # 01_download.py, 02_splits.py, 03_cache.py, 04_train.py, ...
-└── tests/                     # birim testleri + sızıntı assert'leri
+├── tests/                     # birim testleri + sızıntı assert'leri
+└── docs/                      # TÜM raporlar ve dökümanlar (git içinde)
+    ├── results/               # *.csv, *.json, tables/*.{csv,tex}
+    ├── figures/               # *.png|pdf (300 dpi)
+    └── reports/               # progress_report.md, env.txt, hardware.txt, paper/, repro/, supplementary_package/
 ```
 
-**Veri, modeller, sonuçlar:** `/mnt/data/datasets/eeg02/` — kod deposuna veri, checkpoint veya sonuç yazılmaz (`.gitignore`).
+**Büyük veri ve modeller:** `/mnt/data/datasets/eeg02/` — yalnız büyük dosyalar; kod deposuna ham veri, önbellek veya checkpoint yazılmaz (`.gitignore`).
 
 ```
 /mnt/data/datasets/eeg02/
@@ -55,11 +60,10 @@ Bu dosya, bu projede çalışan Claude oturumları için kalıcı kurallardır. 
 ├── splits/{P3,P2}/         rep{r}_fold{k}.json (dondurulmuş, gruplu: --groups qc)
 ├── cache/{method}/{clean,snr30,snr20,snr10_s{seed}}/
 ├── runs/{P3,P2}/{method}/rep{r}_fold{k}/   checkpoint (.pt), log, config kopyası, oof_pred.csv
-├── results/  figures/
-└── reports/                env.txt, hardware.txt, paper/
+└── logs/                   eğitim logları
 ```
 
-- Yollar kodda sabit yazılmaz. `configs/common.yaml` içindeki `paths.code_root` ve `paths.data_root` değerleri kullanılır; `EEG02_DATA_ROOT` ortam değişkeni bunları ezebilir.
+- Yollar kodda sabit yazılmaz. `configs/common.yaml` içindeki `paths.code_root`, `paths.data_root` ve `paths.docs_root` değerleri kullanılır (`config.data_root(cfg)`, `config.docs_root(cfg)`); `EEG02_DATA_ROOT` / `EEG02_DOCS_ROOT` ortam değişkenleri bunları ezebilir.
 - Her çalıştırma, kod deposunun commit hash'ini `runs/.../` altına kaydeder. Commit edilmemiş değişiklikle deney çalıştırılırsa bu durum logda uyarı olarak belirtilir.
 
 ## Veri
@@ -105,8 +109,8 @@ Tüm yöntemler aynı hiperparametreleri ve aynı ayar bütçesini kullanır.
 - Python 3.11, PyTorch. Ortam ve sürümler `reports/env.txt` dosyasına yazılır.
 - Her çalıştırma config'i, commit hash'ini ve tohumları `runs/.../` içine kaydeder. Bir sonuç dosyası yalnızca kod ve config ile yeniden üretilebilmeli.
 - Uzun işler devam ettirilebilir (resumable) olmalı: tamamlanmış fold'ları atla.
-- Tablolar `results/*.csv`, figürler `figures/*.pdf|png` (300 dpi) olarak kaydedilir.
+- Tablolar `docs/results/*.csv`, figürler `docs/figures/*.pdf|png` (300 dpi) olarak kaydedilir.
 
 ## Makale yapısı
 
-Abstract · 1 Introduction · 2 Related Work · 3 Materials and Methods · 4 Experimental Results · 5 Discussion · 6 Conclusion. Taslak `reports/paper/` altında tutulur. Önceki bildirinin %91 sonucu (ResNet50, 3 sınıf; Faz 8 kararı — önceki %98.67 notu yanlıştı) farklı protokolle elde edildiği için doğrudan karşılaştırılmaz ve bu fark metinde açıkça belirtilir. Kaynak künyeleri eklenmeden önce doğrulanır.
+Abstract · 1 Introduction · 2 Related Work · 3 Materials and Methods · 4 Experimental Results · 5 Discussion · 6 Conclusion. Taslak `docs/reports/paper/` altında tutulur. Önceki bildirinin %91 sonucu (ResNet50, 3 sınıf; Faz 8 kararı — önceki %98.67 notu yanlıştı) farklı protokolle elde edildiği için doğrudan karşılaştırılmaz ve bu fark metinde açıkça belirtilir. Kaynak künyeleri eklenmeden önce doğrulanır.

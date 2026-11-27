@@ -1,0 +1,10 @@
+{
+ "n_runs": 120,
+ "total_label_diff": 0,
+ "max_abs_prob_diff": 2.9798889134013962e-08,
+ "max_metric_diff_vs_d1": 1.1102230246251565e-16,
+ "git": {
+  "commit": "450169ec8368e62074bbdf7d11bfe2341f352759",
+  "dirty": false
+ }
+}

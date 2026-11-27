@@ -7,14 +7,16 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
 from eeg02 import baseline  # noqa: E402
-from eeg02.config import data_root, load_config  # noqa: E402
+from eeg02.config import data_root, docs_root, load_config  # noqa: E402
 from eeg02.data import load_signals  # noqa: E402
 from eeg02.eval import fold_metrics, oof_confusion, summarize  # noqa: E402
 from eeg02.splits import load_split  # noqa: E402
 from eeg02.train import run_dir  # noqa: E402
 
 cfg = load_config(); root = data_root(cfg)
-res = root / "results"; res.mkdir(exist_ok=True)
+
+docs = docs_root(cfg)
+res = docs / "results"; res.mkdir(exist_ok=True)
 meta = pd.read_csv(root / "bonn" / "meta.csv").set_index("seg_id")
 methods = ["connectogram", "nvg", "hvg", "rp"]
 NC = {"P3": 3, "P2": 2}

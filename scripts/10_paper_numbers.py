@@ -13,10 +13,11 @@ CODE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(CODE / "src"))
 import pandas as pd  # noqa: E402
 
-from eeg02.config import data_root, load_config  # noqa: E402
+from eeg02.config import data_root, docs_root, load_config  # noqa: E402
 
 cfg = load_config()
 root = data_root(cfg)
+docs = docs_root(cfg)
 meta = pd.read_csv(root / "bonn" / "meta.csv")
 METHODS = ["connectogram", "nvg", "hvg", "rp"]
 rows = []
@@ -38,11 +39,11 @@ for proto, ycol, k in [("P3", "class3", 3), ("P2", "class2", 2)]:
                     rows.append(dict(protocol=proto, method=m, snr=str(snr), true=t, pred=q,
                                      count=n, rate=n / len(gt)))
 out = pd.DataFrame(rows)
-out.to_csv(root / "results" / "d3_confusion.csv", index=False)
+out.to_csv(docs / "results" / "d3_confusion.csv", index=False)
 print(out[(out.snr.isin(["clean", "10"])) & (out.protocol == "P3") & (out.pred == 0)].to_string())
 
 # ---------------------------------------------------------------- supplementary fold-level macro-F1 tables (LaTeX)
-TAB = root / "results" / "tables"
+TAB = docs / "results" / "tables"
 NAMES = {"Connectogram": "Connectogram", "NVG": "NVG", "HVG": "HVG", "RP": "RP", "Amplitude LR (ref.)": "Ampl.\\ LR (ref.)"}
 for proto in ["P3", "P2"]:
     f = pd.read_csv(TAB / f"tableS1_fold_level_{proto}.csv")
