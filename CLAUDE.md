@@ -27,6 +27,7 @@ Bu dosya, bu projede çalışan Claude oturumları için kalıcı kurallardır. 
 3. Protokolü (bölmeler, hiperparametreler, temsil parametreleri) sessizce değiştirme. Değişiklik gerekiyorsa önce sor, sonra `todo.md`'yi ve bu dosyayı güncelle.
 4. Sonuçları olduğu gibi raporla. Beklenenden düşük skorları "düzeltmek" için test verisine bakarak ayar yapma.
 5. `bonn/raw/` salt okunurdur. Hiçbir dosyayı değiştirme veya silme.
+6. **Her görev adımından sonra:** faz dosyasındaki ilgili görev kutusunu işaretle (`- [ ]` → `- [x]`), değişiklikleri faz dalında (`phase-N`) commit'le ve `main`'e merge et. Faz sonunda tüm kutuların işaretli, `main`'in güncel olduğunu doğrula. (Push yalnız kullanıcı isteyince.)
 
 ## Dizinler
 
