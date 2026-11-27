@@ -1,6 +1,6 @@
 # Faz 4 — Deney 1: eğitim (120 çalıştırma) + D2 eğitim/inference (1–2 gün)
 
-**Durum:** TAMAMLANDI — Faz 5 onayı bekleniyor · **Önkoşul:** Faz 3 raporu onaylandı + **eğitim için açık onay** · **Okunacaklar:** CLAUDE.md (Ortak hiperparametreler, Sızıntı), `todo.md` §4, §2.2 (L7, L8)
+**Durum:** TAMAMLANDI · **Önkoşul:** Faz 3 raporu onaylandı + **eğitim için açık onay** · **Okunacaklar:** CLAUDE.md (Ortak hiperparametreler, Sızıntı), `todo.md` §4, §2.2 (L7, L8)
 
 Toplam: 4 yöntem × 2 protokol (P3, P2) × 3 tekrar × 5 fold = **120 eğitim**.
 
