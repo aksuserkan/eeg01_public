@@ -94,8 +94,8 @@ Her faz kendi dosyasında (`phases/phase_<N>.md`): görevler, çıktılar, kabul
 | 2 | Dört temsil + birim testleri + örnek figür | [phase_2.md](phases/phase_2.md) | 2 g | TAMAMLANDI (Faz 3 onayı bekleniyor) |
 | 3 | Temiz önbellek + D2 dönüşüm benchmark'ı | [phase_3.md](phases/phase_3.md) | 0.5 g | TAMAMLANDI |
 | 4 | D1: 120 eğitim + D2 eğitim/inference | [phase_4.md](phases/phase_4.md) | 1–2 g | TAMAMLANDI |
-| 5 | D3 gürültü önbelleği + değerlendirme | [phase_5.md](phases/phase_5.md) | 1 g | TAMAMLANDI (Faz 6 onayı bekleniyor) |
-| 6 | İstatistik, tablolar, figürler | [phase_6.md](phases/phase_6.md) | 1 g | BEKLEMEDE |
+| 5 | D3 gürültü önbelleği + değerlendirme | [phase_5.md](phases/phase_5.md) | 1 g | TAMAMLANDI |
+| 6 | İstatistik, tablolar, figürler | [phase_6.md](phases/phase_6.md) | 1 g | TAMAMLANDI (Faz 7 onayı bekleniyor) |
 | 7 | Makale taslağı (`reports/paper/`) | [phase_7.md](phases/phase_7.md) | 4–5 g | BEKLEMEDE |
 | 8 | İç gözden geçirme, dil, dergi formatı | [phase_8.md](phases/phase_8.md) | 2 g | BEKLEMEDE |
 
