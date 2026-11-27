@@ -96,8 +96,8 @@ Her faz kendi dosyasında (`phases/phase_<N>.md`): görevler, çıktılar, kabul
 | 4 | D1: 120 eğitim + D2 eğitim/inference | [phase_4.md](phases/phase_4.md) | 1–2 g | TAMAMLANDI |
 | 5 | D3 gürültü önbelleği + değerlendirme | [phase_5.md](phases/phase_5.md) | 1 g | TAMAMLANDI |
 | 6 | İstatistik, tablolar, figürler | [phase_6.md](phases/phase_6.md) | 1 g | TAMAMLANDI |
-| 7 | Makale taslağı (`reports/paper/`) | [phase_7.md](phases/phase_7.md) | 4–5 g | TAMAMLANDI (Faz 8 onayı bekleniyor) |
-| 8 | İç gözden geçirme, dil, dergi formatı | [phase_8.md](phases/phase_8.md) | 2 g | BEKLEMEDE |
+| 7 | Makale taslağı (`reports/paper/`) | [phase_7.md](phases/phase_7.md) | 4–5 g | TAMAMLANDI |
+| 8 | İç gözden geçirme, dil, dergi formatı | [phase_8.md](phases/phase_8.md) | 2 g | DEVAM EDİYOR |
 
 Protokoller: **P3** = Healthy(Z,O)/Interictal(N,F)/Ictal(S), 500 segment (ana). **P2** = Interictal(N,F)/Ictal(S), 300 segment (destekleyici). Toplam eğitim: 4 yöntem × 2 protokol × 3 tekrar × 5 fold = 120.
 
@@ -122,11 +122,11 @@ Protokoller: **P3** = Healthy(Z,O)/Interictal(N,F)/Ictal(S), 500 segment (ana). 
 
 ## 9. Tekrar üretilebilirlik kontrol listesi
 
-- [ ] Tüm fold dosyaları, tohumlar, config ve kod commit hash'i `reports/`'ta.
-- [ ] Test fold'u hiçbir karar için kullanılmadı (loglardan doğrulanabilir).
-- [ ] Her segmentin tüm türevleri tek fold'da (otomatik assert).
-- [ ] Gürültü yalnız test segmentlerinde (otomatik assert).
-- [ ] Yöntemler arası aynı fold, aynı hiperparametre, aynı ayar bütçesi.
+- [x] Tüm fold dosyaları, tohumlar, config ve kod commit hash'i `reports/`'ta.
+- [x] Test fold'u hiçbir karar için kullanılmadı (loglardan doğrulanabilir).
+- [x] Her segmentin tüm türevleri tek fold'da (otomatik assert).
+- [x] Gürültü yalnız test segmentlerinde (otomatik assert).
+- [x] Yöntemler arası aynı fold, aynı hiperparametre, aynı ayar bütçesi.
 
 ## 10. Kaynaklar (sızıntı ve yöntem)
 
