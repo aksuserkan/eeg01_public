@@ -109,4 +109,4 @@ Tüm yöntemler aynı hiperparametreleri ve aynı ayar bütçesini kullanır.
 
 ## Makale yapısı
 
-Abstract · 1 Introduction · 2 Related Work · 3 Materials and Methods · 4 Experimental Results · 5 Discussion · 6 Conclusion. Taslak `reports/paper/` altında tutulur. Önceki bildirinin %98.67 sonucu farklı protokolle elde edildiği için doğrudan karşılaştırılmaz ve bu fark metinde açıkça belirtilir. Kaynak künyeleri eklenmeden önce doğrulanır.
+Abstract · 1 Introduction · 2 Related Work · 3 Materials and Methods · 4 Experimental Results · 5 Discussion · 6 Conclusion. Taslak `reports/paper/` altında tutulur. Önceki bildirinin %91 sonucu (ResNet50, 3 sınıf; Faz 8 kararı — önceki %98.67 notu yanlıştı) farklı protokolle elde edildiği için doğrudan karşılaştırılmaz ve bu fark metinde açıkça belirtilir. Kaynak künyeleri eklenmeden önce doğrulanır.
