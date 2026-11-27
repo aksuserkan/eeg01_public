@@ -293,7 +293,7 @@ for i, P in enumerate(("P3", "P2")):
             ax.set_ylabel(f"{P}\nTrue class", fontsize=8)
         if i == 1:
             ax.set_xlabel("Predicted class", fontsize=8)
-fig.suptitle("Out-of-fold confusion matrices (3 repeats pooled; row-normalized, counts in parentheses)", fontsize=9)
+fig.suptitle("Out-of-fold confusion matrices (3 repetitions pooled; row-normalized, counts in parentheses)", fontsize=9)
 fig.tight_layout()
 save(fig, "confusion_oof")
 
@@ -408,7 +408,7 @@ for ax, P in zip(axes, ("P3", "P2")):
     ax.set_xlabel("End-to-end CPU time per segment (ms, log)")
     ax.grid(color="#e0e0e0", lw=0.6, which="both")
     ax.set_axisbelow(True)
-axes[0].set_ylabel("Macro-F1 (mean ± std, 15 runs)")
+axes[0].set_ylabel("Macro-F1 (mean ± s.d., 15 runs)")
 axes[1].legend(frameon=False, fontsize=7, loc="lower right")
 fig.suptitle("Accuracy–cost trade-off (dashed: Pareto front)", fontsize=9)
 fig.tight_layout()

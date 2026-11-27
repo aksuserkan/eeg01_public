@@ -50,7 +50,7 @@ for ax, P, title in zip(axes, ("P3", "P2"), ("P3 (Healthy / Interictal / Ictal)"
     ax.set_xlabel("Test-time noise level (SNR)")
     ax.grid(axis="y", color="#e0e0e0", lw=0.6)
     ax.set_axisbelow(True)
-axes[0].set_ylabel("Macro-F1 (mean ± std, 15 runs)")
+axes[0].set_ylabel("Macro-F1 (mean ± s.d., 15 runs)")
 axes[1].legend(frameon=False, loc="lower left", fontsize=8)
 fig.tight_layout()
 for ext in ("png", "pdf"):
