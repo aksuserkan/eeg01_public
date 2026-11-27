@@ -13,7 +13,7 @@
 - [ ] **Geometrik augmentation yok** (flip / 90° döndürme / transpoz yok). Gerekirse yalnızca hiç augmentation olmadan + weight decay + early stopping.
 - [ ] **Model: ResNet18 (ImageNet ön-eğitimli, tam fine-tune), 224×224 RGB**, dört yöntem için birebir aynı.
 - [ ] **Değerlendirme: 3 tekrar × Stratified 5-fold** (tekrar başına farklı fold tohumu) → yöntem başına 15 eğitim. Validation yalnızca eğitim fold'undan.
-- [ ] Önceki bildirideki %98.67 ile yeni sonuçlar **doğrudan karşılaştırılmayacak**; protokol farkı makalede açıkça yazılacak.
+- [ ] Önceki bildirideki %91 (Faz 8: %98.67 notu yanlıştı, yerel bildiri metni esas) ile yeni sonuçlar **doğrudan karşılaştırılmayacak**; protokol farkı makalede açıkça yazılacak.
 
 ---
 
