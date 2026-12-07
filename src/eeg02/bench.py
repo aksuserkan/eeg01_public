@@ -13,7 +13,7 @@ import numpy as np
 import scipy.sparse as sp
 from PIL import Image
 
-from .reps import connectogram, nvg, hvg, rp
+from .reps import connectogram, nvg, hvg, rp, stft
 from .reps import _visibility as vis
 from .reps.common import area_matrix, area_resize, check_signal, normalize_by_max, to_uint8_rgb
 
@@ -56,11 +56,30 @@ def _con_stage2(nat):
     return to_uint8_rgb(np.stack([area_resize(nat[:, :, L], 224) for L in range(nat.shape[2])], axis=2))
 
 
+def _stft_stage1(x):
+    return stft.native(x)
+
+
+def _stft_stage2(img01):
+    return to_uint8_rgb(area_resize(img01, 224))
+
+
+def _z_stage1(x):
+    from .models_1d import zscore
+    return zscore(check_signal(x)).astype(np.float32)
+
+
+def _z_stage2(z):
+    return z[None, None, :]   # [1,1,4096] network input (no image)
+
+
 STAGES = {
     "connectogram": (_con_stage1, _con_stage2),
     "nvg": (_vis_stage1("nvg"), _vis_stage2),
     "hvg": (_vis_stage1("hvg"), _vis_stage2),
     "rp": (_rp_stage1, _rp_stage2),
+    "stft": (_stft_stage1, _stft_stage2),
+    "resnet1d": (_z_stage1, _z_stage2),   # "transform" of the raw-signal baseline = per-sample z-score
 }
 
 

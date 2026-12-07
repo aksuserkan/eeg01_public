@@ -97,3 +97,32 @@ def test_lr_selection_uses_validation_only():
     i_hash = src.index("hashlib.sha256(out.read_bytes())")
     i_pred = src.index("predict_test(cfg")
     assert i_write < i_hash < i_pred
+
+
+# ---------- Phase 9 statistics helpers ----------
+def test_macro_f1_batch_matches_sklearn():
+    from sklearn.metrics import f1_score
+    from eeg02.phase9 import macro_f1_batch
+    rng = np.random.default_rng(0)
+    y, p = rng.integers(0, 3, (50, 40)), rng.integers(0, 3, (50, 40))
+    ref = [f1_score(a, b, average="macro", labels=[0, 1, 2], zero_division=0) for a, b in zip(y, p)]
+    assert np.allclose(macro_f1_batch(y, p, 3), ref)
+
+
+def test_bootstrap_identical_methods_zero_diff():
+    from eeg02.phase9 import bootstrap_f1
+    rng = np.random.default_rng(1)
+    folds = [dict(y=(y := rng.integers(0, 3, 60)), pred={"a": np.stack([y] * 3), "b": np.stack([y] * 3)})
+             for _ in range(4)]
+    bs = bootstrap_f1(folds, 3, B=200)
+    assert np.allclose(bs["a"], 1) and np.allclose(bs["a"] - bs["b"], 0)
+
+
+def test_variance_components():
+    import pandas as pd
+    from eeg02.phase9 import variance_components
+    rng = np.random.default_rng(2)
+    rows = [dict(rep=r, fold=k, t=t, v=r * 0.1 + k * 0.05 + rng.normal(0, 0.01)) for r in range(3)
+            for k in range(5) for t in range(3)]
+    vc = variance_components(pd.DataFrame(rows), "v")
+    assert vc["var_split"] > 10 * vc["var_seed"] and abs(vc["sd_seed"] - 0.01) < 0.005
