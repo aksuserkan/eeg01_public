@@ -1,5 +1,14 @@
 \section{Materials and Methods}\label{sec:methods}
 
+Figure~\ref{fig:overview} gives an overview of the study: each Bonn segment is preprocessed identically, converted into four alternative images, and classified by the same network under the same evaluation protocol.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{methods_overview.pdf}
+\caption{Overview of the compared methods. (a) Bonn sets, class protocols and preprocessing; example traces are the first 3~s of Z001, N001 and S001. (b)--(e) Construction of each representation on one ictal segment (S001): (b) Connectogram, one quantized frame with the jump-3 nodes, its jump-1 transition matrix and the full RGB image; (c) natural and (d) horizontal visibility graph of a 36-sample excerpt, its adjacency matrix and the area-pooled image of the whole $4096$-node graph; (e) recurrence plot, a 2-D projection of the delay embedding ($m=3$) with the recurrences of one state, the binary plot of a 260-sample excerpt and the area-pooled image of the whole segment. Excerpts are illustrative; the networks receive only the $224\times224$ images, shown here with display gamma 0.5 for visibility. (f) Classifier and evaluation, identical for all representations.}
+\label{fig:overview}
+\end{figure*}
+
 \subsection{Dataset}\label{sec:methods:data}
 We used the publicly available Bonn EEG dataset \cite{andrzejak2001}, downloaded from the University of Bonn epileptology download page (SHA-256 checksums of the archives are recorded in the code repository). It consists of five sets, Z, O, N, F and S (also called A--E), each holding 100 single-channel segments of 23.6~s sampled at 173.61~Hz. Sets Z and O are surface recordings from five healthy volunteers with eyes open and closed. Sets N, F and S are intracranial recordings from five patients with epilepsy: N and F are seizure-free (interictal) intervals, with F recorded within the epileptogenic zone and N from the hippocampal formation of the opposite hemisphere, and S contains ictal activity from all recording sites that showed it \cite{andrzejak2001}\tocheck{set locations follow the majority of secondary descriptions; confirm in Sec.~II of the paywalled full text of \cite{andrzejak2001}}. The segments were cut from longer multichannel recordings after visual artifact rejection; the downloadable files keep the 0.5--85~Hz acquisition bandwidth without the 40~Hz low-pass filter described in the original paper.
 
