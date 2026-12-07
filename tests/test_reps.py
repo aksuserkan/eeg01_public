@@ -142,7 +142,7 @@ def _literal_port(y, jump, scale, ws, thr):
 
 
 def test_vectorized_equals_literal_port(sig):
-    n = cg.native(sig)
+    n = cg.native(sig, {"gGram_compat": False})                      # v1
     y = cg.quantize(sig, 16)
     for t in (0, 17, 62):
         w = y[t * 64:t * 64 + 128]
@@ -154,14 +154,58 @@ def test_connectogram_column_min_is_zero(sig):
     assert (cg.native(sig).min(axis=0) == 0).all()                  # min-max == m/max
 
 
+def _literal_gGram(y_all, jumps=(1, 3, 5), scale=16, ws=2, thr=-1, wl=128, hop=64):
+    """Yazarların gGram iç döngüsünün birebir kopyası (prev = y[:ws] GÖRÜNÜM; katmanlar aynı y'yi paylaşır)."""
+    n_t = (len(y_all) - wl) // hop + 1
+    out = np.zeros((scale * scale, n_t, len(jumps)), np.uint8)
+    for t in range(n_t):
+        y = y_all[t * hop:t * hop + wl].copy()
+        for L, jump in enumerate(jumps):
+            m = np.zeros((scale, scale))
+            prev = y[:ws]
+            for just in y[::jump]:
+                for j in range(ws):
+                    if abs(prev[j] - just) > thr:
+                        m[prev[j]][just] += 1
+                        if j != 0:
+                            prev[j - 1] = prev[j]
+                prev[ws - 1] = just
+            if m.max() > 0:
+                m = m / m.max()
+            out[:, t, L] = (m * 255).astype(int).flatten().astype(np.uint8)
+    return out
+
+
+def test_v2_equals_literal_gGram_alias(sig):
+    y = cg.quantize(sig, 16)
+    assert np.array_equal(cg.native(sig), _literal_gGram(y))
+    # pencere uzunluğu / ws farklı olunca da (genel türetim)
+    p = dict(window_size=3, jump=(1, 2, 4), win_length=64, hop_length=32)
+    assert np.array_equal(cg.native(sig, p), _literal_gGram(y, (1, 2, 4), ws=3, wl=64, hop=32))
+
+
+def test_v1_v2_differ_only_slightly(sig):
+    a, b = cg.native(sig).astype(int), cg.native(sig, {"gGram_compat": False}).astype(int)
+    assert not np.array_equal(a, b) and np.abs(a - b).mean() / 255 < 0.02
+
+
+@pytest.mark.skipif(not ORIGINAL.exists(), reason="authors' gGram file not available")
+def test_v2_equals_authors_gGram(sig):
+    spec = importlib.util.spec_from_file_location("gGramSlice", ORIGINAL)
+    mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+    ref = mod.gGram(sig.copy(), jump=[1, 3, 5], n_time=0, scale=16, windowSize=2,
+                    neighDiffThreshold=-1, win_length=128, hop_length=64)
+    assert np.array_equal(ref, cg.native(sig))
+
+
 @pytest.mark.skipif(not ORIGINAL.exists(), reason="authors' gGram file not available")
 def test_against_authors_gGram_first_layer_first_columns(sig):
     spec = importlib.util.spec_from_file_location("gGramSlice", ORIGINAL)
     mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
     ref = mod.gGram(sig.copy(), jump=[1, 3, 5], n_time=0, scale=16, windowSize=2,
                     neighDiffThreshold=-1, win_length=128, hop_length=64)
-    ours = cg.native(sig)
+    ours = cg.native(sig, {"gGram_compat": False})                  # v1
     assert ref.shape == ours.shape
-    # yazarların kodu `prev`'i y'nin görünümü olarak yerinde bozar (bilinçli sapma): tam eşitlik beklenmez,
+    # v1: yazarların kodu `prev`'i y'nin görünümü olarak yerinde bozar (bilinçli sapma): tam eşitlik beklenmez,
     # ama sapma küçük olmalı ([redacted: internal project] ölçümü: ortalama |fark| ~ %0.5 tam ölçek).
     assert np.abs(ref.astype(int) - ours.astype(int)).mean() / 255 < 0.02
