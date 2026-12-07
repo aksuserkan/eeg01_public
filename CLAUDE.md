@@ -11,7 +11,7 @@ Bu dosya, bu projede çalışan Claude oturumları için kalıcı kurallardır. 
 - Depoda şu an yalnızca `CLAUDE.md` ve `todo.md` var; `src/`, `scripts/`, `configs/`, `tests/` henüz yazılmadı (aşağıdaki yapı hedef düzendir). Henüz git deposu değil (`git init` yapılmadı); "commit hash kaydet" kuralı için depo başlatılmalıdır.
 - `todo.md` hâlâ **TASLAK** ve onay bekliyor (§0 onay listesi). Onaylanana kadar deney çalıştırma yok.
 - Build/lint/test komutları henüz tanımlı değil. Kod eklendiğinde buraya yaz (tek test: `pytest tests/<dosya>::<test>`; scriptler `scripts/NN_*.py` sırasıyla çalışır: indirme → bölmeler → önbellek → eğitim → ...).
-- Faz görevleri `phases/phase_1..8.md` içindedir; sızıntı gerekçeleri (L1–L12), ortak hiperparametreler (§4), kontrol listesi (§9) ve kaynaklar (§10) `todo.md` içindedir.
+- Faz 1–8 tamamlandı. Kabul edilebilirlik genişlemesi Faz 9–16 (`phases/phase_9..16.md`) TASLAK, her biri ayrı onay bekliyor; ilk iş Faz 9 (güçlü baseline'lar + karar kapısı). Faz görevleri `phases/phase_<N>.md` içindedir; sızıntı gerekçeleri (L1–L12), ortak hiperparametreler (§4), kontrol listesi (§9) ve kaynaklar (§10) `todo.md` içindedir.
 
 ## Proje
 
@@ -23,7 +23,7 @@ Bu dosya, bu projede çalışan Claude oturumları için kalıcı kurallardır. 
 ## Çalışma kuralları
 
 1. **Onay olmadan deney başlatma.** `todo.md` onaylanmadan eğitim, toplu önbellek üretimi veya benchmark çalıştırma. Kod yazmak ve küçük birim testleri serbest.
-2. **Fazlar ayrı dosyadadır:** `phases/phase_1.md` … `phase_8.md` (indeks: `todo.md` "Faz indeksi"). Token tasarrufu için oturumda yalnızca CLAUDE.md + çalışılan faz dosyasını oku; `todo.md`'den yalnızca faz dosyasının işaret ettiği bölümleri oku. Faz bitince o dosyanın **sonundaki `## Rapor` bölümünü** doldur (yapılanlar, çıktı yolları, sayılar, sapmalar, beklenmedik bulgular), kullanıcıya özetle ve **sonraki faz için açık onay bekle**; onaysız sonraki faza geçme. Onay gelince faz dosyasının ve `todo.md` indeksinin `Durum` alanını güncelle.
+2. **Fazlar ayrı dosyadadır:** `phases/phase_1.md` … `phase_16.md` (indeks: `todo.md` "Faz indeksi"). Token tasarrufu için oturumda yalnızca CLAUDE.md + çalışılan faz dosyasını oku; `todo.md`'den yalnızca faz dosyasının işaret ettiği bölümleri oku. Faz bitince o dosyanın **sonundaki `## Rapor` bölümünü** doldur (yapılanlar, çıktı yolları, sayılar, sapmalar, beklenmedik bulgular), kullanıcıya özetle ve **sonraki faz için açık onay bekle**; onaysız sonraki faza geçme. Onay gelince faz dosyasının ve `todo.md` indeksinin `Durum` alanını güncelle.
 3. Protokolü (bölmeler, hiperparametreler, temsil parametreleri) sessizce değiştirme. Değişiklik gerekiyorsa önce sor, sonra `todo.md`'yi ve bu dosyayı güncelle.
 4. Sonuçları olduğu gibi raporla. Beklenenden düşük skorları "düzeltmek" için test verisine bakarak ayar yapma.
 5. `bonn/raw/` salt okunurdur. Hiçbir dosyayı değiştirme veya silme.

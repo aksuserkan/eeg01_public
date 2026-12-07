@@ -99,6 +99,21 @@ Her faz kendi dosyasında (`phases/phase_<N>.md`): görevler, çıktılar, kabul
 | 7 | Makale taslağı (`reports/paper/`) | [phase_7.md](phases/phase_7.md) | 4–5 g | TAMAMLANDI |
 | 8 | İç gözden geçirme, dil, dergi formatı | [phase_8.md](phases/phase_8.md) | 2 g | TAMAMLANDI |
 
+**Kabul edilebilirlik genişlemesi (Faz 9–16)** — kaynak: `docs/reports/[redacted: internal project]_karsilastirma_ve_oneriler.md` §5. Hepsi protokol genişlemesi; her faz ayrı açık onay ister. Faz 9 önce gelir, çünkü sonucu (Senaryo A/B/C) makalenin çerçevesini ve sonraki fazların önceliğini belirler.
+
+| Faz | İş | Dosya | Süre | Durum |
+|---|---|---|---|---|
+| 9 | **Güçlü baseline'lar (STFT+ResNet18, 1D-ResNet), eşit lr bütçesi, seed/split ayrımı, Connectogram uyumu, karar kapısı** | [phase_9.md](phases/phase_9.md) | 2–3 g | TASLAK |
+| 10 | Literatür/yenilik denetimi, başlık ve çerçeve, künye, yazar maddeleri | [phase_10.md](phases/phase_10.md) | 1–2 g | TASLAK |
+| 11 | Etki büyüklüğü + bootstrap CI, kalibrasyon, hata analizi | [phase_11.md](phases/phase_11.md) | 1–2 g | TASLAK |
+| 12 | Renkli gürültü ve artefaktlar (pink, 50 Hz, EMG-/EOG-benzeri) | [phase_12.md](phases/phase_12.md) | 1–2 g | TASLAK |
+| 13 | Validation-only duyarlılık/ablasyon (eşit bütçe) | [phase_13.md](phases/phase_13.md) | 2–4 g | TASLAK |
+| 14 | Yapısal kararlılık + gürültüyle eğitim | [phase_14.md](phases/phase_14.md) | 2–3 g | TASLAK |
+| 15 | CHB-MIT hasta-bağımsız değerlendirme | [phase_15.md](phases/phase_15.md) | 4–7 g | TASLAK |
+| 16 | Makale yeniden yapılandırma ve gönderime hazırlık | [phase_16.md](phases/phase_16.md) | 3–5 g | TASLAK |
+
+Asgari gönderilebilir paket: Faz 9 + 10 + 11 + 12 (+ 16). Q1 hedefi için ayrıca 13, 14, 15.
+
 Protokoller: **P3** = Healthy(Z,O)/Interictal(N,F)/Ictal(S), 500 segment (ana). **P2** = Interictal(N,F)/Ictal(S), 300 segment (destekleyici). Toplam eğitim: 4 yöntem × 2 protokol × 3 tekrar × 5 fold = 120.
 
 ## 4. Ortak hiperparametreler
