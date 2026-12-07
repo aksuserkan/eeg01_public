@@ -1,45 +1,51 @@
-% Türkçe çalışma raporu (makale düzeninde). Derleme: pdflatex + bibtex (bkz. Makefile notu sonda).
+% Türkçe çalışma raporu, IEEE dergi biçimi (IEEEtran journal). Derleme: pdflatex + bibtex (bkz. Makefile notu sonda).
 % Sayılar docs/results/ altındaki CSV/JSON dosyalarından aktarılmıştır; figürler docs/figures/.
-\documentclass[11pt,a4paper]{article}
+\documentclass[journal]{IEEEtran}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{lmodern}
 \usepackage[english,turkish,shorthands=:!]{babel}
-\usepackage[margin=2.3cm]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{multirow}
 \usepackage{tabularx}
+\usepackage{cite}
+\usepackage{url}
 \usepackage{xcolor}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,fit,calc,babel}
-\usepackage{float}
-\usepackage{caption}
-\captionsetup{font=small,labelfont=bf}
-\usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
+\renewcommand{\IEEEkeywordsname}{Anahtar Kelimeler}
 \graphicspath{{../../figures/}}
 \setlength{\emergencystretch}{3em}
 \newcommand{\best}[1]{\textbf{#1}}
 
-\title{Epileptik Nöbet Sınıflandırması için Graf Tabanlı EEG Temsillerinin\\Karşılaştırmalı Değerlendirmesi: Connectogram, NVG, HVG ve RP\\[4pt]
-\large Çalışma Raporu (Faz 1–8)}
-\author{EEG02 projesi}
-\date{7 Aralık 2026}
-
 \begin{document}
+
+\title{Epileptik Nöbet Sınıflandırması için Graf Tabanlı EEG Temsillerinin Karşılaştırmalı Değerlendirmesi: Connectogram, NVG, HVG ve RP}
+
+\author{Gökhan~Kutluana, Bayram~Akgül ve Serkan~Aksu%
+\thanks{G.~Kutluana ve B.~Akgül, Bilgisayar Mühendisliği Bölümü, Mühendislik, Mimarlık ve Tasarım Fakültesi, Bartın Üniversitesi, Bartın, Türkiye.}%
+\thanks{S.~Aksu, Bilgisayar Teknolojileri Bölümü, Meslek Yüksekokulu, Bartın Üniversitesi, Bartın, Türkiye.}}
+
+\markboth{Makale taslağı, \today}%
+{Kutluana \MakeLowercase{\textit{ve ark.}}: Graf Tabanlı EEG Temsillerinin Karşılaştırmalı Değerlendirmesi}
+
 \maketitle
 
 \begin{abstract}
 \noindent Bu raporda, tek kanallı EEG segmentlerini görüntüye çeviren dört temsil aynı koşullar altında karşılaştırılmaktadır: Connectogram, doğal görünürlük grafı (NVG), yatay görünürlük grafı (HVG) ve yineleme grafiği (Recurrence Plot, RP). Bonn veri seti üzerinde iki görev tanımlandı: üç sınıflı P3 (Sağlıklı / Interiktal / İktal, 500 segment) ve iki sınıflı P2 (Interiktal / İktal, 300 segment). Tüm temsiller aynı ResNet18 modeli, aynı hiperparametreler ve aynı dondurulmuş bölmelerle (3 tekrar $\times$ 5 katlı tabakalı gruplu çapraz doğrulama, yöntem ve protokol başına 15 koşu, toplam 120 eğitim) değerlendirildi. Bölme birimi 23.6~s'lik orijinal segmenttir; çevrimdışı çoğaltma, geometrik veri artırımı ve test verisine bakılarak yapılan hiçbir ayar yoktur. Özellikle interiktal ve iktal sınıflar arasında olası sızıntıya karşı yakın-kopya taraması yapılmış, yakın kopyalar aynı fold'a zorlanmış ve iki sınıf arasında hiçbir yakın kopya bulunmadığı gösterilmiştir (en yüksek çapraz korelasyon 0.34). P3'te en yüksek macro-F1 Connectogram'dadır ($0.948\pm0.018$); onu RP ($0.929$), HVG ($0.923$) ve NVG ($0.905$) izler. P2'de RP ($0.967$) ile Connectogram ($0.959$) öndedir. Ancak tekrarlı k-fold için düzeltilmiş t-testinde Holm düzeltmesinden sonra hiçbir fark anlamlı değildir. Connectogram dönüşümü 0.60~ms ile en hızlı temsildir ve RP'den yaklaşık 170 kat hızlıdır. RP ise 10~dB gürültü altında en dayanıklı temsildir.
 \end{abstract}
 
+\begin{IEEEkeywords}
+EEG, epilepsi, nöbet sınıflandırması, Connectogram, görünürlük grafı, yineleme grafiği, ResNet18, veri sızıntısı, Bonn veri seti.
+\end{IEEEkeywords}
+
 \section{Giriş}
 Epilepsi tanısında EEG kayıtlarının otomatik sınıflandırılması için tek boyutlu sinyali iki boyutlu bir görüntüye dönüştürüp önceden eğitilmiş evrişimli sinir ağlarıyla (CNN) sınıflandırmak yaygın bir yaklaşımdır. Bu amaçla görünürlük grafları (NVG \cite{lacasa2008}, HVG \cite{luque2009}), yineleme grafikleri \cite{eckmann1987,marwan2007} ve daha önce ses sinyalleri için önerilen Connectogram \cite{turker2022,aksu2025} kullanılmıştır. Literatürdeki çalışmalar farklı veri bölme düzenleri, farklı modeller ve çoğu zaman sızıntıya açık değerlendirme protokolleri kullandığından bu temsillerin birbirine üstünlüğü doğrudan karşılaştırılamamaktadır \cite{brookshire2024,kapoor2023}.
 
 Bu çalışmanın katkıları şunlardır:
-\begin{enumerate}[nosep]
+\begin{enumerate}
   \item Dört temsilin aynı model, aynı hiperparametreler ve aynı dondurulmuş bölmelerle eşleştirilmiş olarak karşılaştırılması (D1).
   \item Dönüşüm süresi, bellek ve uçtan uca gecikme ölçümleriyle hesaplama maliyetinin karşılaştırılması (D2).
   \item Yalnız test sinyallerine eklenen beyaz Gauss gürültüsü altında dayanıklılığın karşılaştırılması (D3).
@@ -52,7 +58,7 @@ Bonn veri seti \cite{andrzejak2001} beş kümeden oluşur (Z, O, N, F, S). Her k
 Arşivler Bonn Üniversitesi'nin resmi sayfasından indirildi ve SHA-256 özetleri kaydedildi. Ham veri salt okunur tutuldu. Dosyaların tamamı 4097 örnek içerir ve 4096 örneğe kırpıldı. Her segmente ayrı ayrı 4. dereceden, sıfır fazlı Butterworth bant geçiren filtre (0.5–85~Hz) uygulandı. Filtre her segmente bağımsız uygulandığı için segmentler arasında bilgi taşınmaz.
 
 \paragraph{Protokoller.}
-\begin{itemize}[nosep]
+\begin{itemize}
   \item \textbf{P3 (ana deney, 500 segment):} Sağlıklı (Z, O) / Interiktal (N, F) / İktal (S).
   \item \textbf{P2 (destekleyici, 300 segment):} Interiktal (N, F) / İktal (S). Z ve O dışarıda bırakıldığı için tüm segmentler intrakraniyaldir ve yüzey–intrakraniyal farkı bir ipucu olarak kullanılamaz.
 \end{itemize}
@@ -66,9 +72,9 @@ Tüm temsiller aynı arayüze sahiptir: $\texttt{transform}(x\in\mathbb{R}^{4096
   \item \textbf{RP} \cite{eckmann1987,marwan2007}: gömme boyutu $m=3$, gecikme $\tau=1$ (önceden, veriye bakılmadan seçildi), Öklid uzaklığı. Eşik her segment için recurrence rate \%10 olacak şekilde belirlenir. İkili $4094\times4094$ matris alan havuzlamayla $224\times224$'e indirilir ve 3 kanala kopyalanır.
 \end{itemize}
 
-\begin{figure}[H]
+\begin{figure}[!t]
 \centering
-\includegraphics[width=0.62\linewidth]{rep_examples.pdf}
+\includegraphics[width=\linewidth]{rep_examples.pdf}
 \caption{Dört temsilin birer sağlıklı (Z001), interiktal (N001) ve iktal (S001) segment için örnek görüntüleri. Örnekler her sınıfın ilk dosyası olarak önceden seçilmiştir.}
 \label{fig:reps}
 \end{figure}
@@ -80,7 +86,7 @@ Gerçeklemeler 44 birim testiyle doğrulandı: çıktı şekli ve tipi, determin
 
 \paragraph{Çapraz doğrulama.} 3 tekrar ($r\in\{0,1,2\}$) $\times$ tabakalı gruplu 5 katlı çapraz doğrulama kullanıldı. Bölme tohumu $r$, eğitim tohumu $42+r$'dir. Her dış eğitim kısmından tabakalı ve gruplu yaklaşık \%14'lük bir iç doğrulama kümesi ayrıldı (P3'te 57/400, P2'de 35/240 segment). Dış test fold'u P3'te 100, P2'de 60 segmenttir ve her segment her tekrarda tam bir kez test edilir. Toplam $4\text{ temsil}\times2\text{ protokol}\times3\times5=120$ model eğitildi. Değerlendirme \emph{segment düzeyinde ve kişiye bağımlıdır} (Bonn'da hasta kimliği yayımlanmamıştır).
 
-\begin{figure}[H]
+\begin{figure*}[!t]
 \centering
 \begin{tikzpicture}[
   font=\footnotesize,
@@ -107,10 +113,10 @@ Gerçeklemeler 44 birim testiyle doğrulandı: çıktı şekli ve tipi, determin
 \end{tikzpicture}
 \caption{Değerlendirme protokolü. Bölmeler ham veriden bir kez üretilir ve dondurulur. Her temsil bölmeden sonra, segment başına hesaplanır. Test fold'u yalnız bir kez kullanılır. Gürültü deneyinde (D3) gürültü yalnız ham test sinyallerine eklenir ve temiz veriyle eğitilmiş modeller yeniden kullanılır.}
 \label{fig:protocol}
-\end{figure}
+\end{figure*}
 
 \paragraph{Deneyler.}
-\begin{itemize}[nosep]
+\begin{itemize}
   \item \textbf{D1 (performans):} Accuracy, macro-F1 (birincil metrik), iktal duyarlılık (recall), dengeli doğruluk, Cohen'in $\kappa$'sı ve P2 için ROC-AUC. 15 koşu üzerinden ortalama $\pm$ standart sapma; üç tekrarın fold dışı (OOF) tahminlerinden birleştirilmiş karışıklık matrisleri.
   \item \textbf{İstatistik:} birincil test olarak tekrarlı k-fold için düzeltilmiş t-testi (Nadeau–Bengio) \cite{nadeau2003} ve 6 çift için Holm düzeltmesi \cite{holm1979}. Destekleyici olarak Friedman testi ve Nemenyi/Holm post-hoc \cite{friedman1937,demsar2006} ile OOF tahminleri üzerinde McNemar testi \cite{mcnemar1947}.
   \item \textbf{D2 (maliyet):} tek CPU çekirdeğinde 10 ısınma + 100 ölçüm, medyan ve çeyrekler açıklığı (IQR). Donanım: AMD Ryzen 5 7600X, 30~GB RAM, NVIDIA RTX 5060 Ti.
@@ -121,7 +127,7 @@ Gerçeklemeler 44 birim testiyle doğrulandı: çıktı şekli ve tipi, determin
 Segment düzeyindeki EEG çalışmalarında sızıntının doğruluğu ciddi biçimde şişirdiği bilinmektedir. Brookshire ve ark. \cite{brookshire2024}, segment düzeyinde bölmenin nöbet tespitinde doğruluğu yaklaşık 14 puan şişirdiğini ve incelenen 63 derin öğrenme–EEG çalışmasından yalnız \%27'sinin bu sızıntıdan açıkça kaçındığını göstermiştir. Bu nedenle sızıntı önlemleri deney tasarımının merkezine konmuş, eğitimlerden önce belirlenip dondurulmuştur.
 
 \subsection{Genel önlemler}
-\begin{table}[H]
+\begin{table*}[!t]
 \centering
 \small
 \caption{Uygulanan sızıntı önlemleri ve doğrulama biçimleri.}
@@ -141,13 +147,13 @@ L10 & Kısayol kontrolü: ölçeğe değişmez temsiller ve genlik tabanlı refe
 L11 & Gürültü yalnız test segmentlerine, ham sinyale eklenir; eğitim temizdir. & 1920 koşulda assert; temiz tahminler D1 ile birebir aynı. \\
 \bottomrule
 \end{tabularx}
-\end{table}
+\end{table*}
 
 \subsection{Interiktal ve iktal sınıflar arasındaki sızıntıya karşı önlemler}\label{sec:ictal}
 Interiktal (N, F) ve iktal (S) segmentler aynı beş hastadan, aynı intrakraniyal sistemle kaydedilmiştir. Bu nedenle bu iki sınıf arasında, sağlıklı–hasta ayrımında olmayan özel riskler vardır. Aşağıda her risk ve alınan önlem ayrı ayrı verilmiştir.
 
 \paragraph{1. Aynı kayıttan kesilmiş yakın kopyalar.} Bonn segmentleri daha uzun kayıtlardan kesilmiştir; aynı kaydın komşu veya örtüşen kesitleri farklı fold'lara düşerse model test segmentini ezberlemiş olur (``doppelgänger'' etkisi \cite{wang2022doppelganger}). Bunu önlemek için tüm $\binom{500}{2}=124\,750$ segment çifti için SHA-256 özetleri ve $\pm256$ örnek gecikme içinde z-skorlu ham sinyallerin en büyük normalize çapraz korelasyonu hesaplandı. Eşik (0.98) model eğitilmeden önce belirlendi.
-\begin{itemize}[nosep]
+\begin{itemize}
   \item Hiçbir dosya bayt düzeyinde aynı değildir.
   \item Eşiği aşan 6 çift bulundu; hepsi \emph{aynı küme içindedir}: 2 çift F–F (F017–F035, F018–F054), 4 çift S–S (S033–S087, S042–S094, S057–S094, S080–S097). Bunlar 5 bağlı grup ve 11 segment oluşturur.
   \item Bu gruplar \texttt{StratifiedGroupKFold} ile her tekrarda aynı fold'a zorlandı. Böylece bir iktal segmentin yakın kopyası hiçbir zaman eğitimde, kendisi testte olamaz; aynısı interiktal F çiftleri için de geçerlidir.
@@ -155,7 +161,7 @@ Interiktal (N, F) ve iktal (S) segmentler aynı beş hastadan, aynı intrakraniy
 
 Interiktal ile iktal sınıf \emph{arasında} yakın kopya olup olmadığı ayrıca ölçüldü (Tablo~\ref{tab:xcorr}). 20\,000 interiktal–iktal çiftinin en yüksek benzerliği yalnız 0.34'tür ve 0.90'ı aşan hiçbir çift yoktur. Sınıf içi en yüksek benzerlikler ise 0.99'a ulaşır. Dolayısıyla bir iktal segmentin interiktal sınıfta neredeyse aynı bir karşılığı yoktur; sınıflar arası kopya üzerinden etiket bilgisi taşınamaz.
 
-\begin{table}[H]
+\begin{table*}[!t]
 \centering
 \small
 \caption{Sınıf blokları arasında segment çiftlerinin en büyük normalize çapraz korelasyonu (z-skorlu ham sinyal, $|\text{gecikme}|\le256$). Kaynak: \texttt{docs/results/qc\_crossclass\_xcorr.json}.}
@@ -173,14 +179,14 @@ Interiktal içi (N,F) & 19\,900 & 0.119 & 0.731 & 0.987 & 2 \\
 Sağlıklı içi (Z,O) & 19\,900 & 0.090 & 0.277 & 0.873 & 0 \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
 \paragraph{2. Bölmeden önce çoğaltma.} Önceki Connectogram bildirisinde \cite{aksu2025} sinyaller Gauss gürültüsüyle $\times2$ ve üç farklı jump setiyle $\times3$ çoğaltılmış ve çoğaltma bölmeden \emph{önce} yapılmıştı. Bu durumda aynı iktal segmentin kopyaları hem eğitim hem test kümesine düşebilir. Bu çalışmada çevrimdışı çoğaltma tamamen kaldırıldı; tek jump seti ($1,3,5$) kullanıldı ve her segment tam olarak bir görüntüye karşılık gelir. Önbellekteki 64 dizinin her birinde segment başına tek görüntü olduğu denetimle doğrulandı.
 
 \paragraph{3. Veri seti düzeyinde istatistikler.} İktal segmentler interiktallerden belirgin biçimde daha büyük genlikli ve daha ritmiktir. Normalizasyon veya RP eşiği gibi büyüklükler tüm veri setinden hesaplansaydı, test segmentlerinin bilgisi eğitime taşınırdı. Bu nedenle Connectogram nicemlemesi segmentin kendi tepe değerine, RP eşiği segmentin kendi uzaklık dağılımına (\%10 recurrence rate) ve görünürlük grafı yoğunlukları segmentin kendi maksimumuna göre ölçeklenir. RP gecikmesi $\tau=1$ veriye bakılmadan seçildiğinden dönüşümler fold'dan bağımsızdır.
 
 \paragraph{4. Genlik kısayolu.} İktal ve interiktal sınıflar, ham genlik istatistikleriyle büyük ölçüde ayrılabilir. Bir modelin temsilin yapısını değil yalnız genliği öğrenmesi, sızıntı olmasa bile yanıltıcı bir başarı üretir. İki önlem alındı:
-\begin{itemize}[nosep]
+\begin{itemize}
   \item Dört temsil de genlik ölçeğine değişmezdir. NVG/HVG afin dönüşümlere, RP ölçek ve ötelemeye değişmezdir (birim testlerinde bit düzeyinde doğrulandı). Connectogram segmentin tepe değerine göre nicemlendiği için genlik çarpanından etkilenmez.
   \item Ham sinyalin standart sapması, minimum ve maksimum değerleriyle eğitilen lojistik regresyon (Genlik LR) aynı fold'larda referans olarak raporlandı. P2'de bu basit referans 0.936 macro-F1'e ulaşır (Tablo~\ref{tab:p2}). Bu, P2'nin kolay bir görev olduğunu ve sonuçların bu referansla birlikte okunması gerektiğini gösterir.
 \end{itemize}
@@ -196,12 +202,11 @@ Sağlıklı içi (Z,O) & 19\,900 & 0.090 & 0.277 & 0.873 & 0 \\
 \section{Sonuçlar}
 \subsection{D1: Sınıflandırma performansı}
 
-\begin{table}[H]
+\begin{table*}[!t]
 \centering
 \small
 \caption{P3 (Sağlıklı / Interiktal / İktal) sonuçları, 15 koşu üzerinden ortalama $\pm$ standart sapma. Her sütunda en iyi temsil kalın.}
 \label{tab:p3}
-\resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}lccccc@{}}
 \toprule
 Temsil & Accuracy & Macro-F1 & İktal recall & Dengeli doğr. & Cohen $\kappa$ \\
@@ -213,15 +218,14 @@ RP & 0.926 $\pm$ 0.022 & 0.929 $\pm$ 0.024 & \best{0.950 $\pm$ 0.050} & 0.930 $\
 \midrule
 Genlik LR (ref.) & 0.604 $\pm$ 0.046 & 0.648 $\pm$ 0.042 & 0.910 $\pm$ 0.076 & 0.655 $\pm$ 0.047 & 0.381 $\pm$ 0.074 \\
 \bottomrule
-\end{tabular}}
-\end{table}
+\end{tabular}
+\end{table*}
 
-\begin{table}[H]
+\begin{table*}[!t]
 \centering
 \small
 \caption{P2 (Interiktal / İktal) sonuçları, 15 koşu üzerinden ortalama $\pm$ standart sapma.}
 \label{tab:p2}
-\resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}lcccccc@{}}
 \toprule
 Temsil & Accuracy & Macro-F1 & İktal recall & Dengeli doğr. & Cohen $\kappa$ & ROC-AUC \\
@@ -233,23 +237,23 @@ RP & \best{0.971 $\pm$ 0.018} & \best{0.967 $\pm$ 0.021} & \best{0.953 $\pm$ 0.0
 \midrule
 Genlik LR (ref.) & 0.943 $\pm$ 0.031 & 0.936 $\pm$ 0.036 & 0.910 $\pm$ 0.066 & 0.935 $\pm$ 0.039 & 0.872 $\pm$ 0.072 & — \\
 \bottomrule
-\end{tabular}}
-\end{table}
+\end{tabular}
+\end{table*}
 
 P3'te Connectogram ortalama macro-F1'de öndedir; sıralama Connectogram $>$ RP $\approx$ HVG $>$ NVG şeklindedir. İktal duyarlılıkta en yüksek değer RP'dedir (0.950), en düşük NVG'dedir (0.817). Connectogram iktal tahminlerinde en yüksek kesinliğe sahiptir (0.983). P3'te genlik referansı 0.648'de kaldığından üç sınıflı görev genlikle çözülememektedir. P2'de RP ve Connectogram öndedir; NVG ve HVG ise basit genlik referansının (0.936) altında kalır.
 
-\begin{figure}[H]
+\begin{figure*}[!t]
 \centering
-\includegraphics[width=\linewidth]{confusion_oof.pdf}
+\includegraphics[width=0.85\textwidth]{confusion_oof.pdf}
 \caption{Fold dışı (OOF) karışıklık matrisleri. Üç tekrar birleştirilmiştir (P3'te sınıf başına 600/600/300, P2'de 600/300 tahmin); satıra göre normalize, parantez içinde sayılar.}
 \label{fig:cm}
-\end{figure}
+\end{figure*}
 
 \paragraph{Interiktal–iktal karışıklığı.} Şekil~\ref{fig:cm}'deki karışıklık matrislerinde temsiller arasındaki asıl fark iktal segmentlerin interiktal olarak tahmin edilmesindedir. P3'te 300 iktal tahminden interiktale kayan sayı Connectogram'da 14, RP'de 10, HVG'de 35 ve NVG'de 41'dir. Ters yöndeki hata (interiktalin iktal sanılması) tüm yöntemlerde azdır (600 tahminde 2–15). P2'de iktalden interiktale kayma Connectogram'da 22, RP'de 14, HVG'de 55 ve NVG'de 67'dir. Görünürlük graflarının düşük iktal duyarlılığı bu hatalardan kaynaklanır. RP'nin P3'teki ana hatası ise interiktal segmentleri sağlıklı olarak tahmin etmesidir (53/600).
 
 \subsection{İstatistiksel karşılaştırma}
 
-\begin{table}[H]
+\begin{table*}[!t]
 \centering
 \small
 \caption{Macro-F1 için düzeltilmiş tekrarlı k-fold t-testi (Nadeau–Bengio, 15 eşleştirilmiş koşu) ve Holm düzeltmesi (6 çift).}
@@ -268,20 +272,20 @@ NVG $-$ RP           & $-0.024$ & 0.219 & 0.876 & $-0.083$ & 0.040 & 0.240 \\
 HVG $-$ RP           & $-0.006$ & 0.782 & 0.876 & $-0.057$ & 0.059 & 0.240 \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
 Önceden belirlenen birincil testte (Tablo~\ref{tab:ttest}) Holm düzeltmesinden sonra hiçbir çift anlamlı değildir; accuracy, iktal recall ve AUC için de durum aynıdır. Daha liberal destekleyici testler sıralamayı doğrular. Friedman testi P3'te $\chi^2=18.04$ ($p=4.3\times10^{-4}$; ortalama sıralar: Connectogram 1.53, HVG 2.47, RP 2.47, NVG 3.53), P2'de $\chi^2=27.54$ ($p=4.5\times10^{-6}$; RP 1.47, Connectogram 1.87, HVG 3.13, NVG 3.53) verir. Nemenyi kritik farkı 1.21'dir (Şekil~\ref{fig:cd}). P3'te yalnız Connectogram $>$ NVG anlamlıdır; P2'de \{RP, Connectogram\} $>$ \{HVG, NVG\} dört çiftin hepsi anlamlıdır. McNemar testinde P2'de Connectogram $>$ NVG ve RP $>$ NVG üç tekrarın üçünde de anlamlıdır; Connectogram ile RP hiçbir tekrarda ayrışmaz. Friedman ve McNemar, fold'ların eğitim kümeleri örtüştüğü için liberaldir; bu nedenle sonuçlar ``anlamlı üstünlük'' değil ``tutarlı eğilim'' olarak yorumlanmalıdır.
 
-\begin{figure}[H]
+\begin{figure}[!t]
 \centering
-\includegraphics[width=0.85\linewidth]{cd_diagram.pdf}
+\includegraphics[width=\linewidth]{cd_diagram.pdf}
 \caption{Macro-F1 ortalama sıralarına göre kritik fark diyagramları (Friedman + Nemenyi, $\alpha=0.05$, 15 blok). Yatay çizgiyle bağlanan yöntemler arasında anlamlı fark yoktur.}
 \label{fig:cd}
 \end{figure}
 
 \subsection{D2: Hesaplama maliyeti}
 
-\begin{table}[H]
+\begin{table*}[!t]
 \centering
 \small
 \caption{Hesaplama maliyeti. Dönüşüm ve uçtan uca CPU süreleri tek çekirdekte segment başına medyandır (dönüşüm için [IQR]).}
@@ -298,21 +302,21 @@ HVG & 1.78 [0.06] & $4096\times4096$ & 1.5 & 3.8 & 5.7 $\pm$ 1.0 & 29.8 & 3.02 \
 RP & 99.94 [13.70] & $4094\times4094$ & 144.0 & 75.7 & 4.3 $\pm$ 0.8 & 131.1 & 101.90 \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
 Connectogram dönüşümü HVG'den yaklaşık 3, NVG'den 10, RP'den 170 kat hızlıdır ve ham matrisi diğerlerinden yaklaşık 350 kat küçüktür (Tablo~\ref{tab:cost}, Şekil~\ref{fig:cost}). CNN çıkarımı temsilden bağımsız olarak CPU'da yaklaşık 27–30~ms sürer; uçtan uca farkın kaynağı dönüşüm adımıdır. RP, Connectogram'a göre yaklaşık 38 kat daha fazla tepe bellek kullanır. Eğitim süreleri yöntemler arasında benzerdir. Connectogram'daki büyük standart sapma, ilk koşunun CUDA ısınma süresini içermesinden kaynaklanır. NVG/HVG için tepe RAM yalnız Python tarafını kapsar (\texttt{ts2vg}'nin C tarafındaki tahsisler \texttt{tracemalloc} ile görülmez).
 
-\begin{figure}[H]
+\begin{figure*}[!t]
 \centering
-\includegraphics[width=0.85\linewidth]{d2_cost_log.pdf}\\[4pt]
-\includegraphics[width=0.95\linewidth]{pareto_f1_time.pdf}
-\caption{Üstte: tek CPU çekirdeğinde dönüşüm ve uçtan uca süreler (log ölçek, medyan, IQR). Altta: doğruluk–maliyet dengesi; kesikli çizgi Pareto cephesidir.}
+\includegraphics[width=0.44\textwidth]{d2_cost_log.pdf}\hfill
+\includegraphics[width=0.54\textwidth]{pareto_f1_time.pdf}
+\caption{Solda: tek CPU çekirdeğinde dönüşüm ve uçtan uca süreler (log ölçek, medyan, IQR). Sağda: doğruluk–maliyet dengesi; kesikli çizgi Pareto cephesidir.}
 \label{fig:cost}
-\end{figure}
+\end{figure*}
 
 \subsection{D3: Gürültüye dayanıklılık}
 
-\begin{table}[H]
+\begin{table*}[!t]
 \centering
 \small
 \caption{Test sinyallerine eklenen beyaz Gauss gürültüsü altında macro-F1 (15 koşu, her biri 5 gerçekleşmenin ortalaması). $\Delta$F1 = temiz $-$ 10~dB; AUC$_{\text{F1}}$: gürültü seviyeleri üzerinde macro-F1 eğrisinin altındaki normalize alan.}
@@ -333,28 +337,29 @@ Prot. & Temsil & Temiz & 30 dB & 20 dB & 10 dB & $\Delta$F1 (10 dB) & AUC$_{\tex
  & RP & 0.967 & 0.967 & 0.964 & \best{0.901 $\pm$ 0.046} & \best{0.067} & \best{0.955} \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
 Temiz koşuldaki tahminler D1 ile birebir aynıdır (120 koşuda 0 etiket farkı), bu da D3 hattının doğru çalıştığını gösterir. 30~dB'de hiçbir yöntem etkilenmez; 20~dB'de yalnız HVG belirgin biçimde düşer (P3'te yaklaşık 0.09). 10~dB'de P3'te RP en dayanıklı temsildir ve diğer üç yöntemden anlamlı ölçüde daha az bozulur ($p_{\text{Holm}}\le0.022$); HVG ise diğer üçünden anlamlı ölçüde fazla bozulur. Connectogram ile NVG arasındaki fark anlamlı değildir (Tablo~\ref{tab:d3}, Şekil~\ref{fig:d3}). P2'de 20~dB'de \{Connectogram, RP\} $>$ \{NVG, HVG\} anlamlıdır; 10~dB'de varyans büyük olduğundan anlamlı çift yoktur.
 
 \paragraph{Gürültü altında hata yönü.} P3'te 10~dB'de hatalar sistematik olarak \emph{Sağlıklı} sınıfına kayar: interiktal segmentlerin sağlıklı olarak tahmin edilme oranı Connectogram'da \%70, NVG'de \%67, HVG'de \%97, RP'de \%50'dir; iktal segmentlerde bu oran sırasıyla \%47, \%42, \%66 ve \%9'dur. P2'de ise gürültü tahminleri iktal yönüne iter: interiktal segmentlerin iktal sanılma oranı \%13–27 arasındadır. Bu davranış bir dağılım kayması olarak yorumlanmalıdır; nedeni bu çalışmada test edilmemiştir.
 
-\begin{figure}[H]
+\begin{figure*}[!t]
 \centering
-\includegraphics[width=\linewidth]{d3_snr_f1.pdf}\\[4pt]
-\includegraphics[width=0.5\linewidth]{d3_noise_grid.pdf}
-\caption{Üstte: test sinyaline eklenen gürültü seviyesine göre macro-F1 (ortalama $\pm$ s.s., 15 koşu). Altta: iktal segment S001'in dört temsilde temiz, 30, 20 ve 10~dB koşullarındaki görüntüleri.}
+\includegraphics[width=0.64\textwidth]{d3_snr_f1.pdf}\hfill
+\includegraphics[width=0.33\textwidth]{d3_noise_grid.pdf}
+\caption{Solda: test sinyaline eklenen gürültü seviyesine göre macro-F1 (ortalama $\pm$ s.s., 15 koşu). Sağda: iktal segment S001'in dört temsilde temiz, 30, 20 ve 10~dB koşullarındaki görüntüleri.}
 \label{fig:d3}
-\end{figure}
+\end{figure*}
 
 \section{Tartışma}
 \paragraph{Temsillerin karşılaştırılması.} Tablo~\ref{tab:summary} bulguları özetler. Connectogram, ana görevde en yüksek ortalama doğruluğu en düşük maliyetle verir. Zamansal pencereleme sayesinde sinyalin yerel dinamiğini $256\times63$ gibi küçük bir matriste korur ve bu da onu doğruluk–maliyet Pareto cephesine yerleştirir. RP doğrulukta Connectogram'a çok yakındır, iktal duyarlılığı en yüksek ve gürültüye en dayanıklı temsildir; ancak $O(N^2)$ uzaklık hesabı nedeniyle yaklaşık 170 kat daha pahalıdır. NVG ve HVG, $4096\times4096$'lık seyrek ve kütlesi köşegen yakınında toplanan matrisleri $224\times224$'e havuzlarken bilgi kaybeder. Hem temiz doğrulukta hem dayanıklılıkta geride kalırlar; HVG gürültüye özellikle duyarlıdır.
 
-\begin{table}[H]
+\begin{table}[!t]
 \centering
 \small
 \caption{Karşılaştırmanın özeti.}
 \label{tab:summary}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}lll@{}}
 \toprule
 Boyut & En iyi & En zayıf \\
@@ -365,13 +370,13 @@ Temiz doğruluk, P2 & RP (0.967) $\approx$ Connectogram (0.959) & NVG (0.885) \\
 Hesaplama maliyeti & Connectogram (0.60 ms) & RP (99.94 ms) \\
 Gürültü dayanıklılığı (10 dB) & RP ($\Delta$F1 0.167) & HVG ($\Delta$F1 0.541) \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \paragraph{Önceki çalışmayla ilişki.} Önceki Connectogram bildirisi \cite{aksu2025} üç sınıflı görevde ResNet50 ile \%91 doğruluk raporlamıştır. O çalışmada bölmeden önce çevrimdışı çoğaltma (gürültüyle $\times2$, üç jump setiyle $\times3$), geometrik veri artırımı ve tek bir eğitim/test bölmesi kullanılmıştır. Protokoller farklı olduğundan bu sonuç burada elde edilen değerlerle doğrudan karşılaştırılmaz.
 
 \section{Sınırlılıklar}
-\begin{itemize}[nosep]
+\begin{itemize}
   \item Bonn'da hasta kimliği yoktur; değerlendirme segment düzeyinde ve kişiye bağımlıdır. Hasta bağımsız genelleme ölçülmemiştir.
   \item P3'te sağlıklı sınıf yüzey EEG'si, diğer sınıflar intrakraniyal EEG'dir; bu modalite farkı bir karıştırıcıdır. P2'de bu fark yoktur, ancak sınıflar arası elektrot konumu farkı kalır.
   \item Veri seti küçüktür (eğitim fold'u yaklaşık 340 görüntü); fold'lar arası varyans görece büyüktür ve birincil testte farklar anlamlılığa ulaşmamıştır.
@@ -382,18 +387,18 @@ Gürültü dayanıklılığı (10 dB) & RP ($\Delta$F1 0.167) & HVG ($\Delta$F1 
 \section{Sonuç}
 Aynı model, hiperparametreler ve dondurulmuş, sızıntıya karşı denetlenmiş bölmelerle yapılan bu karşılaştırmada Connectogram, üç sınıflı Bonn görevinde en yüksek ortalama macro-F1'i (0.948) en düşük hesaplama maliyetiyle (0.60~ms dönüşüm) vermiştir. RP iki sınıflı görevde ve gürültü altında en iyi sonucu vermiş, ancak maliyeti yaklaşık 170 kat daha yüksektir. Görünürlük grafları her iki açıdan da geride kalmıştır. Farklar tutarlı bir eğilim gösterse de muhafazakâr istatistiksel testte anlamlı değildir. Interiktal ve iktal sınıflar arasında hiçbir yakın kopya bulunmaması, sınıf içi yakın kopyaların aynı fold'da tutulması, çevrimdışı çoğaltmanın kaldırılması ve tüm istatistiklerin segment başına hesaplanması, raporlanan sonuçların işlem kaynaklı sızıntıdan arındırılmış olduğunu göstermektedir; kalan hasta düzeyindeki bağımlılık ise açıkça belirtilmiştir.
 
-\appendix
+\appendices
 \section{Tekrar üretilebilirlik ve dosyalar}
 \sloppy
-\begin{itemize}[nosep]
+\begin{itemize}
   \item Kod: \texttt{src/eeg02/}, betikler \texttt{scripts/00\_env.py} … \texttt{13\_crossclass\_xcorr.py}; testler \texttt{tests/} (\texttt{pytest tests}).
   \item Sonuç tabloları: \texttt{docs/results/} (\texttt{d1\_*.csv}, \texttt{d2\_*.csv}, \texttt{d3\_*.csv}, \texttt{stats\_*.csv}, \texttt{qc\_crossclass\_xcorr.json}).
   \item Figürler: \texttt{docs/figures/}. Denetim çıktıları: \texttt{docs/reports/repro/}.
-  \item Bölmeler: \texttt{/mnt/data/datasets/eeg02/splits/\{P3,P2\}/rep\{r\}\_fold\{k\}.json}; checkpoint ve loglar: \texttt{runs/\{P3,P2\}/\{method\}/rep\{r\}\_fold\{k\}/}.
+  \item Bölmeler: \path{/mnt/data/datasets/eeg02/splits/{P3,P2}/rep{r}_fold{k}.json}; checkpoint ve loglar: \path{runs/{P3,P2}/{method}/rep{r}_fold{k}/}.
   \item İngilizce makale taslağı (IEEEtran): \texttt{docs/reports/paper/main.pdf}.
 \end{itemize}
 
-\bibliographystyle{unsrt}
+\bibliographystyle{IEEEtran}
 \bibliography{../paper/refs}
 
 \end{document}
