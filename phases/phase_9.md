@@ -7,10 +7,10 @@
 **Değişmeyenler:** dondurulmuş 30 split (`splits/{P3,P2}/`, gruplu), iç validation (%15), ağırlıklı CE (ağırlıklar eğitim fold'undan), augmentation yok, D3 gürültü üreteci ve tohumları. Mevcut 120 D1 koşusu ve D1–D3 sonuç dosyaları **üzerine yazılmaz**. Yeni sonuçlar ayrı dosyalara yazılır.
 
 ## 0. Ön karar (eğitimden önce kullanıcıya sorulur)
-- [ ] **Connectogram uyumu** (öneri madde 6). (a) Yazarların `gGram` koduyla birebir uyumlu hale getir (`prev` kopya semantiği; [redacted: internal project] Q1 F2'de 500/500 eşitlik sağlandı), Connectogram önbelleği ile D1/D3 koşularını **yeni sürüm olarak** yeniden üret. (b) Mevcut sürümü koru, fark ek tabloda raporlanır. Seçim (a) ise bu fazdaki tüm karşılaştırmalar yeni Connectogram ile yapılır. Böylece baseline karşılaştırması sonradan tekrarlanmaz. Eski Connectogram sonuçları `connectogram_v1` etiketiyle saklanır.
+- [x] **Connectogram uyumu** (öneri madde 6). (a) Yazarların `gGram` koduyla birebir uyumlu hale getir (`prev` kopya semantiği; [redacted: internal project] Q1 F2'de 500/500 eşitlik sağlandı), Connectogram önbelleği ile D1/D3 koşularını **yeni sürüm olarak** yeniden üret. (b) Mevcut sürümü koru, fark ek tabloda raporlanır. Seçim (a) ise bu fazdaki tüm karşılaştırmalar yeni Connectogram ile yapılır. Böylece baseline karşılaştırması sonradan tekrarlanmaz. Eski Connectogram sonuçları `connectogram_v1` etiketiyle saklanır.
 
 ## 1. Ön-kayıt (herhangi bir baseline eğitilmeden önce commit'lenir)
-- [ ] `docs/reports/preregistration_phase9.md`: yöntem tanımları, hiperparametreler, ayar bütçesi, birincil sonlanım (P3 macro-F1), istatistik planı ve **karar kuralı (§4)**. Bu dosyanın commit hash'i Rapor'a yazılır. Sonuç görüldükten sonra yapılan her değişiklik *exploratory* diye etiketlenir.
+- [x] `docs/reports/preregistration_phase9.md`: yöntem tanımları, hiperparametreler, ayar bütçesi, birincil sonlanım (P3 macro-F1), istatistik planı ve **karar kuralı (§4)**. Bu dosyanın commit hash'i Rapor'a yazılır. Sonuç görüldükten sonra yapılan her değişiklik *exploratory* diye etiketlenir.
 
 ## 2. Baseline yöntemleri
 - [ ] **B1 — STFT spektrogram + ResNet18** (`src/eeg02/reps/stft.py`, `transform(x) -> uint8[224,224,3]`; mevcut arayüzle aynı). Aynı 0.5–85 Hz ön işleme. Hann penceresi 256 örnek (≈1.47 s), hop 32, log-genlik (dB), 0–85 Hz bandı, örnek başına min-max → [0,1], alan havuzlama → 224×224, 3 kanala kopya. Parametreler **a priori** sabitlenir (temsiller de a priori, eşit bütçe). STFT parametre ayarı ancak Faz 13'te, temsillerle aynı bütçeyle yapılır. Önbellek: `cache/stft/clean/`.

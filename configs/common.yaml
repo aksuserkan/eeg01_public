@@ -61,6 +61,7 @@ reps:
     neigh_diff_threshold: -1
     win_length: 128
     hop_length: 64
+    gGram_compat: true         # Faz 9 §0 (a): yazarların gGram koduyla birebir (v2); false = v1 (prev kopya)
   nvg: {directed: false, weighted: false}
   hvg: {directed: false, weighted: false}
   rp:
