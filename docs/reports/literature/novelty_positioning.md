@@ -44,7 +44,7 @@ with the corrected t-test. They are cited as context only.
 
 Reading for the paper: spectral and raw-signal deep models are the usual strong references on Bonn, and earlier work
 reports high scores for them under weaker or unstated protocols. Our result that they lead the graph/recurrence image
-encodings is in line with [redacted: internal project] (Q1 Phases 9–10) and is not a surprise to be explained away.
+encodings is therefore not a surprise to be explained away.
 
 ## 3. Audit of novelty wording in the current draft (task 4)
 
@@ -58,7 +58,7 @@ encodings is in line with [redacted: internal project] (Q1 Phases 9–10) and is
 | N3 | Related Work without E17, E31, E32 | **incomplete** | Add E17 (closest multi-encoding Bonn benchmark), E31 (VG variants as features), E32 (leakage-safe Bonn with AWGN, 1D models) |
 | N4 | "We did not find …" hedges | keep only as worded in §4 below, referencing the logged search and the databases not queried |
 
-**Stop list** (unchanged from [redacted: internal project], extended): "first", "for the first time", "novel" (for any of the four
+**Stop list**: "first", "for the first time", "novel" (for any of the four
 encodings), "state of the art" (Bonn), "systematic review", "patient-independent" (Bonn), "outperforms" without a
 paired test and effect size, "equivalent"/"comparable" for non-significant differences, "robust" for a
 representation without a pre-registered test that supports it.
@@ -110,7 +110,14 @@ Not claimed until run.
 T1 states the question the data answer and does not pre-empt Phase 12–15. Whatever title is chosen, the abstract must
 state that the spectral and raw-signal baselines scored higher on clean data.
 
-## 7. Open items
+## 7. Relation to earlier work by the authors
+
+Decision 2026-12-08: eeg02 is an **independent study**. The authors' only published earlier work is the ICADA 2025
+conference paper (`aksu2025`), which applied the Connectogram to Bonn with an image-level split. The trial project
+[redacted: internal project] was not published and was discontinued; it is not cited and its results are not used as evidence. Its code,
+search queries and templates were reused internally only.
+
+## 8. Open items
 
 1. Read E17 in full (closed access; not read). Check the GroupKFold group, noise/cost reporting and whether any VG/RP
    encoding is included; if it is, narrow G1.

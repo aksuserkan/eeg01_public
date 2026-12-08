@@ -1,6 +1,6 @@
 # Anticipated reviewer criticisms and prepared answers (eeg02)
 
-Format follows [redacted: internal project] `docs/reviewer_risks.md` (R1–R11), updated for eeg02 after Phase 9 (scenario C; authors'
+Updated after Phase 9 (scenario C; authors'
 decision 2026-12-08: (ii) lower the claim + (iii) exploratory noise axis in Phases 12–15). Numbers come from
 `docs/results/` (D1–D3: Phases 4–6; D1b–D3b and `phase9_decision.json`: Phase 9). "Phase N" marks work not yet done.
 
@@ -19,16 +19,15 @@ decision 2026-12-08: (ii) lower the claim + (iii) exploratory noise axis in Phas
 | R11 | Post-hoc noise story (e.g. "RP is robust at 10 dB") | Pre-registered noise criterion not met by any encoding; RP at 10 dB (P3 0.775 vs 0.731/0.669; P2 0.934 vs 0.862/0.647) reported as **exploratory**; Phases 12–15 under a new pre-registration | Medium: must stay labelled exploratory |
 | R12 | Cost numbers from one machine | Single-core CPU + GPU, 10 warm-up + 100 timed, median/IQR, hardware manifest; end-to-end and parameter/FLOP counts for all six methods | Low |
 | R13 | Overlap with the closest competitor (Sönmez 2026, CBM) | Cited; difference stated (graph/recurrence encodings, spectral and raw baselines, raw-signal noise, cost) based on the **abstract only** | Medium until the full text is read |
-| R14 | Overlap with the authors' own work (ICADA 2025; [redacted: internal project]) | ICADA 2025 cited with full imprint; its 91 % result not compared numerically (different protocol). [redacted: internal project] relationship: **author decision open** | **High** if [redacted: internal project] is submitted separately with the same question (salami-publication risk) |
+| R14 | Overlap with the authors' own work (ICADA 2025) | ICADA 2025 cited with full imprint; its 91 % result not compared numerically (different protocol); the extension over the conference paper is stated. eeg02 is an independent study (no other related manuscript by the authors) | Low |
 | R15 | Novelty claim rests on a limited search | Logged search (PubMed, Europe PMC, OpenAlex, arXiv; 2026-12-07), not called systematic; access level marked per entry | Medium: Scopus/WoS/IEEE Xplore not queried |
 
 ## Pre-submission items that need the authors
 
 - Paper title (candidates in `docs/reports/literature/novelty_positioning.md` §6).
-- [redacted: internal project] relationship: separate positioning or withdraw one (merging declined on 2026-12-08 with option (ii)).
 - Full text of Sönmez 2026 (closed access).
 - Printed ICADA 2025 paper title.
-- Target journal and quartile in the Clarivate MJL on the submission date (candidates: [redacted: internal project]
-  `docs/q1/manuscript/journal_fit_matrix.csv`; CBM fit must weigh the Sönmez 2026 overlap).
+- Target journal and quartile in the Clarivate MJL on the submission date (candidate list reused internally:
+  CBM, BSPC, CMPB, JBHI, J. Neural Eng.; CBM fit must weigh the Sönmez 2026 overlap).
 - İKÇÜ press copyright policy, Zenodo DOI and repository URL, funding, competing interests, CRediT roles, and the
   N/F electrode positions in Andrzejak 2001.
