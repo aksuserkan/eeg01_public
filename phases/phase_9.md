@@ -1,6 +1,6 @@
 # Faz 9 — Güçlü baseline'lar ve "temsile neden gerek var?" karar kapısı (2–3 gün)
 
-**Durum:** TASLAK — onay bekleniyor · **Önkoşul:** Faz 8 tamam + **bu faz için açık onay** (protokol genişlemesi: yeni yöntemler, yeni eğitimler) · **Okunacaklar:** CLAUDE.md (Sızıntı, Ortak hiperparametreler), `todo.md` §2.2 (L5–L8), §4, `docs/reports/[redacted: internal project]_karsilastirma_ve_oneriler.md` §5 madde 1, 6, 12
+**Durum:** TAMAMLANDI (2026-12-08; Senaryo C, kullanıcı kararı ii + iii) · **Önkoşul:** Faz 8 tamam + **bu faz için açık onay** (protokol genişlemesi: yeni yöntemler, yeni eğitimler) · **Okunacaklar:** CLAUDE.md (Sızıntı, Ortak hiperparametreler), `todo.md` §2.2 (L5–L8), §4, `docs/reports/[redacted: internal project]_karsilastirma_ve_oneriler.md` §5 madde 1, 6, 12
 
 **Neden ilk faz:** [redacted: internal project] Q1 Faz 9–10'da, temiz Bonn verisinde STFT spektrogram + ResNet18 (macro-F1 0.973) ve ham sinyal 1D-ResNet (0.957) dört temsilin hepsini geçti; farkların çoğu Holm sonrası anlamlıydı. eeg02 bu baseline'ları içermiyor. Hakemin "temsile neden gerek var?" sorusu şu an yanıtsız. Bu fazın sonucu makalenin çerçevesini, başlığını (Faz 10) ve sonraki fazların önceliğini belirler. Bu yüzden diğer fazlardan önce yapılır.
 

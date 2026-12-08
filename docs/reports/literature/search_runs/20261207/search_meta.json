@@ -1,0 +1,21 @@
+{
+  "searched_utc": "2026-12-07T10:45:05+00:00",
+  "git": {
+    "commit": "e0d5c4d44bd822f9600127f47b1d370f32704a40",
+    "dirty": true
+  },
+  "window": {
+    "from_year": 2023,
+    "to_year": 2026
+  },
+  "n_records": 1786,
+  "n_unique": 1301,
+  "n_new_vs_[redacted: internal project]": 484,
+  "[redacted: internal project]_baseline": "[redacted: local path]/results/q1_extension/20261027T103208Z_e532cf0_e4e845cefdfb/literature/screening_candidates.csv",
+  "raw_dir": "/mnt/data/datasets/eeg02/logs/literature/20261207",
+  "not_queried": {
+    "Scopus": "subscription required",
+    "Web of Science": "subscription required",
+    "IEEE Xplore": "API key required"
+  }
+}

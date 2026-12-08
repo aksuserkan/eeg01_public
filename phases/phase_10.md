@@ -1,6 +1,6 @@
 # Faz 10 — Literatür ve yenilik denetimi, başlık/çerçeve, künye ve yazar maddeleri (1–2 gün)
 
-**Durum:** TASLAK — onay bekleniyor · **Önkoşul:** Faz 9 raporu onaylandı (senaryo A/B/C belli) · **Okunacaklar:** CLAUDE.md (Makale yapısı), `docs/reports/[redacted: internal project]_karsilastirma_ve_oneriler.md` §4, §5 madde 4, 5, 7, `phases/phase_9.md` Rapor
+**Durum:** DEVAM EDİYOR (onay 2026-12-08) · **Önkoşul:** Faz 9 raporu onaylandı (senaryo A/B/C belli) · **Okunacaklar:** CLAUDE.md (Makale yapısı), `docs/reports/[redacted: internal project]_karsilastirma_ve_oneriler.md` §4, §5 madde 4, 5, 7, `phases/phase_9.md` Rapor
 
 Deney yok. Çerçeve Faz 9 senaryosuna göre kurulur.
 
