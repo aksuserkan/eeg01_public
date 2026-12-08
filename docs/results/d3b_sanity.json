@@ -1,0 +1,11 @@
+{
+ "n_runs": 973,
+ "total_label_diff": 0,
+ "n_bit_identical": 0,
+ "max_abs_prob_diff": 2.980194091506405e-08,
+ "max_macro_f1_diff_vs_d1b": 2.220446049250313e-16,
+ "git": {
+  "commit": "9f72b6cd417c7471b4cf36c8d0d16783568dcdb5",
+  "dirty": true
+ }
+}
