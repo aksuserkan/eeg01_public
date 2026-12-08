@@ -1,0 +1,43 @@
+# Phase 10: structured (not PRISMA-systematic) literature search. Q1-Q7 = [redacted: internal project] Q1 Phase 1 queries (2026-10-27),
+# Q8-Q9 added for the Phase 9 baselines and leakage-controlled Bonn benchmarks. Scopus, Web of Science and IEEE
+# Xplore need subscription/API key -> logged as not queried.
+window: {from_year: 2023, to_year: 2026}
+max_records: 200
+databases: [pubmed, europepmc, openalex, arxiv]
+queries:
+  Q1_vg_seizure:
+    text: '"visibility graph" AND (EEG OR electroencephalogra*) AND (seizure* OR epilep*)'
+    openalex: 'visibility graph EEG seizure epilepsy'
+    arxiv: 'all:"visibility graph" AND all:EEG'
+  Q2_hvg_seizure:
+    text: '"horizontal visibility" AND (EEG OR electroencephalogra*)'
+    openalex: 'horizontal visibility graph EEG'
+    arxiv: 'all:"horizontal visibility" AND all:EEG'
+  Q3_rp_seizure:
+    text: '"recurrence plot*" AND (EEG OR electroencephalogra*) AND (seizure* OR epilep*)'
+    openalex: 'recurrence plot EEG seizure epilepsy'
+    arxiv: 'all:"recurrence plot" AND all:EEG'
+  Q4_connectogram:
+    text: 'connectogram AND (EEG OR electroencephalogra* OR "time series" OR sound OR audio)'
+    openalex: 'connectogram time series representation'
+    arxiv: 'all:connectogram'
+  Q5_ts2image_compare:
+    text: '(EEG OR electroencephalogra*) AND (seizure* OR epilep*) AND ("time series to image" OR "time-series-to-image" OR "Gramian angular" OR "Markov transition field" OR "image encoding" OR "image representation*") AND (CNN OR "convolutional" OR "deep learning")'
+    openalex: 'EEG seizure time series to image encoding Gramian angular field recurrence plot CNN comparison'
+    arxiv: 'all:EEG AND (all:"Gramian angular" OR all:"time series to image" OR all:"recurrence plot")'
+  Q6_robustness_noise:
+    text: '(EEG OR electroencephalogra*) AND (seizure* OR epilep*) AND ("visibility graph" OR "recurrence plot" OR "Gramian angular") AND (noise OR robust* OR SNR OR artifact*)'
+    openalex: 'EEG seizure visibility graph recurrence plot noise robustness'
+    arxiv: 'all:EEG AND all:seizure AND all:robustness AND (all:"visibility graph" OR all:"recurrence plot")'
+  Q7_patient_independent:
+    text: '(EEG OR electroencephalogra*) AND seizure* AND ("patient-independent" OR "cross-patient" OR "subject-independent" OR "leave-one-patient-out") AND ("visibility graph" OR "recurrence plot" OR "Gramian angular" OR "image")'
+    openalex: 'patient-independent seizure detection EEG image representation visibility graph recurrence plot'
+    arxiv: 'all:seizure AND (all:"patient-independent" OR all:"cross-patient") AND all:EEG'
+  Q8_bonn_spectrogram_1dcnn:
+    text: '(Bonn OR "University of Bonn" OR Andrzejak) AND (EEG OR electroencephalogra*) AND (seizure* OR epilep*) AND (spectrogram OR STFT OR "short-time Fourier" OR "1D CNN" OR "1D-CNN" OR "one-dimensional convolutional")'
+    openalex: 'Bonn EEG epileptic seizure spectrogram STFT one-dimensional convolutional neural network'
+    arxiv: 'all:Bonn AND all:EEG AND (all:spectrogram OR all:"1D CNN" OR all:"one-dimensional convolutional")'
+  Q9_bonn_leakage:
+    text: '(EEG OR electroencephalogra*) AND (seizure* OR epilep*) AND (leakage OR "data leakage" OR "segment-level" OR "subject-wise" OR GroupKFold) AND (Bonn OR "University of Bonn")'
+    openalex: 'data leakage epileptic seizure EEG Bonn dataset cross-validation benchmark'
+    arxiv: 'all:EEG AND all:seizure AND all:leakage'
