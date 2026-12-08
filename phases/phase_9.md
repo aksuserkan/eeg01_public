@@ -116,6 +116,11 @@ Sızıntı kontrollü, eşit ayar bütçeli bu karşılaştırmada temiz Bonn ve
 - `docs/results/`: `lr_selection.json`, `d1b_metrics.csv`, `d1b_summary.csv`, `d1b_variance.csv`, `stats_ttest_d1b.csv`, `stats_bootstrap_d1b.csv`, `d2b_cost.csv`, `d3b_noise.csv`, `d3b_noise_summary.csv`, `d3b_sanity.json`, `stats_ttest_d3b.csv`, `phase9_decision.json`
 - `docs/figures/`: `d1b_macro_f1_ci`, `d2b_pareto`, `d3b_snr_f1`, `rep_examples_p9` (png + pdf)
 
+### Kullanıcı kararı (2026-12-08)
+Senaryo C için **(ii) + (iii)** seçildi.
+- (ii): Hedef ve iddia düşürülür. Makale "sızıntı kontrollü, eşit bütçeli karşılaştırma + negatif sonuç" olarak çerçevelenir; temiz veride baseline'ların önde olduğu başlıkta ve özette açıkça yazılır.
+- (iii): Gürültü ekseni Faz 12–15'te **yeni bir ön-kayıtla** aranır. Bu fazın sonuçları görülerek kurulduğu için tüm bu hipotezler *exploratory* etiketlidir.
+
 ### Faz 10–16 için önerilen öncelik değişikliği
 - Senaryo C'de Faz 10 (çerçeve/başlık) kullanıcının (i)/(ii)/(iii) seçimine bağlı.
 - (iii) seçilirse Faz 12–15 içinde gürültü ekseni öne alınır: RP/Connectogram, P2 ve düşük SNR, gürültü çeşitleri. Bu yeni bir ön-kayıtla ve *exploratory* etiketiyle yapılır.
