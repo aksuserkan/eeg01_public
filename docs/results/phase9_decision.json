@@ -1,0 +1,224 @@
+{
+ "scenario": "C",
+ "clean_outcome": "INCONCLUSIVE",
+ "primary": {
+  "protocol": "P3",
+  "arm": "lr_tuned",
+  "metric": "macro_f1"
+ },
+ "best_representation": "connectogram",
+ "best_baseline": "stft",
+ "f1_best_representation": 0.9478065662525752,
+ "f1_best_baseline": 0.9801244764456744,
+ "delta": -0.03231791019309915,
+ "p_raw": 0.0060286192463916,
+ "p_holm": 0.0602861924639164,
+ "bootstrap_ci95": [
+  -0.0419739870417881,
+  -0.023983880139361
+ ],
+ "equivalence_margin": 0.02,
+ "mean_macro_f1": {
+  "connectogram": 0.9478065662525752,
+  "nvg": 0.9078949763689674,
+  "hvg": 0.9166483697041278,
+  "rp": 0.941286596919434,
+  "stft": 0.9801244764456744,
+  "resnet1d": 0.9652881002958792
+ },
+ "noise_advantage": [],
+ "cost_advantage": [],
+ "noise_tests": [
+  {
+   "snr": "20",
+   "rep_method": "connectogram",
+   "baseline": "stft",
+   "f1_rep": 0.931915,
+   "f1_base": 0.823161,
+   "mean_diff": 0.108754,
+   "p": 0.036764,
+   "p_holm": 0.367643
+  },
+  {
+   "snr": "20",
+   "rep_method": "connectogram",
+   "baseline": "resnet1d",
+   "f1_rep": 0.931915,
+   "f1_base": 0.952895,
+   "mean_diff": -0.02098,
+   "p": 0.040593,
+   "p_holm": 0.367643
+  },
+  {
+   "snr": "20",
+   "rep_method": "nvg",
+   "baseline": "stft",
+   "f1_rep": 0.871244,
+   "f1_base": 0.823161,
+   "mean_diff": 0.048083,
+   "p": 0.273943,
+   "p_holm": 1.0
+  },
+  {
+   "snr": "20",
+   "rep_method": "nvg",
+   "baseline": "resnet1d",
+   "f1_rep": 0.871244,
+   "f1_base": 0.952895,
+   "mean_diff": -0.081651,
+   "p": 3.4e-05,
+   "p_holm": 0.000439
+  },
+  {
+   "snr": "20",
+   "rep_method": "hvg",
+   "baseline": "stft",
+   "f1_rep": 0.81982,
+   "f1_base": 0.823161,
+   "mean_diff": -0.003341,
+   "p": 0.950317,
+   "p_holm": 1.0
+  },
+  {
+   "snr": "20",
+   "rep_method": "hvg",
+   "baseline": "resnet1d",
+   "f1_rep": 0.81982,
+   "f1_base": 0.952895,
+   "mean_diff": -0.133075,
+   "p": 1.9e-05,
+   "p_holm": 0.000262
+  },
+  {
+   "snr": "20",
+   "rep_method": "rp",
+   "baseline": "stft",
+   "f1_rep": 0.93306,
+   "f1_base": 0.823161,
+   "mean_diff": 0.109899,
+   "p": 0.050932,
+   "p_holm": 0.367643
+  },
+  {
+   "snr": "20",
+   "rep_method": "rp",
+   "baseline": "resnet1d",
+   "f1_rep": 0.93306,
+   "f1_base": 0.952895,
+   "mean_diff": -0.019835,
+   "p": 0.103902,
+   "p_holm": 0.519511
+  },
+  {
+   "snr": "10",
+   "rep_method": "connectogram",
+   "baseline": "stft",
+   "f1_rep": 0.606029,
+   "f1_base": 0.668621,
+   "mean_diff": -0.062592,
+   "p": 0.287454,
+   "p_holm": 1.0
+  },
+  {
+   "snr": "10",
+   "rep_method": "connectogram",
+   "baseline": "resnet1d",
+   "f1_rep": 0.606029,
+   "f1_base": 0.730655,
+   "mean_diff": -0.124627,
+   "p": 0.039723,
+   "p_holm": 0.367643
+  },
+  {
+   "snr": "10",
+   "rep_method": "nvg",
+   "baseline": "stft",
+   "f1_rep": 0.557494,
+   "f1_base": 0.668621,
+   "mean_diff": -0.111127,
+   "p": 0.030874,
+   "p_holm": 0.339615
+  },
+  {
+   "snr": "10",
+   "rep_method": "nvg",
+   "baseline": "resnet1d",
+   "f1_rep": 0.557494,
+   "f1_base": 0.730655,
+   "mean_diff": -0.173162,
+   "p": 0.003884,
+   "p_holm": 0.046607
+  },
+  {
+   "snr": "10",
+   "rep_method": "hvg",
+   "baseline": "stft",
+   "f1_rep": 0.364948,
+   "f1_base": 0.668621,
+   "mean_diff": -0.303673,
+   "p": 1.2e-05,
+   "p_holm": 0.000178
+  },
+  {
+   "snr": "10",
+   "rep_method": "hvg",
+   "baseline": "resnet1d",
+   "f1_rep": 0.364948,
+   "f1_base": 0.730655,
+   "mean_diff": -0.365708,
+   "p": 4e-06,
+   "p_holm": 6.2e-05
+  },
+  {
+   "snr": "10",
+   "rep_method": "rp",
+   "baseline": "stft",
+   "f1_rep": 0.774473,
+   "f1_base": 0.668621,
+   "mean_diff": 0.105853,
+   "p": 0.074815,
+   "p_holm": 0.448891
+  },
+  {
+   "snr": "10",
+   "rep_method": "rp",
+   "baseline": "resnet1d",
+   "f1_rep": 0.774473,
+   "f1_base": 0.730655,
+   "mean_diff": 0.043818,
+   "p": 0.431929,
+   "p_holm": 1.0
+  }
+ ],
+ "e2e_ms": {
+  "connectogram": {
+   "cpu1": 29.2615275,
+   "gpu": 1.875336
+  },
+  "nvg": {
+   "cpu1": 33.8817315,
+   "gpu": 6.456341
+  },
+  "hvg": {
+   "cpu1": 30.268563,
+   "gpu": 3.4013895
+  },
+  "rp": {
+   "cpu1": 132.9442295,
+   "gpu": 101.2510825
+  },
+  "stft": {
+   "cpu1": 30.027224500000003,
+   "gpu": 1.493649
+  },
+  "resnet1d": {
+   "cpu1": 10.970455,
+   "gpu": 0.8809560000000001
+  }
+ },
+ "preregistration": "docs/reports/preregistration_phase9.md",
+ "git": {
+  "commit": "9f72b6cd417c7471b4cf36c8d0d16783568dcdb5",
+  "dirty": true
+ }
+}
