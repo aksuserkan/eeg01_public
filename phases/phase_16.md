@@ -20,7 +20,7 @@
   6. ablasyon
 - [ ] **Methods:** baseline tanımları, lr bütçesi, seed/split tasarımı, yeni gürültü türleri, ablasyon arama uzayı ve ön-kayıtlar (commit hash'leriyle).
 - [ ] **Discussion/Limitations:** desteklenen ilişkiler ile hipotezler ayrılır. 1D-ResNet'in ImageNet ön-eğitimsiz olduğu, Bonn segment-düzeyi değerlendirmenin iyimserliği, CHB-MIT tek kanal sınırı ve negatif bulgular yazılır.
-- [ ] Önceki bildiri (%91, ResNet50) ve [redacted: internal project] ile ilişki Faz 10 kararına göre yazılır.
+- [ ] Önceki bildiri (%91, ResNet50; `aksu2025`) ile ilişki ve bu çalışmanın ona göre genişlemesi yazılır. [redacted: internal project]'e atıf ya da gönderme yapılmaz (Faz 10 kararı: eeg02 bağımsız çalışma; CLAUDE.md).
 - [ ] `scripts/12_check_numbers.py` ve `11_repro_check.py` tüm yeni tablolara genişletilir. Tablolar ve figürler yalnız script çıktısından alınır.
 - [ ] Ek materyal paketi güncellenir: tüm config'ler, fold/hasta manifestleri, ön-kayıt dosyaları, ek figürler, `env.txt`.
 - [ ] Dergi şablonu (Faz 10'da seçilen), kelime/özet sınırları, beyanlar (yalnız kullanıcı girdisiyle), Zenodo arşivi ve DOI.

@@ -9,13 +9,13 @@ Deney yok. Çerçeve Faz 9 senaryosuna göre kurulur.
 - [ ] **En yakın rakip:** Sönmez 2026 (Comput. Biol. Med.; Bonn, sızıntı kontrollü, 7 görüntü kodlaması × 10 omurga, Holm) künyesi doğrulanır, tam metin okunur (kapalı erişimse kullanıcıdan istenir). GroupKFold grubu, gürültü/maliyet raporu olup olmadığı ve VG/RP içerip içermediği matrise yazılır. `refs.bib`'e eklenir, Related Work'te fark açıklanır.
 - [x] 2025–2026 VG/RP/görüntü dönüşümü + EEG nöbet çalışmaları ve STFT/1D-CNN Bonn sonuçları taranır. Faz 9 baseline'ları için literatür bağlamı (tipik Bonn spektrogram/1D-CNN skorları, protokol farkıyla) yazılır.
 - [x] **Yenilik iddiaları:** "first", "novel" vb. ifadeler taramaya göre sınırlanır. En fazla 3 test edilebilir boşluk. Katkı listesi Faz 9 senaryosuna göre yeniden yazılır.
-- [ ] **Başlık ve çerçeve:** RP bir graf değildir. Başlık adayları (senaryoya göre):
+- [x] **Başlık ve çerçeve:** RP bir graf değildir. Başlık adayları (senaryoya göre):
   - A: *Graph-Based and Recurrence-Based Image Representations of EEG for Seizure Classification: A Leakage-Controlled Comparison with Spectral and Raw-Signal Baselines*
   - B: *Accuracy, Robustness and Cost of Graph- and Recurrence-Based EEG Image Representations for Seizure Classification*
   - C: kullanıcıyla birlikte belirlenir.
 
   Seçilen başlık CLAUDE.md "Proje" satırına ve `todo.md` başlığına işlenir (kullanıcı onayıyla).
-- [ ] **[redacted: internal project] ile ilişki (yayın etiği):** iki projenin aynı soruyu farklı tasarımla yanıtlaması kullanıcıyla konuşulur. Karar kaydedilir: birleştirme / ayrı konumlama / birini geri çekme. Ayrı konumlanırsa fark (tam-segment VG, tekrarlı gruplu CV, Nadeau-Bengio, baseline'lar) Introduction'da açıkça yazılır.
+- [x] **[redacted: internal project] ile ilişki (yayın etiği):** iki projenin aynı soruyu farklı tasarımla yanıtlaması kullanıcıyla konuşulur. Karar kaydedilir: birleştirme / ayrı konumlama / birini geri çekme. Ayrı konumlanırsa fark (tam-segment VG, tekrarlı gruplu CV, Nadeau-Bengio, baseline'lar) Introduction'da açıkça yazılır.
 - [ ] **Künye:** `aksu2025` → *5th International Artificial Intelligence and Data Science Congress (ICADA 2025): Full Papers and Abstracts*, ed. Alaybeyoğlu & Çakır, İzmir Kâtip Çelebi University Press, s. 287–298, E-ISBN 978-625-95496-4-4 ([redacted: internal project] `plan/faz-07-son-kontrol.md` Ek 3). Basılı başlık kullanıcıyla teyit edilir.
 - [ ] **Açık yazar maddeleri** (yalnız kullanıcıdan alınır, uydurulmaz): hedef dergi + Clarivate MJL'de gönderim tarihindeki çeyrek (aday listesi: [redacted: internal project] `docs/q1/manuscript/journal_fit_matrix.csv`), İKÇÜ telif politikası, Zenodo DOI ve repo URL, finansman, çıkar çatışması, yazar katkıları (CRediT), Andrzejak 2001 N/F konumları.
 - [x] `docs/reports/reviewer_risks.md`: [redacted: internal project] R1–R11 biçiminde hakem eleştirisi → çalışmanın yanıtı → kalan risk tablosu (öneri madde 18).
@@ -46,11 +46,20 @@ Deney yok. Çerçeve Faz 9 senaryosuna göre kurulur.
 - **`docs/reports/reviewer_risks.md`:** R1–R15. Yeni maddeler: R4 baseline'lar/negatif sonuç, R5 ayar adaleti, R11 post-hoc gürültü hikâyesi, R13 Sönmez örtüşmesi, R14 [redacted: internal project] örtüşmesi.
 
 ### Açık (yalnız yazardan)
-1. **Başlık:** öneri T1 (*Do Graph- and Recurrence-Based Image Representations of EEG Improve Seizure Classification? A Pre-Registered, Leakage-Controlled Comparison with Spectral and Raw-Signal Baselines*). Onaydan sonra CLAUDE.md ve `todo.md`'ye işlenir.
-2. **[redacted: internal project] ilişkisi (yayın etiği):** ayrı konumlama mı, birini geri çekme mi? (ii) seçimiyle birleştirme seçeneği düştü.
+1. ~~Başlık~~ → **karar verildi** (aşağıda).
+2. ~~[redacted: internal project] ilişkisi~~ → **karar verildi** (aşağıda).
 3. **Sönmez 2026 tam metni** (kapalı erişim; okunmadı).
 4. **ICADA 2025 basılı başlığı.**
 5. **Diğer yazar maddeleri:** hedef dergi + MJL çeyreği, İKÇÜ telif politikası, Zenodo DOI/repo URL, finansman, çıkar çatışması, CRediT, Andrzejak 2001 N/F konumları.
+
+### Kullanıcı kararları (2026-12-08)
+- **Başlık = T1:** *Do Graph- and Recurrence-Based Image Representations of EEG Improve Seizure Classification? A Pre-Registered, Leakage-Controlled Comparison with Spectral and Raw-Signal Baselines*.
+  - İşlendiği yerler: CLAUDE.md, `todo.md`, `main.tex` (başlık + kısa başlık), `supplementary.tex`. PDF'ler yeniden derlendi.
+  - Özet ve metin henüz eski çerçevede. Çerçeve Faz 16'da yeniden yazılacak.
+- **[redacted: internal project]:** yayımlanmamış, deneme olarak yapılmış ve sonlandırılmış bir çalışma. **eeg02 bağımsız bir çalışma.**
+  - [redacted: internal project]'e atıf ya da gönderme yapılmaz; [redacted: internal project] sonuçları kanıt olarak kullanılmaz. Kural CLAUDE.md'ye eklendi.
+  - Bölünmüş yayın riski yok; `reviewer_risks.md` R14 "Low" olarak güncellendi.
+  - Makale metninde zaten [redacted: internal project] göndermesi yoktu (grep ile kontrol edildi).
 
 ### Sapmalar
 Yok. Tarama Faz 10 onayından önceki oturumda (2026-12-07) çalıştırılmış ve commit'lenmemişti. Sonuçları değiştirmeden commit'lendi.

@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-# EEG02: Graf Tabanlı EEG Temsillerinin Karşılaştırılması
+# EEG02: Graf ve Rekürans Tabanlı EEG Görüntü Temsillerinin Güçlü Baseline'larla Karşılaştırılması
 
 Bu dosya, bu projede çalışan Claude oturumları için kalıcı kurallardır. Ayrıntılı plan: `todo.md` (indeks + ortak kurallar), faz işleri `phases/`.
 
@@ -15,9 +15,13 @@ Bu dosya, bu projede çalışan Claude oturumları için kalıcı kurallardır. 
 
 ## Proje
 
-- Makale: *A Comparative Evaluation of Graph-Based EEG Representations for Epileptic Seizure Classification* (SCI dergi).
+- Makale: *Do Graph- and Recurrence-Based Image Representations of EEG Improve Seizure Classification? A Pre-Registered, Leakage-Controlled Comparison with Spectral and Raw-Signal Baselines* (SCI dergi; başlık Faz 10'da 2026-12-08 kullanıcı onayıyla, Senaryo C-ii çerçevesi. Eski başlık: *A Comparative Evaluation of Graph-Based EEG Representations for Epileptic Seizure Classification*).
 - Temel: Aksu, Akgül, Dinç (2025) Connectogram bildirisi; Türker & Aksu (2022) Appl. Acoust.
 - Karşılaştırılan temsiller: **Connectogram, NVG, HVG, RP**. Veri seti: **Bonn** (Z, O, N, F, S).
+- **[redacted: internal project] ile ilişki (kullanıcı kararı, 2026-12-08):** [redacted: internal project] yayımlanmamış, deneme olarak yapılmış ve sonlandırılmış bir çalışmadır. **eeg02 bağımsız bir çalışmadır.** Bu yüzden:
+  - Makalede, ek materyalde ve kapak mektubunda [redacted: internal project]'e atıf, gönderme ya da "önceki çalışmamız" ifadesi yoktur. [redacted: internal project] sonuçları eeg02 bulgusu ya da kanıtı olarak kullanılmaz.
+  - [redacted: internal project] yalnız iç kaynaktır: kod, literatür taraması ve şablonlar yeniden kullanılabilir. eeg02'nin sonuçları yalnız eeg02'nin kendi deneylerinden gelir.
+  - Bölünmüş yayın (salami) riski yoktur. [redacted: internal project] ile "ayrı konumlama" ya da birleştirme gerekmez. Yayımlanmış tek önceki çalışma ICADA 2025 bildirisidir (`aksu2025`).
 - Kullanıcıyla iletişim **Türkçe**. Kod, yorumlar, figür etiketleri ve makale metni **İngilizce**.
 
 ## Çalışma kuralları
