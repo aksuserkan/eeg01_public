@@ -13,17 +13,17 @@
 - [x] `docs/reports/preregistration_phase9.md`: yöntem tanımları, hiperparametreler, ayar bütçesi, birincil sonlanım (P3 macro-F1), istatistik planı ve **karar kuralı (§4)**. Bu dosyanın commit hash'i Rapor'a yazılır. Sonuç görüldükten sonra yapılan her değişiklik *exploratory* diye etiketlenir.
 
 ## 2. Baseline yöntemleri
-- [ ] **B1 — STFT spektrogram + ResNet18** (`src/eeg02/reps/stft.py`, `transform(x) -> uint8[224,224,3]`; mevcut arayüzle aynı). Aynı 0.5–85 Hz ön işleme. Hann penceresi 256 örnek (≈1.47 s), hop 32, log-genlik (dB), 0–85 Hz bandı, örnek başına min-max → [0,1], alan havuzlama → 224×224, 3 kanala kopya. Parametreler **a priori** sabitlenir (temsiller de a priori, eşit bütçe). STFT parametre ayarı ancak Faz 13'te, temsillerle aynı bütçeyle yapılır. Önbellek: `cache/stft/clean/`.
-- [ ] **B2 — Ham sinyal 1D-ResNet** (`src/eeg02/models_1d.py`). 4096 örneklik, ön işlenmiş, örnek başına z-skorlu sinyal. ResNet18'in 1D karşılığı (4 aşama [2,2,2,2], kanal 64→512, global average pooling, dropout 0.25). Sıfırdan eğitim (ImageNet ağırlığı yok; bu fark makalede yazılır). Diğer her şey ortak: AdamW, wd 1e-4, cosine + warm-up, batch 32, ≤60 epoch, sabır 10 (val macro-F1), AMP, deterministik.
-- [ ] (Ref.) Genlik-LR mevcut; tablolarda kısayol referansı olarak kalır.
+- [x] **B1 — STFT spektrogram + ResNet18** (`src/eeg02/reps/stft.py`, `transform(x) -> uint8[224,224,3]`; mevcut arayüzle aynı). Aynı 0.5–85 Hz ön işleme. Hann penceresi 256 örnek (≈1.47 s), hop 32, log-genlik (dB), 0–85 Hz bandı, örnek başına min-max → [0,1], alan havuzlama → 224×224, 3 kanala kopya. Parametreler **a priori** sabitlenir (temsiller de a priori, eşit bütçe). STFT parametre ayarı ancak Faz 13'te, temsillerle aynı bütçeyle yapılır. Önbellek: `cache/stft/clean/`.
+- [x] **B2 — Ham sinyal 1D-ResNet** (`src/eeg02/models_1d.py`). 4096 örneklik, ön işlenmiş, örnek başına z-skorlu sinyal. ResNet18'in 1D karşılığı (4 aşama [2,2,2,2], kanal 64→512, global average pooling, dropout 0.25). Sıfırdan eğitim (ImageNet ağırlığı yok; bu fark makalede yazılır). Diğer her şey ortak: AdamW, wd 1e-4, cosine + warm-up, batch 32, ≤60 epoch, sabır 10 (val macro-F1), AMP, deterministik.
+- [x] (Ref.) Genlik-LR mevcut; tablolarda kısayol referansı olarak kalır.
 
 ## 3. Eğitim tasarımı
-- [ ] **Eşit ayar bütçesi:** `todo.md` §4'teki lr ızgarası {1e-4, 3e-4, 1e-3} **altı yöntemin hepsine** uygulanır (4 temsil + B1 + B2). Seçim fold başına yalnız iç validation macro-F1 ile yapılır (eşitlikte val loss). Gerekçe: sıfırdan eğitilen 1D-ResNet'in sabit lr=1e-4 ile cezalandırılmasını önlemek ve temsillere de aynı fırsatı vermek. Raporlanan iki kol:
+- [x] **Eşit ayar bütçesi:** `todo.md` §4'teki lr ızgarası {1e-4, 3e-4, 1e-3} **altı yöntemin hepsine** uygulanır (4 temsil + B1 + B2). Seçim fold başına yalnız iç validation macro-F1 ile yapılır (eşitlikte val loss). Gerekçe: sıfırdan eğitilen 1D-ResNet'in sabit lr=1e-4 ile cezalandırılmasını önlemek ve temsillere de aynı fırsatı vermek. Raporlanan iki kol:
   - `fixed`: lr = 1e-4 (mevcut D1 protokolü; temsiller için mevcut koşular yeniden kullanılır).
   - `lr_tuned`: yöntem başına validation ile seçilen lr (birincil karşılaştırma bu kolda).
-- [ ] **Seed / split ayrımı** (öneri madde 12): her split r ∈ {0,1,2} için eğitim tohumu t ∈ {0,1,2}, `seed = 42 + r + 100·t` (t=0 mevcut koşularla aynı). Koşu dizini: `runs/{P}/{method}[_lr{lr}]/rep{r}_fold{k}[_t{t}]/`. Bütçe: 6 yöntem × 2 protokol × 3 lr × 3 split × 5 fold × 3 seed ≈ 3240 koşu (~5 s/koşu temsil, 1D-ResNet ölçülecek). Önce duman testi ve süre tahmini; tahmin > 6 saat ise t ∈ {0,1} ile sınırlamak için kullanıcıya sorulur.
-- [ ] Assert'ler her koşuda: train/val/test `seg_id` kesişimi boş; test hiçbir seçimde kullanılmıyor (lr seçimi `val` sütunlarından, seçim dosyası test tahmininden önce yazılır ve sha256'sı koşu kaydında).
-- [ ] Resumable (`DONE` işareti), config + commit hash + tohumlar her koşuda kayıtlı.
+- [x] **Seed / split ayrımı** (öneri madde 12): her split r ∈ {0,1,2} için eğitim tohumu t ∈ {0,1,2}, `seed = 42 + r + 100·t` (t=0 mevcut koşularla aynı). Koşu dizini: `runs/{P}/{method}[_lr{lr}]/rep{r}_fold{k}[_t{t}]/`. Bütçe: 6 yöntem × 2 protokol × 3 lr × 3 split × 5 fold × 3 seed ≈ 3240 koşu (~5 s/koşu temsil, 1D-ResNet ölçülecek). Önce duman testi ve süre tahmini; tahmin > 6 saat ise t ∈ {0,1} ile sınırlamak için kullanıcıya sorulur.
+- [x] Assert'ler her koşuda: train/val/test `seg_id` kesişimi boş; test hiçbir seçimde kullanılmıyor (lr seçimi `val` sütunlarından, seçim dosyası test tahmininden önce yazılır ve sha256'sı koşu kaydında).
+- [x] Resumable (`DONE` işareti), config + commit hash + tohumlar her koşuda kayıtlı.
 
 ## 4. Değerlendirme ve karar kapısı
 - [ ] **D1:** altı yöntem için Accuracy, Macro-F1, Ictal Recall, balanced acc., κ, P2 AUC; seed'ler içinde ortalama, sonra 15 split-fold üzerinden ortalama ± std. Ayrıca varyans bileşenleri (split vs eğitim seed'i).
