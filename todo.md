@@ -106,7 +106,7 @@ Her faz kendi dosyasında (`phases/phase_<N>.md`): görevler, çıktılar, kabul
 | 9 | **Güçlü baseline'lar (STFT+ResNet18, 1D-ResNet), eşit lr bütçesi, seed/split ayrımı, Connectogram uyumu, karar kapısı** | [phase_9.md](phases/phase_9.md) | 2–3 g | TAMAMLANDI (Senaryo C) |
 | 10 | Literatür/yenilik denetimi, başlık ve çerçeve, künye, yazar maddeleri | [phase_10.md](phases/phase_10.md) | 1–2 g | TAMAMLANDI (3 yazar maddesi Faz 16'ya devredildi; makale çerçevesi yeniden yazıldı) |
 | 11 | Etki büyüklüğü + bootstrap CI, kalibrasyon, hata analizi | [phase_11.md](phases/phase_11.md) | 1–2 g | TAMAMLANDI |
-| 12 | Renkli gürültü ve artefaktlar (pink, 50 Hz, EMG-/EOG-benzeri) | [phase_12.md](phases/phase_12.md) | 1–2 g | DEVAM EDİYOR |
+| 12 | Renkli gürültü ve artefaktlar (pink, 50 Hz, EMG-/EOG-benzeri) | [phase_12.md](phases/phase_12.md) | 1–2 g | TAMAMLANDI (Faz 13 onayı bekleniyor) |
 | 13 | Validation-only duyarlılık/ablasyon (eşit bütçe) | [phase_13.md](phases/phase_13.md) | 2–4 g | TASLAK |
 | 14 | Yapısal kararlılık + gürültüyle eğitim | [phase_14.md](phases/phase_14.md) | 2–3 g | TASLAK |
 | 15 | CHB-MIT hasta-bağımsız değerlendirme | [phase_15.md](phases/phase_15.md) | 4–7 g | TASLAK |
