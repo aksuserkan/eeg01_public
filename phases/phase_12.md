@@ -14,7 +14,7 @@
   
   Şiddet: örnek başına SNR ∈ {30, 20, 10 dB} (D3 ile aynı tanım). 5 gerçekleşme. Tohum = `sha256(seg_id|type)` + s. Sentetik artefaktlar makalede "-like" diye adlandırılır, gerçek fizyolojik artefakt diye sunulmaz.
 - [ ] Assert: gürültülü seg_id ⊆ fold test listesi. Ölçülen SNR ±0.1 dB. Clean = D1 OOF bit-bit.
-- [ ] Önbellek: `cache/{method}/{type}_snr{x}_s{s}/` (resumable). Disk tahmini önce raporlanır.
+- [x] Önbellek: `cache/{method}/{type}_snr{x}_s{s}/` (resumable). Disk tahmini önce raporlanır.
 - [ ] Metrikler: Macro-F1, Ictal Recall, ΔF1, göreli kayıp, Brier/ECE. Tür × SNR × yöntem.
 - [ ] İstatistik: tür × SNR başına Nadeau-Bengio + Holm ve bootstrap CI. Temsil–baseline çiftleri ayrı aile olarak raporlanır.
 - [ ] Figürler: tür × yöntem SNR–F1 ızgarası; bir iktal segment için tür × temsil görsel ızgarası.
