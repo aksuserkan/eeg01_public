@@ -1,11 +1,11 @@
 # Faz 11 — İstatistik genişletme: etki büyüklüğü, kalibrasyon, hata analizi (1–2 gün)
 
-**Durum:** TASLAK — onay bekleniyor · **Önkoşul:** Faz 10 raporu onaylandı · **Okunacaklar:** CLAUDE.md (Deneyler D1), `todo.md` §10 (istatistik kaynakları), `docs/reports/[redacted: internal project]_karsilastirma_ve_oneriler.md` §5 madde 3, 13
+**Durum:** DEVAM EDİYOR (onay 2026-12-09) · **Önkoşul:** Faz 10 raporu onaylandı · **Okunacaklar:** CLAUDE.md (Deneyler D1), `todo.md` §10 (istatistik kaynakları), `docs/reports/[redacted: internal project]_karsilastirma_ve_oneriler.md` §5 madde 3, 13
 
 **Eğitim yok.** Yalnız mevcut OOF olasılıklarını okur (D1, Faz 9 `d1b`, D3).
 
 ## Görevler
-- [ ] **Ön-kayıt:** analiz ailesi, birincil/ikincil sonlanımlar, düzeltme yöntemi `docs/reports/preregistration_phase11.md`'ye yazılır ve sonuçtan önce commit'lenir.
+- [x] **Ön-kayıt:** analiz ailesi, birincil/ikincil sonlanımlar, düzeltme yöntemi `docs/reports/preregistration_phase11.md`'ye yazılır ve sonuçtan önce commit'lenir.
 - [ ] **Etki büyüklüğü + CI:** tüm yöntem çiftleri (Faz 9 ile 6 yöntem) için ortalama fark, paired bootstrap %95 CI (segment birimi, yakın-duplikat grupları birlikte örneklenir, B = 10 000). Nadeau-Bengio sonuçlarıyla yan yana tablo. Metinde "anlamlı değil ≠ eşdeğer" ayrımı.
 - [ ] **Eşdeğerlik (isteğe bağlı, ön-kayıtlıysa):** TOST, marj ±0.02 macro-F1. Yalnız ön-kayıtta varsa raporlanır.
 - [ ] **Kalibrasyon:** Brier, ECE (15 bin), güvenilirlik diyagramı; temiz ve 10/20 dB.
