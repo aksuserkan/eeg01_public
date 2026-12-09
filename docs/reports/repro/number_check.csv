@@ -150,4 +150,17 @@ D2b gpu stft conn,STFT pipeline (1.49~ms) was faster than every representation (
 D2b stft gpu fastest image,stft<reps,True
 D2b stft transform,STFT transform (0.25~ms),True
 table9 rows,7,True
+d1c point estimates = d1b,max dev 3.3e-16,True
+d1c bootstrap rows,2 arms x (P3 5 + P2 6 metrics) x (6 + 15),True
+d1c NB p = d1b,210 rows,True
+d1c primary pair = decision,-0.0323,True
+TOST primary: no pair equivalent,0 of 15,True
+TOST equivalent rows have NB 90% CI inside margin,9 rows,True
+verdicts: equivalent never significant,0,True
+calibration rows,2 arms x 2 P x 6 methods x 4 conditions,True
+error_by_set clean = 1 - d1b accuracy,max dev 1.1e-16,True
+error_by_set noisy = 1 - d3b accuracy,max dev 1.1e-16,True
+near-duplicate segments,11 per protocol x method,True
+"learning curves: 45 runs, epoch 0 complete",45,True
+val_loss missing only in reused Phase 4 runs,"P3 11, P2 16",True
 table3 rows,5 methods,True
