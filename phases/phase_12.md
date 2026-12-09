@@ -1,11 +1,11 @@
 # Faz 12 — Renkli gürültü ve artefakt dayanıklılığı (D3 genişlemesi) (1–2 gün)
 
-**Durum:** TASLAK — onay bekleniyor · **Önkoşul:** Faz 11 raporu onaylandı + **açık onay** (protokol genişlemesi: yeni gürültü türleri) · **Okunacaklar:** CLAUDE.md (Deney D3, Sızıntı), `todo.md` §2.2 (L11), `phases/phase_5.md`, `docs/reports/[redacted: internal project]_karsilastirma_ve_oneriler.md` §5 madde 2
+**Durum:** DEVAM EDİYOR (kullanıcı onayı 2026-12-09: "uygula") · **Önkoşul:** Faz 11 raporu onaylandı + **açık onay** (protokol genişlemesi: yeni gürültü türleri) · **Okunacaklar:** CLAUDE.md (Deney D3, Sızıntı), `todo.md` §2.2 (L11), `phases/phase_5.md`, `docs/reports/[redacted: internal project]_karsilastirma_ve_oneriler.md` §5 madde 2
 
 **Modeller yeniden eğitilmez.** D1 checkpoint'leri ve Faz 9 baseline checkpoint'leri (6 yöntem) kullanılır. Gürültü **yalnız test segmentlerine**, **ham sinyale** eklenir; ardından aynı ön işleme ve temsil zinciri.
 
 ## Görevler
-- [ ] **Ön-kayıt:** tür tanımları, şiddet politikası, tohum kuralı ve analiz `docs/reports/preregistration_phase12.md`'ye yazılır ve sonuçtan önce commit'lenir.
+- [x] **Ön-kayıt:** tür tanımları, şiddet politikası, tohum kuralı ve analiz `docs/reports/preregistration_phase12.md`'ye yazılır ve sonuçtan önce commit'lenir.
 - [ ] `src/eeg02/noise.py` genişlemesi ([redacted: internal project] `src/eegbench/q1/artifacts.py` referans alınır, birebir kopyalanmaz, test edilir):
   - **pink (1/f)** gürültü
   - **50 Hz şebeke** girişimi (sinüs + rastgele faz; fs = 173.61 Hz'de temsil FFT ile doğrulanır)
