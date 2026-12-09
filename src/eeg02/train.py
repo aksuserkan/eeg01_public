@@ -31,6 +31,12 @@ IMNET_STD = (0.229, 0.224, 0.225)
 
 
 SIGNAL_METHODS = {"resnet1d"}   # ham sinyal girdili yöntemler; diğerleri PNG önbelleğinden görüntü
+
+
+def is_signal(method: str) -> bool:
+    """'resnet1d' ya da Faz 13 varyantı 'p13_resnet1d_cX'."""
+    from .phase13 import is_signal_method
+    return is_signal_method(method)
 LR_GRID = (1e-4, 3e-4, 1e-3)
 
 
@@ -91,27 +97,38 @@ def load_images(cfg: dict, method: str, seg_ids: list[str], subdir: str = "clean
     return torch.from_numpy(np.stack(arr)).permute(0, 3, 1, 2).contiguous()
 
 
-def load_signal_inputs(cfg: dict, seg_ids: list[str], subdir: str = "clean") -> torch.Tensor:
-    """float32 [n,1,4096]: (gürültü ->) ön işleme -> örnek başına z-skor. subdir: 'clean', 'snr{db}_s{s}' (AWGN) ya da '{type}_snr{db}_s{s}'."""
+def load_signal_inputs(cfg: dict, seg_ids: list[str], subdir: str = "clean", spec: dict | None = None) -> torch.Tensor:
+    """float32 [n,1,4096]: (gürültü ->) ön işleme -> örnek başına z-skor. subdir: 'clean', 'snr{db}_s{s}' (AWGN) ya da '{type}_snr{db}_s{s}'.
+    spec (Faz 13): filter (False -> ham kırpılmış sinyal, yalnız 'clean'), norm ('z' | 'maxabs')."""
     from .data import load_signals, preprocess
     from .models_1d import signal_tensor
     from .noise import parse_subdir, perturbed_signal
+    from .phase13 import DEFAULT_SIGNAL, maxabs
+    spec = {**DEFAULT_SIGNAL, **(spec or {})}
+    if not spec["filter"]:
+        assert subdir == "clean", "unfiltered input is defined for clean data only"
+        subdir = "clean_nofilter"
     missing = [s for s in seg_ids if (subdir, s) not in _SIG_CACHE]
     if missing:
-        if subdir == "clean":
-            _, X = load_signals(cfg, missing, preprocessed=True)
+        if subdir in ("clean", "clean_nofilter"):
+            _, X = load_signals(cfg, missing, preprocessed=subdir == "clean")
         else:
             kind, db, real = parse_subdir(subdir)
             _, R = load_signals(cfg, missing, preprocessed=False)
             X = np.stack([preprocess(perturbed_signal(s, r, kind, db, real), cfg) for s, r in zip(missing, R)])
         for s, x in zip(missing, X):
             _SIG_CACHE[(subdir, s)] = x
-    return signal_tensor(np.stack([_SIG_CACHE[(subdir, s)] for s in seg_ids]))
+    X = np.stack([_SIG_CACHE[(subdir, s)] for s in seg_ids])
+    if spec["norm"] == "maxabs":
+        return torch.from_numpy(maxabs(X).astype(np.float32))[:, None, :].contiguous()
+    assert spec["norm"] == "z"
+    return signal_tensor(X)
 
 
 def load_inputs(cfg: dict, method: str, seg_ids: list[str], subdir: str = "clean") -> torch.Tensor:
-    if method in SIGNAL_METHODS:
-        return load_signal_inputs(cfg, seg_ids, subdir)
+    if is_signal(method):
+        from .phase13 import signal_spec
+        return load_signal_inputs(cfg, seg_ids, subdir, signal_spec(method))
     return load_images(cfg, method, seg_ids, subdir)
 
 
@@ -124,13 +141,14 @@ def to_input(xb_u8: torch.Tensor) -> torch.Tensor:
 
 def prep_fn(method: str):
     """Ağa girdi dönüşümü: görüntüler için ImageNet normalizasyonu, sinyal için kimlik (z-skor yüklemede)."""
-    return (lambda x: x.float()) if method in SIGNAL_METHODS else to_input
+    return (lambda x: x.float()) if is_signal(method) else to_input
 
 
 def build_net(method: str, n_classes: int, dropout: float, pretrained: bool = True) -> nn.Module:
-    if method in SIGNAL_METHODS:
+    if is_signal(method):
         from .models_1d import build_resnet1d
-        return build_resnet1d(n_classes, dropout)   # sıfırdan; ImageNet ağırlığı yok
+        from .phase13 import signal_spec
+        return build_resnet1d(n_classes, dropout, signal_spec(method)["stem_kernel"])   # sıfırdan; ImageNet yok
     return build_model(n_classes, dropout, pretrained)
 
 

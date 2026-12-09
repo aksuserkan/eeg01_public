@@ -32,9 +32,10 @@ class BasicBlock1d(nn.Module):
 
 
 class ResNet1d18(nn.Module):
-    def __init__(self, n_classes: int, dropout: float = 0.25, layers=(2, 2, 2, 2), widths=(64, 128, 256, 512)):
+    def __init__(self, n_classes: int, dropout: float = 0.25, layers=(2, 2, 2, 2), widths=(64, 128, 256, 512),
+                 stem_kernel: int = 7):
         super().__init__()
-        self.stem = nn.Sequential(nn.Conv1d(1, widths[0], 7, 2, 3, bias=False), nn.BatchNorm1d(widths[0]),
+        self.stem = nn.Sequential(nn.Conv1d(1, widths[0], stem_kernel, 2, stem_kernel // 2, bias=False), nn.BatchNorm1d(widths[0]),
                                   nn.ReLU(inplace=True), nn.MaxPool1d(3, 2, 1))
         blocks, c = [], widths[0]
         for i, (n, w) in enumerate(zip(layers, widths)):
@@ -62,8 +63,8 @@ def zscore(x: np.ndarray) -> np.ndarray:
     return np.divide(x - mu, sd, out=np.zeros_like(x), where=sd > 0)
 
 
-def build_resnet1d(n_classes: int, dropout: float) -> nn.Module:
-    return ResNet1d18(n_classes, dropout)
+def build_resnet1d(n_classes: int, dropout: float, stem_kernel: int = 7) -> nn.Module:
+    return ResNet1d18(n_classes, dropout, stem_kernel=stem_kernel)
 
 
 def signal_tensor(X: np.ndarray) -> torch.Tensor:
