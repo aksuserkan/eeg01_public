@@ -1,0 +1,13 @@
+{
+ "n_unique_runs": 973,
+ "n_arm_runs": 1080,
+ "total_label_diff": 0,
+ "n_bit_identical": 0,
+ "max_abs_prob_diff": 2.980194091506405e-08,
+ "max_metric_diff_vs_d1b": 2.220446049250313e-16,
+ "noisy_subset_of_test": "asserted per run",
+ "git": {
+  "commit": "d7ad9001521647d84e73a6a34fa962a7e9c2ae01",
+  "dirty": false
+ }
+}
