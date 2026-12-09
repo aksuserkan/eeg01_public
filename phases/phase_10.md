@@ -17,7 +17,7 @@ Deney yok. Çerçeve Faz 9 senaryosuna göre kurulur.
   Seçilen başlık CLAUDE.md "Proje" satırına ve `todo.md` başlığına işlenir (kullanıcı onayıyla).
 - [x] **[redacted: internal project] ile ilişki (yayın etiği):** iki projenin aynı soruyu farklı tasarımla yanıtlaması kullanıcıyla konuşulur. Karar kaydedilir: birleştirme / ayrı konumlama / birini geri çekme. Ayrı konumlanırsa fark (tam-segment VG, tekrarlı gruplu CV, Nadeau-Bengio, baseline'lar) Introduction'da açıkça yazılır.
 - [ ] **Künye** *(kısmen: künye tamamlandı; basılı başlığın teyidi yazardan → Faz 16)*: `aksu2025` → *5th International Artificial Intelligence and Data Science Congress (ICADA 2025): Full Papers and Abstracts*, ed. Alaybeyoğlu & Çakır, İzmir Kâtip Çelebi University Press, s. 287–298, E-ISBN 978-625-95496-4-4 ([redacted: internal project] `plan/faz-07-son-kontrol.md` Ek 3). Basılı başlık kullanıcıyla teyit edilir.
-- [ ] **Açık yazar maddeleri** *(yazar girdisi bekleniyor → Faz 16)* (yalnız kullanıcıdan alınır, uydurulmaz): hedef dergi + Clarivate MJL'de gönderim tarihindeki çeyrek (aday listesi: [redacted: internal project] `docs/q1/manuscript/journal_fit_matrix.csv`), İKÇÜ telif politikası, Zenodo DOI ve repo URL, finansman, çıkar çatışması, yazar katkıları (CRediT), Andrzejak 2001 N/F konumları.
+- [ ] **Açık yazar maddeleri** *(yazar girdisi bekleniyor → Faz 16)* (yalnız kullanıcıdan alınır, uydurulmaz): hedef dergi + Clarivate MJL'de gönderim tarihindeki çeyrek (aday listesi: [redacted: internal project] `docs/q1/manuscript/journal_fit_matrix.csv`), İKÇÜ telif politikası, Zenodo DOI ve repo URL, finansman, çıkar çatışması, yazar katkıları (CRediT), ~~Andrzejak 2001 N/F konumları~~ (çözüldü 2026-12-09, metin özete indirildi).
 - [x] `docs/reports/reviewer_risks.md`: [redacted: internal project] R1–R11 biçiminde hakem eleştirisi → çalışmanın yanıtı → kalan risk tablosu (öneri madde 18).
 
 ## Çıktılar
@@ -50,7 +50,7 @@ Deney yok. Çerçeve Faz 9 senaryosuna göre kurulur.
 2. ~~[redacted: internal project] ilişkisi~~ → **karar verildi** (aşağıda).
 3. **Sönmez 2026 tam metni** (kapalı erişim; okunmadı).
 4. **ICADA 2025 basılı başlığı.**
-5. **Diğer yazar maddeleri:** hedef dergi + MJL çeyreği, İKÇÜ telif politikası, Zenodo DOI/repo URL, finansman, çıkar çatışması, CRediT, Andrzejak 2001 N/F konumları.
+5. **Diğer yazar maddeleri:** hedef dergi + MJL çeyreği, İKÇÜ telif politikası, Zenodo DOI/repo URL, finansman, çıkar çatışması, CRediT. ~~Andrzejak 2001 N/F konumları~~ → çözüldü 2026-12-09 (aşağıda).
 
 ### Kullanıcı kararları (2026-12-08)
 - **Başlık = T1:** *Do Graph- and Recurrence-Based Image Representations of EEG Improve Seizure Classification? A Pre-Registered, Leakage-Controlled Comparison with Spectral and Raw-Signal Baselines*.
@@ -90,7 +90,14 @@ Kullanıcı, Faz 16'ya bırakılan iki açık maddenin şimdi uygulanmasını is
 ### Faz 16'ya devredilen yazar maddeleri
 1. Sönmez 2026 tam metni (kapalı erişim).
 2. ICADA 2025 basılı başlığının teyidi.
-3. Hedef dergi + MJL çeyreği, İKÇÜ telif politikası, Zenodo DOI/repo URL, finansman, çıkar çatışması, CRediT, Andrzejak 2001 N/F konumları.
+3. Hedef dergi + MJL çeyreği, İKÇÜ telif politikası, Zenodo DOI/repo URL, finansman, çıkar çatışması, CRediT. ~~Andrzejak 2001 N/F konumları~~ → çözüldü 2026-12-09 (aşağıda).
+
+### Andrzejak 2001 set konumları (2026-12-09)
+- Methods'taki `[CHECK: set locations …]` işareti kaldırıldı.
+- Tam metin okunamadı: APS sayfası giriş istiyor, yazar sitesindeki kopya 403 verdi. Bonn indirme sayfasında set konumları yazmıyor.
+- Bu yüzden cümle yalnız açık erişimli özetin söylediklerine indirildi: yüzey/kafa içi ayrımı; interiktal setlerin nöbet odağının içinden ve dışından kaydedildiği; S'nin nöbet kayıtları olduğu.
+- N ile F'den hangisinin odak içinden kaydedildiği yazılmıyor. İkisi de aynı interiktal sınıfta olduğu için analiz bu eşlemeye bağlı değil.
+- Çıkarılan doğrulanmamış ayrıntılar: "five" volunteers/patients, "hippocampal formation of the opposite hemisphere", "all recording sites". P2 maddesi ve Discussion'da "electrode location between N, F and S" yerine "recording location between the interictal and ictal sets" yazıldı.
 
 ### Sapmalar
 - Çerçeve yeniden yazımı planda Faz 16'daydı. Kullanıcı isteğiyle Faz 10'da yapıldı. Protokol, sonuç ve parametre değişmedi; yalnız metin değişti.
