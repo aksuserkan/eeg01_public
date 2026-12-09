@@ -47,10 +47,6 @@ trials = pd.read_csv(RES / "ablation_trials.csv")
 lrs = json.loads((RES / "lr_selection.json").read_text())
 fl = {}
 for P in ("P3", "P2"):
-    v, pairs = [], []
-    for c in lrs["cells"]:
-        if c["protocol"] != P:
-            continue
     by = {}
     for c in lrs["cells"]:
         if c["protocol"] == P:
