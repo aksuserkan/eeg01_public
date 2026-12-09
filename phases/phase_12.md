@@ -6,7 +6,7 @@
 
 ## Görevler
 - [x] **Ön-kayıt:** tür tanımları, şiddet politikası, tohum kuralı ve analiz `docs/reports/preregistration_phase12.md`'ye yazılır ve sonuçtan önce commit'lenir.
-- [ ] `src/eeg02/noise.py` genişlemesi ([redacted: internal project] `src/eegbench/q1/artifacts.py` referans alınır, birebir kopyalanmaz, test edilir):
+- [x] `src/eeg02/noise.py` genişlemesi ([redacted: internal project] `src/eegbench/q1/artifacts.py` referans alınır, birebir kopyalanmaz, test edilir):
   - **pink (1/f)** gürültü
   - **50 Hz şebeke** girişimi (sinüs + rastgele faz; fs = 173.61 Hz'de temsil FFT ile doğrulanır)
   - **EMG-benzeri** (band-limited 20–80 Hz, genlik zarflı patlamalar)
@@ -14,7 +14,7 @@
   
   Şiddet: örnek başına SNR ∈ {30, 20, 10 dB} (D3 ile aynı tanım). 5 gerçekleşme. Tohum = `sha256(seg_id|type)` + s. Sentetik artefaktlar makalede "-like" diye adlandırılır, gerçek fizyolojik artefakt diye sunulmaz.
 - [ ] Assert: gürültülü seg_id ⊆ fold test listesi. Ölçülen SNR ±0.1 dB. Clean = D1 OOF bit-bit.
-- [ ] Önbellek: `cache/{method}/{type}_snr{x}_s{s}/` (resumable). Disk tahmini önce raporlanır.
+- [x] Önbellek: `cache/{method}/{type}_snr{x}_s{s}/` (resumable). Disk tahmini önce raporlanır.
 - [ ] Metrikler: Macro-F1, Ictal Recall, ΔF1, göreli kayıp, Brier/ECE. Tür × SNR × yöntem.
 - [ ] İstatistik: tür × SNR başına Nadeau-Bengio + Holm ve bootstrap CI. Temsil–baseline çiftleri ayrı aile olarak raporlanır.
 - [ ] Figürler: tür × yöntem SNR–F1 ızgarası; bir iktal segment için tür × temsil görsel ızgarası.
