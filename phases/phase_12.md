@@ -1,6 +1,6 @@
 # Faz 12 — Renkli gürültü ve artefakt dayanıklılığı (D3 genişlemesi) (1–2 gün)
 
-**Durum:** TAMAMLANDI (Faz 13 onayı bekleniyor; başlatma onayı 2026-12-09: "uygula") · **Önkoşul:** Faz 11 raporu onaylandı + **açık onay** (protokol genişlemesi: yeni gürültü türleri) · **Okunacaklar:** CLAUDE.md (Deney D3, Sızıntı), `todo.md` §2.2 (L11), `phases/phase_5.md`, `docs/reports/[redacted: internal project]_karsilastirma_ve_oneriler.md` §5 madde 2
+**Durum:** TAMAMLANDI (Faz 13 onaylandı 2026-12-09; başlatma onayı 2026-12-09: "uygula") · **Önkoşul:** Faz 11 raporu onaylandı + **açık onay** (protokol genişlemesi: yeni gürültü türleri) · **Okunacaklar:** CLAUDE.md (Deney D3, Sızıntı), `todo.md` §2.2 (L11), `phases/phase_5.md`, `docs/reports/[redacted: internal project]_karsilastirma_ve_oneriler.md` §5 madde 2
 
 **Modeller yeniden eğitilmez.** D1 checkpoint'leri ve Faz 9 baseline checkpoint'leri (6 yöntem) kullanılır. Gürültü **yalnız test segmentlerine**, **ham sinyale** eklenir; ardından aynı ön işleme ve temsil zinciri.
 
