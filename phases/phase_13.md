@@ -6,7 +6,7 @@
 
 ## Görevler
 - [x] **Ön-kayıt:** arama uzayları, bütçe (yöntem başına aynı aday sayısı), seçim kuralı (val macro-F1, eşitlikte val loss) `docs/reports/preregistration_phase13.md`'de, aramadan önce commit'lenir.
-- [ ] Arama uzayları (yöntem başına ≤ 9 aday):
+- [x] Arama uzayları (yöntem başına ≤ 9 aday):
   - **RP:** τ ∈ {1, 2, 4} × RR ∈ {%5, %10, %20}; ayrıca ikili vs sürekli (eşiksiz uzaklık) — [redacted: internal project]'de sürekli RP belirleyiciydi.
   - **NVG/HVG:** tüm segment (mevcut) vs pencereli (128/64, [redacted: internal project] tasarımı); yoğunluk ölçekleme: maksimuma bölme vs ham vs log.
   - **Connectogram:** tek ölçek (jump=1) vs çok ölçek [1,3,5]; winLength ∈ {64, 128, 256}.
