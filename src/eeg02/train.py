@@ -92,18 +92,18 @@ def load_images(cfg: dict, method: str, seg_ids: list[str], subdir: str = "clean
 
 
 def load_signal_inputs(cfg: dict, seg_ids: list[str], subdir: str = "clean") -> torch.Tensor:
-    """float32 [n,1,4096]: (gürültü ->) ön işleme -> örnek başına z-skor. subdir: 'clean' ya da 'snr{db}_s{s}'."""
+    """float32 [n,1,4096]: (gürültü ->) ön işleme -> örnek başına z-skor. subdir: 'clean', 'snr{db}_s{s}' (AWGN) ya da '{type}_snr{db}_s{s}'."""
     from .data import load_signals, preprocess
     from .models_1d import signal_tensor
-    from .noise import noisy_signal
+    from .noise import parse_subdir, perturbed_signal
     missing = [s for s in seg_ids if (subdir, s) not in _SIG_CACHE]
     if missing:
         if subdir == "clean":
             _, X = load_signals(cfg, missing, preprocessed=True)
         else:
-            db, real = subdir[3:].split("_s")
+            kind, db, real = parse_subdir(subdir)
             _, R = load_signals(cfg, missing, preprocessed=False)
-            X = np.stack([preprocess(noisy_signal(s, r, int(db), int(real)), cfg) for s, r in zip(missing, R)])
+            X = np.stack([preprocess(perturbed_signal(s, r, kind, db, real), cfg) for s, r in zip(missing, R)])
         for s, x in zip(missing, X):
             _SIG_CACHE[(subdir, s)] = x
     return signal_tensor(np.stack([_SIG_CACHE[(subdir, s)] for s in seg_ids]))

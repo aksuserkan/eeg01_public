@@ -6,7 +6,7 @@
 
 ## Görevler
 - [x] **Ön-kayıt:** tür tanımları, şiddet politikası, tohum kuralı ve analiz `docs/reports/preregistration_phase12.md`'ye yazılır ve sonuçtan önce commit'lenir.
-- [ ] `src/eeg02/noise.py` genişlemesi ([redacted: internal project] `src/eegbench/q1/artifacts.py` referans alınır, birebir kopyalanmaz, test edilir):
+- [x] `src/eeg02/noise.py` genişlemesi ([redacted: internal project] `src/eegbench/q1/artifacts.py` referans alınır, birebir kopyalanmaz, test edilir):
   - **pink (1/f)** gürültü
   - **50 Hz şebeke** girişimi (sinüs + rastgele faz; fs = 173.61 Hz'de temsil FFT ile doğrulanır)
   - **EMG-benzeri** (band-limited 20–80 Hz, genlik zarflı patlamalar)
