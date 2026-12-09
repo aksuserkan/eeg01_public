@@ -1,13 +1,13 @@
 \begin{abstract}
-Converting single-channel electroencephalogram (EEG) segments into graph-derived images for convolutional neural networks (CNNs) is a popular route to automated seizure detection, yet competing representations are rarely compared under one protocol, and many accuracies reported on the Bonn dataset rest on pipelines that leak information between training and test data.
-We compare the Connectogram, the natural visibility graph (NVG), the horizontal visibility graph (HVG) and the recurrence plot (RP) under a single leakage-controlled protocol: identical preprocessing, $224\times224$ images, the same ImageNet-pretrained ResNet18 with fixed hyperparameters, and three repetitions of stratified, segment-grouped 5-fold cross-validation with model selection on inner validation data only.
-We report classification performance on a three-class task (healthy/interictal/ictal, P3) and on a two-class intracranial task (interictal/ictal, P2) that reduces the surface-versus-intracranial confound, computational cost, and robustness to white Gaussian noise added only to test segments.
-On P3, the Connectogram reached the highest mean macro-F1 ($0.948\pm0.018$), followed by RP ($0.929\pm0.024$), HVG ($0.923\pm0.031$) and NVG ($0.905\pm0.028$); on P2, RP ($0.967\pm0.021$) and the Connectogram ($0.959\pm0.029$) led.
-Rank-based tests showed a consistent ordering, but no pairwise difference survived the corrected repeated $k$-fold $t$-test with Holm adjustment.
-The Connectogram was the cheapest transform (0.60~ms per segment on one CPU core, about 170 times faster than RP), whereas RP was the most robust at a signal-to-noise ratio of 10~dB (P3 macro-F1 $0.763$ versus $0.382$--$0.593$ for the others).
-All results are segment-level and subject-dependent, because Bonn provides no subject identifiers.
+Single-channel electroencephalogram (EEG) segments are often converted into graph- or recurrence-based images and classified with convolutional neural networks (CNNs) for seizure detection, but such representations are rarely tested against strong conventional inputs under a leakage-controlled protocol.
+We asked whether four such representations, the Connectogram, the natural and horizontal visibility graphs (NVG, HVG) and the recurrence plot (RP), improve seizure classification over two baselines: a short-time Fourier transform (STFT) spectrogram with the same ImageNet-pretrained ResNet18, and a one-dimensional ResNet on the raw signal.
+On the Bonn dataset, all six methods shared frozen, segment-grouped splits (three repetitions of stratified 5-fold cross-validation), the same learning-rate grid selected on inner validation data only, and three training seeds. The primary endpoint, the comparison and the decision rule were pre-registered before training.
+On the three-class task (healthy/interictal/ictal), the STFT baseline reached the highest macro-F1 ($0.980\pm0.009$), followed by the 1D-ResNet ($0.965\pm0.013$), the Connectogram ($0.948\pm0.019$), RP ($0.941\pm0.017$), HVG ($0.917\pm0.027$) and NVG ($0.908\pm0.025$).
+The best representation trailed the best baseline by 0.032 (95\% bootstrap CI 0.024--0.042; Holm-adjusted corrected $t$-test $p=0.060$), an inconclusive outcome under the pre-registered rule that favors the baseline in both point estimate and interval.
+No representation met the pre-registered noise criterion (higher macro-F1 than both baselines at 20 or 10~dB test-time SNR) or the cost criterion (at most half the end-to-end latency of both baselines); the 1D-ResNet was the fastest and smallest model.
+On these data, the graph- and recurrence-based images offered no demonstrated advantage over spectral or raw-signal inputs. All results are segment-level and subject-dependent, because Bonn provides no subject identifiers.
 \end{abstract}
 
 \begin{IEEEkeywords}
-Connectogram, convolutional neural network, data leakage, electroencephalography, epileptic seizure classification, recurrence plot, visibility graph.
+Connectogram, convolutional neural network, data leakage, electroencephalography, epileptic seizure classification, negative result, pre-registration, recurrence plot, visibility graph.
 \end{IEEEkeywords}

@@ -159,7 +159,6 @@ def main() -> None:
     have("D3 10dB RP", f"{pm(v('P3', 'rp', '10'), v('P3', 'rp', '10', 'macro_f1_std'))}$ ($\\Delta\\mathrm{{F1}}={f3(v('P3', 'rp', '10', 'delta_f1_mean'))}$")
     have("D3 10dB NVG/Conn", f"fell to ${f3(v('P3', 'nvg', '10'))}$ and ${f3(v('P3', 'connectogram', '10'))}$")
     have("D3 10dB HVG", f"HVG to ${f3(v('P3', 'hvg', '10'))}$ ($\\Delta\\mathrm{{F1}}={f3(v('P3', 'hvg', '10', 'delta_f1_mean'))}$")
-    have("abstract 10dB", f"$0.763$ versus ${f3(v('P3', 'hvg', '10'))}$--${f3(v('P3', 'nvg', '10'))}$")
     have("D3 P2 10dB", f"{f3(v('P2', 'rp', '10'))} (RP), {f3(v('P2', 'connectogram', '10'))} (Connectogram), "
          f"{f3(v('P2', 'nvg', '10'))} (NVG) and {f3(v('P2', 'hvg', '10'))} (HVG)")
     have("D3 P2 NVG recall", f"NVG ${f3(v('P2', 'nvg', 'clean', 'ictal_recall_mean'))}\\rightarrow{f3(v('P2', 'nvg', '10', 'ictal_recall_mean'))}$")
@@ -207,6 +206,67 @@ def main() -> None:
     gg = json.loads((R / "connectogram_vs_gGram.json").read_text())
     have("gGram diff", f"{100 * gg['mean_abs_diff_median']:.2f}")
     have("gGram diff max", f"{100 * gg['mean_abs_diff_max']:.2f}")
+
+    # ---- Phase 10: pre-registered six-method comparison (Phase 9 results) ------------------------------------
+    b = pd.read_csv(R / "d1b_summary.csv").set_index(["arm", "protocol", "method"])
+    bm = lambda a, P, m, met="macro_f1": pm(b.loc[(a, P, m), f"{met}_mean"], b.loc[(a, P, m), f"{met}_std"])  # noqa: E731
+    for m in ("stft", "resnet1d", "connectogram", "rp", "hvg", "nvg"):
+        have(f"D1b P3 tuned {m}", bm("lr_tuned", "P3", m))
+    for m in ("stft", "resnet1d", "connectogram"):
+        have(f"D1b P3 fixed {m}", bm("fixed", "P3", m))
+    for m in ("rp", "resnet1d", "stft", "connectogram", "hvg", "nvg"):
+        have(f"D1b P2 tuned {m}", bm("lr_tuned", "P2", m))
+    have("D1b P3 conn acc", bm("lr_tuned", "P3", "connectogram", "accuracy"))
+    dec = json.loads((R / "phase9_decision.json").read_text())
+    lo, hi = dec["bootstrap_ci95"]
+    have("decision delta", f"$\\Delta={dec['delta']:.3f}$")
+    have("decision CI", f"$[{lo:.3f}, {hi:.3f}]$")
+    have("decision CI abs", f"{-hi:.3f}--{-lo:.3f}")
+    have("decision p raw", f"$p={dec['p_raw']:.3f}$")
+    have("decision p holm", f"$p={dec['p_holm']:.3f}$")
+    rows.append(dict(check="decision outcome", expected="INCONCLUSIVE/C",
+                     ok=dec["clean_outcome"] == "INCONCLUSIVE" and dec["scenario"] == "C"
+                     and not dec["noise_advantage"] and not dec["cost_advantage"]))
+    tb = pd.read_csv(R / "stats_ttest_d1b.csv").query("metric == 'macro_f1'")
+    q = lambda a, P, x, y: tb.query("arm==@a and protocol==@P and method_a==@x and method_b==@y").iloc[0]  # noqa: E731
+    have("fixed conn-stft", f"(${q('fixed', 'P3', 'connectogram', 'stft').mean_diff:.3f}$) was significant after Holm adjustment ($p={q('fixed', 'P3', 'connectogram', 'stft').p_holm:.3f}$)")
+    have("stft > nvg hvg rp", "Holm-adjusted $p=" + "$, $".join(f"{q('lr_tuned', 'P3', m, 'stft').p_holm:.3f}" for m in ("nvg", "hvg")) + f"$ and ${q('lr_tuned', 'P3', 'rp', 'stft').p_holm:.3f}$")
+    have("1d > nvg hvg", f"($p={q('lr_tuned', 'P3', 'nvg', 'resnet1d').p_holm:.3f}$ and ${q('lr_tuned', 'P3', 'hvg', 'resnet1d').p_holm:.3f}$)")
+    sig = tb[tb["sig_0.05"]]
+    rows.append(dict(check="D1b sig pairs P3 tuned", expected="5",
+                     ok=sorted(map(tuple, sig.query("arm=='lr_tuned' and protocol=='P3'")[["method_a", "method_b"]].values))
+                     == [("hvg", "resnet1d"), ("hvg", "stft"), ("nvg", "resnet1d"), ("nvg", "stft"), ("rp", "stft")]))
+    rows.append(dict(check="D1b P2 none sig", expected="0", ok=len(sig.query("protocol=='P2'")) == 0))
+    have("P2 rp-1d", f"${q('lr_tuned', 'P2', 'rp', 'resnet1d').mean_diff:.4f}$")
+    nb = pd.read_csv(R / "d3b_noise_summary.csv").query("arm=='lr_tuned' and protocol=='P3'").set_index(["method", "snr"])
+    nb_ = lambda m, k: nb.loc[(m, k)]  # noqa: E731
+    have("D3b stft 20", pm(nb_("stft", "20").macro_f1_mean, nb_("stft", "20").macro_f1_std))
+    have("D3b 1d 20", pm(nb_("resnet1d", "20").macro_f1_mean, nb_("resnet1d", "20").macro_f1_std))
+    have("D3b rp 10", pm(nb_("rp", "10").macro_f1_mean, nb_("rp", "10").macro_f1_std))
+    have("D3b 10 others", f"against ${f3(nb_('stft', '10').macro_f1_mean)}$ for STFT and ${f3(nb_('resnet1d', '10').macro_f1_mean)}$ for the 1D-ResNet")
+    have("D3b 20 conn rp", f"Connectogram (${f3(nb_('connectogram', '20').macro_f1_mean)}$) and RP (${f3(nb_('rp', '20').macro_f1_mean)}$)")
+    t3b = pd.read_csv(R / "stats_ttest_d3b.csv").query("arm=='lr_tuned' and protocol=='P3'")
+    mn = t3b[t3b.mean_diff > 0].p_holm.min()
+    have("D3b min p rep>base", f"{mn:.2f}")
+    rows.append(dict(check="D3b no noise advantage", expected="0", ok=((t3b.mean_diff > 0) & (t3b.p_holm < 0.05)).sum() == 0))
+    sg3 = t3b[t3b.p_holm < 0.05]
+    rows.append(dict(check="D3b sig (all rep<base)", expected="nvg/hvg vs 1d @20,10; hvg vs stft @10",
+                     ok=sorted(map(tuple, sg3[["snr", "rep_method", "baseline"]].astype(str).values))
+                     == sorted([("20", "nvg", "resnet1d"), ("10", "nvg", "resnet1d"), ("20", "hvg", "resnet1d"),
+                                ("10", "hvg", "resnet1d"), ("10", "hvg", "stft")]) and (sg3.mean_diff < 0).all()))
+    cb = pd.read_csv(R / "d2b_cost.csv").set_index("method")
+    have("D2b 1d params", f"{cb.loc['resnet1d', 'params'] / 1e6:.2f}~M parameters, {cb.loc['resnet1d', 'gflops_forward']:.2f}~GFLOPs, against {cb.loc['stft', 'params'] / 1e6:.2f}~M and {cb.loc['stft', 'gflops_forward']:.2f}~GFLOPs")
+    have("D2b 1d e2e", f"{cb.loc['resnet1d', 'e2e_cpu1_ms_median']:.1f}~ms on one CPU core and {cb.loc['resnet1d', 'e2e_gpu_ms_median']:.2f}~ms on the GPU")
+    cpu = [cb.loc[m, "e2e_cpu1_ms_median"] for m in ("connectogram", "stft", "hvg", "nvg")]
+    have("D2b cpu range", f"{min(cpu):.1f}--{max(cpu):.1f}~ms")
+    have("D2b rp e2e", f"{cb.loc['rp', 'e2e_cpu1_ms_median']:.1f}~ms")
+    have("D2b gpu stft conn", f"STFT pipeline ({cb.loc['stft', 'e2e_gpu_ms_median']:.2f}~ms) was faster than every representation ({cb.loc['connectogram', 'e2e_gpu_ms_median']:.2f}~ms")
+    rows.append(dict(check="D2b stft gpu fastest image", expected="stft<reps",
+                     ok=all(cb.loc["stft", "e2e_gpu_ms_median"] < cb.loc[m, "e2e_gpu_ms_median"] for m in M4)))
+    have("D2b stft transform", f"STFT transform ({cb.loc['stft', 'transform_ms_median']:.2f}~ms)")
+    t9 = pd.read_csv(R / "tables" / "table9_d1b.csv")
+    rows.append(dict(check="table9 rows", expected="7", ok=len(t9) == 7 and abs(
+        t9.set_index("method").loc["stft", "lr_tuned_P3_macro_f1_mean"] - b.loc[("lr_tuned", "P3", "stft"), "macro_f1_mean"]) < 1e-12))
 
     # tables: the .csv twins of the \input tables must agree with results/*.csv
     t3 = pd.read_csv(R / "tables" / "table3_p3.csv")

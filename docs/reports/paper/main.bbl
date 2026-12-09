@@ -125,6 +125,29 @@ N.~Marwan, ``How to avoid potential pitfalls in recurrence plot based data
   analysis,'' \emph{International Journal of Bifurcation and Chaos}, vol.~21,
   no.~4, pp. 1003--1017, 2011.
 
+\bibitem{kashefiamiri2025}
+H.~Kashefi~Amiri, M.~Zarei, and M.~R. Daliri, ``Epileptic seizure detection
+  from electroencephalogram signals based on {1D} {CNN-LSTM} deep learning
+  model using discrete wavelet transform,'' \emph{Scientific Reports}, vol.~15,
+  no.~1, p. 32820, 2025.
+
+\bibitem{ashraf2026}
+O.~Ashraf, S.~Nagy, and M.~Salem, ``Sparse spiking recurrent networks for
+  seizure-related {EEG} classification: Competitive accuracy and noise
+  tolerance under a leakage-safe protocol,'' Research Square preprint (not peer
+  reviewed), 2026.
+
+\bibitem{sonmez2026}
+M.~E. S{\"o}nmez, ``Comparative evaluation of tabular-to-image deep learning
+  pipelines for {EEG}-based epileptic seizure recognition: A comprehensive
+  benchmark with statistical analysis and explainable {AI},'' \emph{Computers
+  in Biology and Medicine}, vol. 214, p. 111896, 2026.
+
+\bibitem{yan2026}
+H.~Yan and F.~Zhu, ``Identification of epileptic seizure {EEG} signals based on
+  network features of different visibility graphs,'' \emph{Egyptian Informatics
+  Journal}, vol.~34, p. 100986, 2026.
+
 \bibitem{roberts2017}
 D.~R. Roberts, V.~Bahn, S.~Ciuti, M.~S. Boyce, J.~Elith, G.~Guillera-Arroita,
   S.~Hauenstein, J.~J. Lahoz-Monfort, B.~Schr{\"o}der, W.~Thuiller, D.~I.

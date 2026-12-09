@@ -5,6 +5,7 @@
 **Deney yok** (P2 maddeleri hariç; onay gerekir). Mevcut sürüm `docs/reports/paper_phase8_backup/`'a kopyalanır, sonra düzenlenir.
 
 ## Görevler
+> **Not (2026-12-09, Faz 10):** Yedek `docs/reports/paper_phase8_backup/` alındı. Abstract, Introduction, katkılar, Related Work, Methods (baseline'lar, tasarım, ön-kayıt), Results (birincil karşılaştırma), Discussion ve Conclusion Faz 9 sonuçlarıyla Senaryo C-ii çerçevesine göre yeniden yazıldı (`phase_10.md` Rapor). Bu fazda kalan: Faz 11–15 sonuçlarının eklenmesi, RQ yapısı, ikincil analizlerin durumu ve aşağıdaki diğer maddeler.
 - [ ] **Çerçeve:** Faz 9 senaryosuna (A/B/C) ve Faz 10 başlık kararına göre Abstract, Introduction ve katkı listesi yeniden yazılır. Baseline sonuçları ana metinde, gizlenmeden ve yumuşatılmadan yer alır.
 - [ ] **Araştırma soruları:**
   - RQ1: güçlü baseline'lara göre temiz performans

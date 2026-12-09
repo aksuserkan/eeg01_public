@@ -83,7 +83,6 @@ D3 20dB HVG,0.834\pm0.048,True
 D3 10dB RP,0.763\pm0.053$ ($\Delta\mathrm{F1}=0.167$,True
 D3 10dB NVG/Conn,fell to $0.593$ and $0.581$,True
 D3 10dB HVG,HVG to $0.382$ ($\Delta\mathrm{F1}=0.541$,True
-abstract 10dB,$0.763$ versus $0.382$--$0.593$,True
 D3 P2 10dB,"0.901 (RP), 0.878 (Connectogram), 0.784 (NVG) and 0.758 (HVG)",True
 D3 P2 NVG recall,NVG $0.777\rightarrow0.871$,True
 AUC_F1 RP,"0.899\pm0.027$; relative to its clean score, 0.967",True
@@ -107,4 +106,48 @@ shift clean,from 4--9\% on clean,True
 P2 false ictal,from 1.7--3.3\% to 12.7--27.4\%,True
 gGram diff,0.60,True
 gGram diff max,1.07,True
+D1b P3 tuned stft,0.980\pm0.009,True
+D1b P3 tuned resnet1d,0.965\pm0.013,True
+D1b P3 tuned connectogram,0.948\pm0.019,True
+D1b P3 tuned rp,0.941\pm0.017,True
+D1b P3 tuned hvg,0.917\pm0.027,True
+D1b P3 tuned nvg,0.908\pm0.025,True
+D1b P3 fixed stft,0.970\pm0.015,True
+D1b P3 fixed resnet1d,0.963\pm0.011,True
+D1b P3 fixed connectogram,0.942\pm0.014,True
+D1b P2 tuned rp,0.968\pm0.022,True
+D1b P2 tuned resnet1d,0.968\pm0.020,True
+D1b P2 tuned stft,0.975\pm0.012,True
+D1b P2 tuned connectogram,0.945\pm0.018,True
+D1b P2 tuned hvg,0.917\pm0.035,True
+D1b P2 tuned nvg,0.898\pm0.045,True
+D1b P3 conn acc,0.948\pm0.018,True
+decision delta,$\Delta=-0.032$,True
+decision CI,"$[-0.042, -0.024]$",True
+decision CI abs,0.024--0.042,True
+decision p raw,$p=0.006$,True
+decision p holm,$p=0.060$,True
+decision outcome,INCONCLUSIVE/C,True
+fixed conn-stft,($-0.028$) was significant after Holm adjustment ($p=0.019$),True
+stft > nvg hvg rp,"Holm-adjusted $p=0.007$, $0.006$ and $0.024$",True
+1d > nvg hvg,($p=0.038$ and $0.042$),True
+D1b sig pairs P3 tuned,5,True
+D1b P2 none sig,0,True
+P2 rp-1d,$-0.0001$,True
+D3b stft 20,0.823\pm0.088,True
+D3b 1d 20,0.953\pm0.014,True
+D3b rp 10,0.774\pm0.045,True
+D3b 10 others,against $0.669$ for STFT and $0.731$ for the 1D-ResNet,True
+D3b 20 conn rp,Connectogram ($0.932$) and RP ($0.933$),True
+D3b min p rep>base,0.37,True
+D3b no noise advantage,0,True
+D3b sig (all rep<base),"nvg/hvg vs 1d @20,10; hvg vs stft @10",True
+D2b 1d params,"3.85~M parameters, 1.39~GFLOPs, against 11.18~M and 3.63~GFLOPs",True
+D2b 1d e2e,11.0~ms on one CPU core and 0.88~ms on the GPU,True
+D2b cpu range,29.3--33.9~ms,True
+D2b rp e2e,132.9~ms,True
+D2b gpu stft conn,STFT pipeline (1.49~ms) was faster than every representation (1.88~ms,True
+D2b stft gpu fastest image,stft<reps,True
+D2b stft transform,STFT transform (0.25~ms),True
+table9 rows,7,True
 table3 rows,5 methods,True
