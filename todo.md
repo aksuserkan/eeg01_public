@@ -1,4 +1,4 @@
-# TODO — Do Graph- and Recurrence-Based Image Representations of EEG Improve Seizure Classification? A Pre-Registered, Leakage-Controlled Comparison with Spectral and Raw-Signal Baselines
+# TODO — Connectogram, Visibility Graph and Recurrence Plot Images of EEG versus Spectral and Raw-Signal Baselines for Seizure Classification: A Pre-Registered, Leakage-Controlled Comparison
 
 > Kaynak çalışma: Aksu, Akgül, Dinç (2025), *Connectogram: A Novel Time-Aware Graph Representation for EEG-Based Epileptic Seizure Detection* (bildiri).
 > Kod: `/home/serkan/git/eeg02/`  ·  Modeller/sonuçlar: `/mnt/data/datasets/eeg02/`  ·  Veri: `/mnt/data/datasets/eeg02/bonn/`

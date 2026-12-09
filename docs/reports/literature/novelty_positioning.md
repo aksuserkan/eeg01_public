@@ -107,6 +107,8 @@ Not claimed until run.
 - T3: *Accuracy, Noise Sensitivity and Cost of Graph- and Recurrence-Based EEG Image Representations for Seizure
   Classification: A Negative Result Against Strong Baselines*
 
+- **T1-C (chosen 2026-12-09):** *Connectogram, Visibility Graph and Recurrence Plot Images of EEG versus Spectral and Raw-Signal Baselines for Seizure Classification: A Pre-Registered, Leakage-Controlled Comparison*
+
 T1 states the question the data answer and does not pre-empt Phase 12–15. Whatever title is chosen, the abstract must
 state that the spectral and raw-signal baselines scored higher on clean data.
 

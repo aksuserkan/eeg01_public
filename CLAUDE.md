@@ -15,7 +15,7 @@ Bu dosya, bu projede çalışan Claude oturumları için kalıcı kurallardır. 
 
 ## Proje
 
-- Makale: *Do Graph- and Recurrence-Based Image Representations of EEG Improve Seizure Classification? A Pre-Registered, Leakage-Controlled Comparison with Spectral and Raw-Signal Baselines* (SCI dergi; başlık Faz 10'da 2026-12-08 kullanıcı onayıyla, Senaryo C-ii çerçevesi. Eski başlık: *A Comparative Evaluation of Graph-Based EEG Representations for Epileptic Seizure Classification*).
+- Makale: *Connectogram, Visibility Graph and Recurrence Plot Images of EEG versus Spectral and Raw-Signal Baselines for Seizure Classification: A Pre-Registered, Leakage-Controlled Comparison* (SCI dergi; başlık T1-C, Faz 10'da 2026-12-09 kullanıcı onayıyla: dört yöntem adıyla, Connectogram ilk sırada; Senaryo C-ii çerçevesi. Önceki adaylar: T1 *Do Graph- and Recurrence-Based Image Representations of EEG Improve Seizure Classification? A Pre-Registered, Leakage-Controlled Comparison with Spectral and Raw-Signal Baselines* (2026-12-08); ilk başlık: *A Comparative Evaluation of Graph-Based EEG Representations for Epileptic Seizure Classification*).
 - Temel: Aksu, Akgül, Dinç (2025) Connectogram bildirisi; Türker & Aksu (2022) Appl. Acoust.
 - Karşılaştırılan temsiller: **Connectogram, NVG, HVG, RP**. Veri seti: **Bonn** (Z, O, N, F, S).
 - **[redacted: internal project] ile ilişki (kullanıcı kararı, 2026-12-08):** [redacted: internal project] yayımlanmamış, deneme olarak yapılmış ve sonlandırılmış bir çalışmadır. **eeg02 bağımsız bir çalışmadır.** Bu yüzden:

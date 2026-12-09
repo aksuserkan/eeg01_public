@@ -55,6 +55,7 @@ Deney yok. Çerçeve Faz 9 senaryosuna göre kurulur.
 ### Kullanıcı kararları (2026-12-08)
 - **Başlık = T1:** *Do Graph- and Recurrence-Based Image Representations of EEG Improve Seizure Classification? A Pre-Registered, Leakage-Controlled Comparison with Spectral and Raw-Signal Baselines*.
   - İşlendiği yerler: CLAUDE.md, `todo.md`, `main.tex` (başlık + kısa başlık), `supplementary.tex`. PDF'ler yeniden derlendi.
+  - **Güncelleme 2026-12-09 — Başlık = T1-C** (kullanıcı kararı): *Connectogram, Visibility Graph and Recurrence Plot Images of EEG versus Spectral and Raw-Signal Baselines for Seizure Classification: A Pre-Registered, Leakage-Controlled Comparison*. Gerekçe: Connectogram (ICADA 2025'te önerilen yöntem) başlıkta görünür, ama dört yöntem eşit adlandırıldığı için "önerilen yöntem kazandı" izlenimi verilmez; "Graph-based" aile adı kalktığından RP sorunu da çözülür. Kısa başlık: *Connectogram, VG and RP EEG Images vs. Strong Baselines*. Metinde Connectogram'ın ICADA 2025'te önerildiği açıkça yazılır; bu makalede yeni yöntem olarak sunulmaz.
   - Özet ve metin henüz eski çerçevede. Çerçeve Faz 16'da yeniden yazılacak.
 - **[redacted: internal project]:** yayımlanmamış, deneme olarak yapılmış ve sonlandırılmış bir çalışma. **eeg02 bağımsız bir çalışma.**
   - [redacted: internal project]'e atıf ya da gönderme yapılmaz; [redacted: internal project] sonuçları kanıt olarak kullanılmaz. Kural CLAUDE.md'ye eklendi.
