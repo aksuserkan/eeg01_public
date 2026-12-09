@@ -12,7 +12,7 @@
   - **Connectogram:** tek ölçek (jump=1) vs çok ölçek [1,3,5]; winLength ∈ {64, 128, 256}.
   - **STFT:** pencere ∈ {128, 256, 512}.
   - **Ortak:** 0.5–85 Hz filtre var/yok (tüm yöntemlerde aynı anda).
-- [ ] Önbellekler fold'dan bağımsız parametreler için bir kez üretilir. Eğitim istatistiğine bağlı parametre yoksa fold başına önbellek gerekmez (gerekirse `cache/{method}_{cfg}/fold...`).
+- [x] Önbellekler fold'dan bağımsız parametreler için bir kez üretilir. Eğitim istatistiğine bağlı parametre yoksa fold başına önbellek gerekmez (gerekirse `cache/{method}_{cfg}/fold...`).
 - [ ] Tek değişkenli ablasyon tabloları + seçilen konfigürasyonla 3×5 dış CV (`tuned` kol). Seçim kararlılığı (fold'lar arası aynı aday seçilme oranı) raporlanır.
 - [ ] Yeniden-eğitim gürültüsü tabanı: aynı konfigürasyonun farklı eğitim seed'leriyle val F1 farkı (Faz 9 seed'lerinden). Bu tabanın altındaki farklar "ayırt edilemez" diye raporlanır.
 - [ ] Ayarlı sürümlerin dönüşüm süresi ve belleği yeniden ölçülür (D2 yöntemiyle).
