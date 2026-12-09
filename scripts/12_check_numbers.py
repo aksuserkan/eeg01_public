@@ -268,6 +268,55 @@ def main() -> None:
     rows.append(dict(check="table9 rows", expected="7", ok=len(t9) == 7 and abs(
         t9.set_index("method").loc["stft", "lr_tuned_P3_macro_f1_mean"] - b.loc[("lr_tuned", "P3", "stft"), "macro_f1_mean"]) < 1e-12))
 
+    # ---- Phase 11: effect sizes, TOST, calibration, error analysis (consistency with Phase 9 files) ------------
+    bc = pd.read_csv(R / "stats_bootstrap_d1c.csv")
+    bmeth = bc[bc.kind == "method"]
+    dev = max(abs(r.estimate - b.loc[(r.arm, r.protocol, r.method_a), f"{r.metric}_mean"]) for r in bmeth.itertuples())
+    rows.append(dict(check="d1c point estimates = d1b", expected=f"max dev {dev:.1e}", ok=dev < 1e-12))
+    rows.append(dict(check="d1c bootstrap rows", expected="2 arms x (P3 5 + P2 6 metrics) x (6 + 15)",
+                     ok=len(bc) == 2 * (5 + 6) * 21 and (bc.B == 10_000).all() and (bc.resampling == "grouped").all()))
+    ef = pd.read_csv(R / "stats_effects_d1c.csv")
+    tb_all = pd.read_csv(R / "stats_ttest_d1b.csv")
+    mg = ef.merge(tb_all, on=["arm", "protocol", "metric", "method_a", "method_b"])
+    rows.append(dict(check="d1c NB p = d1b", expected=f"{len(mg)} rows",
+                     ok=len(mg) == 2 * (3 * 15 + 4 * 15) and (abs(mg.nb_p - mg.p) < 1e-12).all()
+                     and (abs(mg.nb_p_holm - mg.p_holm) < 1e-12).all()))
+    pr = ef[ef.primary].set_index(["method_a", "method_b"]).loc[(dec["best_representation"], dec["best_baseline"])]
+    rows.append(dict(check="d1c primary pair = decision", expected=f"{dec['delta']:.4f}",
+                     ok=abs(pr.mean_diff - dec["delta"]) < 1e-12 and abs(pr.nb_p_holm - dec["p_holm"]) < 1e-12
+                     and pr.boot_ci_lo < dec["delta"] < pr.boot_ci_hi))
+    ts = pd.read_csv(R / "stats_tost_d1c.csv")
+    tsp = ts[ts.primary]
+    rows.append(dict(check="TOST primary: no pair equivalent", expected="0 of 15",
+                     ok=len(tsp) == 15 and not tsp.equivalent.any()))
+    tse = ts[ts.equivalent]
+    rows.append(dict(check="TOST equivalent rows have NB 90% CI inside margin", expected=f"{len(tse)} rows",
+                     ok=((tse.nb_ci90_lo > -tse.margin) & (tse.nb_ci90_hi < tse.margin)).all()))
+    rows.append(dict(check="verdicts: equivalent never significant", expected="0",
+                     ok=not ((ef.verdict == "equivalent_within_margin") & (ef.nb_p_holm < 0.05)).any()))
+    ca = pd.read_csv(R / "calibration.csv", dtype={"condition": str})
+    rows.append(dict(check="calibration rows", expected="2 arms x 2 P x 6 methods x 4 conditions",
+                     ok=len(ca) == 96 and ca[["brier_mean", "ece_mean"]].notna().all().all()
+                     and (ca.ece_mean.between(0, 1)).all() and (ca.brier_mean.between(0, 2)).all()))
+    eb = pd.read_csv(R / "error_by_set.csv", dtype={"snr": str})
+    ec = eb[eb.snr == "clean"].groupby(["protocol", "method"])[["n_wrong", "n_pred"]].sum()
+    dev = max(abs(1 - r.n_wrong / r.n_pred - b.loc[("lr_tuned", P, m), "accuracy_mean"]) for (P, m), r in ec.iterrows())
+    rows.append(dict(check="error_by_set clean = 1 - d1b accuracy", expected=f"max dev {dev:.1e}", ok=dev < 1e-12))
+    n3 = pd.read_csv(R / "d3b_noise_summary.csv").query("arm=='lr_tuned'").set_index(["protocol", "method", "snr"])
+    en = eb[eb.snr != "clean"].groupby(["protocol", "method", "snr"])[["n_wrong", "n_pred"]].sum()
+    dev = max(abs(1 - r.n_wrong / r.n_pred - n3.loc[k_, "accuracy_mean"]) for k_, r in en.iterrows())
+    rows.append(dict(check="error_by_set noisy = 1 - d3b accuracy", expected=f"max dev {dev:.1e}", ok=dev < 1e-9))
+    nd = pd.read_csv(R / "error_neardup.csv")
+    rows.append(dict(check="near-duplicate segments", expected="11 per protocol x method",
+                     ok=len(nd) == 12 and (nd.n_dup_segments == 11).all() and (nd.n_pred_dup == 99).all()))
+    lcv = pd.read_csv(R / "learning_curves.csv")
+    rows.append(dict(check="learning curves: 45 runs, epoch 0 complete", expected="45",
+                     ok=(lcv.n_runs == 45).all() and (lcv[lcv.epoch == 0].n_active == 45).all()))
+    nv = lcv[lcv.epoch == 0].set_index(["protocol", "method"]).val_loss_n
+    rows.append(dict(check="val_loss missing only in reused Phase 4 runs", expected="P3 11, P2 16",
+                     ok=(45 - nv).groupby(level=0).sum().to_dict() == {"P2": 16, "P3": 11}
+                     and (nv.loc[[(P, m) for P in ("P3", "P2") for m in ("connectogram", "stft", "resnet1d")]] == 45).all()))
+
     # tables: the .csv twins of the \input tables must agree with results/*.csv
     t3 = pd.read_csv(R / "tables" / "table3_p3.csv")
     rows.append(dict(check="table3 rows", expected="5 methods", ok=len(t3) == 5))
