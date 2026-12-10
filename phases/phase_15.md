@@ -5,11 +5,11 @@
 **Amaç:** Bonn'a yönelik "küçük, eski, hasta kimliği yok" eleştirisine yanıt vermek. CHB-MIT bir **performans doğrulaması** olarak değil, **yöntem sıralamasının (4 temsil + 2 baseline) hasta-bağımsız koşulda korunup korunmadığının testi** olarak sunulur. [redacted: internal project] beklentisi: düşük performans (BA 0.56–0.64), RP en iyi, NVG en zayıf.
 
 ## Görevler
-- [ ] **Ön-kayıt** (kanal, pencere, etiketleme, embargo, split, metrikler, karar kuralı) eğitimden önce commit'lenir. Kural: performans düşükse sonuç gizlenmez, test verisine bakarak ayar yapılmaz, genelleme iddiası daraltılır.
-- [ ] **Veri:** [redacted: internal project]'deki CHB-MIT kopyası (856 dosya, SHA-256 doğrulanmış) **salt okunur** kaynak olarak kullanılır veya PhysioNet'ten `data_root/chbmit/raw/`'a indirilir. SHA-256 [redacted: internal project] manifestiyle karşılaştırılır. Lisans: PhysioNet ODC-By.
-- [ ] **Hasta grupları:** aynı kişiye ait vakalar (chb01/chb21) tek `patient_group_id` altında. 23 grup.
-- [ ] **Kanal ve pencere:** tek bipolar kanal ([redacted: internal project]: FP1-F7; seçim gerekçesi ve alternatif kullanıcıya sorulur). Bonn ile uyum için 23.6 s / 4096 örnek pencere (256 Hz → 173.61 Hz yeniden örnekleme) veya validation ile seçilen kısa pencere. Ön işleme Bonn ile aynı.
-- [ ] **Sızıntı:** önce grup split'i (StratifiedGroupKFold, 5 fold veya LOPO), sonra pencere üretimi. Nöbet başlangıcı/bitişi etrafında buffer/embargo. İç validation grup koruyan. Assert: hasta grubu kesişimi boş.
+- [x] **Ön-kayıt** (kanal, pencere, etiketleme, embargo, split, metrikler, karar kuralı) eğitimden önce commit'lenir. Kural: performans düşükse sonuç gizlenmez, test verisine bakarak ayar yapılmaz, genelleme iddiası daraltılır.
+- [x] **Veri:** [redacted: internal project]'deki CHB-MIT kopyası (856 dosya, SHA-256 doğrulanmış) **salt okunur** kaynak olarak kullanılır veya PhysioNet'ten `data_root/chbmit/raw/`'a indirilir. SHA-256 [redacted: internal project] manifestiyle karşılaştırılır. Lisans: PhysioNet ODC-By.
+- [x] **Hasta grupları:** aynı kişiye ait vakalar (chb01/chb21) tek `patient_group_id` altında. 23 grup.
+- [x] **Kanal ve pencere:** tek bipolar kanal ([redacted: internal project]: FP1-F7; seçim gerekçesi ve alternatif kullanıcıya sorulur). Bonn ile uyum için 23.6 s / 4096 örnek pencere (256 Hz → 173.61 Hz yeniden örnekleme) veya validation ile seçilen kısa pencere. Ön işleme Bonn ile aynı.
+- [x] **Sızıntı:** önce grup split'i (StratifiedGroupKFold, 5 fold veya LOPO), sonra pencere üretimi. Nöbet başlangıcı/bitişi etrafında buffer/embargo. İç validation grup koruyan. Assert: hasta grubu kesişimi boş.
 - [ ] **Dengesizlik:** eğitimde alt örnekleme/ağırlık yalnız train'de. Testte doğal dağılım; ayrıca önceden tanımlı dengeli senaryo ayrı rapor.
 - [ ] **Eğitim:** altı yöntem, Bonn protokolündeki hiperparametreler (Faz 9 `lr_tuned` kuralı). İki kol: Bonn'da seçilen konfigürasyon (donmuş) vs CHB-MIT iç validation ile ayarlı.
 - [ ] **Metrikler:**

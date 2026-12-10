@@ -56,13 +56,14 @@ def _job(args):
 
 def plan(stage: str) -> list[tuple[list, np.ndarray]]:
     K = cfg["chbmit"]["n_folds"]
-    if stage == "c0":
-        w = ct.windows(cfg)
-        return [([(m, "c0") for m in IMAGE_METHODS], w.index[w.label != "flat"].to_numpy())]
-    if stage == "search":
-        idx = np.unique(np.concatenate([np.concatenate([ct.fold_indices(cfg, k)[r] for r in ("train", "val")])
+    sampled = np.unique(np.concatenate([np.concatenate([ct.fold_indices(cfg, k)[r] for r in ("train", "val")])
                                         for k in range(K)]))
-        return [([(m, c) for m in IMAGE_METHODS for c in p13.CIDS[1:]], idx)]
+    if stage == "c0":           # sampled train/val windows first (training can start), then the remaining test windows
+        w = ct.windows(cfg)
+        rest = np.setdiff1d(w.index[w.label != "flat"].to_numpy(), sampled)
+        return [([(m, "c0") for m in IMAGE_METHODS], sampled), ([(m, "c0") for m in IMAGE_METHODS], rest)]
+    if stage == "search":
+        return [([(m, c) for m in IMAGE_METHODS for c in p13.CIDS[1:]], sampled)]
     sel = json.loads((docs_root(cfg) / "results" / "chb_selected.json").read_text())
     out = []
     for c in sel["cells"]:
@@ -77,7 +78,7 @@ def main():
     ap.add_argument("--procs", type=int, default=10)
     a = ap.parse_args()
     tasks = []
-    for jobs, idx in plan(a.stage):
+    for jobs, idx in plan(a.stage):   # chunks keep plan order (imap_unordered with 11 procs ~ in order)
         for m, c in jobs:
             ct.cache_dir(cfg, m, c).mkdir(parents=True, exist_ok=True)
         tasks += [(jobs, ch) for ch in np.array_split(idx, max(1, len(idx) // 200))]
@@ -86,7 +87,7 @@ def main():
     print(f"stage {a.stage}: {total} windows, {n_img} images", flush=True)
     done, new, bad, t0 = 0, 0, [], time.time()
     with Pool(a.procs) as p:
-        for k, n, b in p.imap_unordered(_job, tasks):
+        for k, n, b in p.imap(_job, tasks):
             done, new, bad = done + k, new + n, bad + b
             el = time.time() - t0
             print(f"\r  {done}/{total} windows  new {new}  elapsed {el / 60:.1f} min  "
