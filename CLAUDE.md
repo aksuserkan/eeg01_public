@@ -9,7 +9,7 @@ Bu dosya, bu projede çalışan Claude oturumları için kalıcı kurallardır. 
 ## Mevcut durum
 
 - Kod, testler ve scriptler mevcut (`src/eeg02/`, `scripts/NN_*.py` numara sırasıyla, `tests/`). Testler: `pytest tests/`, tek test: `pytest tests/<dosya>::<test>`. Makale sayı denetimi: `python scripts/12_check_numbers.py`; makale tabloları `scripts/09_report.py` ve `scripts/24_p10_paper_tables.py` ile üretilir.
-- Faz 1–12 tamamlandı (Faz 9: Senaryo C; Faz 10: başlık T1-C, makale çerçevesi yeniden yazıldı, 3 yazar maddesi Faz 16'ya devredildi; Faz 12: renkli gürültü/artefakt, ön-kayıtlı kural hiçbir türde sağlanmadı). Faz 13: eşit bütçeli (K=7) val-only ablasyon; `tuned` kol dondurulmuş sonuçlardan anlamlı farklı değil, sıralama değişmedi. Sıradaki Faz 14 ve sonraki fazların her biri ayrı onay bekliyor. Faz görevleri `phases/phase_<N>.md` içindedir; sızıntı gerekçeleri (L1–L12), ortak hiperparametreler (§4), kontrol listesi (§9) ve kaynaklar (§10) `todo.md` içindedir.
+- Faz 1–13 tamamlandı (Faz 9: Senaryo C; Faz 10: başlık T1-C, makale çerçevesi yeniden yazıldı, 3 yazar maddesi Faz 16'ya devredildi; Faz 12: renkli gürültü/artefakt, ön-kayıtlı kural hiçbir türde sağlanmadı). Faz 13: eşit bütçeli (K=7) val-only ablasyon; `tuned` kol dondurulmuş sonuçlardan anlamlı farklı değil, sıralama değişmedi. Sıradaki Faz 14 ve sonraki fazların her biri ayrı onay bekliyor. Faz görevleri `phases/phase_<N>.md` içindedir; sızıntı gerekçeleri (L1–L12), ortak hiperparametreler (§4), kontrol listesi (§9) ve kaynaklar (§10) `todo.md` içindedir.
 
 ## Proje
 
