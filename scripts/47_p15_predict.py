@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -82,7 +83,9 @@ def main():
             print(f"\r  {m} {c} fold{k}: {done}/{total} windows  elapsed {el / 60:.1f} min  "
                   f"ETA {el / done * (total - done) / 60:.1f} min", end="", flush=True)
         for d, p in zip(dirs, P):
-            np.savez_compressed(d / "test_pred.npz", win=idx, p_ictal=np.concatenate(p))
+            np.savez_compressed(d / "test_pred.npz.tmp.npz", win=idx, p_ictal=np.concatenate(p))
+            os.sync()
+            (d / "test_pred.npz.tmp.npz").rename(d / "test_pred.npz")
             (d / "test_pred.json").write_text(json.dumps(dict(selection_sha256=sha, git=git_info(cfg),
                                                               time=time.strftime("%Y-%m-%dT%H:%M:%S")), indent=1))
         print(flush=True)

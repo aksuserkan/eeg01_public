@@ -51,6 +51,7 @@ def _job(args):
             Image.fromarray(img, "RGB").save(tmp, format="PNG")
             tmp.rename(out)
             n += 1
+    os.sync()                     # crash safety: a 2026-12-10 power loss left zero-length PNGs behind
     return len(idx), n, bad
 
 

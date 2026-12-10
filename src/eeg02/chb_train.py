@@ -7,6 +7,7 @@ Image cache: cache/chb/{method}_{cid}/{win}.png; signals: chbmit/pre.npy (Bonn-p
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import sys
 import time
@@ -207,7 +208,9 @@ def run(cfg: dict, method: str, cid: str, fold: int, t: int, max_epochs: int | N
                 n_train_ictal=int(y["train"].sum()), n_val_ictal=int(y["val"].sum()),
                 commit=gi["commit"], dirty=gi["dirty"])
     (d / "summary.json").write_text(json.dumps(summ, indent=1))
+    os.sync()                     # crash safety: checkpoint, log and summary on disk before the marker
     (d / "TRAINED").write_text("ok\n")
+    os.sync()
     return summ
 
 
