@@ -9,7 +9,7 @@ Bu dosya, bu projede çalışan Claude oturumları için kalıcı kurallardır. 
 ## Mevcut durum
 
 - Kod, testler ve scriptler mevcut (`src/eeg02/`, `scripts/NN_*.py` numara sırasıyla, `tests/`). Testler: `pytest tests/`, tek test: `pytest tests/<dosya>::<test>`. Makale sayı denetimi: `python scripts/12_check_numbers.py`; makale tabloları `scripts/09_report.py` ve `scripts/24_p10_paper_tables.py` ile üretilir.
-- Faz 1–14 tamamlandı (Faz 9: Senaryo C; Faz 10: başlık T1-C, makale çerçevesi yeniden yazıldı, 3 yazar maddesi Faz 16'ya devredildi; Faz 12: renkli gürültü/artefakt, ön-kayıtlı kural hiçbir türde sağlanmadı). Faz 13: eşit bütçeli (K=7) val-only ablasyon; `tuned` kol dondurulmuş sonuçlardan anlamlı farklı değil, sıralama değişmedi. Faz 14: H1 (yüksek frekans → Healthy kayması) 6/6 desteklendi, H2 desteklenmedi, H3 = REP_DIFF_PERSISTS (gürültüyle eğitim her yöntemi iyileştirdi ama yöntem farkı sürdü). Sıradaki Faz 15 ve sonraki fazların her biri ayrı onay bekliyor. Faz görevleri `phases/phase_<N>.md` içindedir; sızıntı gerekçeleri (L1–L12), ortak hiperparametreler (§4), kontrol listesi (§9) ve kaynaklar (§10) `todo.md` içindedir.
+- Faz 1–14 tamamlandı (Faz 9: Senaryo C; Faz 10: başlık T1-C, makale çerçevesi yeniden yazıldı, 3 yazar maddesi Faz 16'ya devredildi; Faz 12: renkli gürültü/artefakt, ön-kayıtlı kural hiçbir türde sağlanmadı). Faz 13: eşit bütçeli (K=7) val-only ablasyon; `tuned` kol dondurulmuş sonuçlardan anlamlı farklı değil, sıralama değişmedi. Faz 14: H1 (yüksek frekans → Healthy kayması) 6/6 desteklendi, H2 desteklenmedi, H3 = REP_DIFF_PERSISTS (gürültüyle eğitim her yöntemi iyileştirdi ama yöntem farkı sürdü). Faz 15 (CHB-MIT) devam ediyor. Sonraki fazların her biri ayrı onay bekliyor. Faz görevleri `phases/phase_<N>.md` içindedir; sızıntı gerekçeleri (L1–L12), ortak hiperparametreler (§4), kontrol listesi (§9) ve kaynaklar (§10) `todo.md` içindedir.
 
 ## Proje
 
@@ -86,6 +86,14 @@ Bu dosya, bu projede çalışan Claude oturumları için kalıcı kurallardır. 
 - Connectogram parametreleri bildiriden alınır ve sabittir. Testten bakarak hiçbir temsil parametresi seçilmez.
 - Kodda otomatik kontroller (assert) bulunmalı: train/val/test `seg_id` kesişimi boş olmalı, gürültü yalnızca test segmentlerine eklenmeli.
 - Makalede değerlendirme "segment-level, subject-dependent" olarak tanımlanır. Bonn'da hasta kimliği yoktur.
+
+## CHB-MIT (Faz 15, ikinci veri seti; ayrıntı `docs/reports/preregistration_phase15.md`)
+
+- Kaynak: [redacted: internal project]'deki salt okunur kopya (`[redacted: local path]/raw/chbmit`, SHA-256 doğrulanır), `data_root/chbmit/raw` bağlantısı. Lisans ODC-By 1.0. [redacted: internal project]'e atıf yok; yalnız ham veri kaynağı.
+- **Birim = hasta grubu** (chb21 = chb01 → 23 grup). Önce grup split'i (5 fold, dondurulmuş), sonra pencere. İç validation grup koruyan. Assert: train/val/test grup, kayıt, nöbet ve pencere hash kesişimi boş.
+- Kanal F7-T7; 256 → 173.6 Hz yeniden örnekleme; pencere 4096 örnek, hop 2048; pencere başına Bonn ön işlemesi aynen. Etiket: tam iktal = 1, ±300 s buffer dışı = 0; sınır/peri-iktal/çatışma/düz pencereler eğitim ve pencere metriklerinden hariç.
+- Dengesizlik yalnız train/val'de (non-iktal alt örnekleme 5×, ağırlıklı CE). Test doğal dağılım; dengeli senaryo ayrı. Eşik ayarı yok.
+- Kollar: `bonn_frozen` (c0, Bonn lr) ve `chb_tuned` (Faz 13 adayları, yalnız iç val ile seçim). Test hiçbir seçimde kullanılmaz.
 
 ## Temsiller (her biri kendi tanımıyla)
 
