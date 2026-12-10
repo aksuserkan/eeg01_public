@@ -1,0 +1,102 @@
+{
+ "bonn_frozen|P2": {
+  "arm": "bonn_frozen",
+  "bonn_reference": "Phase 9 lr_tuned P2 macro-F1",
+  "tau_b": -0.06666666666666665,
+  "ci_lo": -0.06666666666666665,
+  "ci_hi": 0.7333333333333333,
+  "verdict": "not preserved",
+  "bonn_order": [
+   "stft",
+   "resnet1d",
+   "rp",
+   "connectogram",
+   "hvg",
+   "nvg"
+  ],
+  "chb_order": [
+   "rp",
+   "stft",
+   "nvg",
+   "hvg",
+   "connectogram",
+   "resnet1d"
+  ],
+  "primary": true
+ },
+ "bonn_frozen|P3": {
+  "arm": "bonn_frozen",
+  "bonn_reference": "Phase 9 lr_tuned P3 macro-F1",
+  "tau_b": -0.2,
+  "ci_lo": -0.2,
+  "ci_hi": 0.6,
+  "verdict": "not preserved",
+  "bonn_order": [
+   "stft",
+   "resnet1d",
+   "connectogram",
+   "rp",
+   "hvg",
+   "nvg"
+  ],
+  "chb_order": [
+   "rp",
+   "stft",
+   "nvg",
+   "hvg",
+   "connectogram",
+   "resnet1d"
+  ],
+  "primary": false
+ },
+ "chb_tuned|P2": {
+  "arm": "chb_tuned",
+  "bonn_reference": "Phase 9 lr_tuned P2 macro-F1",
+  "tau_b": 0.3333333333333333,
+  "ci_lo": -0.06666666666666665,
+  "ci_hi": 0.6,
+  "verdict": "not preserved",
+  "bonn_order": [
+   "stft",
+   "resnet1d",
+   "rp",
+   "connectogram",
+   "hvg",
+   "nvg"
+  ],
+  "chb_order": [
+   "stft",
+   "rp",
+   "hvg",
+   "nvg",
+   "resnet1d",
+   "connectogram"
+  ],
+  "primary": false
+ },
+ "chb_tuned|P3": {
+  "arm": "chb_tuned",
+  "bonn_reference": "Phase 9 lr_tuned P3 macro-F1",
+  "tau_b": 0.2,
+  "ci_lo": -0.2,
+  "ci_hi": 0.4666666666666666,
+  "verdict": "not preserved",
+  "bonn_order": [
+   "stft",
+   "resnet1d",
+   "connectogram",
+   "rp",
+   "hvg",
+   "nvg"
+  ],
+  "chb_order": [
+   "stft",
+   "rp",
+   "hvg",
+   "nvg",
+   "resnet1d",
+   "connectogram"
+  ],
+  "primary": false
+ }
+}
