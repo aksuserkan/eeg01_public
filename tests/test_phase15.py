@@ -127,3 +127,18 @@ def test_wfdb_and_summary(tmp_path):
     assert fs == 256 and recs[1].start_clock_s == 86405 and recs[1].seizures == [(10.0, 40.0)]
     ctx = chb.case_context(recs, {r.record: r.seizures for r in recs}, {})
     assert ctx["chb01_01"] == [(3615.0, 3645.0)]
+
+
+@pytest.mark.skipif(not (chb.chb_root(cfg) / "windows.csv.gz").exists(), reason="CHB-MIT windows not prepared")
+def test_real_folds_frozen_and_leak_free():
+    from eeg02 import chb_train as ct
+    win = ct.windows(cfg)
+    seen = []
+    for k in range(cfg["chbmit"]["n_folds"]):
+        ix = ct.fold_indices(cfg, k)                       # re-checks the frozen index file + leakage assert
+        y = win.loc[ix["train"], "task_label"]
+        assert (y >= 0).all() and (y == 0).sum() == 5 * (y == 1).sum()
+        assert (win.loc[ix["test"], "label"] != chb.FLAT).all()
+        seen.append(ix["test"])
+    allt = np.concatenate(seen)
+    assert len(allt) == len(np.unique(allt)) == int((win.label != chb.FLAT).sum())   # every window tested once
