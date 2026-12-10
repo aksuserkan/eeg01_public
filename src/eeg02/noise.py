@@ -152,6 +152,8 @@ def perturbed_signal(seg_id: str, x_raw: np.ndarray, kind: str, snr_db: float, s
     x = np.asarray(x_raw, np.float64)
     if kind == "awgn":
         return noisy_signal(seg_id, x, int(snr_db), s)
+    if kind.startswith("band"):                       # Phase 14 band sweep: 'band{fc:.2f}'
+        return band_perturbed(seg_id, x, float(kind[4:]), snr_db, s)
     y = x + perturbation(seg_id, x, kind, snr_db, s)
     assert abs(measured_snr_db(x, y) - snr_db) <= SNR_TOL_DB, (seg_id, kind, snr_db, s)
     return y
@@ -176,3 +178,36 @@ def parse_subdir(sub: str) -> tuple[str | None, int | None, int | None]:
     kind, db = ("awgn", head) if head.startswith("snr") else head.rsplit("_", 1)
     assert db.startswith("snr"), sub
     return kind, int(db[3:]), int(real)
+
+
+# ====================================================================== Phase 14 (A): band-sweep noise (analysis stimulus)
+# Pre-registration: docs/reports/preregistration_phase14.md A.1. One-octave Gaussian band, SNR exact on realized samples.
+BAND_CENTERS_HZ = (1.0, 1.87, 3.5, 6.54, 12.23, 22.87, 42.78, 80.0)   # np.geomspace(1, 80, 8), rounded to 0.01
+BAND_SNR_DB = 10
+BAND_REALIZATIONS = 2
+
+
+def band_edges(fc: float, fs: float = FS) -> tuple[float, float]:
+    return fc / np.sqrt(2), min(fc * np.sqrt(2), 85.0, 0.49 * fs)
+
+
+def band_seed(seg_id: str, fc: float, s: int) -> int:
+    h = hashlib.sha256(f"{seg_id}|band{fc:.2f}".encode("utf-8")).digest()[:4]
+    return int.from_bytes(h, "little") + int(s)
+
+
+def band_noise_shape(size: int, fc: float, seed: int, fs: float = FS) -> np.ndarray:
+    sos = butter(4, band_edges(fc, fs), btype="bandpass", fs=fs, output="sos")
+    return sosfiltfilt(sos, np.random.default_rng(seed).standard_normal(size))
+
+
+def band_subdir(fc: float, s: int, snr_db: int = BAND_SNR_DB) -> str:
+    """'band{fc:.2f}_snr{db}_s{s}' (parse_subdir -> ('band{fc:.2f}', db, s))."""
+    return f"band{fc:.2f}_snr{int(snr_db)}_s{int(s)}"
+
+
+def band_perturbed(seg_id: str, x_raw: np.ndarray, fc: float, snr_db: float, s: int) -> np.ndarray:
+    x = np.asarray(x_raw, np.float64)
+    y = x + scale_to_snr(x, band_noise_shape(len(x), fc, band_seed(seg_id, fc, s)), snr_db)
+    assert abs(measured_snr_db(x, y) - snr_db) <= SNR_TOL_DB, (seg_id, fc, snr_db, s)
+    return y
