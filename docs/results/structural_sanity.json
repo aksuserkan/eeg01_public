@@ -1,0 +1,12 @@
+{
+ "clean_images_checked": 2500,
+ "noisy_images_checked": 20750,
+ "mismatches": [],
+ "bit_identical": true,
+ "n_rows": 249000,
+ "n_conditions": 83,
+ "git": {
+  "commit": "2e23e4c44ffd1cd0cf190e3ab71ef6451d384ee1",
+  "dirty": false
+ }
+}

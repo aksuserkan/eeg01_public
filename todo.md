@@ -108,7 +108,7 @@ Her faz kendi dosyasında (`phases/phase_<N>.md`): görevler, çıktılar, kabul
 | 11 | Etki büyüklüğü + bootstrap CI, kalibrasyon, hata analizi | [phase_11.md](phases/phase_11.md) | 1–2 g | TAMAMLANDI |
 | 12 | Renkli gürültü ve artefaktlar (pink, 50 Hz, EMG-/EOG-benzeri) | [phase_12.md](phases/phase_12.md) | 1–2 g | TAMAMLANDI |
 | 13 | Validation-only duyarlılık/ablasyon (eşit bütçe) | [phase_13.md](phases/phase_13.md) | 2–4 g | TAMAMLANDI |
-| 14 | Yapısal kararlılık + gürültüyle eğitim | [phase_14.md](phases/phase_14.md) | 2–3 g | DEVAM EDİYOR |
+| 14 | Yapısal kararlılık + gürültüyle eğitim | [phase_14.md](phases/phase_14.md) | 2–3 g | TAMAMLANDI (Faz 15 onayı bekleniyor) |
 | 15 | CHB-MIT hasta-bağımsız değerlendirme | [phase_15.md](phases/phase_15.md) | 4–7 g | TASLAK |
 | 16 | Makale yeniden yapılandırma ve gönderime hazırlık | [phase_16.md](phases/phase_16.md) | 3–5 g | TASLAK |
 

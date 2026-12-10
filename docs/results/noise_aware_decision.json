@@ -1,0 +1,89 @@
+{
+ "rule": "POLICY_EXPLAINS: spread(aug) <= 0.5 spread(clean_only) and Friedman p(aug) >= 0.05; REP_DIFF_PERSISTS: Friedman p(aug) < 0.05 and spread ratio > 0.5; else MIXED. F1_10 = macro-F1 at 10 dB, mean of AWGN + 4 types.",
+ "primary": "P3",
+ "P3": {
+  "spread_clean_only": 0.20479810073046356,
+  "spread_noise_aug": 0.20154984029439493,
+  "spread_ratio": 0.9841392062500438,
+  "friedman": {
+   "clean_only": {
+    "chi2": 48.94285714285718,
+    "p": 2.279739509814548e-09,
+    "means": {
+     "connectogram": 0.7453908592511573,
+     "nvg": 0.7405875803825065,
+     "hvg": 0.6431978025249736,
+     "rp": 0.7883671776085579,
+     "stft": 0.8479959032554372,
+     "resnet1d": 0.8059099894790425
+    }
+   },
+   "noise_aug": {
+    "chi2": 59.761904761904816,
+    "p": 1.361244355350316e-11,
+    "means": {
+     "connectogram": 0.8722838786210582,
+     "nvg": 0.8049473335918341,
+     "hvg": 0.7150910117791062,
+     "rp": 0.8372561447782411,
+     "stft": 0.9166408520735011,
+     "resnet1d": 0.9092953860374374
+    }
+   }
+  },
+  "outcome": "REP_DIFF_PERSISTS"
+ },
+ "P2": {
+  "spread_clean_only": 0.0911206877653502,
+  "spread_noise_aug": 0.09950588008328265,
+  "spread_ratio": 1.092022926116686,
+  "friedman": {
+   "clean_only": {
+    "chi2": 38.92380952380955,
+    "p": 2.460186230060086e-07,
+    "means": {
+     "connectogram": 0.9173725411053452,
+     "nvg": 0.8326463123287732,
+     "hvg": 0.826251853339995,
+     "rp": 0.9147607897225818,
+     "stft": 0.8588217276026945,
+     "resnet1d": 0.8784628483622138
+    }
+   },
+   "noise_aug": {
+    "chi2": 37.09523809523813,
+    "p": 5.731856376564903e-07,
+    "means": {
+     "connectogram": 0.9325468025655745,
+     "nvg": 0.8741517948186749,
+     "hvg": 0.8330409224822919,
+     "rp": 0.9317890205844769,
+     "stft": 0.9281526616247623,
+     "resnet1d": 0.9190510346680192
+    }
+   }
+  },
+  "outcome": "REP_DIFF_PERSISTS"
+ },
+ "h1_methods_supported_P3": 6,
+ "h1_overall": true,
+ "h2": [
+  {
+   "method": "nvg",
+   "rho": 0.7671441895269142,
+   "ci_lo": 0.7625519176136322,
+   "ci_hi": 0.7718571133053892,
+   "h2_supported": false
+  },
+  {
+   "method": "hvg",
+   "rho": 0.7858645732393367,
+   "ci_lo": 0.7818725908448274,
+   "ci_hi": 0.7897524190689552,
+   "h2_supported": false
+  }
+ ],
+ "noisy_share_mean": 0.5004141341121388,
+ "n_aug_runs": 180,
+ "n_aug_runs_dirty": 8
+}

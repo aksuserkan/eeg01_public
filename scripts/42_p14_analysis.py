@@ -16,6 +16,7 @@ import matplotlib  # noqa: E402
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+import matplotlib.ticker  # noqa: E402,F401
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from scipy.stats import friedmanchisquare, rankdata, spearmanr  # noqa: E402
@@ -295,11 +296,12 @@ for ax, m in zip(axes.ravel(), METHODS):
     ax.set_title(f"{LABEL[m]} (ρ = {r_:.2f}, {len(q)} conditions)", fontsize=7)
     ax.set_xlabel(p14.PRIMARY[m].replace("_", " "))
     ax.set_xscale("log")
+    ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
 axes[0, 0].set_ylabel("ΔF1, P3"); axes[1, 0].set_ylabel("ΔF1, P3")
 fig.text(0.01, 0.005, "Each point = one noise condition (median structure change over segments, mean ΔF1 over split-folds). "
-         "● AWGN  ■ Phase 12 types  △ band sweep (10 dB). Supporting association, not causation.", fontsize=5.5,
+         "● AWGN  ■ Phase 12 types  △ band sweep.\nSupporting association, not causation.", fontsize=5.5,
          color=INK2)
-fig.tight_layout(rect=(0, 0.02, 1, 1))
+fig.tight_layout(rect=(0, 0.04, 1, 1))
 for ext in ("png", "pdf"):
     fig.savefig(FIG / f"stability_vs_delta_f1.{ext}", dpi=300)
 plt.close(fig)
