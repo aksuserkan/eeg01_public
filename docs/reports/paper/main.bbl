@@ -185,6 +185,17 @@ R.~R. Bouckaert and E.~Frank, ``Evaluating the replicability of significance
   Science, vol. 3056.\hskip 1em plus 0.5em minus 0.4em\relax Springer, 2004,
   pp. 3--12.
 
+\bibitem{guttag2010}
+J.~Guttag, ``{CHB-MIT} scalp {EEG} database (version 1.0.0),'' PhysioNet, 2010,
+  doi:10.13026/C2K01R.
+
+\bibitem{goldberger2000}
+A.~L. Goldberger, L.~A.~N. Amaral, L.~Glass, J.~M. Hausdorff, P.~C. Ivanov,
+  R.~G. Mark, J.~E. Mietus, G.~B. Moody, C.-K. Peng, and H.~E. Stanley,
+  ``{PhysioBank}, {PhysioToolkit}, and {PhysioNet}: Components of a new
+  research resource for complex physiologic signals,'' \emph{Circulation}, vol.
+  101, no.~23, p. e215, 2000.
+
 \bibitem{ts2vg}
 C.~Bergillos~Varela, ``ts2vg: Build visibility graphs from time series data,''
   \url{https://github.com/CarlosBergillos/ts2vg}, 2024, python package, version
@@ -227,13 +238,6 @@ J.~Dem{\v{s}}ar, ``Statistical comparisons of classifiers over multiple data
 Q.~McNemar, ``Note on the sampling error of the difference between correlated
   proportions or percentages,'' \emph{Psychometrika}, vol.~12, no.~2, pp.
   153--157, 1947.
-
-\bibitem{goldberger2000}
-A.~L. Goldberger, L.~A.~N. Amaral, L.~Glass, J.~M. Hausdorff, P.~C. Ivanov,
-  R.~G. Mark, J.~E. Mietus, G.~B. Moody, C.-K. Peng, and H.~E. Stanley,
-  ``{PhysioBank}, {PhysioToolkit}, and {PhysioNet}: Components of a new
-  research resource for complex physiologic signals,'' \emph{Circulation}, vol.
-  101, no.~23, p. e215, 2000.
 
 \bibitem{detti2020}
 P.~Detti, G.~Vatti, and G.~Zabalo Manrique~de Lara, ``{EEG} synchronization

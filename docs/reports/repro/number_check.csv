@@ -163,4 +163,49 @@ error_by_set noisy = 1 - d3b accuracy,max dev 1.1e-16,True
 near-duplicate segments,11 per protocol x method,True
 "learning curves: 45 runs, epoch 0 complete",45,True
 val_loss missing only in reused Phase 4 runs,"P3 11, P2 16",True
+CHB tau primary,"$-0.07$ (95\% CI $[-0.07, 0.73]$)",True
+CHB tau abstract,"$\tau_b=-0.07$, 95\% CI $-0.07$ to $0.73$",True
+CHB tau bonn_frozen|P3,"it was $-0.20$ $[-0.20, 0.60]$",True
+CHB tau chb_tuned|P2,"tuned arm $0.33$ $[-0.07, 0.60]$",True
+CHB tau chb_tuned|P3,"and $0.20$ $[-0.20, 0.47]$",True
+CHB R1 all not preserved,4,True
+CHB order,"order was RP, STFT, NVG, HVG, Connectogram, 1D-ResNet, against STFT, 1D-ResNet, RP, Connectogram, HVG, NVG on Bonn P2",True
+CHB R2 frozen min p,(smallest Holm-adjusted $p=0.44$),True
+CHB STFT BA,higher for STFT ($0.696$),True
+CHB BA bound,(adjusted $p\le0.012$). In the tuned arm (max=0.01200),True
+CHB tuned auprc,($p=0.004$ each) but not RP ($p=0.22$),True
+CHB no rep significantly above STFT,0,True
+CHB single rep>baseline contrast,NVG > 1D macro-F1 frozen,True
+CHB NVG-1D,"($+0.024$, $p=0.004$)",True
+CHB R3 auprc p>=0.86,0.858,True
+CHB R3 hvg,"($+0.017$, $p=0.003$)",True
+CHB R3 rp,"($-0.010$, $p=0.035$)",True
+CHB events,0.59--0.81 at 3.9--8.6 false alarms per hour,True
+CHB STFT fewest FA,stft,True
+CHB STFT best BA both arms,stft,True
+CHB recall span,0.78--0.97 between the best and worst of the 18 groups,True
+CHB all flagged,12,True
+CHB fold-mean AUPRC,0.171 for STFT and 0.050 for RP,True
+CHB exact tau CI,"interval $[-0.20, 0.60]$",True
+CHB fold-mean tau,"$\tau_b$ was 0.47, still below",True
+CHB seed range,0.014 to 0.132 across seeds,True
+NB CI decision pair,"$[-0.054, -0.011]$",True
+S error,(error rate 0.19 for NVG and 0.17 for HVG,True
+S error others <= 0.06,0.064,True
+ECE clean,from 0.020 (STFT) to 0.065 (NVG),True
+ECE HVG 10,rose to 0.512 for HVG,True
+D3c no advantage,"4 types, none",True
+D3c line p,"(adjusted $p=0.046$ within the cell, $p\ge0.31$ over all 96 tests)",True
+D3c pink +0.15 / -0.03,"0.15, 0.03",True
+H1 HVG,from 0.035 to 0.817 for HVG,True
+H1 p,(adjusted $p\le0.004$; Supplementary Fig. (max=0.00437),True
+H2,$\rho=0.77$ for NVG and $0.79$ for HVG,True
+noise-aware conn,"Connectogram ($+0.127$, $p=0.014$) and NVG ($+0.064$, $p=0.022$)",True
+noise-aware means,"(0.917 and 0.909, against 0.872 for the Connectogram)",True
+noise-aware spread,(0.205 to 0.202),True
+ablation gap,"(RP, 0.957) trailed tuned STFT (0.980) by 0.023 ($p=0.054$; adjusted $p=0.29$)",True
+ablation none significant,min 0.407,True
+ablation frozen gap,narrowed from 0.028 to 0.023,True
+audit runs,3544 run directories,True
+audit dirty,1711 runs were started,True
 table3 rows,5 methods,True

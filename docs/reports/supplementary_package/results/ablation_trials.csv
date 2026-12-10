@@ -1,0 +1,1261 @@
+protocol,method,cid,label,factor,rep,fold,run_dir,val_macro_f1,val_loss,best_epoch,n_epochs_run,train_sec
+P3,connectogram,c0,multi 128/64 (frozen),frozen,0,0,/mnt/data/datasets/eeg02/runs/P3/connectogram/rep0_fold0,0.9710144927536232,0.12583285570144653,11,22,18.91425845900085
+P3,connectogram,c0,multi 128/64 (frozen),frozen,0,1,/mnt/data/datasets/eeg02/runs/P3/connectogram/rep0_fold1,0.970959595959596,0.09939267486333847,5,16,14.315210337999815
+P3,connectogram,c0,multi 128/64 (frozen),frozen,0,2,/mnt/data/datasets/eeg02/runs/P3/connectogram/rep0_fold2,0.9855003940110323,0.11826560646295547,11,22,18.988630120999005
+P3,connectogram,c0,multi 128/64 (frozen),frozen,0,3,/mnt/data/datasets/eeg02/runs/P3/connectogram/rep0_fold3,0.9563360227812056,0.17810828983783722,2,13,10.254500633000134
+P3,connectogram,c0,multi 128/64 (frozen),frozen,0,4,/mnt/data/datasets/eeg02/runs/P3/connectogram/rep0_fold4,0.956501182033097,0.12240253388881683,5,16,12.698936325999966
+P3,connectogram,c0,multi 128/64 (frozen),frozen,1,0,/mnt/data/datasets/eeg02/runs/P3/connectogram/rep1_fold0,0.956501182033097,0.13189943134784698,7,18,13.758825185001115
+P3,connectogram,c0,multi 128/64 (frozen),frozen,1,1,/mnt/data/datasets/eeg02/runs/P3/connectogram/rep1_fold1,0.9628306878306878,0.25608760118484497,6,17,13.762802351999198
+P3,connectogram,c0,multi 128/64 (frozen),frozen,1,2,/mnt/data/datasets/eeg02/runs/P3/connectogram/rep1_fold2,0.956501182033097,0.12948712706565857,2,13,8.819766182001331
+P3,connectogram,c0,multi 128/64 (frozen),frozen,1,3,/mnt/data/datasets/eeg02/runs/P3/connectogram/rep1_fold3,0.956501182033097,0.13870097696781158,4,15,11.718531571999847
+P3,connectogram,c0,multi 128/64 (frozen),frozen,1,4,/mnt/data/datasets/eeg02/runs/P3/connectogram/rep1_fold4,0.9770347855454237,0.19505734741687775,3,14,10.856964556000094
+P3,connectogram,c0,multi 128/64 (frozen),frozen,2,0,/mnt/data/datasets/eeg02/runs/P3/connectogram/rep2_fold0,0.9354589371980676,0.16019104421138763,3,14,10.9108441089993
+P3,connectogram,c0,multi 128/64 (frozen),frozen,2,1,/mnt/data/datasets/eeg02/runs/P3/connectogram/rep2_fold1,0.9355847657566566,0.22369694709777832,6,17,12.201905328000066
+P3,connectogram,c0,multi 128/64 (frozen),frozen,2,2,/mnt/data/datasets/eeg02/runs/P3/connectogram/rep2_fold2,0.9639222941720629,0.1418331265449524,3,14,10.146257897000396
+P3,connectogram,c0,multi 128/64 (frozen),frozen,2,3,/mnt/data/datasets/eeg02/runs/P3/connectogram/rep2_fold3,0.970959595959596,0.14235608279705048,4,15,11.684792609001306
+P3,connectogram,c0,multi 128/64 (frozen),frozen,2,4,/mnt/data/datasets/eeg02/runs/P3/connectogram/rep2_fold4,0.9784150477952513,0.17146378755569458,5,16,11.821042337000108
+P3,connectogram,c1,multi 64/32,window,0,0,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c1/rep0_fold0,0.9334157905586477,0.2317383885383606,6,17,14.738243821999276
+P3,connectogram,c1,multi 64/32,window,0,1,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c1/rep0_fold1,0.9855003940110323,0.05303684249520302,3,14,10.844922716998553
+P3,connectogram,c1,multi 64/32,window,0,2,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c1/rep0_fold2,0.9625420319222355,0.12825356423854828,6,17,13.48530406899954
+P3,connectogram,c1,multi 64/32,window,0,3,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c1/rep0_fold3,0.9855003940110323,0.07889333367347717,3,14,10.52142458399976
+P3,connectogram,c1,multi 64/32,window,0,4,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c1/rep0_fold4,0.9563360227812056,0.20520004630088806,13,24,17.946367329999703
+P3,connectogram,c1,multi 64/32,window,1,0,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c1/rep1_fold0,0.934126984126984,0.23681405186653137,7,18,13.684520074999455
+P3,connectogram,c1,multi 64/32,window,1,1,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c1/rep1_fold1,0.955197363708002,0.13179801404476166,4,15,11.464870612000595
+P3,connectogram,c1,multi 64/32,window,1,2,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c1/rep1_fold2,0.9628306878306878,0.11354462057352066,10,21,15.766767846998846
+P3,connectogram,c1,multi 64/32,window,1,3,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c1/rep1_fold3,0.9710144927536232,0.12234444171190262,6,17,12.808337049998954
+P3,connectogram,c1,multi 64/32,window,1,4,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c1/rep1_fold4,1.0,0.04691405966877937,5,16,11.698416268000074
+P3,connectogram,c1,multi 64/32,window,2,0,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c1/rep2_fold0,0.9639222941720629,0.12347086519002914,3,14,10.493411733999892
+P3,connectogram,c1,multi 64/32,window,2,1,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c1/rep2_fold1,0.9710144927536232,0.1383097916841507,5,16,12.646612638000079
+P3,connectogram,c1,multi 64/32,window,2,2,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c1/rep2_fold2,1.0,0.07986187189817429,3,14,10.380340918000002
+P3,connectogram,c1,multi 64/32,window,2,3,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c1/rep2_fold3,0.9502385557704707,0.19002416729927063,8,19,14.342300674999933
+P3,connectogram,c1,multi 64/32,window,2,4,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c1/rep2_fold4,0.9784150477952513,0.15467633306980133,4,15,11.392699136999
+P3,connectogram,c2,multi 256/128,window,0,0,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c2/rep0_fold0,0.9382978723404255,0.24375909566879272,12,23,19.48378341100033
+P3,connectogram,c2,multi 256/128,window,0,1,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c2/rep0_fold1,1.0,0.06233419477939606,4,15,10.368733302999317
+P3,connectogram,c2,multi 256/128,window,0,2,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c2/rep0_fold2,0.956501182033097,0.18508009612560272,3,14,10.640574291999656
+P3,connectogram,c2,multi 256/128,window,0,3,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c2/rep0_fold3,0.9483576347591148,0.20243701338768005,2,13,9.68770248600049
+P3,connectogram,c2,multi 256/128,window,0,4,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c2/rep0_fold4,0.9563360227812056,0.2545003294944763,3,14,10.862007985000673
+P3,connectogram,c2,multi 256/128,window,1,0,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c2/rep1_fold0,0.9710144927536232,0.13767021894454956,3,14,10.614485543999763
+P3,connectogram,c2,multi 256/128,window,1,1,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c2/rep1_fold1,0.9625420319222355,0.26583635807037354,7,18,13.650863811999443
+P3,connectogram,c2,multi 256/128,window,1,2,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c2/rep1_fold2,0.948567305710163,0.18601197004318237,4,15,11.364957118001257
+P3,connectogram,c2,multi 256/128,window,1,3,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c2/rep1_fold3,0.970959595959596,0.10846614092588425,9,20,15.24537244199928
+P3,connectogram,c2,multi 256/128,window,1,4,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c2/rep1_fold4,1.0,0.06702286750078201,3,14,10.147222014998988
+P3,connectogram,c2,multi 256/128,window,2,0,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c2/rep2_fold0,0.9355847657566566,0.18233396112918854,7,18,13.630648661001032
+P3,connectogram,c2,multi 256/128,window,2,1,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c2/rep2_fold1,0.9134611420325706,0.24196738004684448,8,19,14.325450947999343
+P3,connectogram,c2,multi 256/128,window,2,2,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c2/rep2_fold2,0.9642109500805153,0.11775556951761246,4,15,11.05316405099984
+P3,connectogram,c2,multi 256/128,window,2,3,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c2/rep2_fold3,0.9356330749354006,0.22699923813343048,4,15,11.088509343999249
+P3,connectogram,c2,multi 256/128,window,2,4,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c2/rep2_fold4,0.9642109500805153,0.17001333832740784,4,15,11.404522390999773
+P3,connectogram,c3,single 128/64,scale,0,0,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c3/rep0_fold0,0.9855003940110323,0.10802264511585236,13,24,19.976369312000315
+P3,connectogram,c3,single 128/64,scale,0,1,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c3/rep0_fold1,0.9855003940110323,0.05993521213531494,7,18,14.115450872999645
+P3,connectogram,c3,single 128/64,scale,0,2,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c3/rep0_fold2,1.0,0.047152042388916016,11,22,16.96743099199921
+P3,connectogram,c3,single 128/64,scale,0,3,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c3/rep0_fold3,0.948567305710163,0.18898120522499084,4,15,11.756542401999468
+P3,connectogram,c3,single 128/64,scale,0,4,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c3/rep0_fold4,0.9483625435344344,0.200840562582016,7,18,14.010141804999876
+P3,connectogram,c3,single 128/64,scale,1,0,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c3/rep1_fold0,0.9628306878306878,0.12926936149597168,9,20,15.754490856999837
+P3,connectogram,c3,single 128/64,scale,1,1,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c3/rep1_fold1,0.9770347855454237,0.1551896184682846,8,19,14.727260577999914
+P3,connectogram,c3,single 128/64,scale,1,2,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c3/rep1_fold2,1.0,0.054886240512132645,4,15,11.733466020999913
+P3,connectogram,c3,single 128/64,scale,1,3,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c3/rep1_fold3,0.970959595959596,0.11542165279388428,7,18,13.971827020001001
+P3,connectogram,c3,single 128/64,scale,1,4,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c3/rep1_fold4,1.0,0.042390525341033936,6,17,13.017446350999307
+P3,connectogram,c3,single 128/64,scale,2,0,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c3/rep2_fold0,1.0,0.05041537806391716,6,17,13.000824352000564
+P3,connectogram,c3,single 128/64,scale,2,1,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c3/rep2_fold1,0.9784150477952513,0.09380562603473663,5,16,12.00302537800053
+P3,connectogram,c3,single 128/64,scale,2,2,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c3/rep2_fold2,0.9313998649105032,0.20277047157287598,7,18,14.351879325000482
+P3,connectogram,c3,single 128/64,scale,2,3,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c3/rep2_fold3,0.9563360227812056,0.10542187839746475,6,17,13.15884627000014
+P3,connectogram,c3,single 128/64,scale,2,4,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c3/rep2_fold4,0.9270665842094413,0.21391154825687408,6,17,13.233979657999953
+P3,connectogram,c4,single 64/32,scale+window,0,0,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c4/rep0_fold0,0.970959595959596,0.13217823207378387,8,19,14.746424999999363
+P3,connectogram,c4,single 64/32,scale+window,0,1,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c4/rep0_fold1,1.0,0.03687474504113197,14,25,19.474050248998537
+P3,connectogram,c4,single 64/32,scale+window,0,2,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c4/rep0_fold2,1.0,0.04944238439202309,8,19,15.189966692998496
+P3,connectogram,c4,single 64/32,scale+window,0,3,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c4/rep0_fold3,0.9628306878306878,0.16468384861946106,3,14,11.055184677999932
+P3,connectogram,c4,single 64/32,scale+window,0,4,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c4/rep0_fold4,0.9855003940110323,0.05574910342693329,9,20,15.700547495000137
+P3,connectogram,c4,single 64/32,scale+window,1,0,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c4/rep1_fold0,0.970959595959596,0.10303004831075668,9,20,15.8802187830006
+P3,connectogram,c4,single 64/32,scale+window,1,1,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c4/rep1_fold1,0.955197363708002,0.18125249445438385,3,14,11.12215876099981
+P3,connectogram,c4,single 64/32,scale+window,1,2,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c4/rep1_fold2,1.0,0.04654978588223457,4,15,11.616685348000829
+P3,connectogram,c4,single 64/32,scale+window,1,3,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c4/rep1_fold3,0.9483576347591148,0.16522789001464844,11,22,17.483526792000703
+P3,connectogram,c4,single 64/32,scale+window,1,4,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c4/rep1_fold4,0.9780998389694041,0.0919124186038971,2,13,10.184634270999595
+P3,connectogram,c4,single 64/32,scale+window,2,0,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c4/rep2_fold0,1.0,0.058356329798698425,13,24,19.06150613200043
+P3,connectogram,c4,single 64/32,scale+window,2,1,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c4/rep2_fold1,1.0,0.11412163078784943,2,13,10.125707440000042
+P3,connectogram,c4,single 64/32,scale+window,2,2,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c4/rep2_fold2,0.9784150477952513,0.17056219279766083,3,14,11.17943081500016
+P3,connectogram,c4,single 64/32,scale+window,2,3,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c4/rep2_fold3,0.970959595959596,0.10667625069618225,2,13,9.70246755900007
+P3,connectogram,c4,single 64/32,scale+window,2,4,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c4/rep2_fold4,0.9784150477952513,0.1717052459716797,5,16,12.464168274998883
+P3,connectogram,c5,single 256/128,scale+window,0,0,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c5/rep0_fold0,0.9855003940110323,0.14416013658046722,2,13,10.217611174999547
+P3,connectogram,c5,single 256/128,scale+window,0,1,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c5/rep0_fold1,1.0,0.023950498551130295,8,19,14.973847793999084
+P3,connectogram,c5,single 256/128,scale+window,0,2,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c5/rep0_fold2,1.0,0.04976712912321091,4,15,11.696040892999008
+P3,connectogram,c5,single 256/128,scale+window,0,3,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c5/rep0_fold3,0.9770347855454237,0.08345681428909302,5,16,12.113644298000509
+P3,connectogram,c5,single 256/128,scale+window,0,4,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c5/rep0_fold4,0.970959595959596,0.19366788864135742,5,16,12.00764785499996
+P3,connectogram,c5,single 256/128,scale+window,1,0,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c5/rep1_fold0,1.0,0.051360953599214554,6,17,13.079603182000938
+P3,connectogram,c5,single 256/128,scale+window,1,1,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c5/rep1_fold1,0.9770347855454237,0.1449217051267624,10,21,15.813850591999653
+P3,connectogram,c5,single 256/128,scale+window,1,2,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c5/rep1_fold2,0.9632635326437361,0.08944616466760635,2,13,9.831957219999822
+P3,connectogram,c5,single 256/128,scale+window,1,3,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c5/rep1_fold3,0.970959595959596,0.1584112048149109,8,19,14.472809496999616
+P3,connectogram,c5,single 256/128,scale+window,1,4,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c5/rep1_fold4,1.0,0.015266348607838154,6,17,12.963038558000335
+P3,connectogram,c5,single 256/128,scale+window,2,0,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c5/rep2_fold0,0.9784150477952513,0.05805894732475281,6,17,12.089306653999301
+P3,connectogram,c5,single 256/128,scale+window,2,1,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c5/rep2_fold1,0.9784150477952513,0.0707508847117424,6,17,12.80216243399991
+P3,connectogram,c5,single 256/128,scale+window,2,2,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c5/rep2_fold2,1.0,0.06874146312475204,5,16,12.204124338000838
+P3,connectogram,c5,single 256/128,scale+window,2,3,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c5/rep2_fold3,0.970959595959596,0.18014778196811676,3,14,10.238176943001235
+P3,connectogram,c5,single 256/128,scale+window,2,4,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c5/rep2_fold4,0.9784150477952513,0.12331058084964752,5,16,12.25513429000057
+P3,connectogram,c6,no filter,filter,0,0,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c6/rep0_fold0,0.956501182033097,0.22807887196540833,6,17,13.044930513000509
+P3,connectogram,c6,no filter,filter,0,1,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c6/rep0_fold1,1.0,0.05449086055159569,3,14,11.137590467998962
+P3,connectogram,c6,no filter,filter,0,2,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c6/rep0_fold2,0.970959595959596,0.11911451816558838,13,24,18.706557654999415
+P3,connectogram,c6,no filter,filter,0,3,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c6/rep0_fold3,0.8960144927536232,0.29843905568122864,5,16,12.46883907299889
+P3,connectogram,c6,no filter,filter,0,4,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c6/rep0_fold4,0.970959595959596,0.22714558243751526,4,15,12.010059873999126
+P3,connectogram,c6,no filter,filter,1,0,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c6/rep1_fold0,0.9625420319222355,0.17979121208190918,5,16,12.554355027999918
+P3,connectogram,c6,no filter,filter,1,1,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c6/rep1_fold1,0.9483576347591148,0.20469702780246735,4,15,12.126268137999432
+P3,connectogram,c6,no filter,filter,1,2,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c6/rep1_fold2,0.948567305710163,0.17082002758979797,6,17,13.273034399000608
+P3,connectogram,c6,no filter,filter,1,3,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c6/rep1_fold3,0.956501182033097,0.1816648542881012,12,23,18.08825452199926
+P3,connectogram,c6,no filter,filter,1,4,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c6/rep1_fold4,0.9780998389694041,0.07372938841581345,3,14,10.863820131000466
+P3,connectogram,c6,no filter,filter,2,0,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c6/rep2_fold0,0.9350870406189555,0.25834980607032776,1,12,9.224303195000175
+P3,connectogram,c6,no filter,filter,2,1,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c6/rep2_fold1,0.9563360227812056,0.1774962842464447,3,14,10.928495766000196
+P3,connectogram,c6,no filter,filter,2,2,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c6/rep2_fold2,0.9639222941720629,0.23103845119476318,1,12,9.166352484000527
+P3,connectogram,c6,no filter,filter,2,3,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c6/rep2_fold3,0.9563360227812056,0.27040910720825195,4,15,11.874442021000505
+P3,connectogram,c6,no filter,filter,2,4,/mnt/data/datasets/eeg02/runs/P3/p13_connectogram_c6/rep2_fold4,0.9355072463768117,0.21226494014263153,4,15,12.053722601000118
+P3,nvg,c0,"whole, /max (frozen)",frozen,0,0,/mnt/data/datasets/eeg02/runs/P3/nvg/rep0_fold0,0.9403825488931873,0.22846128046512604,13,24,6.625668829999995
+P3,nvg,c0,"whole, /max (frozen)",frozen,0,1,/mnt/data/datasets/eeg02/runs/P3/nvg/rep0_fold1,0.9625420319222355,0.2212584763765335,10,21,5.71410758500042
+P3,nvg,c0,"whole, /max (frozen)",frozen,0,2,/mnt/data/datasets/eeg02/runs/P3/nvg/rep0_fold2,0.9171957671957672,0.3431873917579651,3,14,3.781657387999985
+P3,nvg,c0,"whole, /max (frozen)",frozen,0,3,/mnt/data/datasets/eeg02/runs/P3/nvg/rep0_fold3,0.9770347855454237,0.20257790386676788,9,20,5.354711748999762
+P3,nvg,c0,"whole, /max (frozen)",frozen,0,4,/mnt/data/datasets/eeg02/runs/P3/nvg/rep0_fold4,0.9855003940110323,0.12727759778499603,8,19,5.129180447000181
+P3,nvg,c0,"whole, /max (frozen)",frozen,1,0,/mnt/data/datasets/eeg02/runs/P3/nvg/rep1_fold0,0.8365095127756499,0.8532151579856873,16,27,7.2437979540000015
+P3,nvg,c0,"whole, /max (frozen)",frozen,1,1,/mnt/data/datasets/eeg02/runs/P3/nvg/rep1_fold1,1.0,0.08816008269786835,5,16,4.331619235000289
+P3,nvg,c0,"whole, /max (frozen)",frozen,1,2,/mnt/data/datasets/eeg02/runs/P3/nvg/rep1_fold2,0.9410129665448815,0.2078326940536499,6,17,4.617172661999575
+P3,nvg,c0,"whole, /max (frozen)",frozen,1,3,/mnt/data/datasets/eeg02/runs/P3/nvg/rep1_fold3,0.9483576347591148,0.19042401015758514,9,20,5.3998762859991984
+P3,nvg,c0,"whole, /max (frozen)",frozen,1,4,/mnt/data/datasets/eeg02/runs/P3/nvg/rep1_fold4,0.9628306878306878,0.24465160071849823,13,24,6.542547782999463
+P3,nvg,c0,"whole, /max (frozen)",frozen,2,0,/mnt/data/datasets/eeg02/runs/P3/nvg/rep2_fold0,0.935245143385754,0.2761019170284271,3,14,3.715320953999253
+P3,nvg,c0,"whole, /max (frozen)",frozen,2,1,/mnt/data/datasets/eeg02/runs/P3/nvg/rep2_fold1,0.9495219638242894,0.18052200973033905,17,28,7.458645742000044
+P3,nvg,c0,"whole, /max (frozen)",frozen,2,2,/mnt/data/datasets/eeg02/runs/P3/nvg/rep2_fold2,0.934936786925686,0.22751109302043915,7,18,4.80872897900008
+P3,nvg,c0,"whole, /max (frozen)",frozen,2,3,/mnt/data/datasets/eeg02/runs/P3/nvg/rep2_fold3,0.9639222941720629,0.3594368100166321,11,22,5.94054533399958
+P3,nvg,c0,"whole, /max (frozen)",frozen,2,4,/mnt/data/datasets/eeg02/runs/P3/nvg/rep2_fold4,0.9563360227812056,0.20613975822925568,8,19,5.082033458000296
+P3,nvg,c1,"whole, raw",scaling,0,0,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c1/rep0_fold0,0.9625420319222355,0.31637078523635864,15,26,19.8787022180004
+P3,nvg,c1,"whole, raw",scaling,0,1,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c1/rep0_fold1,0.9780998389694041,0.060214463621377945,9,20,15.60958717199901
+P3,nvg,c1,"whole, raw",scaling,0,2,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c1/rep0_fold2,0.9388510959939532,0.37890803813934326,13,24,18.85833069200089
+P3,nvg,c1,"whole, raw",scaling,0,3,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c1/rep0_fold3,0.9770347855454237,0.12653625011444092,10,21,16.580977597001038
+P3,nvg,c1,"whole, raw",scaling,0,4,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c1/rep0_fold4,0.9855003940110323,0.13873863220214844,9,20,15.759725354000693
+P3,nvg,c1,"whole, raw",scaling,1,0,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c1/rep1_fold0,0.8309925520595834,0.6802593469619751,5,16,12.593444041000112
+P3,nvg,c1,"whole, raw",scaling,1,1,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c1/rep1_fold1,0.9770347855454237,0.16079595685005188,7,18,14.128379690999282
+P3,nvg,c1,"whole, raw",scaling,1,2,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c1/rep1_fold2,0.9527777777777778,0.2840946316719055,23,34,26.532142709000254
+P3,nvg,c1,"whole, raw",scaling,1,3,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c1/rep1_fold3,0.9425779534475187,0.13733701407909393,21,32,25.046727936000025
+P3,nvg,c1,"whole, raw",scaling,1,4,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c1/rep1_fold4,0.9388510959939532,0.2951675355434418,3,14,10.847088673999679
+P3,nvg,c1,"whole, raw",scaling,2,0,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c1/rep2_fold0,0.9347960528084752,0.23006519675254822,4,15,11.791645413000879
+P3,nvg,c1,"whole, raw",scaling,2,1,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c1/rep2_fold1,0.9355072463768117,0.18338043987751007,9,20,15.743449777999558
+P3,nvg,c1,"whole, raw",scaling,2,2,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c1/rep2_fold2,0.9577226162332545,0.15233659744262695,11,22,17.122507964999386
+P3,nvg,c1,"whole, raw",scaling,2,3,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c1/rep2_fold3,0.9639222941720629,0.37495407462120056,19,30,23.507337182998526
+P3,nvg,c1,"whole, raw",scaling,2,4,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c1/rep2_fold4,0.9493961352657004,0.23587526381015778,10,21,15.974795431999155
+P3,nvg,c2,"whole, log",scaling,0,0,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c2/rep0_fold0,0.9124984446932934,0.42723551392555237,13,24,18.83355340900016
+P3,nvg,c2,"whole, log",scaling,0,1,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c2/rep0_fold1,0.9570707070707071,0.1724320501089096,15,26,20.51084095999977
+P3,nvg,c2,"whole, log",scaling,0,2,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c2/rep0_fold2,0.8907801418439716,0.4275505542755127,14,25,19.811802647998775
+P3,nvg,c2,"whole, log",scaling,0,3,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c2/rep0_fold3,0.955197363708002,0.25387415289878845,8,19,14.016199732999667
+P3,nvg,c2,"whole, log",scaling,0,4,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c2/rep0_fold4,0.9855003940110323,0.1732511967420578,12,23,16.787037025000245
+P3,nvg,c2,"whole, log",scaling,1,0,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c2/rep1_fold0,0.841716396703609,0.7298902273178101,23,34,25.670151024000006
+P3,nvg,c2,"whole, log",scaling,1,1,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c2/rep1_fold1,0.9770347855454237,0.1681283414363861,3,14,10.694487139999183
+P3,nvg,c2,"whole, log",scaling,1,2,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c2/rep1_fold2,0.9388510959939532,0.2609986662864685,12,23,17.49262709499999
+P3,nvg,c2,"whole, log",scaling,1,3,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c2/rep1_fold3,0.9255050505050505,0.27118736505508423,12,23,17.575321801999962
+P3,nvg,c2,"whole, log",scaling,1,4,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c2/rep1_fold4,0.8992592592592592,0.3131571412086487,10,21,15.9549747509991
+P3,nvg,c2,"whole, log",scaling,2,0,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c2/rep2_fold0,0.9429078014184397,0.34691351652145386,21,32,23.55712685099934
+P3,nvg,c2,"whole, log",scaling,2,1,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c2/rep2_fold1,0.935245143385754,0.21220877766609192,9,20,15.458004431000518
+P3,nvg,c2,"whole, log",scaling,2,2,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c2/rep2_fold2,0.9380998389694041,0.12916545569896698,6,17,12.587125541000205
+P3,nvg,c2,"whole, log",scaling,2,3,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c2/rep2_fold3,0.9268225735617039,0.2837338447570801,3,14,10.424958368999796
+P3,nvg,c2,"whole, log",scaling,2,4,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c2/rep2_fold4,0.9429078014184397,0.17250485718250275,11,22,16.50537957599954
+P3,nvg,c3,"win128, /max",window,0,0,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c3/rep0_fold0,0.9625420319222355,0.1154264509677887,5,16,13.00414027899933
+P3,nvg,c3,"win128, /max",window,0,1,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c3/rep0_fold1,0.9855003940110323,0.11686062812805176,6,17,13.265526541999861
+P3,nvg,c3,"win128, /max",window,0,2,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c3/rep0_fold2,0.9171957671957672,0.29209956526756287,11,22,17.61992692399872
+P3,nvg,c3,"win128, /max",window,0,3,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c3/rep0_fold3,0.9855003940110323,0.12313894927501678,4,15,11.728624562998448
+P3,nvg,c3,"win128, /max",window,0,4,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c3/rep0_fold4,0.9855003940110323,0.13794612884521484,5,16,12.453585249000753
+P3,nvg,c3,"win128, /max",window,1,0,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c3/rep1_fold0,0.8630303030303029,0.36080363392829895,6,17,13.563081284000873
+P3,nvg,c3,"win128, /max",window,1,1,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c3/rep1_fold1,0.9770347855454237,0.12485594302415848,15,26,19.954632330000095
+P3,nvg,c3,"win128, /max",window,1,2,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c3/rep1_fold2,0.9410129665448815,0.233137845993042,7,18,14.31562047800071
+P3,nvg,c3,"win128, /max",window,1,3,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c3/rep1_fold3,0.9344736546455454,0.18347054719924927,5,16,12.48806155100101
+P3,nvg,c3,"win128, /max",window,1,4,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c3/rep1_fold4,0.9770347855454237,0.09851781278848648,10,21,16.173432492998472
+P3,nvg,c3,"win128, /max",window,2,0,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c3/rep2_fold0,0.9784150477952513,0.18694552779197693,2,13,10.166413512000872
+P3,nvg,c3,"win128, /max",window,2,1,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c3/rep2_fold1,0.9431818181818182,0.1773139387369156,6,17,13.139468219000264
+P3,nvg,c3,"win128, /max",window,2,2,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c3/rep2_fold2,0.9413281753707285,0.1475379317998886,6,17,13.285550075999708
+P3,nvg,c3,"win128, /max",window,2,3,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c3/rep2_fold3,0.9497378970089424,0.38814783096313477,11,22,17.18694209900059
+P3,nvg,c3,"win128, /max",window,2,4,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c3/rep2_fold4,0.9355072463768117,0.24391967058181763,29,40,30.399564798000938
+P3,nvg,c4,"win128, raw",window+scaling,0,0,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c4/rep0_fold0,0.970959595959596,0.12606224417686462,6,17,13.270058014000824
+P3,nvg,c4,"win128, raw",window+scaling,0,1,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c4/rep0_fold1,0.948567305710163,0.1424962729215622,5,16,12.42022757199993
+P3,nvg,c4,"win128, raw",window+scaling,0,2,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c4/rep0_fold2,0.9483625435344344,0.21098415553569794,5,16,12.728130534000229
+P3,nvg,c4,"win128, raw",window+scaling,0,3,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c4/rep0_fold3,0.9710144927536232,0.11535796523094177,4,15,11.614702732998921
+P3,nvg,c4,"win128, raw",window+scaling,0,4,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c4/rep0_fold4,0.9855003940110323,0.13886329531669617,2,13,10.024042087999987
+P3,nvg,c4,"win128, raw",window+scaling,1,0,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c4/rep1_fold0,0.8447971781305115,0.48375391960144043,5,16,12.447823210999559
+P3,nvg,c4,"win128, raw",window+scaling,1,1,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c4/rep1_fold1,0.9625420319222355,0.11263062804937363,8,19,15.05812880600024
+P3,nvg,c4,"win128, raw",window+scaling,1,2,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c4/rep1_fold2,0.9388510959939532,0.1909875124692917,8,19,15.139828865001618
+P3,nvg,c4,"win128, raw",window+scaling,1,3,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c4/rep1_fold3,0.9198103483817769,0.20157545804977417,9,20,15.420216348000395
+P3,nvg,c4,"win128, raw",window+scaling,1,4,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c4/rep1_fold4,0.9770347855454237,0.11194479465484619,5,16,12.365865764999398
+P3,nvg,c4,"win128, raw",window+scaling,2,0,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c4/rep2_fold0,0.9784150477952513,0.11298248171806335,5,16,12.451064736000262
+P3,nvg,c4,"win128, raw",window+scaling,2,1,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c4/rep2_fold1,0.9497378970089424,0.15678051114082336,7,18,14.025815978000537
+P3,nvg,c4,"win128, raw",window+scaling,2,2,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c4/rep2_fold2,0.9413281753707285,0.14665250480175018,8,19,14.662316781999834
+P3,nvg,c4,"win128, raw",window+scaling,2,3,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c4/rep2_fold3,0.9497378970089424,0.325623482465744,11,22,16.879350466999313
+P3,nvg,c4,"win128, raw",window+scaling,2,4,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c4/rep2_fold4,0.9210607462226333,0.26674553751945496,9,20,15.463790493000488
+P3,nvg,c5,"win128, log",window+scaling,0,0,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c5/rep0_fold0,0.9625420319222355,0.27182814478874207,6,17,13.213541611999972
+P3,nvg,c5,"win128, log",window+scaling,0,1,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c5/rep0_fold1,0.9382850241545894,0.24094413220882416,7,18,14.139865830000417
+P3,nvg,c5,"win128, log",window+scaling,0,2,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c5/rep0_fold2,0.8984795321637428,0.2642185389995575,9,20,15.763717633000851
+P3,nvg,c5,"win128, log",window+scaling,0,3,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c5/rep0_fold3,0.9770347855454237,0.11460843682289124,4,15,11.735648029998629
+P3,nvg,c5,"win128, log",window+scaling,0,4,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c5/rep0_fold4,0.9855003940110323,0.1747582107782364,3,14,10.734630130000369
+P3,nvg,c5,"win128, log",window+scaling,1,0,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c5/rep1_fold0,0.8431372549019608,0.4746456742286682,13,24,17.73222088900002
+P3,nvg,c5,"win128, log",window+scaling,1,1,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c5/rep1_fold1,0.9483576347591148,0.2630592882633209,8,19,13.883283500999823
+P3,nvg,c5,"win128, log",window+scaling,1,2,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c5/rep1_fold2,0.9104308390022675,0.4286186993122101,3,14,10.22723791000135
+P3,nvg,c5,"win128, log",window+scaling,1,3,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c5/rep1_fold3,0.9132943469785575,0.42173323035240173,1,12,8.734525378999024
+P3,nvg,c5,"win128, log",window+scaling,1,4,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c5/rep1_fold4,0.9263873335821824,0.2850733995437622,5,16,12.03199125700121
+P3,nvg,c5,"win128, log",window+scaling,2,0,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c5/rep2_fold0,0.9418813990242562,0.2421407550573349,5,16,12.269133325000439
+P3,nvg,c5,"win128, log",window+scaling,2,1,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c5/rep2_fold1,0.8990447957839263,0.3939799964427948,2,13,9.479223113999979
+P3,nvg,c5,"win128, log",window+scaling,2,2,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c5/rep2_fold2,0.9435382190701339,0.24193525314331055,9,20,15.178984965999916
+P3,nvg,c5,"win128, log",window+scaling,2,3,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c5/rep2_fold3,0.9129593810444874,0.37750986218452454,6,17,13.063512786000501
+P3,nvg,c5,"win128, log",window+scaling,2,4,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c5/rep2_fold4,0.9639222941720629,0.19603997468948364,17,28,20.7848598569999
+P3,nvg,c6,no filter,filter,0,0,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c6/rep0_fold0,0.8907801418439716,0.29034727811813354,4,15,11.385257103000185
+P3,nvg,c6,no filter,filter,0,1,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c6/rep0_fold1,0.9636070853462156,0.11364851891994476,9,20,15.716983418000382
+P3,nvg,c6,no filter,filter,0,2,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c6/rep0_fold2,0.9243961352657005,0.5184708833694458,14,25,19.25988763100031
+P3,nvg,c6,no filter,filter,0,3,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c6/rep0_fold3,0.9770347855454237,0.2247752547264099,10,21,16.47789719299908
+P3,nvg,c6,no filter,filter,0,4,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c6/rep0_fold4,0.970959595959596,0.1468351036310196,3,14,10.8919160739988
+P3,nvg,c6,no filter,filter,1,0,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c6/rep1_fold0,0.8428853754940712,0.6592758893966675,22,33,26.31589521100068
+P3,nvg,c6,no filter,filter,1,1,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c6/rep1_fold1,0.9628306878306878,0.1329580694437027,9,20,15.719145762001062
+P3,nvg,c6,no filter,filter,1,2,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c6/rep1_fold2,0.948567305710163,0.1634618490934372,13,24,18.78488292000111
+P3,nvg,c6,no filter,filter,1,3,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c6/rep1_fold3,0.9333530513654736,0.2997060716152191,20,31,23.820389438998973
+P3,nvg,c6,no filter,filter,1,4,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c6/rep1_fold4,0.9388510959939532,0.35431602597236633,4,15,11.38049170100021
+P3,nvg,c6,no filter,filter,2,0,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c6/rep2_fold0,0.935245143385754,0.250530481338501,7,18,14.170563846000732
+P3,nvg,c6,no filter,filter,2,1,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c6/rep2_fold1,0.9354589371980676,0.18512533605098724,10,21,16.745477884000138
+P3,nvg,c6,no filter,filter,2,2,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c6/rep2_fold2,0.9432367149758454,0.14668221771717072,8,19,14.658324060999803
+P3,nvg,c6,no filter,filter,2,3,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c6/rep2_fold3,0.9493961352657004,0.4122362434864044,18,29,22.368730721998872
+P3,nvg,c6,no filter,filter,2,4,/mnt/data/datasets/eeg02/runs/P3/p13_nvg_c6/rep2_fold4,0.9563360227812056,0.1485828459262848,5,16,12.417793659999006
+P3,hvg,c0,"whole, /max (frozen)",frozen,0,0,/mnt/data/datasets/eeg02/runs/P3/hvg/rep0_fold0,0.9163032465530153,0.22892612218856812,5,16,4.287287285000275
+P3,hvg,c0,"whole, /max (frozen)",frozen,0,1,/mnt/data/datasets/eeg02/runs/P3/hvg/rep0_fold1,0.9625420319222355,0.15267108380794525,14,25,6.608028310000009
+P3,hvg,c0,"whole, /max (frozen)",frozen,0,2,/mnt/data/datasets/eeg02/runs/P3/hvg/rep0_fold2,0.9310846560846561,0.40375271439552307,16,27,7.432100562999949
+P3,hvg,c0,"whole, /max (frozen)",frozen,0,3,/mnt/data/datasets/eeg02/runs/P3/hvg/rep0_fold3,0.9855003940110323,0.11848696321249008,8,19,5.169481621000159
+P3,hvg,c0,"whole, /max (frozen)",frozen,0,4,/mnt/data/datasets/eeg02/runs/P3/hvg/rep0_fold4,0.9855003940110323,0.15170709788799286,13,24,6.4322612589994606
+P3,hvg,c0,"whole, /max (frozen)",frozen,1,0,/mnt/data/datasets/eeg02/runs/P3/hvg/rep1_fold0,0.9201288244766506,0.28238677978515625,12,23,6.220117851000396
+P3,hvg,c0,"whole, /max (frozen)",frozen,1,1,/mnt/data/datasets/eeg02/runs/P3/hvg/rep1_fold1,0.9552042160737813,0.10322276502847672,9,20,5.326418356000431
+P3,hvg,c0,"whole, /max (frozen)",frozen,1,2,/mnt/data/datasets/eeg02/runs/P3/hvg/rep1_fold2,0.9248484848484848,0.21335051953792572,8,19,5.191729905000102
+P3,hvg,c0,"whole, /max (frozen)",frozen,1,3,/mnt/data/datasets/eeg02/runs/P3/hvg/rep1_fold3,0.9483625435344344,0.2173687368631363,16,27,7.319576375999532
+P3,hvg,c0,"whole, /max (frozen)",frozen,1,4,/mnt/data/datasets/eeg02/runs/P3/hvg/rep1_fold4,0.9527777777777778,0.3360055088996887,10,21,5.78265138200004
+P3,hvg,c0,"whole, /max (frozen)",frozen,2,0,/mnt/data/datasets/eeg02/runs/P3/hvg/rep2_fold0,0.9639222941720629,0.09812438488006592,8,19,5.100992794000376
+P3,hvg,c0,"whole, /max (frozen)",frozen,2,1,/mnt/data/datasets/eeg02/runs/P3/hvg/rep2_fold1,0.9710144927536232,0.11098156124353409,7,18,4.832486139000139
+P3,hvg,c0,"whole, /max (frozen)",frozen,2,2,/mnt/data/datasets/eeg02/runs/P3/hvg/rep2_fold2,0.9855003940110323,0.07630899548530579,9,20,5.383623710999927
+P3,hvg,c0,"whole, /max (frozen)",frozen,2,3,/mnt/data/datasets/eeg02/runs/P3/hvg/rep2_fold3,0.9347960528084752,0.48258528113365173,6,17,4.5041997770003945
+P3,hvg,c0,"whole, /max (frozen)",frozen,2,4,/mnt/data/datasets/eeg02/runs/P3/hvg/rep2_fold4,0.9639222941720629,0.23500627279281616,13,24,6.417106830999728
+P3,hvg,c1,"whole, raw",scaling,0,0,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c1/rep0_fold0,0.869281045751634,0.750430166721344,8,19,15.122037212000578
+P3,hvg,c1,"whole, raw",scaling,0,1,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c1/rep0_fold1,0.955197363708002,0.18286031484603882,9,20,15.737778754999454
+P3,hvg,c1,"whole, raw",scaling,0,2,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c1/rep0_fold2,0.9166116030130831,0.3973480463027954,15,26,20.327641387999392
+P3,hvg,c1,"whole, raw",scaling,0,3,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c1/rep0_fold3,0.9524822695035461,0.26929858326911926,12,23,18.09849833700173
+P3,hvg,c1,"whole, raw",scaling,0,4,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c1/rep0_fold4,0.9855003940110323,0.15464474260807037,18,29,22.612703529999635
+P3,hvg,c1,"whole, raw",scaling,1,0,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c1/rep1_fold0,0.7909898093027948,0.9005751013755798,13,24,18.86105688999851
+P3,hvg,c1,"whole, raw",scaling,1,1,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c1/rep1_fold1,0.9770347855454237,0.2245587557554245,7,18,14.068317393999678
+P3,hvg,c1,"whole, raw",scaling,1,2,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c1/rep1_fold2,0.9269602577873255,0.3791389763355255,13,24,18.652354455000022
+P3,hvg,c1,"whole, raw",scaling,1,3,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c1/rep1_fold3,0.934204503506829,0.19077061116695404,9,20,15.394535796000127
+P3,hvg,c1,"whole, raw",scaling,1,4,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c1/rep1_fold4,0.9171957671957672,0.5188155770301819,9,20,15.202164674999949
+P3,hvg,c1,"whole, raw",scaling,2,0,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c1/rep2_fold0,0.9784150477952513,0.11124997586011887,7,18,13.714228094000646
+P3,hvg,c1,"whole, raw",scaling,2,1,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c1/rep2_fold1,1.0,0.09284809231758118,6,17,13.123601856999812
+P3,hvg,c1,"whole, raw",scaling,2,2,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c1/rep2_fold2,0.955512572533849,0.32108989357948303,7,18,13.802407360999496
+P3,hvg,c1,"whole, raw",scaling,2,3,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c1/rep2_fold3,0.9413281753707285,0.32198166847229004,7,18,14.034570918998725
+P3,hvg,c1,"whole, raw",scaling,2,4,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c1/rep2_fold4,0.9499475679599904,0.30040445923805237,12,23,17.68736220000028
+P3,hvg,c2,"whole, log",scaling,0,0,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c2/rep0_fold0,0.9124984446932934,0.282187819480896,13,24,18.589888909000365
+P3,hvg,c2,"whole, log",scaling,0,1,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c2/rep0_fold1,0.955197363708002,0.16816484928131104,8,19,15.007299504000912
+P3,hvg,c2,"whole, log",scaling,0,2,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c2/rep0_fold2,0.8562091503267975,0.5293181538581848,4,15,11.946821075998741
+P3,hvg,c2,"whole, log",scaling,0,3,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c2/rep0_fold3,0.9307960001762038,0.3290155827999115,8,19,14.985086654998668
+P3,hvg,c2,"whole, log",scaling,0,4,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c2/rep0_fold4,0.9255050505050505,0.394003689289093,8,19,14.981803335000222
+P3,hvg,c2,"whole, log",scaling,1,0,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c2/rep1_fold0,0.8629308199576956,0.2745792865753174,6,17,13.253151754999635
+P3,hvg,c2,"whole, log",scaling,1,1,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c2/rep1_fold1,0.9855003940110323,0.07187031209468842,11,22,16.37420742699942
+P3,hvg,c2,"whole, log",scaling,1,2,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c2/rep1_fold2,0.9770347855454237,0.21428653597831726,3,14,10.650629665000451
+P3,hvg,c2,"whole, log",scaling,1,3,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c2/rep1_fold3,0.9483625435344344,0.19010157883167267,11,22,16.522243795001486
+P3,hvg,c2,"whole, log",scaling,1,4,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c2/rep1_fold4,0.9342995169082126,0.22158017754554749,3,14,10.611534933999792
+P3,hvg,c2,"whole, log",scaling,2,0,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c2/rep2_fold0,0.9563360227812056,0.2300928831100464,6,17,12.488692970999182
+P3,hvg,c2,"whole, log",scaling,2,1,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c2/rep2_fold1,0.9499475679599904,0.1827373504638672,15,26,19.545729647999906
+P3,hvg,c2,"whole, log",scaling,2,2,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c2/rep2_fold2,0.934936786925686,0.28720924258232117,7,18,13.649980891999803
+P3,hvg,c2,"whole, log",scaling,2,3,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c2/rep2_fold3,0.9122517693946266,0.5190087556838989,6,17,12.863745632001155
+P3,hvg,c2,"whole, log",scaling,2,4,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c2/rep2_fold4,0.9792592592592593,0.18584218621253967,3,14,10.606237846001022
+P3,hvg,c3,"win128, /max",window,0,0,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c3/rep0_fold0,0.911163652452851,0.27801504731178284,7,18,13.959205567000026
+P3,hvg,c3,"win128, /max",window,0,1,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c3/rep0_fold1,0.9261981517300666,0.2076212465763092,7,18,14.014343033999467
+P3,hvg,c3,"win128, /max",window,0,2,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c3/rep0_fold2,0.9483576347591148,0.1770656853914261,15,26,20.56308832600007
+P3,hvg,c3,"win128, /max",window,0,3,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c3/rep0_fold3,0.9168212739641312,0.2932621240615845,8,19,14.692948156000057
+P3,hvg,c3,"win128, /max",window,0,4,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c3/rep0_fold4,0.9855003940110323,0.1397850513458252,8,19,15.06672986599915
+P3,hvg,c3,"win128, /max",window,1,0,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c3/rep1_fold0,0.8676479076479077,0.3654020428657532,9,20,15.812038930000199
+P3,hvg,c3,"win128, /max",window,1,1,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c3/rep1_fold1,0.9382978723404255,0.30467143654823303,11,22,17.245527820999996
+P3,hvg,c3,"win128, /max",window,1,2,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c3/rep1_fold2,0.912467504164137,0.33741769194602966,9,20,15.674085411001215
+P3,hvg,c3,"win128, /max",window,1,3,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c3/rep1_fold3,0.9490791354806157,0.17548322677612305,8,19,14.424187266000445
+P3,hvg,c3,"win128, /max",window,1,4,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c3/rep1_fold4,0.9104084321475626,0.22380542755126953,10,21,16.387616407000678
+P3,hvg,c3,"win128, /max",window,2,0,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c3/rep2_fold0,0.9577294685990339,0.15353478491306305,8,19,14.410068565999609
+P3,hvg,c3,"win128, /max",window,2,1,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c3/rep2_fold1,0.9642109500805153,0.24978479743003845,23,34,25.833958976001668
+P3,hvg,c3,"win128, /max",window,2,2,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c3/rep2_fold2,0.8968407479045778,0.28669676184654236,17,28,21.323498818999724
+P3,hvg,c3,"win128, /max",window,2,3,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c3/rep2_fold3,0.8780431321464756,0.4198016822338104,8,19,14.545135639998989
+P3,hvg,c3,"win128, /max",window,2,4,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c3/rep2_fold4,0.9497378970089424,0.2491244673728943,11,22,16.672714368000015
+P3,hvg,c4,"win128, raw",window+scaling,0,0,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c4/rep0_fold0,0.923792270531401,0.20036444067955017,8,19,15.08742745500058
+P3,hvg,c4,"win128, raw",window+scaling,0,1,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c4/rep0_fold1,0.8714331723027375,0.3571937084197998,9,20,15.631109829000707
+P3,hvg,c4,"win128, raw",window+scaling,0,2,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c4/rep0_fold2,0.912467504164137,0.2986142635345459,17,28,22.148018171999865
+P3,hvg,c4,"win128, raw",window+scaling,0,3,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c4/rep0_fold3,0.8915151515151516,0.3512353301048279,8,19,14.90796593199957
+P3,hvg,c4,"win128, raw",window+scaling,0,4,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c4/rep0_fold4,0.9855003940110323,0.13868221640586853,11,22,17.254211932000544
+P3,hvg,c4,"win128, raw",window+scaling,1,0,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c4/rep1_fold0,0.8676479076479077,0.5518619418144226,24,35,27.359022307000487
+P3,hvg,c4,"win128, raw",window+scaling,1,1,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c4/rep1_fold1,0.9628306878306878,0.34430748224258423,2,13,10.036453424001593
+P3,hvg,c4,"win128, raw",window+scaling,1,2,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c4/rep1_fold2,0.8991181657848325,0.305500328540802,9,20,15.295459498998753
+P3,hvg,c4,"win128, raw",window+scaling,1,3,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c4/rep1_fold3,0.9483625435344344,0.16763992607593536,12,23,17.597539274000155
+P3,hvg,c4,"win128, raw",window+scaling,1,4,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c4/rep1_fold4,0.910079518590157,0.24107111990451813,19,30,22.719892706998507
+P3,hvg,c4,"win128, raw",window+scaling,2,0,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c4/rep2_fold0,0.9639222941720629,0.137070432305336,19,30,23.02664488499977
+P3,hvg,c4,"win128, raw",window+scaling,2,1,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c4/rep2_fold1,0.9270665842094413,0.30076342821121216,15,26,20.059723458000008
+P3,hvg,c4,"win128, raw",window+scaling,2,2,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c4/rep2_fold2,0.9207523897625656,0.2788642644882202,8,19,14.604465102000177
+P3,hvg,c4,"win128, raw",window+scaling,2,3,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c4/rep2_fold3,0.9271437782076081,0.3636740744113922,14,25,19.300621365000552
+P3,hvg,c4,"win128, raw",window+scaling,2,4,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c4/rep2_fold4,0.9061421670117323,0.2623298466205597,17,28,21.68186471700028
+P3,hvg,c5,"win128, log",window+scaling,0,0,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c5/rep0_fold0,0.8558723725896978,0.4421289563179016,7,18,14.375239091999902
+P3,hvg,c5,"win128, log",window+scaling,0,1,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c5/rep0_fold1,0.8622826908541196,0.3161301612854004,8,19,14.908559763000085
+P3,hvg,c5,"win128, log",window+scaling,0,2,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c5/rep0_fold2,0.9243961352657005,0.3841499090194702,7,18,14.430939138999747
+P3,hvg,c5,"win128, log",window+scaling,0,3,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c5/rep0_fold3,0.9418742096871736,0.24410197138786316,2,13,10.148437194999133
+P3,hvg,c5,"win128, log",window+scaling,0,4,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c5/rep0_fold4,0.970959595959596,0.17420801520347595,13,24,18.70737862399983
+P3,hvg,c5,"win128, log",window+scaling,1,0,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c5/rep1_fold0,0.8345454545454546,0.6551496982574463,9,20,15.760182125999563
+P3,hvg,c5,"win128, log",window+scaling,1,1,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c5/rep1_fold1,0.9407114624505929,0.20622976124286652,23,34,26.70263437700123
+P3,hvg,c5,"win128, log",window+scaling,1,2,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c5/rep1_fold2,0.9014550264550265,0.3191676139831543,11,22,16.820894520000365
+P3,hvg,c5,"win128, log",window+scaling,1,3,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c5/rep1_fold3,0.9113833369152519,0.25027477741241455,11,22,16.356566122000004
+P3,hvg,c5,"win128, log",window+scaling,1,4,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c5/rep1_fold4,0.9770347855454237,0.2373417615890503,2,13,9.530842170999676
+P3,hvg,c5,"win128, log",window+scaling,2,0,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c5/rep2_fold0,0.9127272727272727,0.32811278104782104,4,15,11.400688179999634
+P3,hvg,c5,"win128, log",window+scaling,2,1,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c5/rep2_fold1,0.8920752389762564,0.31847867369651794,8,19,13.84054219799873
+P3,hvg,c5,"win128, log",window+scaling,2,2,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c5/rep2_fold2,0.934936786925686,0.21232813596725464,6,17,12.744339773998945
+P3,hvg,c5,"win128, log",window+scaling,2,3,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c5/rep2_fold3,0.9175109760216142,0.3808838129043579,8,19,14.538332359999913
+P3,hvg,c5,"win128, log",window+scaling,2,4,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c5/rep2_fold4,0.9499475679599904,0.1891438066959381,6,17,12.72363675700035
+P3,hvg,c6,no filter,filter,0,0,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c6/rep0_fold0,0.8907801418439716,0.3872421383857727,19,30,23.222525912999117
+P3,hvg,c6,no filter,filter,0,1,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c6/rep0_fold1,0.9625420319222355,0.10667332261800766,9,20,15.849659828001677
+P3,hvg,c6,no filter,filter,0,2,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c6/rep0_fold2,0.9382978723404255,0.31592485308647156,17,28,22.07453140799953
+P3,hvg,c6,no filter,filter,0,3,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c6/rep0_fold3,0.9632635326437361,0.0785837173461914,15,26,20.626191264000227
+P3,hvg,c6,no filter,filter,0,4,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c6/rep0_fold4,0.9855003940110323,0.10120964795351028,9,20,15.847339572999772
+P3,hvg,c6,no filter,filter,1,0,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c6/rep1_fold0,0.885838779956427,0.45112237334251404,13,24,18.7556273400005
+P3,hvg,c6,no filter,filter,1,1,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c6/rep1_fold1,0.9770347855454237,0.20102615654468536,16,27,20.74725706499885
+P3,hvg,c6,no filter,filter,1,2,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c6/rep1_fold2,0.9267676767676768,0.29012078046798706,11,22,16.997087120998913
+P3,hvg,c6,no filter,filter,1,3,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c6/rep1_fold3,0.9710144927536232,0.1307663768529892,9,20,15.364786107000327
+P3,hvg,c6,no filter,filter,1,4,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c6/rep1_fold4,0.9527777777777778,0.30096861720085144,8,19,14.486340745001144
+P3,hvg,c6,no filter,filter,2,0,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c6/rep2_fold0,1.0,0.07074867188930511,20,31,23.981279875999462
+P3,hvg,c6,no filter,filter,2,1,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c6/rep2_fold1,0.970959595959596,0.12305174022912979,17,28,21.700836893000087
+P3,hvg,c6,no filter,filter,2,2,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c6/rep2_fold2,0.9413153271848924,0.26792067289352417,3,14,10.570544873000472
+P3,hvg,c6,no filter,filter,2,3,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c6/rep2_fold3,0.903031070584262,0.5557869076728821,12,23,17.948336842999197
+P3,hvg,c6,no filter,filter,2,4,/mnt/data/datasets/eeg02/runs/P3/p13_hvg_c6/rep2_fold4,0.9497378970089424,0.09977370500564575,8,19,14.826844705999974
+P3,rp,c0,tau1 RR10 bin (frozen),frozen,0,0,/mnt/data/datasets/eeg02/runs/P3/rp/rep0_fold0,0.9419191919191919,0.31366702914237976,9,20,5.355279387999872
+P3,rp,c0,tau1 RR10 bin (frozen),frozen,0,1,/mnt/data/datasets/eeg02/runs/P3/rp/rep0_fold1,0.9855003940110323,0.095086470246315,4,15,3.988626422999914
+P3,rp,c0,tau1 RR10 bin (frozen),frozen,0,2,/mnt/data/datasets/eeg02/runs/P3/rp/rep0_fold2,0.9563360227812056,0.16068565845489502,3,14,3.752094319000207
+P3,rp,c0,tau1 RR10 bin (frozen),frozen,0,3,/mnt/data/datasets/eeg02/runs/P3/rp/rep0_fold3,0.9855003940110323,0.1312643587589264,4,15,4.09134576300039
+P3,rp,c0,tau1 RR10 bin (frozen),frozen,0,4,/mnt/data/datasets/eeg02/runs/P3/rp/rep0_fold4,0.970959595959596,0.15642574429512024,4,15,4.010380959000031
+P3,rp,c0,tau1 RR10 bin (frozen),frozen,1,0,/mnt/data/datasets/eeg02/runs/P3/rp/rep1_fold0,0.956501182033097,0.23784032464027405,7,18,4.867498839000291
+P3,rp,c0,tau1 RR10 bin (frozen),frozen,1,1,/mnt/data/datasets/eeg02/runs/P3/rp/rep1_fold1,0.9710144927536232,0.1206345185637474,3,14,3.7809771599995656
+P3,rp,c0,tau1 RR10 bin (frozen),frozen,1,2,/mnt/data/datasets/eeg02/runs/P3/rp/rep1_fold2,0.9710144927536232,0.09167413413524628,6,17,4.668170007999834
+P3,rp,c0,tau1 RR10 bin (frozen),frozen,1,3,/mnt/data/datasets/eeg02/runs/P3/rp/rep1_fold3,0.970959595959596,0.10871625691652298,6,17,4.716754822999974
+P3,rp,c0,tau1 RR10 bin (frozen),frozen,1,4,/mnt/data/datasets/eeg02/runs/P3/rp/rep1_fold4,1.0,0.0350511409342289,12,23,6.303960025999913
+P3,rp,c0,tau1 RR10 bin (frozen),frozen,2,0,/mnt/data/datasets/eeg02/runs/P3/rp/rep2_fold0,0.9206924315619966,0.3264364004135132,6,17,4.585965778000173
+P3,rp,c0,tau1 RR10 bin (frozen),frozen,2,1,/mnt/data/datasets/eeg02/runs/P3/rp/rep2_fold1,0.9355072463768117,0.2314484864473343,4,15,4.049000567999428
+P3,rp,c0,tau1 RR10 bin (frozen),frozen,2,2,/mnt/data/datasets/eeg02/runs/P3/rp/rep2_fold2,0.9855003940110323,0.07718366384506226,4,15,4.0388116520007316
+P3,rp,c0,tau1 RR10 bin (frozen),frozen,2,3,/mnt/data/datasets/eeg02/runs/P3/rp/rep2_fold3,0.9420289855072465,0.28947246074676514,2,13,3.437476480999976
+P3,rp,c0,tau1 RR10 bin (frozen),frozen,2,4,/mnt/data/datasets/eeg02/runs/P3/rp/rep2_fold4,0.9784150477952513,0.16787806153297424,2,13,3.446043371000087
+P3,rp,c1,tau2,tau,0,0,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c1/rep0_fold0,0.9419191919191919,0.2214566469192505,17,28,21.504122479000216
+P3,rp,c1,tau2,tau,0,1,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c1/rep0_fold1,0.9855003940110323,0.08659256994724274,12,23,18.11901756000043
+P3,rp,c1,tau2,tau,0,2,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c1/rep0_fold2,0.956501182033097,0.18673038482666016,11,22,17.306149572999857
+P3,rp,c1,tau2,tau,0,3,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c1/rep0_fold3,0.956501182033097,0.18323582410812378,3,14,10.937628728999698
+P3,rp,c1,tau2,tau,0,4,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c1/rep0_fold4,0.970959595959596,0.10469935834407806,5,16,12.509524278999379
+P3,rp,c1,tau2,tau,1,0,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c1/rep1_fold0,0.956501182033097,0.1881391406059265,9,20,15.318589294000049
+P3,rp,c1,tau2,tau,1,1,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c1/rep1_fold1,0.9855003940110323,0.050680920481681824,14,25,19.63818024899956
+P3,rp,c1,tau2,tau,1,2,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c1/rep1_fold2,0.9855003940110323,0.06912678480148315,10,21,16.136268075999396
+P3,rp,c1,tau2,tau,1,3,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c1/rep1_fold3,0.9855003940110323,0.061806730926036835,8,19,14.607804143999601
+P3,rp,c1,tau2,tau,1,4,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c1/rep1_fold4,0.9770347855454237,0.15035751461982727,5,16,12.301451761999488
+P3,rp,c1,tau2,tau,2,0,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c1/rep2_fold0,0.9206924315619966,0.3916079103946686,6,17,13.277154612000231
+P3,rp,c1,tau2,tau,2,1,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c1/rep2_fold1,0.9355847657566566,0.1929091364145279,5,16,12.167798180000318
+P3,rp,c1,tau2,tau,2,2,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c1/rep2_fold2,0.970959595959596,0.11156415194272995,4,15,11.537822579000931
+P3,rp,c1,tau2,tau,2,3,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c1/rep2_fold3,0.9275019700551616,0.20589669048786163,2,13,9.862126490999799
+P3,rp,c1,tau2,tau,2,4,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c1/rep2_fold4,0.9644229529335911,0.07661891728639603,6,17,13.005301088998749
+P3,rp,c2,tau4,tau,0,0,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c2/rep0_fold0,0.956501182033097,0.1484237164258957,5,16,12.42678043700107
+P3,rp,c2,tau4,tau,0,1,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c2/rep0_fold1,0.9855003940110323,0.16548022627830505,4,15,11.694226554000124
+P3,rp,c2,tau4,tau,0,2,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c2/rep0_fold2,0.9855003940110323,0.1155935674905777,10,21,16.79874059100075
+P3,rp,c2,tau4,tau,0,3,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c2/rep0_fold3,0.9855003940110323,0.0815056785941124,5,16,12.55529201399986
+P3,rp,c2,tau4,tau,0,4,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c2/rep0_fold4,0.9855003940110323,0.16063199937343597,4,15,11.74709998599974
+P3,rp,c2,tau4,tau,1,0,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c2/rep1_fold0,0.9563360227812056,0.12571938335895538,7,18,14.191455498001233
+P3,rp,c2,tau4,tau,1,1,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c2/rep1_fold1,1.0,0.05768408998847008,4,15,12.422173773000395
+P3,rp,c2,tau4,tau,1,2,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c2/rep1_fold2,0.9628306878306878,0.10015170276165009,5,16,12.481100392000371
+P3,rp,c2,tau4,tau,1,3,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c2/rep1_fold3,0.9855003940110323,0.06738946586847305,6,17,13.338757137998982
+P3,rp,c2,tau4,tau,1,4,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c2/rep1_fold4,0.970959595959596,0.06348646432161331,13,24,17.836010644001362
+P3,rp,c2,tau4,tau,2,0,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c2/rep2_fold0,0.9206924315619966,0.276865154504776,19,30,22.05726692799908
+P3,rp,c2,tau4,tau,2,1,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c2/rep2_fold1,0.9499475679599904,0.18713058531284332,5,16,12.658027016999768
+P3,rp,c2,tau4,tau,2,2,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c2/rep2_fold2,0.970959595959596,0.11943051218986511,7,18,13.064075760001288
+P3,rp,c2,tau4,tau,2,3,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c2/rep2_fold3,0.9347960528084752,0.277997225522995,3,14,9.952044431000104
+P3,rp,c2,tau4,tau,2,4,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c2/rep2_fold4,0.9855003940110323,0.05280211195349693,6,17,12.503558692998922
+P3,rp,c3,RR5,RR,0,0,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c3/rep0_fold0,0.9419191919191919,0.3312394917011261,5,16,12.675489507000748
+P3,rp,c3,RR5,RR,0,1,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c3/rep0_fold1,0.9710144927536232,0.18962709605693817,3,14,10.757851140999264
+P3,rp,c3,RR5,RR,0,2,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c3/rep0_fold2,0.9045917080144648,0.20982804894447327,11,22,17.197511130998464
+P3,rp,c3,RR5,RR,0,3,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c3/rep0_fold3,0.9710144927536232,0.16458606719970703,5,16,12.213137022999945
+P3,rp,c3,RR5,RR,0,4,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c3/rep0_fold4,0.970959595959596,0.19781950116157532,7,18,13.592025582000133
+P3,rp,c3,RR5,RR,1,0,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c3/rep1_fold0,0.9099290780141844,0.3401329815387726,6,17,12.933881377999569
+P3,rp,c3,RR5,RR,1,1,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c3/rep1_fold1,0.9855003940110323,0.10382982343435287,3,14,10.585479793000559
+P3,rp,c3,RR5,RR,1,2,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c3/rep1_fold2,0.956501182033097,0.1428510993719101,5,16,12.61320706799961
+P3,rp,c3,RR5,RR,1,3,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c3/rep1_fold3,0.956501182033097,0.15661972761154175,7,18,13.969843495999157
+P3,rp,c3,RR5,RR,1,4,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c3/rep1_fold4,0.9770347855454237,0.15428432822227478,5,16,12.406993161999708
+P3,rp,c3,RR5,RR,2,0,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c3/rep2_fold0,0.9004761904761905,0.5023326873779297,4,15,11.877243525999802
+P3,rp,c3,RR5,RR,2,1,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c3/rep2_fold1,0.9499475679599904,0.2116795927286148,18,29,22.531064639999386
+P3,rp,c3,RR5,RR,2,2,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c3/rep2_fold2,0.9855003940110323,0.1122492179274559,8,19,14.834108511000522
+P3,rp,c3,RR5,RR,2,3,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c3/rep2_fold3,0.9419191919191919,0.27775272727012634,3,14,10.459166573999028
+P3,rp,c3,RR5,RR,2,4,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c3/rep2_fold4,0.9784150477952513,0.11737944185733795,5,16,12.139357132999066
+P3,rp,c4,RR20,RR,0,0,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c4/rep0_fold0,0.970959595959596,0.17515502870082855,6,17,13.098794135001299
+P3,rp,c4,RR20,RR,0,1,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c4/rep0_fold1,0.9855003940110323,0.10450246185064316,2,13,9.996003528000074
+P3,rp,c4,RR20,RR,0,2,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c4/rep0_fold2,0.970959595959596,0.11768358945846558,3,14,10.87084263199904
+P3,rp,c4,RR20,RR,0,3,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c4/rep0_fold3,0.9855003940110323,0.06890635937452316,6,17,13.051943979999123
+P3,rp,c4,RR20,RR,0,4,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c4/rep0_fold4,0.9855003940110323,0.1296096295118332,10,21,16.215312524998808
+P3,rp,c4,RR20,RR,1,0,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c4/rep1_fold0,0.934204503506829,0.20416317880153656,3,14,10.683043704999363
+P3,rp,c4,RR20,RR,1,1,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c4/rep1_fold1,1.0,0.033682022243738174,14,25,19.075256871999954
+P3,rp,c4,RR20,RR,1,2,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c4/rep1_fold2,0.9710144927536232,0.08160032331943512,5,16,12.24897115299973
+P3,rp,c4,RR20,RR,1,3,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c4/rep1_fold3,1.0,0.042237017303705215,4,15,11.525317477000499
+P3,rp,c4,RR20,RR,1,4,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c4/rep1_fold4,1.0,0.048450615257024765,5,16,12.21072804799951
+P3,rp,c4,RR20,RR,2,0,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c4/rep2_fold0,0.9206924315619966,0.30775919556617737,5,16,12.274944005001089
+P3,rp,c4,RR20,RR,2,1,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c4/rep2_fold1,0.9211906106316045,0.2364397794008255,11,22,17.096922742999595
+P3,rp,c4,RR20,RR,2,2,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c4/rep2_fold2,1.0,0.05555528402328491,3,14,10.856806904999758
+P3,rp,c4,RR20,RR,2,3,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c4/rep2_fold3,0.9497378970089424,0.22799912095069885,3,14,10.97188917099993
+P3,rp,c4,RR20,RR,2,4,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c4/rep2_fold4,1.0,0.09226131439208984,3,14,10.852385022000817
+P3,rp,c5,continuous,binary/continuous,0,0,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c5/rep0_fold0,0.9710144927536232,0.12013128399848938,4,15,11.507744750999336
+P3,rp,c5,continuous,binary/continuous,0,1,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c5/rep0_fold1,1.0,0.03317926079034805,12,23,18.053747232001115
+P3,rp,c5,continuous,binary/continuous,0,2,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c5/rep0_fold2,1.0,0.040508754551410675,8,19,15.024310040000273
+P3,rp,c5,continuous,binary/continuous,0,3,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c5/rep0_fold3,0.9855003940110323,0.09683672338724136,4,15,11.90278816099999
+P3,rp,c5,continuous,binary/continuous,0,4,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c5/rep0_fold4,0.9855003940110323,0.08403310179710388,4,15,11.786165612000332
+P3,rp,c5,continuous,binary/continuous,1,0,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c5/rep1_fold0,0.948567305710163,0.349423348903656,18,29,23.143457886999386
+P3,rp,c5,continuous,binary/continuous,1,1,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c5/rep1_fold1,0.9855003940110323,0.06571631133556366,6,17,13.366165613000703
+P3,rp,c5,continuous,binary/continuous,1,2,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c5/rep1_fold2,1.0,0.06335629522800446,6,17,13.630880503000299
+P3,rp,c5,continuous,binary/continuous,1,3,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c5/rep1_fold3,1.0,0.0873074010014534,6,17,13.329544804999387
+P3,rp,c5,continuous,binary/continuous,1,4,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c5/rep1_fold4,1.0,0.0852828174829483,5,16,11.762650831000428
+P3,rp,c5,continuous,binary/continuous,2,0,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c5/rep2_fold0,0.9419191919191919,0.18533764779567719,11,22,17.410794728000837
+P3,rp,c5,continuous,binary/continuous,2,1,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c5/rep2_fold1,0.970959595959596,0.12442575395107269,6,17,13.225147223000022
+P3,rp,c5,continuous,binary/continuous,2,2,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c5/rep2_fold2,1.0,0.03625251352787018,13,24,18.676958632000606
+P3,rp,c5,continuous,binary/continuous,2,3,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c5/rep2_fold3,0.9855003940110323,0.08532969653606415,5,16,12.601187033000315
+P3,rp,c5,continuous,binary/continuous,2,4,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c5/rep2_fold4,0.9563360227812056,0.18656660616397858,6,17,12.492617781999797
+P3,rp,c6,no filter,filter,0,0,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c6/rep0_fold0,0.956501182033097,0.209747776389122,5,16,12.212024194999685
+P3,rp,c6,no filter,filter,0,1,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c6/rep0_fold1,0.956501182033097,0.11818290501832962,3,14,11.28355874800036
+P3,rp,c6,no filter,filter,0,2,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c6/rep0_fold2,0.9632635326437361,0.10505186766386032,7,18,14.053597860000082
+P3,rp,c6,no filter,filter,0,3,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c6/rep0_fold3,0.9710144927536232,0.13530315458774567,3,14,10.764070158998948
+P3,rp,c6,no filter,filter,0,4,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c6/rep0_fold4,0.9855003940110323,0.1449763923883438,3,14,10.731573970000682
+P3,rp,c6,no filter,filter,1,0,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c6/rep1_fold0,0.9338648811359264,0.2105446755886078,6,17,13.181120220000594
+P3,rp,c6,no filter,filter,1,1,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c6/rep1_fold1,0.9855003940110323,0.04431965574622154,6,17,13.115956539999388
+P3,rp,c6,no filter,filter,1,2,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c6/rep1_fold2,1.0,0.04641393944621086,4,15,11.507398821999232
+P3,rp,c6,no filter,filter,1,3,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c6/rep1_fold3,1.0,0.060554563999176025,7,18,13.912438981000378
+P3,rp,c6,no filter,filter,1,4,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c6/rep1_fold4,0.9628306878306878,0.1257714182138443,6,17,12.917690852000305
+P3,rp,c6,no filter,filter,2,0,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c6/rep2_fold0,0.9210814760686884,0.33360084891319275,4,15,11.63202625699887
+P3,rp,c6,no filter,filter,2,1,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c6/rep2_fold1,0.9642109500805153,0.20450636744499207,7,18,13.983417977999125
+P3,rp,c6,no filter,filter,2,2,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c6/rep2_fold2,1.0,0.06513325124979019,5,16,12.338880056000562
+P3,rp,c6,no filter,filter,2,3,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c6/rep2_fold3,0.956501182033097,0.11537126451730728,9,20,15.126859275000243
+P3,rp,c6,no filter,filter,2,4,/mnt/data/datasets/eeg02/runs/P3/p13_rp_c6/rep2_fold4,0.9792592592592593,0.11827783286571503,3,14,10.45009118300004
+P3,stft,c0,256 dB (frozen),frozen,0,0,/mnt/data/datasets/eeg02/runs/P3/stft/rep0_fold0,1.0,0.05936196446418762,5,16,12.48117166100019
+P3,stft,c0,256 dB (frozen),frozen,0,1,/mnt/data/datasets/eeg02/runs/P3/stft/rep0_fold1,0.9855003940110323,0.07847023755311966,5,16,12.718564897999386
+P3,stft,c0,256 dB (frozen),frozen,0,2,/mnt/data/datasets/eeg02/runs/P3/stft/rep0_fold2,1.0,0.04986313357949257,5,16,12.514329454999825
+P3,stft,c0,256 dB (frozen),frozen,0,3,/mnt/data/datasets/eeg02/runs/P3/stft/rep0_fold3,0.9855003940110323,0.12410860508680344,4,15,11.60229207500015
+P3,stft,c0,256 dB (frozen),frozen,0,4,/mnt/data/datasets/eeg02/runs/P3/stft/rep0_fold4,0.9855003940110323,0.058172233402729034,5,16,12.417902719000267
+P3,stft,c0,256 dB (frozen),frozen,1,0,/mnt/data/datasets/eeg02/runs/P3/stft/rep1_fold0,0.9625420319222355,0.130528062582016,4,15,11.665029787000094
+P3,stft,c0,256 dB (frozen),frozen,1,1,/mnt/data/datasets/eeg02/runs/P3/stft/rep1_fold1,0.9636070853462156,0.12377692759037018,6,17,13.277140673999384
+P3,stft,c0,256 dB (frozen),frozen,1,2,/mnt/data/datasets/eeg02/runs/P3/stft/rep1_fold2,1.0,0.03009805642068386,7,18,14.259669529999883
+P3,stft,c0,256 dB (frozen),frozen,1,3,/mnt/data/datasets/eeg02/runs/P3/stft/rep1_fold3,0.9780998389694041,0.06986937671899796,5,16,12.752786400000332
+P3,stft,c0,256 dB (frozen),frozen,1,4,/mnt/data/datasets/eeg02/runs/P3/stft/rep1_fold4,0.9527777777777778,0.19963030517101288,3,14,10.999579272000119
+P3,stft,c0,256 dB (frozen),frozen,2,0,/mnt/data/datasets/eeg02/runs/P3/stft/rep2_fold0,0.9792592592592593,0.18250291049480438,3,14,11.103551632000745
+P3,stft,c0,256 dB (frozen),frozen,2,1,/mnt/data/datasets/eeg02/runs/P3/stft/rep2_fold1,0.9499516908212561,0.08813750743865967,6,17,13.319244606998836
+P3,stft,c0,256 dB (frozen),frozen,2,2,/mnt/data/datasets/eeg02/runs/P3/stft/rep2_fold2,1.0,0.05737961083650589,4,15,11.459536908998416
+P3,stft,c0,256 dB (frozen),frozen,2,3,/mnt/data/datasets/eeg02/runs/P3/stft/rep2_fold3,0.9855003940110323,0.08423823118209839,6,17,13.284503568000218
+P3,stft,c0,256 dB (frozen),frozen,2,4,/mnt/data/datasets/eeg02/runs/P3/stft/rep2_fold4,1.0,0.0716741681098938,5,16,12.450211287999991
+P3,stft,c1,128 dB,window,0,0,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c1/rep0_fold0,1.0,0.06092993915081024,6,17,13.106966973000453
+P3,stft,c1,128 dB,window,0,1,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c1/rep0_fold1,1.0,0.028753748163580894,12,23,17.832080770000175
+P3,stft,c1,128 dB,window,0,2,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c1/rep0_fold2,1.0,0.0977805107831955,4,15,11.360914050999781
+P3,stft,c1,128 dB,window,0,3,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c1/rep0_fold3,1.0,0.04508781060576439,9,20,15.392260882999835
+P3,stft,c1,128 dB,window,0,4,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c1/rep0_fold4,0.9855003940110323,0.11902891844511032,4,15,11.498496276000878
+P3,stft,c1,128 dB,window,1,0,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c1/rep1_fold0,0.9770347855454237,0.1415756493806839,8,19,14.722166653000386
+P3,stft,c1,128 dB,window,1,1,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c1/rep1_fold1,0.9780998389694041,0.1193956658244133,6,17,12.981737620000786
+P3,stft,c1,128 dB,window,1,2,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c1/rep1_fold2,0.9628306878306878,0.1362335979938507,4,15,11.523239902999194
+P3,stft,c1,128 dB,window,1,3,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c1/rep1_fold3,0.9780998389694041,0.05658195540308952,9,20,15.52758670899857
+P3,stft,c1,128 dB,window,1,4,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c1/rep1_fold4,0.9527777777777778,0.09035629034042358,6,17,12.97661628700007
+P3,stft,c1,128 dB,window,2,0,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c1/rep2_fold0,0.9792592592592593,0.057122793048620224,17,28,21.288429198999438
+P3,stft,c1,128 dB,window,2,1,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c1/rep2_fold1,0.9855003940110323,0.09637022018432617,8,19,14.591154972998993
+P3,stft,c1,128 dB,window,2,2,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c1/rep2_fold2,1.0,0.04706749692559242,6,17,13.047085861000596
+P3,stft,c1,128 dB,window,2,3,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c1/rep2_fold3,0.9855003940110323,0.16043640673160553,7,18,13.88979861000007
+P3,stft,c1,128 dB,window,2,4,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c1/rep2_fold4,0.9710144927536232,0.1107456311583519,8,19,14.31919580000067
+P3,stft,c2,512 dB,window,0,0,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c2/rep0_fold0,0.956501182033097,0.18244735896587372,4,15,11.505940267999904
+P3,stft,c2,512 dB,window,0,1,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c2/rep0_fold1,0.9855003940110323,0.044618427753448486,5,16,12.462558085999262
+P3,stft,c2,512 dB,window,0,2,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c2/rep0_fold2,1.0,0.09194158017635345,4,15,11.908818418998635
+P3,stft,c2,512 dB,window,0,3,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c2/rep0_fold3,0.9855003940110323,0.3504369854927063,3,14,11.078332289000173
+P3,stft,c2,512 dB,window,0,4,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c2/rep0_fold4,0.970959595959596,0.1454695463180542,4,15,11.963945310999407
+P3,stft,c2,512 dB,window,1,0,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c2/rep1_fold0,0.9483576347591148,0.14557112753391266,6,17,13.34694878099981
+P3,stft,c2,512 dB,window,1,1,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c2/rep1_fold1,0.955197363708002,0.14868305623531342,7,18,14.084877113999028
+P3,stft,c2,512 dB,window,1,2,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c2/rep1_fold2,0.9770347855454237,0.27251407504081726,3,14,10.847191713000939
+P3,stft,c2,512 dB,window,1,3,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c2/rep1_fold3,0.9632635326437361,0.12601080536842346,4,15,11.980428495000524
+P3,stft,c2,512 dB,window,1,4,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c2/rep1_fold4,0.9770347855454237,0.26163944602012634,3,14,10.874270610000167
+P3,stft,c2,512 dB,window,2,0,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c2/rep2_fold0,0.9792592592592593,0.05003125220537186,7,18,13.898898960000224
+P3,stft,c2,512 dB,window,2,1,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c2/rep2_fold1,0.970959595959596,0.10039088875055313,5,16,12.790890106000006
+P3,stft,c2,512 dB,window,2,2,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c2/rep2_fold2,0.9784150477952513,0.09354373812675476,6,17,13.568124258001262
+P3,stft,c2,512 dB,window,2,3,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c2/rep2_fold3,0.9855003940110323,0.08938104659318924,7,18,13.263294020000103
+P3,stft,c2,512 dB,window,2,4,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c2/rep2_fold4,0.9784150477952513,0.13132765889167786,5,16,12.670162005999373
+P3,stft,c3,256 linear,scaling,0,0,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c3/rep0_fold0,0.9855003940110323,0.0551033616065979,3,14,10.761597908000113
+P3,stft,c3,256 linear,scaling,0,1,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c3/rep0_fold1,1.0,0.049212709069252014,2,13,9.986548680999476
+P3,stft,c3,256 linear,scaling,0,2,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c3/rep0_fold2,1.0,0.07174476236104965,2,13,9.757352241000262
+P3,stft,c3,256 linear,scaling,0,3,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c3/rep0_fold3,1.0,0.0441548116505146,3,14,10.53027579099944
+P3,stft,c3,256 linear,scaling,0,4,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c3/rep0_fold4,0.9855003940110323,0.08553104102611542,2,13,9.956763801001216
+P3,stft,c3,256 linear,scaling,1,0,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c3/rep1_fold0,0.9770347855454237,0.17513705790042877,7,18,13.907444297001348
+P3,stft,c3,256 linear,scaling,1,1,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c3/rep1_fold1,1.0,0.07996200025081635,2,13,9.961314673999368
+P3,stft,c3,256 linear,scaling,1,2,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c3/rep1_fold2,1.0,0.03922632336616516,4,15,11.493032825999762
+P3,stft,c3,256 linear,scaling,1,3,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c3/rep1_fold3,1.0,0.033416908234357834,3,14,10.60410969700024
+P3,stft,c3,256 linear,scaling,1,4,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c3/rep1_fold4,0.9770347855454237,0.06547470390796661,10,21,15.644661777001602
+P3,stft,c3,256 linear,scaling,2,0,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c3/rep2_fold0,1.0,0.20322765409946442,1,12,9.269236396999986
+P3,stft,c3,256 linear,scaling,2,1,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c3/rep2_fold1,1.0,0.0210011787712574,5,16,12.411669322998932
+P3,stft,c3,256 linear,scaling,2,2,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c3/rep2_fold2,1.0,0.20656779408454895,1,12,8.933971082000426
+P3,stft,c3,256 linear,scaling,2,3,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c3/rep2_fold3,0.9855003940110323,0.05058347433805466,5,16,11.698539889999665
+P3,stft,c3,256 linear,scaling,2,4,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c3/rep2_fold4,1.0,0.04192402586340904,4,15,8.789382539998769
+P3,stft,c4,128 linear,window+scaling,0,0,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c4/rep0_fold0,1.0,0.03856867551803589,3,14,10.185508230000778
+P3,stft,c4,128 linear,window+scaling,0,1,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c4/rep0_fold1,1.0,0.022393647581338882,3,14,10.184859110999241
+P3,stft,c4,128 linear,window+scaling,0,2,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c4/rep0_fold2,1.0,0.05210065469145775,3,14,10.625765568000133
+P3,stft,c4,128 linear,window+scaling,0,3,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c4/rep0_fold3,1.0,0.05843307450413704,2,13,9.923889493000388
+P3,stft,c4,128 linear,window+scaling,0,4,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c4/rep0_fold4,0.9855003940110323,0.16235458850860596,1,12,9.362991814999987
+P3,stft,c4,128 linear,window+scaling,1,0,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c4/rep1_fold0,0.9770347855454237,0.1255159080028534,5,16,12.420250408000356
+P3,stft,c4,128 linear,window+scaling,1,1,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c4/rep1_fold1,1.0,0.017925668507814407,6,17,13.163379195000743
+P3,stft,c4,128 linear,window+scaling,1,2,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c4/rep1_fold2,1.0,0.004105862230062485,5,16,12.4006926080001
+P3,stft,c4,128 linear,window+scaling,1,3,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c4/rep1_fold3,1.0,0.06278850883245468,2,13,9.62709305700082
+P3,stft,c4,128 linear,window+scaling,1,4,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c4/rep1_fold4,0.9770347855454237,0.16729256510734558,2,13,10.086535028000071
+P3,stft,c4,128 linear,window+scaling,2,0,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c4/rep2_fold0,1.0,0.021474357694387436,3,14,10.39380558800076
+P3,stft,c4,128 linear,window+scaling,2,1,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c4/rep2_fold1,1.0,0.039930034428834915,4,15,11.498286914000346
+P3,stft,c4,128 linear,window+scaling,2,2,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c4/rep2_fold2,1.0,0.01997263729572296,3,14,10.730985443000463
+P3,stft,c4,128 linear,window+scaling,2,3,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c4/rep2_fold3,0.9855003940110323,0.06360381841659546,3,14,10.888715493998461
+P3,stft,c4,128 linear,window+scaling,2,4,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c4/rep2_fold4,0.9855003940110323,0.06906478106975555,8,19,10.68310864399973
+P3,stft,c5,512 linear,window+scaling,0,0,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c5/rep0_fold0,1.0,0.02950248494744301,4,15,11.364812841999083
+P3,stft,c5,512 linear,window+scaling,0,1,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c5/rep0_fold1,1.0,0.01912749744951725,4,15,11.597021789000792
+P3,stft,c5,512 linear,window+scaling,0,2,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c5/rep0_fold2,1.0,0.10155315697193146,2,13,10.025898366999172
+P3,stft,c5,512 linear,window+scaling,0,3,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c5/rep0_fold3,1.0,0.06244545802474022,2,13,10.229808955999033
+P3,stft,c5,512 linear,window+scaling,0,4,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c5/rep0_fold4,0.9855003940110323,0.06076129898428917,2,13,9.833690503999605
+P3,stft,c5,512 linear,window+scaling,1,0,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c5/rep1_fold0,0.9527777777777778,0.1712796837091446,2,13,10.274670498998603
+P3,stft,c5,512 linear,window+scaling,1,1,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c5/rep1_fold1,1.0,0.09315412491559982,2,13,10.294185315000504
+P3,stft,c5,512 linear,window+scaling,1,2,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c5/rep1_fold2,1.0,0.09122980386018753,2,13,10.221053470000697
+P3,stft,c5,512 linear,window+scaling,1,3,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c5/rep1_fold3,1.0,0.017495624721050262,4,15,11.73178412499874
+P3,stft,c5,512 linear,window+scaling,1,4,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c5/rep1_fold4,1.0,0.02924804948270321,10,21,16.31961724499888
+P3,stft,c5,512 linear,window+scaling,2,0,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c5/rep2_fold0,1.0,0.03623161464929581,4,15,11.965031161000297
+P3,stft,c5,512 linear,window+scaling,2,1,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c5/rep2_fold1,1.0,0.09257189184427261,2,13,10.178367552000054
+P3,stft,c5,512 linear,window+scaling,2,2,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c5/rep2_fold2,1.0,0.036097463220357895,4,15,11.592615012999886
+P3,stft,c5,512 linear,window+scaling,2,3,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c5/rep2_fold3,0.9855003940110323,0.11711461842060089,8,19,15.08326981999926
+P3,stft,c5,512 linear,window+scaling,2,4,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c5/rep2_fold4,0.9855003940110323,0.06728888303041458,5,16,12.673577158999251
+P3,stft,c6,no filter,filter,0,0,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c6/rep0_fold0,0.9275019700551616,0.1714220941066742,11,22,17.16670001700004
+P3,stft,c6,no filter,filter,0,1,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c6/rep0_fold1,0.956501182033097,0.12075222283601761,6,17,13.55375473499953
+P3,stft,c6,no filter,filter,0,2,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c6/rep0_fold2,0.9710144927536232,0.13409776985645294,9,20,14.914392470000166
+P3,stft,c6,no filter,filter,0,3,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c6/rep0_fold3,0.9855003940110323,0.1337593048810959,12,23,17.158330424999804
+P3,stft,c6,no filter,filter,0,4,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c6/rep0_fold4,0.9563360227812056,0.13729608058929443,19,30,22.848344216999976
+P3,stft,c6,no filter,filter,1,0,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c6/rep1_fold0,0.9480158730158731,0.2003462016582489,6,17,12.920377287999145
+P3,stft,c6,no filter,filter,1,1,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c6/rep1_fold1,0.9780998389694041,0.10082295536994934,5,16,11.944324764999692
+P3,stft,c6,no filter,filter,1,2,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c6/rep1_fold2,1.0,0.04415271431207657,17,28,21.059440458999234
+P3,stft,c6,no filter,filter,1,3,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c6/rep1_fold3,0.9780998389694041,0.10001780837774277,4,15,11.478773520000686
+P3,stft,c6,no filter,filter,1,4,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c6/rep1_fold4,0.9527777777777778,0.2073802351951599,4,15,11.140739754000606
+P3,stft,c6,no filter,filter,2,0,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c6/rep2_fold0,0.9435382190701339,0.1786920577287674,4,15,11.383094599001197
+P3,stft,c6,no filter,filter,2,1,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c6/rep2_fold1,0.9355072463768117,0.15840567648410797,5,16,11.609858681998958
+P3,stft,c6,no filter,filter,2,2,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c6/rep2_fold2,0.9855003940110323,0.0703030452132225,10,21,15.717815175001306
+P3,stft,c6,no filter,filter,2,3,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c6/rep2_fold3,0.970959595959596,0.1382015347480774,8,19,14.555954654000743
+P3,stft,c6,no filter,filter,2,4,/mnt/data/datasets/eeg02/runs/P3/p13_stft_c6/rep2_fold4,0.970959595959596,0.10734822601079941,7,18,9.07657237100102
+P3,resnet1d,c0,k7 z (frozen),frozen,0,0,/mnt/data/datasets/eeg02/runs/P3/resnet1d/rep0_fold0,0.9855003940110323,0.08537350594997406,6,17,4.798802467999849
+P3,resnet1d,c0,k7 z (frozen),frozen,0,1,/mnt/data/datasets/eeg02/runs/P3/resnet1d/rep0_fold1,1.0,0.048433925956487656,6,17,4.7199410120010725
+P3,resnet1d,c0,k7 z (frozen),frozen,0,2,/mnt/data/datasets/eeg02/runs/P3/resnet1d/rep0_fold2,1.0,0.07219447195529938,6,17,5.3718929839997145
+P3,resnet1d,c0,k7 z (frozen),frozen,0,3,/mnt/data/datasets/eeg02/runs/P3/resnet1d/rep0_fold3,1.0,0.06484973430633545,6,17,4.886328765000144
+P3,resnet1d,c0,k7 z (frozen),frozen,0,4,/mnt/data/datasets/eeg02/runs/P3/resnet1d/rep0_fold4,0.9855003940110323,0.06470645219087601,5,16,4.4403949699990335
+P3,resnet1d,c0,k7 z (frozen),frozen,1,0,/mnt/data/datasets/eeg02/runs/P3/resnet1d/rep1_fold0,0.9248484848484848,0.27393507957458496,13,24,7.092674653998984
+P3,resnet1d,c0,k7 z (frozen),frozen,1,1,/mnt/data/datasets/eeg02/runs/P3/resnet1d/rep1_fold1,0.970959595959596,0.08004596084356308,8,19,5.763343638000151
+P3,resnet1d,c0,k7 z (frozen),frozen,1,2,/mnt/data/datasets/eeg02/runs/P3/resnet1d/rep1_fold2,0.9855003940110323,0.04012996330857277,17,28,8.254457331000594
+P3,resnet1d,c0,k7 z (frozen),frozen,1,3,/mnt/data/datasets/eeg02/runs/P3/resnet1d/rep1_fold3,0.9855003940110323,0.08753715455532074,9,20,5.740513308001027
+P3,resnet1d,c0,k7 z (frozen),frozen,1,4,/mnt/data/datasets/eeg02/runs/P3/resnet1d/rep1_fold4,0.9770347855454237,0.11682034283876419,7,18,5.411805746000027
+P3,resnet1d,c0,k7 z (frozen),frozen,2,0,/mnt/data/datasets/eeg02/runs/P3/resnet1d/rep2_fold0,1.0,0.024433409795165062,6,17,5.028659773000982
+P3,resnet1d,c0,k7 z (frozen),frozen,2,1,/mnt/data/datasets/eeg02/runs/P3/resnet1d/rep2_fold1,0.9710144927536232,0.0812767744064331,10,21,6.184406970000055
+P3,resnet1d,c0,k7 z (frozen),frozen,2,2,/mnt/data/datasets/eeg02/runs/P3/resnet1d/rep2_fold2,0.9784150477952513,0.10898280143737793,12,23,6.802121761000308
+P3,resnet1d,c0,k7 z (frozen),frozen,2,3,/mnt/data/datasets/eeg02/runs/P3/resnet1d/rep2_fold3,0.970959595959596,0.16888242959976196,16,27,8.061228799000673
+P3,resnet1d,c0,k7 z (frozen),frozen,2,4,/mnt/data/datasets/eeg02/runs/P3/resnet1d/rep2_fold4,0.970959595959596,0.1255473792552948,18,29,8.688116257999354
+P3,resnet1d,c1,k15 z,kernel,0,0,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c1/rep0_fold0,0.9855003940110323,0.06662876158952713,7,18,5.167799549999472
+P3,resnet1d,c1,k15 z,kernel,0,1,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c1/rep0_fold1,1.0,0.036132317036390305,7,18,5.319046791999426
+P3,resnet1d,c1,k15 z,kernel,0,2,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c1/rep0_fold2,1.0,0.04467982426285744,9,20,5.991028577000179
+P3,resnet1d,c1,k15 z,kernel,0,3,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c1/rep0_fold3,1.0,0.03958713263273239,5,16,4.982795259000341
+P3,resnet1d,c1,k15 z,kernel,0,4,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c1/rep0_fold4,0.9855003940110323,0.11095961928367615,3,14,3.957560545000888
+P3,resnet1d,c1,k15 z,kernel,1,0,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c1/rep1_fold0,0.948567305710163,0.2272140234708786,6,17,5.167521466000835
+P3,resnet1d,c1,k15 z,kernel,1,1,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c1/rep1_fold1,0.970959595959596,0.08791837096214294,5,16,4.800753986999553
+P3,resnet1d,c1,k15 z,kernel,1,2,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c1/rep1_fold2,0.9628306878306878,0.19514358043670654,5,16,4.834277154999654
+P3,resnet1d,c1,k15 z,kernel,1,3,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c1/rep1_fold3,0.9855003940110323,0.08022942394018173,5,16,4.60807296799976
+P3,resnet1d,c1,k15 z,kernel,1,4,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c1/rep1_fold4,0.9770347855454237,0.13684000074863434,6,17,4.790522245999455
+P3,resnet1d,c1,k15 z,kernel,2,0,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c1/rep2_fold0,1.0,0.044111642986536026,4,15,4.301012132000324
+P3,resnet1d,c1,k15 z,kernel,2,1,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c1/rep2_fold1,0.9642109500805153,0.1580604910850525,6,17,4.939192865000223
+P3,resnet1d,c1,k15 z,kernel,2,2,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c1/rep2_fold2,0.9784150477952513,0.0894407331943512,14,25,7.540276247998918
+P3,resnet1d,c1,k15 z,kernel,2,3,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c1/rep2_fold3,0.9855003940110323,0.06466533243656158,19,30,8.622713163000299
+P3,resnet1d,c1,k15 z,kernel,2,4,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c1/rep2_fold4,0.956501182033097,0.11112923920154572,12,23,4.787407057001474
+P3,resnet1d,c2,k31 z,kernel,0,0,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c2/rep0_fold0,0.9625420319222355,0.13045735657215118,7,18,5.711477573999218
+P3,resnet1d,c2,k31 z,kernel,0,1,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c2/rep0_fold1,1.0,0.029708132147789,6,17,5.059632611999405
+P3,resnet1d,c2,k31 z,kernel,0,2,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c2/rep0_fold2,1.0,0.045534636825323105,13,24,7.386154728999827
+P3,resnet1d,c2,k31 z,kernel,0,3,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c2/rep0_fold3,1.0,0.05688241496682167,5,16,4.763179745001253
+P3,resnet1d,c2,k31 z,kernel,0,4,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c2/rep0_fold4,0.9855003940110323,0.0927632749080658,4,15,4.556696877001741
+P3,resnet1d,c2,k31 z,kernel,1,0,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c2/rep1_fold0,0.9248484848484848,0.2426425665616989,12,23,7.306594290999783
+P3,resnet1d,c2,k31 z,kernel,1,1,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c2/rep1_fold1,0.9855003940110323,0.05628068000078201,6,17,5.180246836000151
+P3,resnet1d,c2,k31 z,kernel,1,2,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c2/rep1_fold2,0.9770347855454237,0.07279187440872192,22,33,10.282135421999556
+P3,resnet1d,c2,k31 z,kernel,1,3,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c2/rep1_fold3,0.9480158730158731,0.1290111243724823,6,17,5.348773070998504
+P3,resnet1d,c2,k31 z,kernel,1,4,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c2/rep1_fold4,0.9770347855454237,0.08043209463357925,7,18,5.7111351619987545
+P3,resnet1d,c2,k31 z,kernel,2,0,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c2/rep2_fold0,1.0,0.03942728787660599,5,16,5.043412643999545
+P3,resnet1d,c2,k31 z,kernel,2,1,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c2/rep2_fold1,0.9855003940110323,0.11855444312095642,6,17,5.127766110999801
+P3,resnet1d,c2,k31 z,kernel,2,2,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c2/rep2_fold2,1.0,0.04515349864959717,6,17,5.364342845001374
+P3,resnet1d,c2,k31 z,kernel,2,3,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c2/rep2_fold3,0.970959595959596,0.11796362698078156,7,18,5.702449455999158
+P3,resnet1d,c2,k31 z,kernel,2,4,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c2/rep2_fold4,0.9563360227812056,0.16111084818840027,8,19,5.772163174000525
+P3,resnet1d,c3,k7 max-abs,norm,0,0,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c3/rep0_fold0,0.9770347855454237,0.16158397495746613,17,28,8.004687090000516
+P3,resnet1d,c3,k7 max-abs,norm,0,1,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c3/rep0_fold1,1.0,0.047307971864938736,7,18,5.3818740700007766
+P3,resnet1d,c3,k7 max-abs,norm,0,2,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c3/rep0_fold2,1.0,0.039638496935367584,12,23,6.769677705000504
+P3,resnet1d,c3,k7 max-abs,norm,0,3,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c3/rep0_fold3,1.0,0.06002181023359299,7,18,5.5631198860010045
+P3,resnet1d,c3,k7 max-abs,norm,0,4,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c3/rep0_fold4,0.9855003940110323,0.0983981341123581,7,18,5.125966376999713
+P3,resnet1d,c3,k7 max-abs,norm,1,0,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c3/rep1_fold0,0.948567305710163,0.28519609570503235,14,25,7.67579540800034
+P3,resnet1d,c3,k7 max-abs,norm,1,1,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c3/rep1_fold1,0.9770347855454237,0.05460155010223389,8,19,5.875076629999967
+P3,resnet1d,c3,k7 max-abs,norm,1,2,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c3/rep1_fold2,0.9770347855454237,0.06844580918550491,11,22,6.347891962001086
+P3,resnet1d,c3,k7 max-abs,norm,1,3,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c3/rep1_fold3,0.970959595959596,0.09241025894880295,10,21,5.803307389000111
+P3,resnet1d,c3,k7 max-abs,norm,1,4,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c3/rep1_fold4,0.9770347855454237,0.16539420187473297,13,24,7.044217860999197
+P3,resnet1d,c3,k7 max-abs,norm,2,0,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c3/rep2_fold0,0.9592074592074592,0.10025351494550705,7,18,5.491912666000644
+P3,resnet1d,c3,k7 max-abs,norm,2,1,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c3/rep2_fold1,0.9792592592592593,0.07433018833398819,19,30,8.830405165999764
+P3,resnet1d,c3,k7 max-abs,norm,2,2,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c3/rep2_fold2,0.9792592592592593,0.08010245114564896,9,20,5.52967525099848
+P3,resnet1d,c3,k7 max-abs,norm,2,3,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c3/rep2_fold3,0.9497378970089424,0.2169329822063446,6,17,5.274217039999712
+P3,resnet1d,c3,k7 max-abs,norm,2,4,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c3/rep2_fold4,0.970959595959596,0.0716543048620224,15,26,5.154587221000838
+P3,resnet1d,c4,k15 max-abs,kernel+norm,0,0,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c4/rep0_fold0,0.9770347855454237,0.1557011753320694,6,17,4.89029316000051
+P3,resnet1d,c4,k15 max-abs,kernel+norm,0,1,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c4/rep0_fold1,1.0,0.03451479971408844,7,18,5.2242401340008655
+P3,resnet1d,c4,k15 max-abs,kernel+norm,0,2,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c4/rep0_fold2,1.0,0.03843618184328079,7,18,5.422834786000749
+P3,resnet1d,c4,k15 max-abs,kernel+norm,0,3,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c4/rep0_fold3,1.0,0.05673589929938316,6,17,5.115643871999055
+P3,resnet1d,c4,k15 max-abs,kernel+norm,0,4,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c4/rep0_fold4,0.9855003940110323,0.06755293905735016,6,17,4.794511801001136
+P3,resnet1d,c4,k15 max-abs,kernel+norm,1,0,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c4/rep1_fold0,0.9625420319222355,0.23254072666168213,22,33,9.57683949100101
+P3,resnet1d,c4,k15 max-abs,kernel+norm,1,1,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c4/rep1_fold1,0.9780998389694041,0.09267455339431763,10,21,6.376013907000015
+P3,resnet1d,c4,k15 max-abs,kernel+norm,1,2,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c4/rep1_fold2,0.9527777777777778,0.20629116892814636,7,18,5.261609047000093
+P3,resnet1d,c4,k15 max-abs,kernel+norm,1,3,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c4/rep1_fold3,0.9855003940110323,0.0874411091208458,6,17,4.905092867998974
+P3,resnet1d,c4,k15 max-abs,kernel+norm,1,4,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c4/rep1_fold4,0.9770347855454237,0.09681824594736099,7,18,5.6437892619997
+P3,resnet1d,c4,k15 max-abs,kernel+norm,2,0,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c4/rep2_fold0,0.970959595959596,0.07746313512325287,6,17,4.7249667269989
+P3,resnet1d,c4,k15 max-abs,kernel+norm,2,1,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c4/rep2_fold1,0.9855003940110323,0.0698322206735611,10,21,6.365644597999562
+P3,resnet1d,c4,k15 max-abs,kernel+norm,2,2,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c4/rep2_fold2,0.9792592592592593,0.059362590312957764,10,21,5.814272215000528
+P3,resnet1d,c4,k15 max-abs,kernel+norm,2,3,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c4/rep2_fold3,0.9497378970089424,0.21585829555988312,6,17,5.1357865529989795
+P3,resnet1d,c4,k15 max-abs,kernel+norm,2,4,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c4/rep2_fold4,0.9710144927536232,0.07137923687696457,16,27,5.478281735000564
+P3,resnet1d,c5,k31 max-abs,kernel+norm,0,0,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c5/rep0_fold0,0.9625420319222355,0.21474723517894745,7,18,4.891442696000013
+P3,resnet1d,c5,k31 max-abs,kernel+norm,0,1,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c5/rep0_fold1,1.0,0.04465634748339653,6,17,4.87524474699967
+P3,resnet1d,c5,k31 max-abs,kernel+norm,0,2,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c5/rep0_fold2,1.0,0.037726376205682755,10,21,6.479151086001366
+P3,resnet1d,c5,k31 max-abs,kernel+norm,0,3,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c5/rep0_fold3,1.0,0.03359110280871391,10,21,6.659636013000636
+P3,resnet1d,c5,k31 max-abs,kernel+norm,0,4,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c5/rep0_fold4,0.9855003940110323,0.1429644078016281,6,17,5.132439196000632
+P3,resnet1d,c5,k31 max-abs,kernel+norm,1,0,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c5/rep1_fold0,0.9240362811791383,0.33494606614112854,10,21,6.364376233999792
+P3,resnet1d,c5,k31 max-abs,kernel+norm,1,1,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c5/rep1_fold1,1.0,0.038673240691423416,13,24,7.526494675001231
+P3,resnet1d,c5,k31 max-abs,kernel+norm,1,2,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c5/rep1_fold2,0.9527777777777778,0.17885398864746094,11,22,6.564735268999357
+P3,resnet1d,c5,k31 max-abs,kernel+norm,1,3,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c5/rep1_fold3,0.970959595959596,0.11259908229112625,7,18,5.51063869599966
+P3,resnet1d,c5,k31 max-abs,kernel+norm,1,4,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c5/rep1_fold4,0.9770347855454237,0.08769769221544266,7,18,5.318418474000282
+P3,resnet1d,c5,k31 max-abs,kernel+norm,2,0,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c5/rep2_fold0,1.0,0.03988856449723244,7,18,5.616787351998937
+P3,resnet1d,c5,k31 max-abs,kernel+norm,2,1,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c5/rep2_fold1,1.0,0.04637440666556358,13,24,7.572507945000325
+P3,resnet1d,c5,k31 max-abs,kernel+norm,2,2,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c5/rep2_fold2,1.0,0.030289778485894203,10,21,6.184065798001029
+P3,resnet1d,c5,k31 max-abs,kernel+norm,2,3,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c5/rep2_fold3,0.9710144927536232,0.12381056696176529,20,31,9.267694809001114
+P3,resnet1d,c5,k31 max-abs,kernel+norm,2,4,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c5/rep2_fold4,0.9563360227812056,0.12284857034683228,7,18,5.693682719000208
+P3,resnet1d,c6,no filter,filter,0,0,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c6/rep0_fold0,0.9855003940110323,0.0926288366317749,7,18,5.091448375000255
+P3,resnet1d,c6,no filter,filter,0,1,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c6/rep0_fold1,1.0,0.048917777836322784,7,18,5.41643136699895
+P3,resnet1d,c6,no filter,filter,0,2,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c6/rep0_fold2,0.9855003940110323,0.08457665890455246,9,20,5.958948117999171
+P3,resnet1d,c6,no filter,filter,0,3,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c6/rep0_fold3,1.0,0.031738054007291794,16,27,7.9452891839991935
+P3,resnet1d,c6,no filter,filter,0,4,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c6/rep0_fold4,0.9855003940110323,0.07226573675870895,5,16,4.691868978999992
+P3,resnet1d,c6,no filter,filter,1,0,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c6/rep1_fold0,0.9243961352657005,0.278193861246109,14,25,7.081999145999362
+P3,resnet1d,c6,no filter,filter,1,1,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c6/rep1_fold1,0.9855003940110323,0.07207776606082916,10,21,6.0724375160007185
+P3,resnet1d,c6,no filter,filter,1,2,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c6/rep1_fold2,0.9855003940110323,0.05318637564778328,17,28,8.104290598001171
+P3,resnet1d,c6,no filter,filter,1,3,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c6/rep1_fold3,0.9628306878306878,0.17426685988903046,4,15,4.6818847009999445
+P3,resnet1d,c6,no filter,filter,1,4,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c6/rep1_fold4,0.9770347855454237,0.17705368995666504,6,17,5.647390471000108
+P3,resnet1d,c6,no filter,filter,2,0,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c6/rep2_fold0,1.0,0.034575603902339935,6,17,5.018016553000052
+P3,resnet1d,c6,no filter,filter,2,1,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c6/rep2_fold1,0.9499475679599904,0.19085945188999176,5,16,4.93204699799935
+P3,resnet1d,c6,no filter,filter,2,2,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c6/rep2_fold2,0.9784150477952513,0.10156061500310898,12,23,6.928309081000407
+P3,resnet1d,c6,no filter,filter,2,3,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c6/rep2_fold3,0.9493961352657004,0.3002769649028778,7,18,5.232066348000444
+P3,resnet1d,c6,no filter,filter,2,4,/mnt/data/datasets/eeg02/runs/P3/p13_resnet1d_c6/rep2_fold4,0.956501182033097,0.10892246663570404,19,30,6.064875756001129
+P2,connectogram,c0,multi 128/64 (frozen),frozen,0,0,/mnt/data/datasets/eeg02/runs/P2/connectogram/rep0_fold0,1.0,0.03900086134672165,10,21,9.926907996999944
+P2,connectogram,c0,multi 128/64 (frozen),frozen,0,1,/mnt/data/datasets/eeg02/runs/P2/connectogram/rep0_fold1,1.0,0.0371628999710083,3,14,6.927418037001189
+P2,connectogram,c0,multi 128/64 (frozen),frozen,0,2,/mnt/data/datasets/eeg02/runs/P2/connectogram/rep0_fold2,1.0,0.03869033232331276,6,17,7.722430982999867
+P2,connectogram,c0,multi 128/64 (frozen),frozen,0,3,/mnt/data/datasets/eeg02/runs/P2/connectogram/rep0_fold3,1.0,0.04563051834702492,2,13,5.886470031999124
+P2,connectogram,c0,multi 128/64 (frozen),frozen,0,4,/mnt/data/datasets/eeg02/runs/P2/connectogram/rep0_fold4,1.0,0.03415175527334213,3,14,6.489720732999558
+P2,connectogram,c0,multi 128/64 (frozen),frozen,1,0,/mnt/data/datasets/eeg02/runs/P2/connectogram/rep1_fold0,1.0,0.05381813645362854,2,13,5.878905677000148
+P2,connectogram,c0,multi 128/64 (frozen),frozen,1,1,/mnt/data/datasets/eeg02/runs/P2/connectogram/rep1_fold1,1.0,0.030983932316303253,5,16,7.493217946001096
+P2,connectogram,c0,multi 128/64 (frozen),frozen,1,2,/mnt/data/datasets/eeg02/runs/P2/connectogram/rep1_fold2,0.967622571692877,0.18349571526050568,8,19,8.729316644999926
+P2,connectogram,c0,multi 128/64 (frozen),frozen,1,3,/mnt/data/datasets/eeg02/runs/P2/connectogram/rep1_fold3,1.0,0.032835476100444794,2,13,6.177310154000224
+P2,connectogram,c0,multi 128/64 (frozen),frozen,1,4,/mnt/data/datasets/eeg02/runs/P2/connectogram/rep1_fold4,1.0,0.03444889932870865,3,14,6.426681621000171
+P2,connectogram,c0,multi 128/64 (frozen),frozen,2,0,/mnt/data/datasets/eeg02/runs/P2/connectogram/rep2_fold0,1.0,0.027767466381192207,3,14,6.6860231819991895
+P2,connectogram,c0,multi 128/64 (frozen),frozen,2,1,/mnt/data/datasets/eeg02/runs/P2/connectogram/rep2_fold1,1.0,0.030745187774300575,3,14,6.730289449000338
+P2,connectogram,c0,multi 128/64 (frozen),frozen,2,2,/mnt/data/datasets/eeg02/runs/P2/connectogram/rep2_fold2,1.0,0.06161346286535263,3,14,6.663064401000156
+P2,connectogram,c0,multi 128/64 (frozen),frozen,2,3,/mnt/data/datasets/eeg02/runs/P2/connectogram/rep2_fold3,0.9688888888888889,0.07249104231595993,5,16,7.426724676999584
+P2,connectogram,c0,multi 128/64 (frozen),frozen,2,4,/mnt/data/datasets/eeg02/runs/P2/connectogram/rep2_fold4,1.0,0.09710432589054108,4,15,7.0352346030012995
+P2,connectogram,c1,multi 64/32,window,0,0,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c1/rep0_fold0,1.0,0.06638488918542862,3,14,6.623820464999881
+P2,connectogram,c1,multi 64/32,window,0,1,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c1/rep0_fold1,1.0,0.046612124890089035,2,13,6.3359510469999805
+P2,connectogram,c1,multi 64/32,window,0,2,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c1/rep0_fold2,0.967622571692877,0.08698543161153793,3,14,6.445129247998921
+P2,connectogram,c1,multi 64/32,window,0,3,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c1/rep0_fold3,1.0,0.05059025436639786,2,13,6.133288327000628
+P2,connectogram,c1,multi 64/32,window,0,4,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c1/rep0_fold4,1.0,0.03304839879274368,4,15,6.908006068999384
+P2,connectogram,c1,multi 64/32,window,1,0,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c1/rep1_fold0,1.0,0.041265569627285004,6,17,7.823524475999875
+P2,connectogram,c1,multi 64/32,window,1,1,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c1/rep1_fold1,1.0,0.01712598279118538,8,19,8.694238710999343
+P2,connectogram,c1,multi 64/32,window,1,2,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c1/rep1_fold2,1.0,0.028820615261793137,4,15,6.918476535998707
+P2,connectogram,c1,multi 64/32,window,1,3,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c1/rep1_fold3,1.0,0.05280822888016701,2,13,6.052842264998617
+P2,connectogram,c1,multi 64/32,window,1,4,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c1/rep1_fold4,1.0,0.03334122151136398,3,14,6.561228310998558
+P2,connectogram,c1,multi 64/32,window,2,0,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c1/rep2_fold0,1.0,0.02368050627410412,8,19,9.006614817999434
+P2,connectogram,c1,multi 64/32,window,2,1,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c1/rep2_fold1,1.0,0.11327482759952545,2,13,5.672550911000144
+P2,connectogram,c1,multi 64/32,window,2,2,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c1/rep2_fold2,1.0,0.10641971230506897,2,13,5.8521072099993034
+P2,connectogram,c1,multi 64/32,window,2,3,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c1/rep2_fold3,1.0,0.031736139208078384,14,25,12.273408175999066
+P2,connectogram,c1,multi 64/32,window,2,4,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c1/rep2_fold4,1.0,0.06513495743274689,7,18,5.589638190000187
+P2,connectogram,c2,multi 256/128,window,0,0,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c2/rep0_fold0,0.967622571692877,0.08788938075304031,4,15,6.801144621000276
+P2,connectogram,c2,multi 256/128,window,0,1,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c2/rep0_fold1,1.0,0.04482918232679367,3,14,6.629262013999323
+P2,connectogram,c2,multi 256/128,window,0,2,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c2/rep0_fold2,1.0,0.06710256636142731,2,13,6.032679142001143
+P2,connectogram,c2,multi 256/128,window,0,3,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c2/rep0_fold3,1.0,0.17637549340724945,1,12,5.5649742350015
+P2,connectogram,c2,multi 256/128,window,0,4,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c2/rep0_fold4,1.0,0.04203440994024277,3,14,6.847255418000714
+P2,connectogram,c2,multi 256/128,window,1,0,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c2/rep1_fold0,1.0,0.04087568446993828,3,14,7.009103148999202
+P2,connectogram,c2,multi 256/128,window,1,1,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c2/rep1_fold1,1.0,0.10010717809200287,2,13,6.276062613000249
+P2,connectogram,c2,multi 256/128,window,1,2,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c2/rep1_fold2,0.9365942028985508,0.14703497290611267,5,16,7.895797015000426
+P2,connectogram,c2,multi 256/128,window,1,3,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c2/rep1_fold3,1.0,0.06567762047052383,2,13,6.22070776199871
+P2,connectogram,c2,multi 256/128,window,1,4,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c2/rep1_fold4,0.967622571692877,0.183772474527359,2,13,6.561086980000255
+P2,connectogram,c2,multi 256/128,window,2,0,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c2/rep2_fold0,1.0,0.03209814429283142,3,14,6.726796787999774
+P2,connectogram,c2,multi 256/128,window,2,1,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c2/rep2_fold1,1.0,0.0312640517950058,3,14,6.688935882000806
+P2,connectogram,c2,multi 256/128,window,2,2,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c2/rep2_fold2,0.9688888888888889,0.1432301551103592,1,12,5.971345396999823
+P2,connectogram,c2,multi 256/128,window,2,3,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c2/rep2_fold3,1.0,0.05929190292954445,3,14,7.060158913998748
+P2,connectogram,c2,multi 256/128,window,2,4,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c2/rep2_fold4,1.0,0.10319755971431732,3,14,6.814155605999986
+P2,connectogram,c3,single 128/64,scale,0,0,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c3/rep0_fold0,1.0,0.028638072311878204,4,15,6.982569832000081
+P2,connectogram,c3,single 128/64,scale,0,1,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c3/rep0_fold1,1.0,0.0373612642288208,14,25,11.420970879999004
+P2,connectogram,c3,single 128/64,scale,0,2,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c3/rep0_fold2,1.0,0.023483803495764732,6,17,8.28425631600112
+P2,connectogram,c3,single 128/64,scale,0,3,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c3/rep0_fold3,1.0,0.02668583020567894,5,16,7.434043752000434
+P2,connectogram,c3,single 128/64,scale,0,4,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c3/rep0_fold4,1.0,0.0385483093559742,3,14,6.394126031998894
+P2,connectogram,c3,single 128/64,scale,1,0,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c3/rep1_fold0,1.0,0.04062526300549507,11,22,10.060180730999491
+P2,connectogram,c3,single 128/64,scale,1,1,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c3/rep1_fold1,1.0,0.020362110808491707,8,19,8.94713044800119
+P2,connectogram,c3,single 128/64,scale,1,2,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c3/rep1_fold2,0.9688888888888889,0.09202656149864197,5,16,7.417633809000108
+P2,connectogram,c3,single 128/64,scale,1,3,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c3/rep1_fold3,1.0,0.02191322110593319,7,18,8.369560686000113
+P2,connectogram,c3,single 128/64,scale,1,4,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c3/rep1_fold4,1.0,0.027871599420905113,4,15,7.03267556100036
+P2,connectogram,c3,single 128/64,scale,2,0,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c3/rep2_fold0,0.967622571692877,0.21066069602966309,2,13,5.733968979000565
+P2,connectogram,c3,single 128/64,scale,2,1,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c3/rep2_fold1,1.0,0.06906425952911377,3,14,6.623528343001453
+P2,connectogram,c3,single 128/64,scale,2,2,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c3/rep2_fold2,1.0,0.12479040026664734,2,13,5.951722405998225
+P2,connectogram,c3,single 128/64,scale,2,3,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c3/rep2_fold3,1.0,0.12018229067325592,2,13,6.351696697000079
+P2,connectogram,c3,single 128/64,scale,2,4,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c3/rep2_fold4,0.967622571692877,0.15099963545799255,8,19,6.028228052000486
+P2,connectogram,c4,single 64/32,scale+window,0,0,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c4/rep0_fold0,1.0,0.030466299504041672,7,18,8.365902037001433
+P2,connectogram,c4,single 64/32,scale+window,0,1,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c4/rep0_fold1,1.0,0.0234452523291111,12,23,10.723785812999267
+P2,connectogram,c4,single 64/32,scale+window,0,2,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c4/rep0_fold2,0.967622571692877,0.09088428318500519,3,14,6.427350124999066
+P2,connectogram,c4,single 64/32,scale+window,0,3,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c4/rep0_fold3,1.0,0.007290532812476158,7,18,8.157457029999932
+P2,connectogram,c4,single 64/32,scale+window,0,4,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c4/rep0_fold4,1.0,0.01593918912112713,4,15,6.905972386999565
+P2,connectogram,c4,single 64/32,scale+window,1,0,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c4/rep1_fold0,1.0,0.057297468185424805,4,15,7.106136102000164
+P2,connectogram,c4,single 64/32,scale+window,1,1,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c4/rep1_fold1,1.0,0.015890177339315414,9,20,9.31013801699919
+P2,connectogram,c4,single 64/32,scale+window,1,2,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c4/rep1_fold2,1.0,0.07612243294715881,3,14,6.191113883000071
+P2,connectogram,c4,single 64/32,scale+window,1,3,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c4/rep1_fold3,1.0,0.03546922281384468,6,17,8.012885786998595
+P2,connectogram,c4,single 64/32,scale+window,1,4,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c4/rep1_fold4,1.0,0.010073177516460419,10,21,9.837535568998646
+P2,connectogram,c4,single 64/32,scale+window,2,0,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c4/rep2_fold0,1.0,0.05766984447836876,7,18,8.431947243998366
+P2,connectogram,c4,single 64/32,scale+window,2,1,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c4/rep2_fold1,1.0,0.026090025901794434,8,19,9.164671585000178
+P2,connectogram,c4,single 64/32,scale+window,2,2,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c4/rep2_fold2,1.0,0.03218544274568558,8,19,8.927717659000336
+P2,connectogram,c4,single 64/32,scale+window,2,3,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c4/rep2_fold3,1.0,0.05174903944134712,8,19,8.785303378001117
+P2,connectogram,c4,single 64/32,scale+window,2,4,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c4/rep2_fold4,0.967622571692877,0.10596006363630295,14,25,7.840878855999108
+P2,connectogram,c5,single 256/128,scale+window,0,0,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c5/rep0_fold0,1.0,0.08424133062362671,4,15,6.892437318998418
+P2,connectogram,c5,single 256/128,scale+window,0,1,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c5/rep0_fold1,1.0,0.009687635116279125,11,22,10.180684492999717
+P2,connectogram,c5,single 256/128,scale+window,0,2,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c5/rep0_fold2,1.0,0.027813391759991646,4,15,7.200963154000419
+P2,connectogram,c5,single 256/128,scale+window,0,3,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c5/rep0_fold3,1.0,0.029359444975852966,4,15,7.2703149799999665
+P2,connectogram,c5,single 256/128,scale+window,0,4,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c5/rep0_fold4,1.0,0.016766078770160675,10,21,10.015647430998797
+P2,connectogram,c5,single 256/128,scale+window,1,0,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c5/rep1_fold0,1.0,0.060545943677425385,4,15,7.162794597999891
+P2,connectogram,c5,single 256/128,scale+window,1,1,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c5/rep1_fold1,1.0,0.05126377195119858,5,16,7.749816772000486
+P2,connectogram,c5,single 256/128,scale+window,1,2,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c5/rep1_fold2,1.0,0.029858609661459923,10,21,10.052467505000095
+P2,connectogram,c5,single 256/128,scale+window,1,3,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c5/rep1_fold3,1.0,0.09068863093852997,3,14,6.769422593000854
+P2,connectogram,c5,single 256/128,scale+window,1,4,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c5/rep1_fold4,1.0,0.03600771725177765,9,20,9.632222431000628
+P2,connectogram,c5,single 256/128,scale+window,2,0,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c5/rep2_fold0,0.9688888888888889,0.12448593229055405,12,23,11.410950383000454
+P2,connectogram,c5,single 256/128,scale+window,2,1,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c5/rep2_fold1,1.0,0.02416638843715191,6,17,8.246778464999807
+P2,connectogram,c5,single 256/128,scale+window,2,2,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c5/rep2_fold2,1.0,0.02742871828377247,4,15,7.278422192999642
+P2,connectogram,c5,single 256/128,scale+window,2,3,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c5/rep2_fold3,1.0,0.03823607787489891,5,16,7.629615361000106
+P2,connectogram,c5,single 256/128,scale+window,2,4,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c5/rep2_fold4,1.0,0.06027478724718094,9,20,10.04201316399849
+P2,connectogram,c6,no filter,filter,0,0,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c6/rep0_fold0,1.0,0.06616245210170746,6,17,8.019662003000121
+P2,connectogram,c6,no filter,filter,0,1,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c6/rep0_fold1,1.0,0.02881983295083046,11,22,10.124438922999616
+P2,connectogram,c6,no filter,filter,0,2,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c6/rep0_fold2,0.9688888888888889,0.10825794190168381,6,17,7.936874566001279
+P2,connectogram,c6,no filter,filter,0,3,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c6/rep0_fold3,1.0,0.12305361032485962,1,12,5.619773947000795
+P2,connectogram,c6,no filter,filter,0,4,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c6/rep0_fold4,1.0,0.018948925659060478,4,15,6.934932617001323
+P2,connectogram,c6,no filter,filter,1,0,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c6/rep1_fold0,1.0,0.032232943922281265,3,14,6.595838654000545
+P2,connectogram,c6,no filter,filter,1,1,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c6/rep1_fold1,0.9688888888888889,0.04391825571656227,6,17,7.940552729000046
+P2,connectogram,c6,no filter,filter,1,2,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c6/rep1_fold2,1.0,0.04561101272702217,2,13,6.174348002999977
+P2,connectogram,c6,no filter,filter,1,3,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c6/rep1_fold3,1.0,0.13028253614902496,1,12,5.6767092469999625
+P2,connectogram,c6,no filter,filter,1,4,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c6/rep1_fold4,0.9688888888888889,0.21067717671394348,1,12,5.705230519999532
+P2,connectogram,c6,no filter,filter,2,0,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c6/rep2_fold0,1.0,0.0791616290807724,2,13,6.035593009999502
+P2,connectogram,c6,no filter,filter,2,1,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c6/rep2_fold1,1.0,0.03350015729665756,3,14,6.512260416999197
+P2,connectogram,c6,no filter,filter,2,2,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c6/rep2_fold2,1.0,0.06379083544015884,3,14,6.843690003001029
+P2,connectogram,c6,no filter,filter,2,3,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c6/rep2_fold3,0.9688888888888889,0.07211853563785553,5,16,7.482693384999948
+P2,connectogram,c6,no filter,filter,2,4,/mnt/data/datasets/eeg02/runs/P2/p13_connectogram_c6/rep2_fold4,1.0,0.058941204100847244,4,15,4.6945383379988925
+P2,nvg,c0,"whole, /max (frozen)",frozen,0,0,/mnt/data/datasets/eeg02/runs/P2/nvg/rep0_fold0,0.967622571692877,0.23685070872306824,3,14,2.315726130999792
+P2,nvg,c0,"whole, /max (frozen)",frozen,0,1,/mnt/data/datasets/eeg02/runs/P2/nvg/rep0_fold1,0.9365942028985508,0.22054079174995422,8,19,3.185627238000052
+P2,nvg,c0,"whole, /max (frozen)",frozen,0,2,/mnt/data/datasets/eeg02/runs/P2/nvg/rep0_fold2,0.8979591836734694,0.5972138047218323,5,16,2.684732205000728
+P2,nvg,c0,"whole, /max (frozen)",frozen,0,3,/mnt/data/datasets/eeg02/runs/P2/nvg/rep0_fold3,0.967622571692877,0.27344271540641785,3,14,2.328773627999908
+P2,nvg,c0,"whole, /max (frozen)",frozen,0,4,/mnt/data/datasets/eeg02/runs/P2/nvg/rep0_fold4,0.967622571692877,0.20839937031269073,11,22,3.636133714000607
+P2,nvg,c0,"whole, /max (frozen)",frozen,1,0,/mnt/data/datasets/eeg02/runs/P2/nvg/rep1_fold0,1.0,0.04410294443368912,5,16,2.631700855999952
+P2,nvg,c0,"whole, /max (frozen)",frozen,1,1,/mnt/data/datasets/eeg02/runs/P2/nvg/rep1_fold1,1.0,0.0433199368417263,7,18,3.00420026699976
+P2,nvg,c0,"whole, /max (frozen)",frozen,1,2,/mnt/data/datasets/eeg02/runs/P2/nvg/rep1_fold2,1.0,0.09166957437992096,6,17,2.8318503930004226
+P2,nvg,c0,"whole, /max (frozen)",frozen,1,3,/mnt/data/datasets/eeg02/runs/P2/nvg/rep1_fold3,1.0,0.24383960664272308,2,13,2.1167103590005354
+P2,nvg,c0,"whole, /max (frozen)",frozen,1,4,/mnt/data/datasets/eeg02/runs/P2/nvg/rep1_fold4,0.967622571692877,0.4856424033641815,1,12,1.9462805700004537
+P2,nvg,c0,"whole, /max (frozen)",frozen,2,0,/mnt/data/datasets/eeg02/runs/P2/nvg/rep2_fold0,1.0,0.0832357108592987,4,15,2.488388433000182
+P2,nvg,c0,"whole, /max (frozen)",frozen,2,1,/mnt/data/datasets/eeg02/runs/P2/nvg/rep2_fold1,1.0,0.03221901133656502,5,16,2.6152938919994995
+P2,nvg,c0,"whole, /max (frozen)",frozen,2,2,/mnt/data/datasets/eeg02/runs/P2/nvg/rep2_fold2,0.9337121212121212,0.44566458463668823,5,16,2.613145228999201
+P2,nvg,c0,"whole, /max (frozen)",frozen,2,3,/mnt/data/datasets/eeg02/runs/P2/nvg/rep2_fold3,0.9337121212121212,0.32008180022239685,2,13,2.122616470000139
+P2,nvg,c0,"whole, /max (frozen)",frozen,2,4,/mnt/data/datasets/eeg02/runs/P2/nvg/rep2_fold4,1.0,0.03454143926501274,12,23,3.7453644820006957
+P2,nvg,c1,"whole, raw",scaling,0,0,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c1/rep0_fold0,0.967622571692877,0.30537474155426025,6,17,8.085406819000127
+P2,nvg,c1,"whole, raw",scaling,0,1,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c1/rep0_fold1,0.9365942028985508,0.31940603256225586,10,21,9.577727423999022
+P2,nvg,c1,"whole, raw",scaling,0,2,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c1/rep0_fold2,0.9337121212121212,0.6665212512016296,19,30,14.08886130800056
+P2,nvg,c1,"whole, raw",scaling,0,3,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c1/rep0_fold3,0.967622571692877,0.49073848128318787,6,17,7.847779608000565
+P2,nvg,c1,"whole, raw",scaling,0,4,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c1/rep0_fold4,0.967622571692877,0.22558340430259705,6,17,7.864496852000229
+P2,nvg,c1,"whole, raw",scaling,1,0,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c1/rep1_fold0,1.0,0.04717634245753288,16,27,12.353943582000284
+P2,nvg,c1,"whole, raw",scaling,1,1,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c1/rep1_fold1,1.0,0.06991507858037949,7,18,8.502874267000152
+P2,nvg,c1,"whole, raw",scaling,1,2,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c1/rep1_fold2,1.0,0.04510507732629776,9,20,9.603033839999625
+P2,nvg,c1,"whole, raw",scaling,1,3,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c1/rep1_fold3,1.0,0.035182222723960876,8,19,9.004794110998773
+P2,nvg,c1,"whole, raw",scaling,1,4,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c1/rep1_fold4,0.967622571692877,0.23976072669029236,5,16,7.389750479000213
+P2,nvg,c1,"whole, raw",scaling,2,0,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c1/rep2_fold0,1.0,0.03130464255809784,6,17,8.254227872999763
+P2,nvg,c1,"whole, raw",scaling,2,1,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c1/rep2_fold1,1.0,0.014726442284882069,6,17,7.797308339000665
+P2,nvg,c1,"whole, raw",scaling,2,2,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c1/rep2_fold2,0.9337121212121212,0.5256953239440918,5,16,7.8999977500006935
+P2,nvg,c1,"whole, raw",scaling,2,3,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c1/rep2_fold3,0.9337121212121212,0.5135304927825928,10,21,10.004106733998924
+P2,nvg,c1,"whole, raw",scaling,2,4,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c1/rep2_fold4,1.0,0.0478878952562809,5,16,5.07061777600029
+P2,nvg,c2,"whole, log",scaling,0,0,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c2/rep0_fold0,0.967622571692877,0.23423871397972107,2,13,5.875210651998714
+P2,nvg,c2,"whole, log",scaling,0,1,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c2/rep0_fold1,0.967622571692877,0.2976127862930298,8,19,9.095727612000701
+P2,nvg,c2,"whole, log",scaling,0,2,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c2/rep0_fold2,0.8979591836734694,0.7421051859855652,4,15,7.008833301000777
+P2,nvg,c2,"whole, log",scaling,0,3,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c2/rep0_fold3,0.967622571692877,0.27634304761886597,5,16,7.799605144999077
+P2,nvg,c2,"whole, log",scaling,0,4,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c2/rep0_fold4,0.967622571692877,0.3434385061264038,5,16,7.752682861999347
+P2,nvg,c2,"whole, log",scaling,1,0,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c2/rep1_fold0,0.9688888888888889,0.06284235417842865,20,31,15.07614021000154
+P2,nvg,c2,"whole, log",scaling,1,1,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c2/rep1_fold1,0.9688888888888889,0.08358951658010483,6,17,8.283214000000953
+P2,nvg,c2,"whole, log",scaling,1,2,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c2/rep1_fold2,0.967622571692877,0.12103348225355148,9,20,9.984089724001024
+P2,nvg,c2,"whole, log",scaling,1,3,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c2/rep1_fold3,1.0,0.03904055431485176,11,22,10.780626026999016
+P2,nvg,c2,"whole, log",scaling,1,4,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c2/rep1_fold4,0.967622571692877,0.28600332140922546,3,14,7.033092226000008
+P2,nvg,c2,"whole, log",scaling,2,0,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c2/rep2_fold0,0.9688888888888889,0.10994450747966766,13,24,11.297790246999284
+P2,nvg,c2,"whole, log",scaling,2,1,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c2/rep2_fold1,0.9688888888888889,0.061796773225069046,14,25,12.247891025001081
+P2,nvg,c2,"whole, log",scaling,2,2,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c2/rep2_fold2,0.9337121212121212,0.37629568576812744,3,14,6.779533779999838
+P2,nvg,c2,"whole, log",scaling,2,3,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c2/rep2_fold3,0.9365942028985508,0.24023942649364471,12,23,11.287522409000303
+P2,nvg,c2,"whole, log",scaling,2,4,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c2/rep2_fold4,0.967622571692877,0.13266980648040771,5,16,7.593896370999573
+P2,nvg,c3,"win128, /max",window,0,0,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c3/rep0_fold0,0.967622571692877,0.20813697576522827,7,18,8.405126036001093
+P2,nvg,c3,"win128, /max",window,0,1,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c3/rep0_fold1,1.0,0.0752667784690857,10,21,9.910333607000211
+P2,nvg,c3,"win128, /max",window,0,2,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c3/rep0_fold2,0.9337121212121212,0.2818174362182617,2,13,5.964701756000068
+P2,nvg,c3,"win128, /max",window,0,3,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c3/rep0_fold3,0.9688888888888889,0.11209852993488312,2,13,5.931387747999906
+P2,nvg,c3,"win128, /max",window,0,4,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c3/rep0_fold4,0.9028677150786308,0.3760227859020233,3,14,6.222183121999478
+P2,nvg,c3,"win128, /max",window,1,0,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c3/rep1_fold0,0.9688888888888889,0.08064931631088257,7,18,8.225277296998684
+P2,nvg,c3,"win128, /max",window,1,1,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c3/rep1_fold1,1.0,0.042287666350603104,11,22,10.268703762998484
+P2,nvg,c3,"win128, /max",window,1,2,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c3/rep1_fold2,0.967622571692877,0.09905678778886795,12,23,10.869603604000076
+P2,nvg,c3,"win128, /max",window,1,3,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c3/rep1_fold3,1.0,0.04948476329445839,9,20,9.44719812800031
+P2,nvg,c3,"win128, /max",window,1,4,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c3/rep1_fold4,0.967622571692877,0.38298940658569336,1,12,5.683491198000411
+P2,nvg,c3,"win128, /max",window,2,0,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c3/rep2_fold0,1.0,0.028072763234376907,6,17,8.221125231999395
+P2,nvg,c3,"win128, /max",window,2,1,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c3/rep2_fold1,1.0,0.04592583328485489,4,15,7.182030883999687
+P2,nvg,c3,"win128, /max",window,2,2,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c3/rep2_fold2,0.9337121212121212,0.237362340092659,8,19,9.098832686000605
+P2,nvg,c3,"win128, /max",window,2,3,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c3/rep2_fold3,0.9337121212121212,0.3052738308906555,3,14,6.599431761000233
+P2,nvg,c3,"win128, /max",window,2,4,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c3/rep2_fold4,0.9337121212121212,0.36824771761894226,6,17,5.369317876000423
+P2,nvg,c4,"win128, raw",window+scaling,0,0,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c4/rep0_fold0,0.967622571692877,0.29123905301094055,4,15,7.297514687999865
+P2,nvg,c4,"win128, raw",window+scaling,0,1,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c4/rep0_fold1,0.967622571692877,0.13677452504634857,4,15,7.1709640649987705
+P2,nvg,c4,"win128, raw",window+scaling,0,2,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c4/rep0_fold2,0.9337121212121212,0.29177117347717285,2,13,5.946542801999385
+P2,nvg,c4,"win128, raw",window+scaling,0,3,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c4/rep0_fold3,1.0,0.11186349391937256,2,13,5.996724364000329
+P2,nvg,c4,"win128, raw",window+scaling,0,4,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c4/rep0_fold4,0.9337121212121212,0.32653746008872986,3,14,6.247968775000118
+P2,nvg,c4,"win128, raw",window+scaling,1,0,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c4/rep1_fold0,1.0,0.06019836291670799,7,18,8.180088834998969
+P2,nvg,c4,"win128, raw",window+scaling,1,1,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c4/rep1_fold1,1.0,0.03510666266083717,9,20,9.342329418999725
+P2,nvg,c4,"win128, raw",window+scaling,1,2,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c4/rep1_fold2,0.9688888888888889,0.10067175328731537,13,24,11.544210760001079
+P2,nvg,c4,"win128, raw",window+scaling,1,3,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c4/rep1_fold3,1.0,0.035272371023893356,8,19,9.171025931998884
+P2,nvg,c4,"win128, raw",window+scaling,1,4,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c4/rep1_fold4,0.967622571692877,0.38588520884513855,1,12,5.685009216000253
+P2,nvg,c4,"win128, raw",window+scaling,2,0,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c4/rep2_fold0,1.0,0.015889447182416916,6,17,8.072824814000342
+P2,nvg,c4,"win128, raw",window+scaling,2,1,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c4/rep2_fold1,1.0,0.03318363428115845,5,16,7.469321780999962
+P2,nvg,c4,"win128, raw",window+scaling,2,2,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c4/rep2_fold2,0.9337121212121212,0.20719388127326965,7,18,8.56766291599888
+P2,nvg,c4,"win128, raw",window+scaling,2,3,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c4/rep2_fold3,0.967622571692877,0.12913303077220917,7,18,8.41560023799866
+P2,nvg,c4,"win128, raw",window+scaling,2,4,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c4/rep2_fold4,0.9337121212121212,0.46683087944984436,5,16,5.000373744998797
+P2,nvg,c5,"win128, log",window+scaling,0,0,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c5/rep0_fold0,0.967622571692877,0.18002060055732727,8,19,8.954313267999169
+P2,nvg,c5,"win128, log",window+scaling,0,1,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c5/rep0_fold1,0.967622571692877,0.20462925732135773,3,14,6.459182583001166
+P2,nvg,c5,"win128, log",window+scaling,0,2,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c5/rep0_fold2,0.9337121212121212,0.29197022318840027,3,14,6.512690343999566
+P2,nvg,c5,"win128, log",window+scaling,0,3,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c5/rep0_fold3,0.9028677150786308,0.23881399631500244,2,13,6.298582909999823
+P2,nvg,c5,"win128, log",window+scaling,0,4,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c5/rep0_fold4,0.9337121212121212,0.36431142687797546,5,16,7.542350847999842
+P2,nvg,c5,"win128, log",window+scaling,1,0,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c5/rep1_fold0,1.0,0.06632431596517563,9,20,9.833567136000056
+P2,nvg,c5,"win128, log",window+scaling,1,1,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c5/rep1_fold1,1.0,0.05792033299803734,8,19,9.069642712000132
+P2,nvg,c5,"win128, log",window+scaling,1,2,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c5/rep1_fold2,0.9688888888888889,0.11448880285024643,10,21,10.518767507999655
+P2,nvg,c5,"win128, log",window+scaling,1,3,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c5/rep1_fold3,0.967622571692877,0.19440118968486786,6,17,8.198000431000764
+P2,nvg,c5,"win128, log",window+scaling,1,4,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c5/rep1_fold4,0.967622571692877,0.23938286304473877,5,16,7.852759536999656
+P2,nvg,c5,"win128, log",window+scaling,2,0,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c5/rep2_fold0,0.967622571692877,0.16978758573532104,4,15,7.276144210998609
+P2,nvg,c5,"win128, log",window+scaling,2,1,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c5/rep2_fold1,1.0,0.06058705970644951,4,15,7.261234273999435
+P2,nvg,c5,"win128, log",window+scaling,2,2,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c5/rep2_fold2,0.9028677150786308,0.4444274604320526,2,13,6.2829841610000585
+P2,nvg,c5,"win128, log",window+scaling,2,3,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c5/rep2_fold3,0.9337121212121212,0.4407881200313568,6,17,8.232464222999624
+P2,nvg,c5,"win128, log",window+scaling,2,4,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c5/rep2_fold4,0.967622571692877,0.36337676644325256,1,12,5.7493084959987755
+P2,nvg,c6,no filter,filter,0,0,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c6/rep0_fold0,0.967622571692877,0.30998048186302185,6,17,7.878875764999975
+P2,nvg,c6,no filter,filter,0,1,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c6/rep0_fold1,0.9365942028985508,0.3232100009918213,6,17,8.002875664000385
+P2,nvg,c6,no filter,filter,0,2,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c6/rep0_fold2,0.8979591836734694,0.6880754828453064,5,16,7.601538224000251
+P2,nvg,c6,no filter,filter,0,3,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c6/rep0_fold3,0.967622571692877,0.27268028259277344,12,23,10.735446038999726
+P2,nvg,c6,no filter,filter,0,4,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c6/rep0_fold4,0.967622571692877,0.25781041383743286,9,20,9.44022797300022
+P2,nvg,c6,no filter,filter,1,0,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c6/rep1_fold0,1.0,0.06321009248495102,8,19,8.891763786999945
+P2,nvg,c6,no filter,filter,1,1,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c6/rep1_fold1,0.967622571692877,0.1902286857366562,5,16,7.384434159999728
+P2,nvg,c6,no filter,filter,1,2,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c6/rep1_fold2,1.0,0.047601789236068726,10,21,9.83134242199958
+P2,nvg,c6,no filter,filter,1,3,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c6/rep1_fold3,0.9688888888888889,0.07835037261247635,15,26,12.154101383001034
+P2,nvg,c6,no filter,filter,1,4,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c6/rep1_fold4,0.967622571692877,0.4831637442111969,1,12,5.618689443001131
+P2,nvg,c6,no filter,filter,2,0,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c6/rep2_fold0,1.0,0.06109074875712395,5,16,7.398725175999061
+P2,nvg,c6,no filter,filter,2,1,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c6/rep2_fold1,1.0,0.029896631836891174,5,16,7.3795696569995926
+P2,nvg,c6,no filter,filter,2,2,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c6/rep2_fold2,0.9365942028985508,0.30946242809295654,14,25,11.840346794999277
+P2,nvg,c6,no filter,filter,2,3,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c6/rep2_fold3,0.9337121212121212,0.4543537199497223,1,12,5.7984926360004465
+P2,nvg,c6,no filter,filter,2,4,/mnt/data/datasets/eeg02/runs/P2/p13_nvg_c6/rep2_fold4,1.0,0.04752477630972862,16,27,8.638645638000526
+P2,hvg,c0,"whole, /max (frozen)",frozen,0,0,/mnt/data/datasets/eeg02/runs/P2/hvg/rep0_fold0,0.967622571692877,0.26594963669776917,11,22,3.7053228279992254
+P2,hvg,c0,"whole, /max (frozen)",frozen,0,1,/mnt/data/datasets/eeg02/runs/P2/hvg/rep0_fold1,0.967622571692877,0.20089474320411682,15,26,4.580362987000626
+P2,hvg,c0,"whole, /max (frozen)",frozen,0,2,/mnt/data/datasets/eeg02/runs/P2/hvg/rep0_fold2,0.8979591836734694,0.4024125933647156,3,14,2.271553672000664
+P2,hvg,c0,"whole, /max (frozen)",frozen,0,3,/mnt/data/datasets/eeg02/runs/P2/hvg/rep0_fold3,1.0,0.02953159809112549,11,22,3.6032293660000505
+P2,hvg,c0,"whole, /max (frozen)",frozen,0,4,/mnt/data/datasets/eeg02/runs/P2/hvg/rep0_fold4,0.967622571692877,0.4629165828227997,1,12,1.9329029350001292
+P2,hvg,c0,"whole, /max (frozen)",frozen,1,0,/mnt/data/datasets/eeg02/runs/P2/hvg/rep1_fold0,0.967622571692877,0.16027916967868805,18,29,4.8364249850001215
+P2,hvg,c0,"whole, /max (frozen)",frozen,1,1,/mnt/data/datasets/eeg02/runs/P2/hvg/rep1_fold1,1.0,0.07714422792196274,4,15,2.4923942900004477
+P2,hvg,c0,"whole, /max (frozen)",frozen,1,2,/mnt/data/datasets/eeg02/runs/P2/hvg/rep1_fold2,0.9688888888888889,0.0843413844704628,9,20,3.365812795000238
+P2,hvg,c0,"whole, /max (frozen)",frozen,1,3,/mnt/data/datasets/eeg02/runs/P2/hvg/rep1_fold3,1.0,0.06654095649719238,4,15,2.4907526660008443
+P2,hvg,c0,"whole, /max (frozen)",frozen,1,4,/mnt/data/datasets/eeg02/runs/P2/hvg/rep1_fold4,0.967622571692877,0.26064160466194153,5,16,2.6285859760000676
+P2,hvg,c0,"whole, /max (frozen)",frozen,2,0,/mnt/data/datasets/eeg02/runs/P2/hvg/rep2_fold0,1.0,0.032270647585392,7,18,3.032117271000061
+P2,hvg,c0,"whole, /max (frozen)",frozen,2,1,/mnt/data/datasets/eeg02/runs/P2/hvg/rep2_fold1,1.0,0.013735423795878887,6,17,2.8073599070003183
+P2,hvg,c0,"whole, /max (frozen)",frozen,2,2,/mnt/data/datasets/eeg02/runs/P2/hvg/rep2_fold2,0.967622571692877,0.20940233767032623,5,16,2.619607986000119
+P2,hvg,c0,"whole, /max (frozen)",frozen,2,3,/mnt/data/datasets/eeg02/runs/P2/hvg/rep2_fold3,0.9337121212121212,0.4975520670413971,4,15,2.4830559519996314
+P2,hvg,c0,"whole, /max (frozen)",frozen,2,4,/mnt/data/datasets/eeg02/runs/P2/hvg/rep2_fold4,1.0,0.0941627025604248,5,16,2.6034896509991086
+P2,hvg,c1,"whole, raw",scaling,0,0,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c1/rep0_fold0,0.967622571692877,0.2567145824432373,6,17,8.078944553999463
+P2,hvg,c1,"whole, raw",scaling,0,1,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c1/rep0_fold1,0.9337121212121212,0.1894197016954422,7,18,8.479360658000587
+P2,hvg,c1,"whole, raw",scaling,0,2,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c1/rep0_fold2,0.8979591836734694,0.5900589823722839,14,25,11.4146488819988
+P2,hvg,c1,"whole, raw",scaling,0,3,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c1/rep0_fold3,0.9688888888888889,0.05734913423657417,13,24,11.282184668001719
+P2,hvg,c1,"whole, raw",scaling,0,4,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c1/rep0_fold4,0.967622571692877,0.1223626360297203,8,19,9.045220686999528
+P2,hvg,c1,"whole, raw",scaling,1,0,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c1/rep1_fold0,0.9688888888888889,0.4712928235530853,2,13,6.162101091000295
+P2,hvg,c1,"whole, raw",scaling,1,1,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c1/rep1_fold1,0.9688888888888889,0.047055646777153015,19,30,13.507316541999899
+P2,hvg,c1,"whole, raw",scaling,1,2,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c1/rep1_fold2,0.967622571692877,0.15288136899471283,5,16,7.678654249999454
+P2,hvg,c1,"whole, raw",scaling,1,3,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c1/rep1_fold3,1.0,0.2336343228816986,6,17,8.2105559419997
+P2,hvg,c1,"whole, raw",scaling,1,4,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c1/rep1_fold4,0.967622571692877,0.35084691643714905,4,15,7.150026187999174
+P2,hvg,c1,"whole, raw",scaling,2,0,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c1/rep2_fold0,1.0,0.03298491984605789,10,21,9.951257327000349
+P2,hvg,c1,"whole, raw",scaling,2,1,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c1/rep2_fold1,0.9688888888888889,0.07860181480646133,9,20,9.644026236999707
+P2,hvg,c1,"whole, raw",scaling,2,2,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c1/rep2_fold2,0.967622571692877,0.09039457887411118,10,21,9.95883746599975
+P2,hvg,c1,"whole, raw",scaling,2,3,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c1/rep2_fold3,0.9337121212121212,0.3670300841331482,6,17,8.226373826999406
+P2,hvg,c1,"whole, raw",scaling,2,4,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c1/rep2_fold4,0.967622571692877,0.1105719730257988,8,19,5.990277132999836
+P2,hvg,c2,"whole, log",scaling,0,0,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c2/rep0_fold0,0.967622571692877,0.19496676325798035,11,22,10.252776120998533
+P2,hvg,c2,"whole, log",scaling,0,1,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c2/rep0_fold1,0.967622571692877,0.31435471773147583,4,15,6.90869281599953
+P2,hvg,c2,"whole, log",scaling,0,2,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c2/rep0_fold2,0.967622571692877,0.36333608627319336,18,29,13.58492923400081
+P2,hvg,c2,"whole, log",scaling,0,3,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c2/rep0_fold3,0.967622571692877,0.17653286457061768,4,15,7.04798088699863
+P2,hvg,c2,"whole, log",scaling,0,4,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c2/rep0_fold4,0.9337121212121212,0.38003799319267273,3,14,6.811744272999931
+P2,hvg,c2,"whole, log",scaling,1,0,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c2/rep1_fold0,0.9688888888888889,0.06742890179157257,7,18,8.627285656999447
+P2,hvg,c2,"whole, log",scaling,1,1,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c2/rep1_fold1,1.0,0.028042424470186234,22,33,15.545560292999653
+P2,hvg,c2,"whole, log",scaling,1,2,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c2/rep1_fold2,0.9337121212121212,0.2090984284877777,4,15,7.079518934000589
+P2,hvg,c2,"whole, log",scaling,1,3,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c2/rep1_fold3,1.0,0.08801018446683884,7,18,8.702180996999232
+P2,hvg,c2,"whole, log",scaling,1,4,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c2/rep1_fold4,0.967622571692877,0.2122729867696762,4,15,7.197044583999741
+P2,hvg,c2,"whole, log",scaling,2,0,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c2/rep2_fold0,1.0,0.04642285034060478,11,22,10.766011363999496
+P2,hvg,c2,"whole, log",scaling,2,1,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c2/rep2_fold1,1.0,0.011696752160787582,10,21,10.21619654800088
+P2,hvg,c2,"whole, log",scaling,2,2,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c2/rep2_fold2,0.9365942028985508,0.09447658061981201,10,21,10.020040213001266
+P2,hvg,c2,"whole, log",scaling,2,3,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c2/rep2_fold3,0.967622571692877,0.1727113276720047,6,17,8.254738731999169
+P2,hvg,c2,"whole, log",scaling,2,4,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c2/rep2_fold4,0.9388111888111889,0.12110285460948944,5,16,8.027731582000342
+P2,hvg,c3,"win128, /max",window,0,0,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c3/rep0_fold0,0.9028677150786308,0.23017579317092896,11,22,10.326341216999936
+P2,hvg,c3,"win128, /max",window,0,1,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c3/rep0_fold1,0.9388111888111889,0.16587217152118683,12,23,10.59920240700012
+P2,hvg,c3,"win128, /max",window,0,2,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c3/rep0_fold2,1.0,0.05113052949309349,11,22,10.168652547999955
+P2,hvg,c3,"win128, /max",window,0,3,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c3/rep0_fold3,0.967622571692877,0.1912602037191391,13,24,11.593702779999148
+P2,hvg,c3,"win128, /max",window,0,4,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c3/rep0_fold4,0.9688888888888889,0.09081727266311646,22,33,15.94775978600046
+P2,hvg,c3,"win128, /max",window,1,0,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c3/rep1_fold0,0.967622571692877,0.23771341145038605,19,30,14.455974607999451
+P2,hvg,c3,"win128, /max",window,1,1,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c3/rep1_fold1,0.967622571692877,0.2729249596595764,3,14,6.662891747999311
+P2,hvg,c3,"win128, /max",window,1,2,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c3/rep1_fold2,0.967622571692877,0.09682808816432953,14,25,12.055013476001477
+P2,hvg,c3,"win128, /max",window,1,3,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c3/rep1_fold3,1.0,0.0745965987443924,11,22,10.74518411399913
+P2,hvg,c3,"win128, /max",window,1,4,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c3/rep1_fold4,1.0,0.04523830488324165,11,22,10.414730446000249
+P2,hvg,c3,"win128, /max",window,2,0,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c3/rep2_fold0,0.9388111888111889,0.11829361319541931,15,26,12.464625017000799
+P2,hvg,c3,"win128, /max",window,2,1,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c3/rep2_fold1,0.9365942028985508,0.3948977291584015,2,13,6.431137776999094
+P2,hvg,c3,"win128, /max",window,2,2,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c3/rep2_fold2,0.9066666666666667,0.2509416937828064,14,25,11.654751795000266
+P2,hvg,c3,"win128, /max",window,2,3,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c3/rep2_fold3,0.9028677150786308,0.5681071281433105,1,12,5.48336358600136
+P2,hvg,c3,"win128, /max",window,2,4,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c3/rep2_fold4,0.9095607235142118,0.32215967774391174,11,22,6.902838863001307
+P2,hvg,c4,"win128, raw",window+scaling,0,0,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c4/rep0_fold0,0.9028677150786308,0.41733303666114807,20,31,14.29337299799954
+P2,hvg,c4,"win128, raw",window+scaling,0,1,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c4/rep0_fold1,0.542483660130719,0.6425590515136719,0,11,5.1645005859991215
+P2,hvg,c4,"win128, raw",window+scaling,0,2,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c4/rep0_fold2,1.0,0.057396337389945984,12,23,10.864705504000085
+P2,hvg,c4,"win128, raw",window+scaling,0,3,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c4/rep0_fold3,0.9365942028985508,0.3473876416683197,12,23,10.443146301000525
+P2,hvg,c4,"win128, raw",window+scaling,0,4,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c4/rep0_fold4,0.967622571692877,0.13200479745864868,23,34,16.364834649999466
+P2,hvg,c4,"win128, raw",window+scaling,1,0,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c4/rep1_fold0,0.9365942028985508,0.19189265370368958,17,28,13.513971640999443
+P2,hvg,c4,"win128, raw",window+scaling,1,1,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c4/rep1_fold1,0.967622571692877,0.2368917316198349,15,26,12.442019422000158
+P2,hvg,c4,"win128, raw",window+scaling,1,2,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c4/rep1_fold2,0.967622571692877,0.12268806993961334,16,27,13.001317389998803
+P2,hvg,c4,"win128, raw",window+scaling,1,3,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c4/rep1_fold3,1.0,0.06475323438644409,13,24,11.47001692699996
+P2,hvg,c4,"win128, raw",window+scaling,1,4,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c4/rep1_fold4,1.0,0.0396694578230381,13,24,12.137845225001001
+P2,hvg,c4,"win128, raw",window+scaling,2,0,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c4/rep2_fold0,0.8809523809523809,0.3415232300758362,2,13,6.404580428999907
+P2,hvg,c4,"win128, raw",window+scaling,2,1,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c4/rep2_fold1,0.967622571692877,0.11317283660173416,12,23,10.698826197000017
+P2,hvg,c4,"win128, raw",window+scaling,2,2,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c4/rep2_fold2,0.7471620227038184,0.5982421636581421,1,12,5.434074636999867
+P2,hvg,c4,"win128, raw",window+scaling,2,3,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c4/rep2_fold3,0.8600000000000001,0.5400941371917725,2,13,6.208181670999693
+P2,hvg,c4,"win128, raw",window+scaling,2,4,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c4/rep2_fold4,0.9095607235142118,0.39747142791748047,12,23,7.338211012000102
+P2,hvg,c5,"win128, log",window+scaling,0,0,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c5/rep0_fold0,0.8731884057971014,0.5993644595146179,19,30,13.98676838999927
+P2,hvg,c5,"win128, log",window+scaling,0,1,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c5/rep0_fold1,0.8674242424242424,0.46168774366378784,12,23,10.895438424000531
+P2,hvg,c5,"win128, log",window+scaling,0,2,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c5/rep0_fold2,0.9365942028985508,0.23415033519268036,3,14,6.5294363489992975
+P2,hvg,c5,"win128, log",window+scaling,0,3,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c5/rep0_fold3,0.8731884057971014,0.3364594578742981,10,21,9.78085281300082
+P2,hvg,c5,"win128, log",window+scaling,0,4,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c5/rep0_fold4,0.9095607235142118,0.1972590982913971,7,18,8.910252487001344
+P2,hvg,c5,"win128, log",window+scaling,1,0,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c5/rep1_fold0,0.9365942028985508,0.2666248679161072,16,27,12.63350743600131
+P2,hvg,c5,"win128, log",window+scaling,1,1,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c5/rep1_fold1,0.967622571692877,0.21801775693893433,8,19,8.820263945999613
+P2,hvg,c5,"win128, log",window+scaling,1,2,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c5/rep1_fold2,0.967622571692877,0.20197615027427673,8,19,9.11889376200088
+P2,hvg,c5,"win128, log",window+scaling,1,3,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c5/rep1_fold3,1.0,0.04409203678369522,11,22,10.615006553000057
+P2,hvg,c5,"win128, log",window+scaling,1,4,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c5/rep1_fold4,0.9388111888111889,0.20519626140594482,5,16,7.573480540999299
+P2,hvg,c5,"win128, log",window+scaling,2,0,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c5/rep2_fold0,0.8776223776223776,0.36121299862861633,2,13,6.052683628000523
+P2,hvg,c5,"win128, log",window+scaling,2,1,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c5/rep2_fold1,0.967622571692877,0.17778745293617249,10,21,10.410886076999304
+P2,hvg,c5,"win128, log",window+scaling,2,2,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c5/rep2_fold2,0.9365942028985508,0.1717016100883484,12,23,11.13672684300036
+P2,hvg,c5,"win128, log",window+scaling,2,3,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c5/rep2_fold3,0.8979591836734694,0.3815336227416992,11,22,10.52175324900054
+P2,hvg,c5,"win128, log",window+scaling,2,4,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c5/rep2_fold4,0.8444444444444444,0.3590356409549713,3,14,6.822858890000134
+P2,hvg,c6,no filter,filter,0,0,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c6/rep0_fold0,0.967622571692877,0.2156074494123459,11,22,10.29903361200013
+P2,hvg,c6,no filter,filter,0,1,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c6/rep0_fold1,0.9365942028985508,0.2010832577943802,5,16,7.3486731619996135
+P2,hvg,c6,no filter,filter,0,2,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c6/rep0_fold2,0.8979591836734694,0.6970303058624268,4,15,6.9331555779990595
+P2,hvg,c6,no filter,filter,0,3,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c6/rep0_fold3,0.967622571692877,0.18153563141822815,6,17,7.78347168000073
+P2,hvg,c6,no filter,filter,0,4,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c6/rep0_fold4,0.967622571692877,0.44225987792015076,1,12,5.512716125000225
+P2,hvg,c6,no filter,filter,1,0,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c6/rep1_fold0,1.0,0.0791153535246849,6,17,8.262631771998713
+P2,hvg,c6,no filter,filter,1,1,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c6/rep1_fold1,1.0,0.010368944145739079,13,24,11.525409768000827
+P2,hvg,c6,no filter,filter,1,2,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c6/rep1_fold2,0.967622571692877,0.2541677951812744,12,23,10.95962929900088
+P2,hvg,c6,no filter,filter,1,3,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c6/rep1_fold3,1.0,0.01738053187727928,6,17,7.847274154000843
+P2,hvg,c6,no filter,filter,1,4,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c6/rep1_fold4,0.967622571692877,0.22991374135017395,6,17,7.9542759919986565
+P2,hvg,c6,no filter,filter,2,0,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c6/rep2_fold0,0.9688888888888889,0.1097203865647316,10,21,9.958090411999365
+P2,hvg,c6,no filter,filter,2,1,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c6/rep2_fold1,1.0,0.00920728500932455,6,17,7.995550604999153
+P2,hvg,c6,no filter,filter,2,2,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c6/rep2_fold2,1.0,0.039471156895160675,12,23,11.112626898999224
+P2,hvg,c6,no filter,filter,2,3,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c6/rep2_fold3,0.967622571692877,0.43577054142951965,10,21,10.033076710000387
+P2,hvg,c6,no filter,filter,2,4,/mnt/data/datasets/eeg02/runs/P2/p13_hvg_c6/rep2_fold4,0.9095607235142118,0.34354209899902344,2,13,4.065725405000194
+P2,rp,c0,tau1 RR10 bin (frozen),frozen,0,0,/mnt/data/datasets/eeg02/runs/P2/rp/rep0_fold0,1.0,0.03429282084107399,3,14,2.3027945559997534
+P2,rp,c0,tau1 RR10 bin (frozen),frozen,0,1,/mnt/data/datasets/eeg02/runs/P2/rp/rep0_fold1,1.0,0.004716251976788044,4,15,2.4902545670001928
+P2,rp,c0,tau1 RR10 bin (frozen),frozen,0,2,/mnt/data/datasets/eeg02/runs/P2/rp/rep0_fold2,1.0,0.014139066450297832,3,14,2.291420035000556
+P2,rp,c0,tau1 RR10 bin (frozen),frozen,0,3,/mnt/data/datasets/eeg02/runs/P2/rp/rep0_fold3,1.0,0.04271574318408966,2,13,2.1072308220000195
+P2,rp,c0,tau1 RR10 bin (frozen),frozen,0,4,/mnt/data/datasets/eeg02/runs/P2/rp/rep0_fold4,1.0,0.033194370567798615,2,13,2.1246980619998794
+P2,rp,c0,tau1 RR10 bin (frozen),frozen,1,0,/mnt/data/datasets/eeg02/runs/P2/rp/rep1_fold0,0.967622571692877,0.10888563841581345,2,13,2.1588416360000338
+P2,rp,c0,tau1 RR10 bin (frozen),frozen,1,1,/mnt/data/datasets/eeg02/runs/P2/rp/rep1_fold1,1.0,0.013724295422434807,6,17,2.8400629850002588
+P2,rp,c0,tau1 RR10 bin (frozen),frozen,1,2,/mnt/data/datasets/eeg02/runs/P2/rp/rep1_fold2,1.0,0.08542897552251816,2,13,2.1572085810003045
+P2,rp,c0,tau1 RR10 bin (frozen),frozen,1,3,/mnt/data/datasets/eeg02/runs/P2/rp/rep1_fold3,1.0,0.014600892551243305,4,15,2.4821296449999863
+P2,rp,c0,tau1 RR10 bin (frozen),frozen,1,4,/mnt/data/datasets/eeg02/runs/P2/rp/rep1_fold4,1.0,0.05394122377038002,3,14,2.3519255190003605
+P2,rp,c0,tau1 RR10 bin (frozen),frozen,2,0,/mnt/data/datasets/eeg02/runs/P2/rp/rep2_fold0,1.0,0.0414959192276001,3,14,2.299916834999749
+P2,rp,c0,tau1 RR10 bin (frozen),frozen,2,1,/mnt/data/datasets/eeg02/runs/P2/rp/rep2_fold1,1.0,0.02617759257555008,7,18,2.977609207000569
+P2,rp,c0,tau1 RR10 bin (frozen),frozen,2,2,/mnt/data/datasets/eeg02/runs/P2/rp/rep2_fold2,1.0,0.027429083362221718,4,15,2.4306173700006184
+P2,rp,c0,tau1 RR10 bin (frozen),frozen,2,3,/mnt/data/datasets/eeg02/runs/P2/rp/rep2_fold3,1.0,0.059999529272317886,4,15,2.434544626999923
+P2,rp,c0,tau1 RR10 bin (frozen),frozen,2,4,/mnt/data/datasets/eeg02/runs/P2/rp/rep2_fold4,1.0,0.09346352517604828,2,13,2.1133206009999412
+P2,rp,c1,tau2,tau,0,0,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c1/rep0_fold0,1.0,0.04217733442783356,3,14,6.453119462999894
+P2,rp,c1,tau2,tau,0,1,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c1/rep0_fold1,1.0,0.01834157295525074,4,15,6.898677080000198
+P2,rp,c1,tau2,tau,0,2,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c1/rep0_fold2,1.0,0.061861809343099594,2,13,5.8974522289991
+P2,rp,c1,tau2,tau,0,3,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c1/rep0_fold3,1.0,0.03758799284696579,3,14,6.568901095000911
+P2,rp,c1,tau2,tau,0,4,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c1/rep0_fold4,1.0,0.05231617018580437,2,13,6.23324335000143
+P2,rp,c1,tau2,tau,1,0,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c1/rep1_fold0,0.967622571692877,0.06363105773925781,3,14,6.818817002000287
+P2,rp,c1,tau2,tau,1,1,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c1/rep1_fold1,1.0,0.01964268833398819,9,20,9.402169565000804
+P2,rp,c1,tau2,tau,1,2,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c1/rep1_fold2,0.967622571692877,0.1057586818933487,2,13,6.0290317889994185
+P2,rp,c1,tau2,tau,1,3,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c1/rep1_fold3,1.0,0.022975031286478043,3,14,6.742937723000068
+P2,rp,c1,tau2,tau,1,4,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c1/rep1_fold4,1.0,0.021004607900977135,4,15,7.039973609000299
+P2,rp,c1,tau2,tau,2,0,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c1/rep2_fold0,1.0,0.04344870150089264,2,13,6.345335063000675
+P2,rp,c1,tau2,tau,2,1,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c1/rep2_fold1,1.0,0.03215811774134636,6,17,7.933776545000001
+P2,rp,c1,tau2,tau,2,2,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c1/rep2_fold2,1.0,0.05395817384123802,3,14,6.89518328000122
+P2,rp,c1,tau2,tau,2,3,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c1/rep2_fold3,1.0,0.02517656795680523,5,16,7.435484313000416
+P2,rp,c1,tau2,tau,2,4,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c1/rep2_fold4,1.0,0.055862076580524445,4,15,4.667514247999861
+P2,rp,c2,tau4,tau,0,0,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c2/rep0_fold0,1.0,0.04426112025976181,2,13,6.352169822999713
+P2,rp,c2,tau4,tau,0,1,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c2/rep0_fold1,1.0,0.004233121871948242,6,17,7.849346498000159
+P2,rp,c2,tau4,tau,0,2,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c2/rep0_fold2,1.0,0.03699318319559097,2,13,5.92997504899904
+P2,rp,c2,tau4,tau,0,3,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c2/rep0_fold3,1.0,0.04901657626032829,2,13,6.216647278000892
+P2,rp,c2,tau4,tau,0,4,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c2/rep0_fold4,1.0,0.0320686474442482,2,13,5.894512910999765
+P2,rp,c2,tau4,tau,1,0,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c2/rep1_fold0,0.967622571692877,0.08360753953456879,2,13,6.038083720999566
+P2,rp,c2,tau4,tau,1,1,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c2/rep1_fold1,1.0,0.021113909780979156,5,16,7.25062342000092
+P2,rp,c2,tau4,tau,1,2,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c2/rep1_fold2,0.967622571692877,0.06679577380418777,2,13,6.5029428279995045
+P2,rp,c2,tau4,tau,1,3,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c2/rep1_fold3,1.0,0.012185115367174149,4,15,7.215775095999561
+P2,rp,c2,tau4,tau,1,4,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c2/rep1_fold4,1.0,0.07723073661327362,2,13,6.438405246999537
+P2,rp,c2,tau4,tau,2,0,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c2/rep2_fold0,1.0,0.025503011420369148,3,14,6.875680728000589
+P2,rp,c2,tau4,tau,2,1,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c2/rep2_fold1,1.0,0.023949885740876198,8,19,9.40276890899986
+P2,rp,c2,tau4,tau,2,2,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c2/rep2_fold2,1.0,0.02856294810771942,4,15,7.34120831799919
+P2,rp,c2,tau4,tau,2,3,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c2/rep2_fold3,1.0,0.014918750151991844,5,16,8.004762509999637
+P2,rp,c2,tau4,tau,2,4,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c2/rep2_fold4,1.0,0.05338412895798683,5,16,7.773667208999541
+P2,rp,c3,RR5,RR,0,0,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c3/rep0_fold0,1.0,0.029233111068606377,3,14,6.571926034999706
+P2,rp,c3,RR5,RR,0,1,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c3/rep0_fold1,1.0,0.013303691521286964,5,16,7.383930680000049
+P2,rp,c3,RR5,RR,0,2,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c3/rep0_fold2,1.0,0.016754379495978355,3,14,6.189697597999839
+P2,rp,c3,RR5,RR,0,3,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c3/rep0_fold3,0.967622571692877,0.09368819743394852,3,14,6.511027694999939
+P2,rp,c3,RR5,RR,0,4,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c3/rep0_fold4,1.0,0.021297063678503036,3,14,6.7265504650004
+P2,rp,c3,RR5,RR,1,0,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c3/rep1_fold0,0.967622571692877,0.1965903341770172,3,14,6.490252256999156
+P2,rp,c3,RR5,RR,1,1,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c3/rep1_fold1,1.0,0.03809863701462746,10,21,10.061563557001136
+P2,rp,c3,RR5,RR,1,2,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c3/rep1_fold2,1.0,0.11233596503734589,2,13,5.966063260999363
+P2,rp,c3,RR5,RR,1,3,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c3/rep1_fold3,1.0,0.02344321832060814,4,15,7.233382532998803
+P2,rp,c3,RR5,RR,1,4,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c3/rep1_fold4,1.0,0.013006291352212429,4,15,7.463072849001037
+P2,rp,c3,RR5,RR,2,0,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c3/rep2_fold0,1.0,0.04101862385869026,3,14,6.722604376000163
+P2,rp,c3,RR5,RR,2,1,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c3/rep2_fold1,1.0,0.04305123910307884,6,17,8.282727731000705
+P2,rp,c3,RR5,RR,2,2,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c3/rep2_fold2,1.0,0.048130013048648834,3,14,6.576852942000187
+P2,rp,c3,RR5,RR,2,3,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c3/rep2_fold3,1.0,0.039828985929489136,9,20,9.583404128999973
+P2,rp,c3,RR5,RR,2,4,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c3/rep2_fold4,1.0,0.03468593209981918,6,17,5.281918275999487
+P2,rp,c4,RR20,RR,0,0,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c4/rep0_fold0,1.0,0.10104358196258545,2,13,6.309177229000852
+P2,rp,c4,RR20,RR,0,1,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c4/rep0_fold1,1.0,0.015232457779347897,4,15,6.933103307999772
+P2,rp,c4,RR20,RR,0,2,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c4/rep0_fold2,1.0,0.020132580772042274,2,13,5.97072589399977
+P2,rp,c4,RR20,RR,0,3,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c4/rep0_fold3,1.0,0.09884585440158844,1,12,5.8912990520002495
+P2,rp,c4,RR20,RR,0,4,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c4/rep0_fold4,1.0,0.02349168434739113,3,14,6.812395959999776
+P2,rp,c4,RR20,RR,1,0,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c4/rep1_fold0,0.9688888888888889,0.1408311128616333,1,12,5.7303298829992855
+P2,rp,c4,RR20,RR,1,1,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c4/rep1_fold1,1.0,0.022737428545951843,8,19,9.124741865000033
+P2,rp,c4,RR20,RR,1,2,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c4/rep1_fold2,1.0,0.04322614520788193,2,13,6.298458064000442
+P2,rp,c4,RR20,RR,1,3,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c4/rep1_fold3,1.0,0.027587248012423515,2,13,6.357016014999317
+P2,rp,c4,RR20,RR,1,4,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c4/rep1_fold4,1.0,0.03996992111206055,5,16,7.832086518001233
+P2,rp,c4,RR20,RR,2,0,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c4/rep2_fold0,1.0,0.05683129280805588,1,12,5.823062769999524
+P2,rp,c4,RR20,RR,2,1,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c4/rep2_fold1,1.0,0.019942477345466614,7,18,8.377915253999163
+P2,rp,c4,RR20,RR,2,2,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c4/rep2_fold2,1.0,0.11734695732593536,1,12,5.464115602000675
+P2,rp,c4,RR20,RR,2,3,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c4/rep2_fold3,1.0,0.03613629192113876,3,14,6.446176714000103
+P2,rp,c4,RR20,RR,2,4,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c4/rep2_fold4,0.967622571692877,0.10606872290372849,1,12,3.7062783569999738
+P2,rp,c5,continuous,binary/continuous,0,0,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c5/rep0_fold0,0.9688888888888889,0.08003146946430206,5,16,7.392531251000037
+P2,rp,c5,continuous,binary/continuous,0,1,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c5/rep0_fold1,1.0,0.008389348164200783,5,16,7.429520534000403
+P2,rp,c5,continuous,binary/continuous,0,2,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c5/rep0_fold2,1.0,0.05401109904050827,2,13,6.1665107759999955
+P2,rp,c5,continuous,binary/continuous,0,3,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c5/rep0_fold3,1.0,0.012645785696804523,6,17,7.903227408998646
+P2,rp,c5,continuous,binary/continuous,0,4,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c5/rep0_fold4,1.0,0.059013668447732925,3,14,6.1425829230011
+P2,rp,c5,continuous,binary/continuous,1,0,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c5/rep1_fold0,1.0,0.0361144132912159,4,15,6.867559352000171
+P2,rp,c5,continuous,binary/continuous,1,1,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c5/rep1_fold1,1.0,0.013595692813396454,11,22,10.26134481599911
+P2,rp,c5,continuous,binary/continuous,1,2,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c5/rep1_fold2,1.0,0.12062230706214905,1,12,5.710620822999772
+P2,rp,c5,continuous,binary/continuous,1,3,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c5/rep1_fold3,1.0,0.030666444450616837,2,13,6.245079096999689
+P2,rp,c5,continuous,binary/continuous,1,4,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c5/rep1_fold4,1.0,0.02347790263593197,4,15,7.151986609000232
+P2,rp,c5,continuous,binary/continuous,2,0,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c5/rep2_fold0,1.0,0.09088073670864105,2,13,6.45267444899946
+P2,rp,c5,continuous,binary/continuous,2,1,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c5/rep2_fold1,1.0,0.03237525746226311,4,15,7.008232264000981
+P2,rp,c5,continuous,binary/continuous,2,2,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c5/rep2_fold2,1.0,0.1315315067768097,1,12,5.711905064999883
+P2,rp,c5,continuous,binary/continuous,2,3,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c5/rep2_fold3,1.0,0.01995924301445484,6,17,8.40081899299912
+P2,rp,c5,continuous,binary/continuous,2,4,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c5/rep2_fold4,1.0,0.037436626851558685,5,16,7.7194887890000246
+P2,rp,c6,no filter,filter,0,0,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c6/rep0_fold0,1.0,0.028882300481200218,6,17,7.900270443000409
+P2,rp,c6,no filter,filter,0,1,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c6/rep0_fold1,1.0,0.0232550036162138,4,15,6.85920980300034
+P2,rp,c6,no filter,filter,0,2,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c6/rep0_fold2,1.0,0.03192026913166046,3,14,6.877762096999504
+P2,rp,c6,no filter,filter,0,3,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c6/rep0_fold3,1.0,0.07698865979909897,2,13,6.217358357000194
+P2,rp,c6,no filter,filter,0,4,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c6/rep0_fold4,1.0,0.027340881526470184,4,15,7.1714548529998865
+P2,rp,c6,no filter,filter,1,0,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c6/rep1_fold0,0.967622571692877,0.09556740522384644,2,13,6.115756142999089
+P2,rp,c6,no filter,filter,1,1,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c6/rep1_fold1,1.0,0.013747579418122768,12,23,10.816940535998583
+P2,rp,c6,no filter,filter,1,2,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c6/rep1_fold2,0.9688888888888889,0.11594744771718979,2,13,6.138969741999972
+P2,rp,c6,no filter,filter,1,3,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c6/rep1_fold3,1.0,0.045469731092453,3,14,6.495485481000287
+P2,rp,c6,no filter,filter,1,4,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c6/rep1_fold4,1.0,0.04867418110370636,4,15,7.044213040999239
+P2,rp,c6,no filter,filter,2,0,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c6/rep2_fold0,1.0,0.0946301519870758,2,13,6.309236056000373
+P2,rp,c6,no filter,filter,2,1,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c6/rep2_fold1,0.9688888888888889,0.09355645626783371,4,15,6.959560123001211
+P2,rp,c6,no filter,filter,2,2,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c6/rep2_fold2,1.0,0.022241730242967606,5,16,7.39300486600041
+P2,rp,c6,no filter,filter,2,3,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c6/rep2_fold3,1.0,0.07605104148387909,2,13,6.021967353999571
+P2,rp,c6,no filter,filter,2,4,/mnt/data/datasets/eeg02/runs/P2/p13_rp_c6/rep2_fold4,0.967622571692877,0.12033959478139877,12,23,7.077286441999604
+P2,stft,c0,256 dB (frozen),frozen,0,0,/mnt/data/datasets/eeg02/runs/P2/stft/rep0_fold0,1.0,0.10421769320964813,3,14,6.544231302999833
+P2,stft,c0,256 dB (frozen),frozen,0,1,/mnt/data/datasets/eeg02/runs/P2/stft/rep0_fold1,1.0,0.016318991780281067,7,18,8.345556075000786
+P2,stft,c0,256 dB (frozen),frozen,0,2,/mnt/data/datasets/eeg02/runs/P2/stft/rep0_fold2,1.0,0.08210611343383789,4,15,6.998468080000748
+P2,stft,c0,256 dB (frozen),frozen,0,3,/mnt/data/datasets/eeg02/runs/P2/stft/rep0_fold3,1.0,0.1114540621638298,2,13,5.92068674300026
+P2,stft,c0,256 dB (frozen),frozen,0,4,/mnt/data/datasets/eeg02/runs/P2/stft/rep0_fold4,1.0,0.01505368109792471,8,19,9.13682114400035
+P2,stft,c0,256 dB (frozen),frozen,1,0,/mnt/data/datasets/eeg02/runs/P2/stft/rep1_fold0,1.0,0.15794207155704498,3,14,6.528984705999392
+P2,stft,c0,256 dB (frozen),frozen,1,1,/mnt/data/datasets/eeg02/runs/P2/stft/rep1_fold1,1.0,0.026186788454651833,9,20,9.365131082999142
+P2,stft,c0,256 dB (frozen),frozen,1,2,/mnt/data/datasets/eeg02/runs/P2/stft/rep1_fold2,0.967622571692877,0.2205905020236969,2,13,6.105893562000347
+P2,stft,c0,256 dB (frozen),frozen,1,3,/mnt/data/datasets/eeg02/runs/P2/stft/rep1_fold3,1.0,0.20327965915203094,2,13,6.037636858000042
+P2,stft,c0,256 dB (frozen),frozen,1,4,/mnt/data/datasets/eeg02/runs/P2/stft/rep1_fold4,1.0,0.18644101917743683,2,13,5.868499574000452
+P2,stft,c0,256 dB (frozen),frozen,2,0,/mnt/data/datasets/eeg02/runs/P2/stft/rep2_fold0,1.0,0.06922931224107742,6,17,8.068048436000026
+P2,stft,c0,256 dB (frozen),frozen,2,1,/mnt/data/datasets/eeg02/runs/P2/stft/rep2_fold1,1.0,0.019259054213762283,7,18,8.198950931999207
+P2,stft,c0,256 dB (frozen),frozen,2,2,/mnt/data/datasets/eeg02/runs/P2/stft/rep2_fold2,1.0,0.051141172647476196,8,19,8.414939164000316
+P2,stft,c0,256 dB (frozen),frozen,2,3,/mnt/data/datasets/eeg02/runs/P2/stft/rep2_fold3,0.9095607235142118,0.19769348204135895,6,17,7.85173108500021
+P2,stft,c0,256 dB (frozen),frozen,2,4,/mnt/data/datasets/eeg02/runs/P2/stft/rep2_fold4,1.0,0.020918749272823334,8,19,8.72318428700055
+P2,stft,c1,128 dB,window,0,0,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c1/rep0_fold0,1.0,0.09175096452236176,4,15,7.017469087000791
+P2,stft,c1,128 dB,window,0,1,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c1/rep0_fold1,1.0,0.09418049454689026,4,15,7.012075409998943
+P2,stft,c1,128 dB,window,0,2,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c1/rep0_fold2,1.0,0.01552937738597393,11,22,10.369495656999788
+P2,stft,c1,128 dB,window,0,3,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c1/rep0_fold3,1.0,0.149047389626503,3,14,6.526163360000282
+P2,stft,c1,128 dB,window,0,4,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c1/rep0_fold4,1.0,0.08745797723531723,5,16,7.824929962000169
+P2,stft,c1,128 dB,window,1,0,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c1/rep1_fold0,1.0,0.1560649573802948,2,13,6.194821271001274
+P2,stft,c1,128 dB,window,1,1,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c1/rep1_fold1,1.0,0.1769663244485855,3,14,6.9901714860006905
+P2,stft,c1,128 dB,window,1,2,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c1/rep1_fold2,0.967622571692877,0.10601408779621124,7,18,8.384463190001043
+P2,stft,c1,128 dB,window,1,3,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c1/rep1_fold3,1.0,0.20919306576251984,1,12,5.394482980998873
+P2,stft,c1,128 dB,window,1,4,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c1/rep1_fold4,1.0,0.11644681543111801,2,13,6.029923129999588
+P2,stft,c1,128 dB,window,2,0,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c1/rep2_fold0,1.0,0.0573752298951149,6,17,8.073126606999722
+P2,stft,c1,128 dB,window,2,1,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c1/rep2_fold1,1.0,0.01021940354257822,8,19,8.993342268999186
+P2,stft,c1,128 dB,window,2,2,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c1/rep2_fold2,1.0,0.03314139321446419,7,18,8.595219617998737
+P2,stft,c1,128 dB,window,2,3,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c1/rep2_fold3,0.9688888888888889,0.15199275314807892,8,19,9.180394320001142
+P2,stft,c1,128 dB,window,2,4,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c1/rep2_fold4,1.0,0.035612545907497406,7,18,5.6534843429999455
+P2,stft,c2,512 dB,window,0,0,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c2/rep0_fold0,1.0,0.03349268436431885,7,18,8.267838364999989
+P2,stft,c2,512 dB,window,0,1,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c2/rep0_fold1,1.0,0.13303084671497345,5,16,7.469097699999111
+P2,stft,c2,512 dB,window,0,2,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c2/rep0_fold2,1.0,0.19815793633460999,4,15,7.07722142700004
+P2,stft,c2,512 dB,window,0,3,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c2/rep0_fold3,1.0,0.19841471314430237,4,15,6.801354633998926
+P2,stft,c2,512 dB,window,0,4,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c2/rep0_fold4,1.0,0.045585017651319504,6,17,7.89602638299948
+P2,stft,c2,512 dB,window,1,0,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c2/rep1_fold0,1.0,0.11420398205518723,5,16,7.534275582000191
+P2,stft,c2,512 dB,window,1,1,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c2/rep1_fold1,1.0,0.038934376090765,7,18,8.290004038999541
+P2,stft,c2,512 dB,window,1,2,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c2/rep1_fold2,0.9337121212121212,0.22591349482536316,5,16,7.439354672000263
+P2,stft,c2,512 dB,window,1,3,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c2/rep1_fold3,1.0,0.2523314952850342,4,15,7.278121995001129
+P2,stft,c2,512 dB,window,1,4,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c2/rep1_fold4,1.0,0.1529383510351181,5,16,7.826070258000982
+P2,stft,c2,512 dB,window,2,0,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c2/rep2_fold0,1.0,0.07102855294942856,7,18,8.402588041000854
+P2,stft,c2,512 dB,window,2,1,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c2/rep2_fold1,1.0,0.06844565272331238,7,18,8.511220633999983
+P2,stft,c2,512 dB,window,2,2,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c2/rep2_fold2,1.0,0.04000072553753853,6,17,8.01648219299932
+P2,stft,c2,512 dB,window,2,3,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c2/rep2_fold3,0.9388111888111889,0.14972710609436035,7,18,8.463694428000963
+P2,stft,c2,512 dB,window,2,4,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c2/rep2_fold4,1.0,0.026462392881512642,8,19,9.159047918999931
+P2,stft,c3,256 linear,scaling,0,0,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c3/rep0_fold0,1.0,0.016085227951407433,5,16,7.586838072000319
+P2,stft,c3,256 linear,scaling,0,1,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c3/rep0_fold1,1.0,0.07165178656578064,2,13,6.131748437999704
+P2,stft,c3,256 linear,scaling,0,2,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c3/rep0_fold2,1.0,0.02690604142844677,4,15,6.98565367899937
+P2,stft,c3,256 linear,scaling,0,3,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c3/rep0_fold3,1.0,0.022840123623609543,4,15,7.0544615460003115
+P2,stft,c3,256 linear,scaling,0,4,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c3/rep0_fold4,1.0,0.0063679455779492855,6,17,7.920903649001048
+P2,stft,c3,256 linear,scaling,1,0,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c3/rep1_fold0,1.0,0.0387045294046402,2,13,6.333810754998922
+P2,stft,c3,256 linear,scaling,1,1,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c3/rep1_fold1,1.0,0.01066324207931757,7,18,8.601387155998964
+P2,stft,c3,256 linear,scaling,1,2,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c3/rep1_fold2,0.9337121212121212,0.30448296666145325,4,15,6.90577997499895
+P2,stft,c3,256 linear,scaling,1,3,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c3/rep1_fold3,1.0,0.06011104956269264,2,13,6.206981624000036
+P2,stft,c3,256 linear,scaling,1,4,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c3/rep1_fold4,1.0,0.18518778681755066,1,12,5.527444520001154
+P2,stft,c3,256 linear,scaling,2,0,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c3/rep2_fold0,1.0,0.04240092635154724,2,13,6.1928836639999645
+P2,stft,c3,256 linear,scaling,2,1,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c3/rep2_fold1,1.0,0.04708077013492584,3,14,6.71824670299975
+P2,stft,c3,256 linear,scaling,2,2,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c3/rep2_fold2,1.0,0.14918778836727142,1,12,5.426859238999896
+P2,stft,c3,256 linear,scaling,2,3,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c3/rep2_fold3,0.9337121212121212,0.3468383848667145,1,12,5.51898643000095
+P2,stft,c3,256 linear,scaling,2,4,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c3/rep2_fold4,1.0,0.01103384792804718,5,16,4.787139078000109
+P2,stft,c4,128 linear,window+scaling,0,0,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c4/rep0_fold0,1.0,0.028668947517871857,5,16,7.21693490799953
+P2,stft,c4,128 linear,window+scaling,0,1,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c4/rep0_fold1,1.0,0.011951825581490993,6,17,7.443680549999044
+P2,stft,c4,128 linear,window+scaling,0,2,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c4/rep0_fold2,1.0,0.050106581300497055,2,13,6.186637898999834
+P2,stft,c4,128 linear,window+scaling,0,3,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c4/rep0_fold3,1.0,0.0377059206366539,3,14,6.639630840001701
+P2,stft,c4,128 linear,window+scaling,0,4,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c4/rep0_fold4,1.0,0.08122379332780838,2,13,6.312887108999348
+P2,stft,c4,128 linear,window+scaling,1,0,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c4/rep1_fold0,1.0,0.04848692938685417,4,15,7.036767483999938
+P2,stft,c4,128 linear,window+scaling,1,1,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c4/rep1_fold1,1.0,0.07973495125770569,2,13,5.9784973739988345
+P2,stft,c4,128 linear,window+scaling,1,2,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c4/rep1_fold2,0.9688888888888889,0.09461212903261185,3,14,6.66377301600005
+P2,stft,c4,128 linear,window+scaling,1,3,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c4/rep1_fold3,1.0,0.09409452974796295,2,13,6.200860512999498
+P2,stft,c4,128 linear,window+scaling,1,4,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c4/rep1_fold4,1.0,0.06390488147735596,2,13,6.238818382000318
+P2,stft,c4,128 linear,window+scaling,2,0,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c4/rep2_fold0,1.0,0.10758236050605774,1,12,5.2953688990000956
+P2,stft,c4,128 linear,window+scaling,2,1,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c4/rep2_fold1,1.0,0.01194449607282877,4,15,6.981351894999534
+P2,stft,c4,128 linear,window+scaling,2,2,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c4/rep2_fold2,1.0,0.009220249950885773,4,15,6.95630596600131
+P2,stft,c4,128 linear,window+scaling,2,3,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c4/rep2_fold3,1.0,0.10909461230039597,1,12,5.493390347999593
+P2,stft,c4,128 linear,window+scaling,2,4,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c4/rep2_fold4,1.0,0.03808816149830818,3,14,4.60159842900066
+P2,stft,c5,512 linear,window+scaling,0,0,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c5/rep0_fold0,1.0,0.013078057207167149,5,16,7.511400223000237
+P2,stft,c5,512 linear,window+scaling,0,1,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c5/rep0_fold1,1.0,0.01761305332183838,5,16,7.402521753998371
+P2,stft,c5,512 linear,window+scaling,0,2,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c5/rep0_fold2,0.967622571692877,0.16322630643844604,2,13,5.916825112999504
+P2,stft,c5,512 linear,window+scaling,0,3,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c5/rep0_fold3,1.0,0.02988089993596077,10,21,9.826913967001019
+P2,stft,c5,512 linear,window+scaling,0,4,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c5/rep0_fold4,1.0,0.029978426173329353,4,15,7.043572675998803
+P2,stft,c5,512 linear,window+scaling,1,0,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c5/rep1_fold0,1.0,0.09118299931287766,2,13,6.153184087999762
+P2,stft,c5,512 linear,window+scaling,1,1,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c5/rep1_fold1,1.0,0.044825803488492966,3,14,6.6222052829998574
+P2,stft,c5,512 linear,window+scaling,1,2,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c5/rep1_fold2,0.967622571692877,0.13722464442253113,2,13,5.90523076700083
+P2,stft,c5,512 linear,window+scaling,1,3,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c5/rep1_fold3,1.0,0.016130082309246063,3,14,6.684560792000411
+P2,stft,c5,512 linear,window+scaling,1,4,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c5/rep1_fold4,1.0,0.02364824153482914,3,14,6.827482479000537
+P2,stft,c5,512 linear,window+scaling,2,0,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c5/rep2_fold0,1.0,0.06399410218000412,2,13,5.919398228001228
+P2,stft,c5,512 linear,window+scaling,2,1,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c5/rep2_fold1,1.0,0.023520581424236298,4,15,7.2236788000009255
+P2,stft,c5,512 linear,window+scaling,2,2,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c5/rep2_fold2,1.0,0.03962085768580437,3,14,6.671208519999709
+P2,stft,c5,512 linear,window+scaling,2,3,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c5/rep2_fold3,0.967622571692877,0.15336376428604126,3,14,7.00218926999878
+P2,stft,c5,512 linear,window+scaling,2,4,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c5/rep2_fold4,1.0,0.08631296455860138,3,14,6.645128416999796
+P2,stft,c6,no filter,filter,0,0,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c6/rep0_fold0,1.0,0.029969248920679092,6,17,7.567574716000308
+P2,stft,c6,no filter,filter,0,1,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c6/rep0_fold1,1.0,0.08327668905258179,3,14,6.5851133390006
+P2,stft,c6,no filter,filter,0,2,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c6/rep0_fold2,0.9688888888888889,0.11656081676483154,3,14,6.361579997999797
+P2,stft,c6,no filter,filter,0,3,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c6/rep0_fold3,0.967622571692877,0.1519468128681183,2,13,6.134752236001077
+P2,stft,c6,no filter,filter,0,4,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c6/rep0_fold4,1.0,0.030128125101327896,9,20,9.426755013999355
+P2,stft,c6,no filter,filter,1,0,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c6/rep1_fold0,1.0,0.04982123151421547,7,18,8.137595755000802
+P2,stft,c6,no filter,filter,1,1,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c6/rep1_fold1,1.0,0.02146550454199314,9,20,9.356297944999824
+P2,stft,c6,no filter,filter,1,2,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c6/rep1_fold2,0.967622571692877,0.25163885951042175,2,13,5.9811796250014595
+P2,stft,c6,no filter,filter,1,3,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c6/rep1_fold3,1.0,0.19425936043262482,2,13,5.832392611000614
+P2,stft,c6,no filter,filter,1,4,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c6/rep1_fold4,1.0,0.03425301983952522,7,18,8.35957721900013
+P2,stft,c6,no filter,filter,2,0,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c6/rep2_fold0,1.0,0.10052206367254257,4,15,7.435202174001461
+P2,stft,c6,no filter,filter,2,1,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c6/rep2_fold1,1.0,0.05696932598948479,6,17,7.621800881001036
+P2,stft,c6,no filter,filter,2,2,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c6/rep2_fold2,1.0,0.022200575098395348,9,20,9.796879158000593
+P2,stft,c6,no filter,filter,2,3,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c6/rep2_fold3,0.9066666666666667,0.3084891736507416,3,14,6.358759294000265
+P2,stft,c6,no filter,filter,2,4,/mnt/data/datasets/eeg02/runs/P2/p13_stft_c6/rep2_fold4,1.0,0.05877725034952164,6,17,2.8342175420002604
+P2,resnet1d,c0,k7 z (frozen),frozen,0,0,/mnt/data/datasets/eeg02/runs/P2/resnet1d/rep0_fold0,1.0,0.14792567491531372,6,17,3.1111825040006806
+P2,resnet1d,c0,k7 z (frozen),frozen,0,1,/mnt/data/datasets/eeg02/runs/P2/resnet1d/rep0_fold1,1.0,0.04731165990233421,7,18,3.156571307001286
+P2,resnet1d,c0,k7 z (frozen),frozen,0,2,/mnt/data/datasets/eeg02/runs/P2/resnet1d/rep0_fold2,1.0,0.03181219473481178,8,19,3.464824229000442
+P2,resnet1d,c0,k7 z (frozen),frozen,0,3,/mnt/data/datasets/eeg02/runs/P2/resnet1d/rep0_fold3,1.0,0.05138755589723587,6,17,2.842833103000885
+P2,resnet1d,c0,k7 z (frozen),frozen,0,4,/mnt/data/datasets/eeg02/runs/P2/resnet1d/rep0_fold4,1.0,0.02693638764321804,8,19,3.3205085989993677
+P2,resnet1d,c0,k7 z (frozen),frozen,1,0,/mnt/data/datasets/eeg02/runs/P2/resnet1d/rep1_fold0,1.0,0.015684010460972786,9,20,3.6472055980011646
+P2,resnet1d,c0,k7 z (frozen),frozen,1,1,/mnt/data/datasets/eeg02/runs/P2/resnet1d/rep1_fold1,1.0,0.052224624902009964,6,17,3.233179521001148
+P2,resnet1d,c0,k7 z (frozen),frozen,1,2,/mnt/data/datasets/eeg02/runs/P2/resnet1d/rep1_fold2,0.967622571692877,0.05581291392445564,9,20,3.5234745960005966
+P2,resnet1d,c0,k7 z (frozen),frozen,1,3,/mnt/data/datasets/eeg02/runs/P2/resnet1d/rep1_fold3,1.0,0.06954748928546906,6,17,3.436495328000092
+P2,resnet1d,c0,k7 z (frozen),frozen,1,4,/mnt/data/datasets/eeg02/runs/P2/resnet1d/rep1_fold4,1.0,0.014755738899111748,9,20,3.592314487999829
+P2,resnet1d,c0,k7 z (frozen),frozen,2,0,/mnt/data/datasets/eeg02/runs/P2/resnet1d/rep2_fold0,1.0,0.1264660507440567,5,16,3.1510854560001462
+P2,resnet1d,c0,k7 z (frozen),frozen,2,1,/mnt/data/datasets/eeg02/runs/P2/resnet1d/rep2_fold1,1.0,0.10459469258785248,5,16,2.9075535089996265
+P2,resnet1d,c0,k7 z (frozen),frozen,2,2,/mnt/data/datasets/eeg02/runs/P2/resnet1d/rep2_fold2,1.0,0.060518234968185425,6,17,3.4637196969997603
+P2,resnet1d,c0,k7 z (frozen),frozen,2,3,/mnt/data/datasets/eeg02/runs/P2/resnet1d/rep2_fold3,0.967622571692877,0.11574157327413559,15,26,4.786577110999133
+P2,resnet1d,c0,k7 z (frozen),frozen,2,4,/mnt/data/datasets/eeg02/runs/P2/resnet1d/rep2_fold4,1.0,0.03778213635087013,10,21,3.659953692998897
+P2,resnet1d,c1,k15 z,kernel,0,0,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c1/rep0_fold0,1.0,0.05543265491724014,7,18,3.1436502670003392
+P2,resnet1d,c1,k15 z,kernel,0,1,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c1/rep0_fold1,1.0,0.04146380349993706,7,18,3.1002352770010475
+P2,resnet1d,c1,k15 z,kernel,0,2,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c1/rep0_fold2,1.0,0.05491935461759567,8,19,3.5976881429996865
+P2,resnet1d,c1,k15 z,kernel,0,3,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c1/rep0_fold3,1.0,0.027692634612321854,7,18,3.372683641999174
+P2,resnet1d,c1,k15 z,kernel,0,4,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c1/rep0_fold4,1.0,0.035716667771339417,8,19,3.783950520999497
+P2,resnet1d,c1,k15 z,kernel,1,0,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c1/rep1_fold0,0.9688888888888889,0.07206735014915466,9,20,3.9597705910000514
+P2,resnet1d,c1,k15 z,kernel,1,1,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c1/rep1_fold1,1.0,0.03694562241435051,7,18,3.5757811369985575
+P2,resnet1d,c1,k15 z,kernel,1,2,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c1/rep1_fold2,0.967622571692877,0.1386953890323639,8,19,3.636658190000162
+P2,resnet1d,c1,k15 z,kernel,1,3,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c1/rep1_fold3,1.0,0.025488851591944695,7,18,3.4165109240002494
+P2,resnet1d,c1,k15 z,kernel,1,4,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c1/rep1_fold4,1.0,0.03552459180355072,7,18,3.089562680999734
+P2,resnet1d,c1,k15 z,kernel,2,0,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c1/rep2_fold0,1.0,0.037802066653966904,10,21,3.9630414729999757
+P2,resnet1d,c1,k15 z,kernel,2,1,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c1/rep2_fold1,1.0,0.01673465594649315,9,20,4.000871318999998
+P2,resnet1d,c1,k15 z,kernel,2,2,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c1/rep2_fold2,1.0,0.0549885593354702,7,18,3.5835786490006285
+P2,resnet1d,c1,k15 z,kernel,2,3,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c1/rep2_fold3,0.9337121212121212,0.44718137383461,7,18,3.6133491180007695
+P2,resnet1d,c1,k15 z,kernel,2,4,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c1/rep2_fold4,1.0,0.07474381476640701,8,19,2.4180592889988475
+P2,resnet1d,c2,k31 z,kernel,0,0,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c2/rep0_fold0,1.0,0.05370502546429634,7,18,3.30730349499936
+P2,resnet1d,c2,k31 z,kernel,0,1,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c2/rep0_fold1,1.0,0.029428057372570038,8,19,3.4895990410004742
+P2,resnet1d,c2,k31 z,kernel,0,2,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c2/rep0_fold2,1.0,0.03478327766060829,9,20,3.7645015039997816
+P2,resnet1d,c2,k31 z,kernel,0,3,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c2/rep0_fold3,1.0,0.057960957288742065,6,17,3.2536874929992337
+P2,resnet1d,c2,k31 z,kernel,0,4,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c2/rep0_fold4,1.0,0.013885424472391605,8,19,3.6229909409994434
+P2,resnet1d,c2,k31 z,kernel,1,0,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c2/rep1_fold0,1.0,0.036976706236600876,15,26,4.846915516998706
+P2,resnet1d,c2,k31 z,kernel,1,1,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c2/rep1_fold1,1.0,0.010594386607408524,8,19,3.581120379998538
+P2,resnet1d,c2,k31 z,kernel,1,2,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c2/rep1_fold2,1.0,0.05205319821834564,12,23,4.3384908120006
+P2,resnet1d,c2,k31 z,kernel,1,3,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c2/rep1_fold3,1.0,0.009379042312502861,7,18,3.404259141998409
+P2,resnet1d,c2,k31 z,kernel,1,4,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c2/rep1_fold4,1.0,0.029901066794991493,7,18,3.6414003579993732
+P2,resnet1d,c2,k31 z,kernel,2,0,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c2/rep2_fold0,1.0,0.060928866267204285,7,18,3.3563954130004277
+P2,resnet1d,c2,k31 z,kernel,2,1,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c2/rep2_fold1,1.0,0.06158290430903435,6,17,3.188518044000375
+P2,resnet1d,c2,k31 z,kernel,2,2,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c2/rep2_fold2,1.0,0.06905767321586609,6,17,3.1419063120010833
+P2,resnet1d,c2,k31 z,kernel,2,3,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c2/rep2_fold3,0.967622571692877,0.17988693714141846,10,21,3.750392173998989
+P2,resnet1d,c2,k31 z,kernel,2,4,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c2/rep2_fold4,1.0,0.0577525720000267,12,23,4.655220729999201
+P2,resnet1d,c3,k7 max-abs,norm,0,0,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c3/rep0_fold0,1.0,0.04744812846183777,12,23,4.347730903000411
+P2,resnet1d,c3,k7 max-abs,norm,0,1,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c3/rep0_fold1,1.0,0.04517781734466553,11,22,4.073067716999503
+P2,resnet1d,c3,k7 max-abs,norm,0,2,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c3/rep0_fold2,0.967622571692877,0.20639650523662567,9,20,3.6877522919985495
+P2,resnet1d,c3,k7 max-abs,norm,0,3,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c3/rep0_fold3,1.0,0.032876525074243546,9,20,4.043544128000576
+P2,resnet1d,c3,k7 max-abs,norm,0,4,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c3/rep0_fold4,1.0,0.1259976178407669,8,19,3.64032328400026
+P2,resnet1d,c3,k7 max-abs,norm,1,0,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c3/rep1_fold0,1.0,0.017694052308797836,11,22,4.162649550000424
+P2,resnet1d,c3,k7 max-abs,norm,1,1,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c3/rep1_fold1,1.0,0.0159290824085474,11,22,4.247897618999559
+P2,resnet1d,c3,k7 max-abs,norm,1,2,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c3/rep1_fold2,1.0,0.055323921144008636,11,22,4.372849196999596
+P2,resnet1d,c3,k7 max-abs,norm,1,3,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c3/rep1_fold3,1.0,0.018146010115742683,12,23,4.5323371489994315
+P2,resnet1d,c3,k7 max-abs,norm,1,4,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c3/rep1_fold4,1.0,0.040371619164943695,10,21,4.213231696998264
+P2,resnet1d,c3,k7 max-abs,norm,2,0,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c3/rep2_fold0,1.0,0.028708413243293762,11,22,4.12068736800029
+P2,resnet1d,c3,k7 max-abs,norm,2,1,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c3/rep2_fold1,1.0,0.07313431054353714,9,20,3.7218545340001583
+P2,resnet1d,c3,k7 max-abs,norm,2,2,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c3/rep2_fold2,1.0,0.018304871395230293,11,22,4.185775635000027
+P2,resnet1d,c3,k7 max-abs,norm,2,3,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c3/rep2_fold3,0.967622571692877,0.25060704350471497,11,22,4.415198532000431
+P2,resnet1d,c3,k7 max-abs,norm,2,4,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c3/rep2_fold4,0.9365942028985508,0.12492799758911133,12,23,1.501059965999957
+P2,resnet1d,c4,k15 max-abs,kernel+norm,0,0,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c4/rep0_fold0,1.0,0.022804999724030495,10,21,3.9348669060000248
+P2,resnet1d,c4,k15 max-abs,kernel+norm,0,1,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c4/rep0_fold1,1.0,0.03318227455019951,10,21,4.186463996999009
+P2,resnet1d,c4,k15 max-abs,kernel+norm,0,2,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c4/rep0_fold2,0.967622571692877,0.27883630990982056,8,19,3.5662435739996
+P2,resnet1d,c4,k15 max-abs,kernel+norm,0,3,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c4/rep0_fold3,1.0,0.022438615560531616,9,20,3.911639922998802
+P2,resnet1d,c4,k15 max-abs,kernel+norm,0,4,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c4/rep0_fold4,1.0,0.02287248708307743,11,22,4.122871639998266
+P2,resnet1d,c4,k15 max-abs,kernel+norm,1,0,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c4/rep1_fold0,1.0,0.02960687316954136,9,20,3.7412130499997147
+P2,resnet1d,c4,k15 max-abs,kernel+norm,1,1,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c4/rep1_fold1,1.0,0.05391019210219383,8,19,3.566040155999872
+P2,resnet1d,c4,k15 max-abs,kernel+norm,1,2,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c4/rep1_fold2,0.967622571692877,0.12239989638328552,9,20,3.7434350829989853
+P2,resnet1d,c4,k15 max-abs,kernel+norm,1,3,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c4/rep1_fold3,1.0,0.06356135755777359,9,20,3.9984524130013597
+P2,resnet1d,c4,k15 max-abs,kernel+norm,1,4,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c4/rep1_fold4,1.0,0.03042011708021164,12,23,4.726193553000485
+P2,resnet1d,c4,k15 max-abs,kernel+norm,2,0,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c4/rep2_fold0,1.0,0.023022528737783432,10,21,4.165615672000058
+P2,resnet1d,c4,k15 max-abs,kernel+norm,2,1,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c4/rep2_fold1,1.0,0.02326735109090805,12,23,4.316667301998677
+P2,resnet1d,c4,k15 max-abs,kernel+norm,2,2,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c4/rep2_fold2,1.0,0.04949820041656494,9,20,3.8088891050010716
+P2,resnet1d,c4,k15 max-abs,kernel+norm,2,3,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c4/rep2_fold3,0.9337121212121212,0.3936859667301178,9,20,3.5929702470002667
+P2,resnet1d,c4,k15 max-abs,kernel+norm,2,4,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c4/rep2_fold4,0.967622571692877,0.13969793915748596,16,27,3.4856856929982314
+P2,resnet1d,c5,k31 max-abs,kernel+norm,0,0,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c5/rep0_fold0,1.0,0.03084740787744522,10,21,3.980893786998422
+P2,resnet1d,c5,k31 max-abs,kernel+norm,0,1,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c5/rep0_fold1,1.0,0.04664244502782822,11,22,3.842776416999186
+P2,resnet1d,c5,k31 max-abs,kernel+norm,0,2,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c5/rep0_fold2,0.967622571692877,0.2703295052051544,8,19,3.717614571000013
+P2,resnet1d,c5,k31 max-abs,kernel+norm,0,3,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c5/rep0_fold3,1.0,0.016052206978201866,9,20,3.7863696870008425
+P2,resnet1d,c5,k31 max-abs,kernel+norm,0,4,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c5/rep0_fold4,1.0,0.18532003462314606,7,18,3.270703792000859
+P2,resnet1d,c5,k31 max-abs,kernel+norm,1,0,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c5/rep1_fold0,1.0,0.07338226586580276,8,19,3.684509994000109
+P2,resnet1d,c5,k31 max-abs,kernel+norm,1,1,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c5/rep1_fold1,1.0,0.026686780154705048,8,19,3.7563929230000213
+P2,resnet1d,c5,k31 max-abs,kernel+norm,1,2,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c5/rep1_fold2,1.0,0.0691373348236084,10,21,3.776619710999512
+P2,resnet1d,c5,k31 max-abs,kernel+norm,1,3,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c5/rep1_fold3,1.0,0.048806071281433105,8,19,3.4207043110000086
+P2,resnet1d,c5,k31 max-abs,kernel+norm,1,4,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c5/rep1_fold4,1.0,0.0490911491215229,9,20,3.5860740909993183
+P2,resnet1d,c5,k31 max-abs,kernel+norm,2,0,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c5/rep2_fold0,1.0,0.07229591906070709,8,19,3.268493468000088
+P2,resnet1d,c5,k31 max-abs,kernel+norm,2,1,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c5/rep2_fold1,1.0,0.09530482441186905,8,19,3.597236610001346
+P2,resnet1d,c5,k31 max-abs,kernel+norm,2,2,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c5/rep2_fold2,1.0,0.03386761620640755,9,20,3.7091705379989435
+P2,resnet1d,c5,k31 max-abs,kernel+norm,2,3,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c5/rep2_fold3,0.967622571692877,0.14696602523326874,14,25,4.951020680000511
+P2,resnet1d,c5,k31 max-abs,kernel+norm,2,4,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c5/rep2_fold4,0.967622571692877,0.17356358468532562,9,20,3.5720298450014525
+P2,resnet1d,c6,no filter,filter,0,0,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c6/rep0_fold0,1.0,0.1375550776720047,6,17,3.166152259998853
+P2,resnet1d,c6,no filter,filter,0,1,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c6/rep0_fold1,1.0,0.05867576226592064,7,18,3.158159436999995
+P2,resnet1d,c6,no filter,filter,0,2,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c6/rep0_fold2,1.0,0.04219164699316025,8,19,3.8050752300005115
+P2,resnet1d,c6,no filter,filter,0,3,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c6/rep0_fold3,1.0,0.05895759165287018,6,17,3.2543624219997582
+P2,resnet1d,c6,no filter,filter,0,4,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c6/rep0_fold4,1.0,0.031218111515045166,8,19,3.6304451020005217
+P2,resnet1d,c6,no filter,filter,1,0,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c6/rep1_fold0,1.0,0.015085650607943535,9,20,4.060455373000877
+P2,resnet1d,c6,no filter,filter,1,1,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c6/rep1_fold1,1.0,0.036791734397411346,6,17,3.415375807999226
+P2,resnet1d,c6,no filter,filter,1,2,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c6/rep1_fold2,1.0,0.043772537261247635,9,20,4.076076095001554
+P2,resnet1d,c6,no filter,filter,1,3,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c6/rep1_fold3,1.0,0.03964484855532646,6,17,3.4758664130004036
+P2,resnet1d,c6,no filter,filter,1,4,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c6/rep1_fold4,1.0,0.06199011579155922,6,17,3.446168726999531
+P2,resnet1d,c6,no filter,filter,2,0,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c6/rep2_fold0,1.0,0.12409508973360062,5,16,2.9606065839998337
+P2,resnet1d,c6,no filter,filter,2,1,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c6/rep2_fold1,1.0,0.10751258581876755,5,16,2.9503951909991883
+P2,resnet1d,c6,no filter,filter,2,2,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c6/rep2_fold2,1.0,0.02442600205540657,7,18,3.653983411999434
+P2,resnet1d,c6,no filter,filter,2,3,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c6/rep2_fold3,0.9365942028985508,0.23349566757678986,10,21,4.050385993999953
+P2,resnet1d,c6,no filter,filter,2,4,/mnt/data/datasets/eeg02/runs/P2/p13_resnet1d_c6/rep2_fold4,1.0,0.041203152388334274,10,21,1.3760619969998515

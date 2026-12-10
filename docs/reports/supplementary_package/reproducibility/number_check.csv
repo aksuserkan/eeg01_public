@@ -83,7 +83,6 @@ D3 20dB HVG,0.834\pm0.048,True
 D3 10dB RP,0.763\pm0.053$ ($\Delta\mathrm{F1}=0.167$,True
 D3 10dB NVG/Conn,fell to $0.593$ and $0.581$,True
 D3 10dB HVG,HVG to $0.382$ ($\Delta\mathrm{F1}=0.541$,True
-abstract 10dB,$0.763$ versus $0.382$--$0.593$,True
 D3 P2 10dB,"0.901 (RP), 0.878 (Connectogram), 0.784 (NVG) and 0.758 (HVG)",True
 D3 P2 NVG recall,NVG $0.777\rightarrow0.871$,True
 AUC_F1 RP,"0.899\pm0.027$; relative to its clean score, 0.967",True
@@ -107,4 +106,106 @@ shift clean,from 4--9\% on clean,True
 P2 false ictal,from 1.7--3.3\% to 12.7--27.4\%,True
 gGram diff,0.60,True
 gGram diff max,1.07,True
+D1b P3 tuned stft,0.980\pm0.009,True
+D1b P3 tuned resnet1d,0.965\pm0.013,True
+D1b P3 tuned connectogram,0.948\pm0.019,True
+D1b P3 tuned rp,0.941\pm0.017,True
+D1b P3 tuned hvg,0.917\pm0.027,True
+D1b P3 tuned nvg,0.908\pm0.025,True
+D1b P3 fixed stft,0.970\pm0.015,True
+D1b P3 fixed resnet1d,0.963\pm0.011,True
+D1b P3 fixed connectogram,0.942\pm0.014,True
+D1b P2 tuned rp,0.968\pm0.022,True
+D1b P2 tuned resnet1d,0.968\pm0.020,True
+D1b P2 tuned stft,0.975\pm0.012,True
+D1b P2 tuned connectogram,0.945\pm0.018,True
+D1b P2 tuned hvg,0.917\pm0.035,True
+D1b P2 tuned nvg,0.898\pm0.045,True
+D1b P3 conn acc,0.948\pm0.018,True
+decision delta,$\Delta=-0.032$,True
+decision CI,"$[-0.042, -0.024]$",True
+decision CI abs,0.024--0.042,True
+decision p raw,$p=0.006$,True
+decision p holm,$p=0.060$,True
+decision outcome,INCONCLUSIVE/C,True
+fixed conn-stft,($-0.028$) was significant after Holm adjustment ($p=0.019$),True
+stft > nvg hvg rp,"Holm-adjusted $p=0.007$, $0.006$ and $0.024$",True
+1d > nvg hvg,($p=0.038$ and $0.042$),True
+D1b sig pairs P3 tuned,5,True
+D1b P2 none sig,0,True
+P2 rp-1d,$-0.0001$,True
+D3b stft 20,0.823\pm0.088,True
+D3b 1d 20,0.953\pm0.014,True
+D3b rp 10,0.774\pm0.045,True
+D3b 10 others,against $0.669$ for STFT and $0.731$ for the 1D-ResNet,True
+D3b 20 conn rp,Connectogram ($0.932$) and RP ($0.933$),True
+D3b min p rep>base,0.37,True
+D3b no noise advantage,0,True
+D3b sig (all rep<base),"nvg/hvg vs 1d @20,10; hvg vs stft @10",True
+D2b 1d params,"3.85~M parameters, 1.39~GFLOPs, against 11.18~M and 3.63~GFLOPs",True
+D2b 1d e2e,11.0~ms on one CPU core and 0.88~ms on the GPU,True
+D2b cpu range,29.3--33.9~ms,True
+D2b rp e2e,132.9~ms,True
+D2b gpu stft conn,STFT pipeline (1.49~ms) was faster than every representation (1.88~ms,True
+D2b stft gpu fastest image,stft<reps,True
+D2b stft transform,STFT transform (0.25~ms),True
+table9 rows,7,True
+d1c point estimates = d1b,max dev 3.3e-16,True
+d1c bootstrap rows,2 arms x (P3 5 + P2 6 metrics) x (6 + 15),True
+d1c NB p = d1b,210 rows,True
+d1c primary pair = decision,-0.0323,True
+TOST primary: no pair equivalent,0 of 15,True
+TOST equivalent rows have NB 90% CI inside margin,9 rows,True
+verdicts: equivalent never significant,0,True
+calibration rows,2 arms x 2 P x 6 methods x 4 conditions,True
+error_by_set clean = 1 - d1b accuracy,max dev 1.1e-16,True
+error_by_set noisy = 1 - d3b accuracy,max dev 1.1e-16,True
+near-duplicate segments,11 per protocol x method,True
+"learning curves: 45 runs, epoch 0 complete",45,True
+val_loss missing only in reused Phase 4 runs,"P3 11, P2 16",True
+CHB tau primary,"$-0.07$ (95\% CI $[-0.07, 0.73]$)",True
+CHB tau abstract,"$\tau_b=-0.07$, 95\% CI $-0.07$ to $0.73$",True
+CHB tau bonn_frozen|P3,"it was $-0.20$ $[-0.20, 0.60]$",True
+CHB tau chb_tuned|P2,"tuned arm $0.33$ $[-0.07, 0.60]$",True
+CHB tau chb_tuned|P3,"and $0.20$ $[-0.20, 0.47]$",True
+CHB R1 all not preserved,4,True
+CHB order,"order was RP, STFT, NVG, HVG, Connectogram, 1D-ResNet, against STFT, 1D-ResNet, RP, Connectogram, HVG, NVG on Bonn P2",True
+CHB R2 frozen min p,(smallest Holm-adjusted $p=0.44$),True
+CHB STFT BA,higher for STFT ($0.696$),True
+CHB BA bound,(adjusted $p\le0.012$). In the tuned arm (max=0.01200),True
+CHB tuned auprc,($p=0.004$ each) but not RP ($p=0.22$),True
+CHB no rep significantly above STFT,0,True
+CHB single rep>baseline contrast,NVG > 1D macro-F1 frozen,True
+CHB NVG-1D,"($+0.024$, $p=0.004$)",True
+CHB R3 auprc p>=0.86,0.858,True
+CHB R3 hvg,"($+0.017$, $p=0.003$)",True
+CHB R3 rp,"($-0.010$, $p=0.035$)",True
+CHB events,0.59--0.81 at 3.9--8.6 false alarms per hour,True
+CHB STFT fewest FA,stft,True
+CHB STFT best BA both arms,stft,True
+CHB recall span,0.78--0.97 between the best and worst of the 18 groups,True
+CHB all flagged,12,True
+CHB fold-mean AUPRC,0.171 for STFT and 0.050 for RP,True
+CHB exact tau CI,"interval $[-0.20, 0.60]$",True
+CHB fold-mean tau,"$\tau_b$ was 0.47, still below",True
+CHB seed range,0.014 to 0.132 across seeds,True
+NB CI decision pair,"$[-0.054, -0.011]$",True
+S error,(error rate 0.19 for NVG and 0.17 for HVG,True
+S error others <= 0.06,0.064,True
+ECE clean,from 0.020 (STFT) to 0.065 (NVG),True
+ECE HVG 10,rose to 0.512 for HVG,True
+D3c no advantage,"4 types, none",True
+D3c line p,"(adjusted $p=0.046$ within the cell, $p\ge0.31$ over all 96 tests)",True
+D3c pink +0.15 / -0.03,"0.15, 0.03",True
+H1 HVG,from 0.035 to 0.817 for HVG,True
+H1 p,(adjusted $p\le0.004$; Supplementary Fig. (max=0.00437),True
+H2,$\rho=0.77$ for NVG and $0.79$ for HVG,True
+noise-aware conn,"Connectogram ($+0.127$, $p=0.014$) and NVG ($+0.064$, $p=0.022$)",True
+noise-aware means,"(0.917 and 0.909, against 0.872 for the Connectogram)",True
+noise-aware spread,(0.205 to 0.202),True
+ablation gap,"(RP, 0.957) trailed tuned STFT (0.980) by 0.023 ($p=0.054$; adjusted $p=0.29$)",True
+ablation none significant,min 0.407,True
+ablation frozen gap,narrowed from 0.028 to 0.023,True
+audit runs,3544 run directories,True
+audit dirty,1711 runs were started,True
 table3 rows,5 methods,True

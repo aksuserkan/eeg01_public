@@ -10,7 +10,7 @@
  "mcnemar": "exact binomial, two-sided, OOF per repeat (each segment tested once per repeat)",
  "friedman": "blocks = 15 runs (rep x fold), Iman-Davenport F, Nemenyi CD q_0.05(k=4)=2.569, Holm z post-hoc",
  "git": {
-  "commit": "efa097cf659898b300bc7c8b87a4cfeb11ada75e",
-  "dirty": true
+  "commit": "1272c066d24b26e8e6a495cd8da2fc90aca9cdc0",
+  "dirty": false
  }
 }

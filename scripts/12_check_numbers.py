@@ -317,6 +317,95 @@ def main() -> None:
                      ok=(45 - nv).groupby(level=0).sum().to_dict() == {"P2": 16, "P3": 11}
                      and (nv.loc[[(P, m) for P in ("P3", "P2") for m in ("connectogram", "stft", "resnet1d")]] == 45).all()))
 
+    # ---- Phase 16: numbers of Phases 11-15 typed into the rewritten text -------------------------------------
+    cm_ = pd.read_csv(R / "chb_metrics.csv").set_index(["arm", "method", "metric"])
+    rk_ = json.loads((R / "chb_rank.json").read_text())
+    sg_ = lambda x: f"{x:.2f}"  # noqa: E731
+    pre = rk_["bonn_frozen|P2"]
+    have("CHB tau primary", f"${sg_(pre['tau_b'])}$ (95\\% CI $[{sg_(pre['ci_lo'])}, {sg_(pre['ci_hi'])}]$)")
+    have("CHB tau abstract", f"$\\tau_b={sg_(pre['tau_b'])}$, 95\\% CI ${sg_(pre['ci_lo'])}$ to ${sg_(pre['ci_hi'])}$")
+    for k_, lead in (("bonn_frozen|P3", "it was "), ("chb_tuned|P2", "tuned arm "), ("chb_tuned|P3", "and ")):
+        z = rk_[k_]
+        have(f"CHB tau {k_}", f"{lead}${sg_(z['tau_b'])}$ $[{sg_(z['ci_lo'])}, {sg_(z['ci_hi'])}]$")
+    rows.append(dict(check="CHB R1 all not preserved", expected="4",
+                     ok=all(z["verdict"] == "not preserved" for z in rk_.values())))
+    nm_ = {"connectogram": "Connectogram", "nvg": "NVG", "hvg": "HVG", "rp": "RP", "stft": "STFT", "resnet1d": "1D-ResNet"}
+    have("CHB order", "order was " + ", ".join(nm_[x] for x in pre["chb_order"]) + ", against "
+         + ", ".join(nm_[x] for x in pre["bonn_order"]) + " on Bonn P2")
+    xc = pd.read_csv(R / "chb_contrasts.csv")
+    r2 = xc[xc.family == "R2"].set_index(["arm", "metric", "a", "b"]).sort_index()
+    r3 = xc[xc.family == "R3"].set_index(["metric", "a"])
+    have("CHB R2 frozen min p", f"(smallest Holm-adjusted $p={r2.loc[('bonn_frozen', 'auprc')].p_holm.min():.2f}$)")
+    have("CHB STFT BA", f"higher for STFT (${f3(cm_.loc[('bonn_frozen', 'stft', 'balanced_acc'), 'mean'])}$)")
+    ba_ = r2.loc[("bonn_frozen", "balanced_acc")].xs("stft", level="b")
+    bound("CHB BA bound", ba_.p_holm, 0.0121, "(adjusted $p\\le0.012$). In the tuned arm")
+    ap_ = r2.loc[("chb_tuned", "auprc")].xs("stft", level="b").p_holm
+    have("CHB tuned auprc", f"($p={ap_[['connectogram', 'nvg', 'hvg']].max():.3f}$ each) but not RP ($p={ap_['rp']:.2f}$)")
+    st_ = r2.xs("stft", level="b")
+    rows.append(dict(check="CHB no rep significantly above STFT", expected="0", ok=((st_["diff"] > 0) & (st_.p_holm < 0.05)).sum() == 0))
+    up_ = r2[(r2["diff"] > 0) & (r2.p_holm < 0.05)]
+    rows.append(dict(check="CHB single rep>baseline contrast", expected="NVG > 1D macro-F1 frozen",
+                     ok=list(up_.index) == [("bonn_frozen", "macro_f1", "nvg", "resnet1d")]))
+    have("CHB NVG-1D", f"($+{up_['diff'].iloc[0]:.3f}$, $p={up_.p_holm.iloc[0]:.3f}$)")
+    rows.append(dict(check="CHB R3 auprc p>=0.86", expected=f"{r3.loc['auprc'].p_holm.min():.3f}",
+                     ok=round(r3.loc["auprc"].p_holm.min(), 2) >= 0.86 and "(adjusted $p\\ge0.86$)" in flat))
+    for m, sgn in (("hvg", "+"), ("rp", "")):
+        z = r3.loc[("macro_f1", m)]
+        have(f"CHB R3 {m}", f"(${sgn}{z['diff']:.3f}$, $p={z.p_holm:.3f}$)")
+    ce = pd.read_csv(R / "chb_events.csv")
+    have("CHB events", f"{ce.event_sensitivity.min():.2f}--{ce.event_sensitivity.max():.2f} at "
+         f"{ce.fa_per_hour.min():.1f}--{ce.fa_per_hour.max():.1f} false alarms per hour")
+    rows.append(dict(check="CHB STFT fewest FA", expected="stft",
+                     ok=all(g.set_index("method").fa_per_hour.idxmin() == "stft" for _, g in ce.groupby("arm"))))
+    rows.append(dict(check="CHB STFT best BA both arms", expected="stft",
+                     ok=all(cm_.loc[a].xs("balanced_acc", level="metric")["mean"].idxmax() == "stft" for a in ("bonn_frozen", "chb_tuned"))))
+    ch = pd.read_csv(R / "chb_heterogeneity.csv")
+    have("CHB recall span", f"{ch.recall_span.min():.2f}--{ch.recall_span.max():.2f} between the best and worst of the {ch.n_groups_ge10.iloc[0]} groups")
+    rows.append(dict(check="CHB all flagged", expected="12", ok=bool(ch.flag_recall_span.all())))
+    xe = pd.read_csv(R / "chb_auprc_exact.csv").set_index(["arm", "method"]).auprc_fold_mean
+    xr_ = json.loads((R / "chb_auprc_exact_rank.json").read_text())["bonn_frozen|P2"]
+    have("CHB fold-mean AUPRC", f"{f3(xe[('bonn_frozen', 'stft')])} for STFT and {f3(xe[('bonn_frozen', 'rp')])} for RP")
+    have("CHB exact tau CI", f"interval $[{xr_['ci_lo']:.2f}, {xr_['ci_hi']:.2f}]$")
+    have("CHB fold-mean tau", f"$\\tau_b$ was {xr_['tau_b_fold_mean']:.2f}, still below")
+    cs = pd.read_csv(R / "chb_metrics_seed.csv").query("arm=='chb_tuned' and method=='stft'").auprc
+    have("CHB seed range", f"{f3(cs.min())} to {f3(cs.max())} across seeds")
+    z = ef[ef.primary].set_index(["method_a", "method_b"]).loc[("connectogram", "stft")]
+    have("NB CI decision pair", f"$[{z.nb_ci_lo:.3f}, {z.nb_ci_hi:.3f}]$")
+    ea = eb[(eb.protocol == "P3") & (eb.snr == "clean") & (eb.set == "S")].set_index("method").error_rate
+    have("S error", f"({'error rate '}{ea['nvg']:.2f} for NVG and {ea['hvg']:.2f} for HVG")
+    rows.append(dict(check="S error others <= 0.06", expected=f"{ea.drop(['nvg', 'hvg']).max():.3f}", ok=ea.drop(["nvg", "hvg"]).max() < 0.065))
+    cc = ca[(ca.arm == "lr_tuned") & (ca.protocol == "P3")].set_index(["method", "condition"]).ece_mean
+    have("ECE clean", f"from {f3(cc[('stft', 'clean')])} (STFT) to {f3(cc[('nvg', 'clean')])} (NVG)")
+    have("ECE HVG 10", f"rose to {f3(cc[('hvg', '10')])} for HVG")
+    nd_ = json.loads((R / "d3c_decision.json").read_text())["by_type"]
+    rows.append(dict(check="D3c no advantage", expected="4 types, none", ok=len(nd_) == 4 and all(not v_["noise_advantage"] for v_ in nd_.values())))
+    tc = pd.read_csv(R / "stats_ttest_d3c.csv", dtype={"snr": str}).query(
+        "arm=='lr_tuned' and protocol=='P3' and metric=='macro_f1' and family=='R'").set_index(["type", "snr", "a", "b"]).sort_index()
+    pl_ = tc.loc[("powerline", "20")].xs("stft", level="b").loc[["connectogram", "rp"]]
+    have("D3c line p", f"(adjusted $p={pl_.p_holm.max():.3f}$ within the cell, $p\\ge{pl_.p_holm_all96.min():.2f}$ over all 96 tests)")
+    pk = tc.loc[("pink", "10")]
+    rows.append(dict(check="D3c pink +0.15 / -0.03", expected="0.15, 0.03", ok=all(
+        abs(pk.loc[(m, "stft")].mean_diff - 0.15) < 0.01 and abs(pk.loc[(m, "resnet1d")].mean_diff + 0.03) < 0.006 for m in ("connectogram", "rp"))))
+    h1 = pd.read_csv(R / "structural_h1.csv").query("protocol=='P3'").set_index("method")
+    have("H1 HVG", f"from {f3(h1.loc['hvg', 'shift_low'])} to {f3(h1.loc['hvg', 'shift_high'])} for HVG")
+    bound("H1 p", h1.p_holm, 0.0045, "(adjusted $p\\le0.004$; Supplementary Fig.")
+    h2 = pd.read_csv(R / "structural_h2.csv").set_index("method").rho
+    have("H2", f"$\\rho={h2['nvg']:.2f}$ for NVG and ${h2['hvg']:.2f}$ for HVG")
+    nt = pd.read_csv(R / "noise_aware_tests.csv").query("protocol=='P3' and quantity=='recovery_F1_10'").set_index("method")
+    have("noise-aware conn", f"Connectogram ($+{nt.loc['connectogram', 'mean_diff']:.3f}$, $p={nt.loc['connectogram', 'p_holm']:.3f}$) and NVG ($+{nt.loc['nvg', 'mean_diff']:.3f}$, $p={nt.loc['nvg', 'p_holm']:.3f}$)")
+    have("noise-aware means", f"({f3(nt.loc['stft', 'aug_mean'])} and {f3(nt.loc['resnet1d', 'aug_mean'])}, against {f3(nt.loc['connectogram', 'aug_mean'])} for the Connectogram)")
+    ndj = json.loads((R / "noise_aware_decision.json").read_text())["P3"]
+    have("noise-aware spread", f"({f3(ndj['spread_clean_only'])} to {f3(ndj['spread_noise_aug'])})")
+    td = json.loads((R / "d1_tuned_decision.json").read_text())["P3"]
+    have("ablation gap", f"(RP, {f3(td['f1_rep'])}) trailed tuned STFT ({f3(td['f1_base'])}) by {f3(-td['delta'])} ($p={td['p']:.3f}$; adjusted $p={td['p_holm']:.2f}$)")
+    ta = pd.read_csv(R / "stats_ttest_d1_tuned.csv").query("test=='tuned_vs_frozen' and metric=='macro_f1'").p_holm
+    rows.append(dict(check="ablation none significant", expected=f"min {ta.min():.3f}", ok=ta.min() >= 0.40 and "(all adjusted $p\\ge0.40$)" in flat))
+    ds_ = pd.read_csv(R / "d1_tuned_summary.csv").query("arm=='frozen' and protocol=='P3'").set_index("method").macro_f1_mean
+    have("ablation frozen gap", f"narrowed from {f3(ds_['stft'] - ds_['connectogram'])} to {f3(-td['delta'])}")
+    ma = json.loads((docs / "reports" / "repro" / "checklist.json").read_text())
+    have("audit runs", f"{ma['counts']['C6_runs']} run directories")
+    have("audit dirty", f"{ma['counts']['C6_dirty']} runs were started")
+
     # tables: the .csv twins of the \input tables must agree with results/*.csv
     t3 = pd.read_csv(R / "tables" / "table3_p3.csv")
     rows.append(dict(check="table3 rows", expected="5 methods", ok=len(t3) == 5))

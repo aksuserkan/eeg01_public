@@ -13,6 +13,12 @@ Checks
  C4 noise only on test: d3_pred.csv seg_ids == the fold's test list for every noisy condition.
  C5 same folds/hyperparameters/budget across methods: identical split_seed/train_seed per (P, rep, fold);
     identical cfg['train'] and common.yaml copy for all runs; one configuration per method (no tuning).
+ C6 (Phase 16) every Bonn and CHB-MIT run of Phases 9-15: commit recorded and present in git history, log without
+    test quantities, best_epoch == first argmax of val_macro_f1, stop explained by patience/max_epochs.
+ C7 (Phase 16) selections frozen: every test_pred.json selection hash equals a stored selection file; CHB-MIT leakage
+    audit shows no shared group/record/seizure/window; CHB test predictions exist only for c0 or selected candidates.
+C1-C5 cover the secondary stage (120 runs; its Connectogram runs now live in runs/{P}/connectogram_v1). Training code
+was extended after that stage, so differences from the run commits are recorded, not failed.
 """
 from __future__ import annotations
 
@@ -101,7 +107,7 @@ def main() -> None:
         for m in METHODS:
             for r in reps:
                 for k in range(K):
-                    d = root / "runs" / P / m / f"rep{r}_fold{k}"
+                    d = root / "runs" / P / ("connectogram_v1" if m == "connectogram" else m) / f"rep{r}_fold{k}"
                     tag = f"{P}/{m}/rep{r}_fold{k}"
                     need = ["config.json", "common.yaml", "log.csv", "summary.json", "oof_pred.csv", "DONE"]
                     miss = [f for f in need if not (d / f).exists()]
@@ -116,7 +122,7 @@ def main() -> None:
                         fails["C1"].append(f"{tag}: no commit hash")
                     # C2
                     log = pd.read_csv(d / "log.csv")
-                    if set(log.columns) != {"epoch", "train_loss", "val_macro_f1", "val_acc", "epoch_sec"}:
+                    if set(log.columns) - {"val_loss"} != {"epoch", "train_loss", "val_macro_f1", "val_acc", "epoch_sec"}:
                         fails["C2"].append(f"{tag}: unexpected log columns {list(log.columns)}")
                     v = log["val_macro_f1"].to_numpy()
                     if int(np.argmax(v)) != s["best_epoch"]:
@@ -175,11 +181,54 @@ def main() -> None:
         r_ = subprocess.run(["git", "diff", "--stat", cm, "HEAD", "--", *train_paths], cwd=code,
                             capture_output=True, text=True, check=True)
         train_code_diff[cm] = r_.stdout.strip()
-        if r_.stdout.strip():
-            fails["C1"].append(f"training code changed since run commit {cm[:7]}")
     head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=code, capture_output=True, text=True).stdout.strip()
 
+    # C6 + C7: all later runs (Phases 9-15)
+    ext, known = [], set(subprocess.run(["git", "rev-list", "--all"], cwd=code, capture_output=True, text=True,
+                                        check=True).stdout.split())
+    sel_hash = {sha256(docs / "results" / f) for f in ("lr_selection.json", "ablation_selected.json", "chb_selected.json")}
+    for f in sorted([*(root / "runs").glob("P[23]/*/rep*/summary.json"), *(root / "runs" / "CHB").glob("*/fold*/summary.json")]):
+        d, s = f.parent, json.loads(f.read_text())
+        tag = str(d.relative_to(root / "runs"))
+        log = pd.read_csv(d / "log.csv")
+        if any("test" in c_ for c_ in log.columns):
+            fails["C6"].append(f"{tag}: test column in log")
+        if int(np.argmax(log["val_macro_f1"].to_numpy())) != s["best_epoch"]:
+            fails["C6"].append(f"{tag}: best_epoch is not the first validation maximum")
+        if not (s["n_epochs_run"] - 1 - s["best_epoch"] == patience or s["n_epochs_run"] == max_ep):
+            fails["C6"].append(f"{tag}: stop not explained")
+        g_ = json.loads((d / "config.json").read_text()).get("git", {})
+        if g_.get("commit") not in known:
+            fails["C6"].append(f"{tag}: commit missing or not in history")
+        tp = d / "test_pred.json"
+        if tp.exists():
+            tj = json.loads(tp.read_text())
+            h = tj.get("selection_sha256") or tj.get("lr_selection_sha256")
+            counts["C7_hashes_checked"] += 1
+            if h not in sel_hash:
+                fails["C7"].append(f"{tag}: selection hash does not match a stored file")
+        ext.append(dict(run=tag, commit=g_.get("commit"), dirty=g_.get("dirty"), train_seed=s.get("train_seed"),
+                        lr=s.get("lr"), best_epoch=s["best_epoch"], n_epochs_run=s["n_epochs_run"],
+                        best_val_macro_f1=s["best_val_macro_f1"]))
+    ext = pd.DataFrame(ext)
+    ext.to_csv(out / "run_manifest_all.csv", index=False)
+    counts["C6_runs"] = len(ext)
+    counts["C6_dirty"] = int(ext["dirty"].fillna(False).astype(bool).sum())
+    for k, v in json.loads((docs / "results" / "chb_leakage_audit.json").read_text()).items():
+        bad = {a: b for a, b in v.items() if a.startswith("shared") and b}
+        if bad:
+            fails["C7"].append(f"CHB fold {k}: {bad}")
+    chosen = {(c_["method"], c_["fold"], c_["selected"])
+              for c_ in json.loads((docs / "results" / "chb_selected.json").read_text())["cells"]}
+    for f in (root / "runs" / "CHB").glob("*/fold*/test_pred.npz"):
+        m_, cid = f.parent.parent.name.rsplit("_", 1)
+        k_ = int(f.parent.name.split("_")[0][4:])
+        if cid != "c0" and (m_, k_, cid) not in chosen:
+            fails["C7"].append(f"CHB test prediction for an unselected candidate: {f.parent}")
+
     checks = {
+        "C6": "all Phase 9-15 runs: commit recorded, logs free of test data, selection and stopping on validation",
+        "C7": "selection files frozen before test predictions (hash match); CHB-MIT folds disjoint",
         "C1": "fold files, seeds, config and commit hash archived in reports/repro",
         "C2": "test fold never used for any decision (from logs)",
         "C3": "all derivatives of a segment in one fold (asserted)",

@@ -1,0 +1,227 @@
+{
+ "0": {
+  "train": 249547,
+  "val": 24227,
+  "test": 21587,
+  "ictal": {
+   "train": 323,
+   "val": 133,
+   "test": 140
+  },
+  "groups": {
+   "train": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P06",
+    "P07",
+    "P09",
+    "P10",
+    "P11",
+    "P13",
+    "P14",
+    "P16",
+    "P17",
+    "P18",
+    "P19",
+    "P20",
+    "P23",
+    "P24"
+   ],
+   "val": [
+    "P05",
+    "P08",
+    "P12"
+   ],
+   "test": [
+    "P15",
+    "P22"
+   ]
+  },
+  "shared_groups": 0,
+  "shared_records": 0,
+  "shared_seizures": 0,
+  "shared_window_hashes": 0
+ },
+ "1": {
+  "train": 207637,
+  "val": 31482,
+  "test": 56242,
+  "ictal": {
+   "train": 453,
+   "val": 48,
+   "test": 95
+  },
+  "groups": {
+   "train": [
+    "P01",
+    "P02",
+    "P04",
+    "P05",
+    "P06",
+    "P08",
+    "P09",
+    "P11",
+    "P13",
+    "P15",
+    "P16",
+    "P20",
+    "P22",
+    "P23",
+    "P24"
+   ],
+   "val": [
+    "P03",
+    "P18",
+    "P19"
+   ],
+   "test": [
+    "P07",
+    "P10",
+    "P12",
+    "P14",
+    "P17"
+   ]
+  },
+  "shared_groups": 0,
+  "shared_records": 0,
+  "shared_seizures": 0,
+  "shared_window_hashes": 0
+ },
+ "2": {
+  "train": 170228,
+  "val": 26826,
+  "test": 98307,
+  "ictal": {
+   "train": 438,
+   "val": 40,
+   "test": 118
+  },
+  "groups": {
+   "train": [
+    "P01",
+    "P02",
+    "P03",
+    "P05",
+    "P07",
+    "P10",
+    "P11",
+    "P12",
+    "P13",
+    "P15",
+    "P16",
+    "P17",
+    "P19",
+    "P20",
+    "P22"
+   ],
+   "val": [
+    "P14",
+    "P18",
+    "P23"
+   ],
+   "test": [
+    "P04",
+    "P06",
+    "P08",
+    "P09",
+    "P24"
+   ]
+  },
+  "shared_groups": 0,
+  "shared_records": 0,
+  "shared_seizures": 0,
+  "shared_window_hashes": 0
+ },
+ "3": {
+  "train": 199081,
+  "val": 45013,
+  "test": 51267,
+  "ictal": {
+   "train": 424,
+   "val": 50,
+   "test": 122
+  },
+  "groups": {
+   "train": [
+    "P01",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P12",
+    "P14",
+    "P15",
+    "P16",
+    "P17",
+    "P18",
+    "P22",
+    "P23",
+    "P24"
+   ],
+   "val": [
+    "P09",
+    "P10",
+    "P19"
+   ],
+   "test": [
+    "P02",
+    "P03",
+    "P11",
+    "P13",
+    "P20"
+   ]
+  },
+  "shared_groups": 0,
+  "shared_records": 0,
+  "shared_seizures": 0,
+  "shared_window_hashes": 0
+ },
+ "4": {
+  "train": 138730,
+  "val": 88673,
+  "test": 67958,
+  "ictal": {
+   "train": 416,
+   "val": 59,
+   "test": 121
+  },
+  "groups": {
+   "train": [
+    "P02",
+    "P03",
+    "P06",
+    "P08",
+    "P10",
+    "P11",
+    "P12",
+    "P13",
+    "P14",
+    "P15",
+    "P17",
+    "P20",
+    "P22",
+    "P24"
+   ],
+   "val": [
+    "P04",
+    "P07",
+    "P09"
+   ],
+   "test": [
+    "P01",
+    "P05",
+    "P16",
+    "P18",
+    "P19",
+    "P23"
+   ]
+  },
+  "shared_groups": 0,
+  "shared_records": 0,
+  "shared_seizures": 0,
+  "shared_window_hashes": 0
+ }
+}

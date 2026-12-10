@@ -1,0 +1,7 @@
+method,selected,modal,modal_share,labels
+connectogram,c3 c3 c5 c3 c4,c3,0.6,c3=single 128/64; c4=single 64/32; c5=single 256/128
+nvg,c5 c2 c1 c0 c2,c2,0.4,"c0=whole, /max (frozen); c1=whole, raw; c2=whole, log; c5=win128, log"
+hvg,c5 c2 c6 c2 c2,c2,0.6,"c2=whole, log; c5=win128, log; c6=no filter"
+rp,c4 c5 c0 c3 c3,c3,0.4,c0=tau1 RR10 bin (frozen); c3=RR5; c4=RR20; c5=continuous
+stft,c6 c5 c3 c2 c1,c6,0.2,c1=128 dB; c2=512 dB; c3=256 linear; c5=512 linear; c6=no filter
+resnet1d,c1 c3 c5 c5 c6,c5,0.4,c1=k15 z; c3=k7 max-abs; c5=k31 max-abs; c6=no filter

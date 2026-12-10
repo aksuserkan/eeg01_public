@@ -8,15 +8,23 @@ Two problems make the published results hard to compare. First, studies differ i
 
 A third problem is the choice of reference. Representation papers usually compare image encodings with one another, or with published accuracies obtained under other protocols, but rarely with strong conventional inputs trained under the same conditions. A time--frequency spectrogram classified by the same pretrained CNN, and a one-dimensional CNN applied directly to the raw signal, are obvious candidates. Without them, it remains open whether an elaborate encoding helps at all.
 
-We therefore ask a single question: \emph{do graph- and recurrence-based image representations of EEG improve seizure classification over spectral and raw-signal baselines when every method is trained and evaluated under the same leakage-controlled protocol?} The comparison, its primary endpoint and the decision rule were registered before any baseline was trained, and the answer was to be reported whatever it turned out to be.
+We therefore ask: \emph{do graph- and recurrence-based image representations of EEG improve seizure classification over spectral and raw-signal baselines when every method is trained and evaluated under the same leakage-controlled protocol?} The question is divided into four:
+\begin{itemize}
+  \item \textbf{RQ1.} Do the representations exceed the baselines on clean data?
+  \item \textbf{RQ2.} Are they more robust to noise and artifact-like perturbations, and what explains the failures?
+  \item \textbf{RQ3.} Do they offer a better trade-off between accuracy and computational cost?
+  \item \textbf{RQ4.} Is the ranking of the methods preserved in a patient-independent evaluation on a second dataset?
+\end{itemize}
+Endpoints and decision rules were registered before the corresponding experiments, and the answers were to be reported whatever they turned out to be.
 
 This study makes the following contributions:
 \begin{enumerate}
-  \item A pre-registered, leakage-controlled comparison of three graph-based encodings (Connectogram, NVG, HVG) and one recurrence-based encoding (RP) with a spectral baseline (STFT spectrogram + ResNet18 \cite{he2016}) and a raw-signal baseline (1D-ResNet). All methods share the same frozen, segment-grouped splits, the same learning-rate grid selected on inner validation data only, and three training seeds, and the variance is decomposed into split and seed components.
-  \item A negative result reported with effect sizes. On clean Bonn data, none of the encodings exceeded the baselines: the best encoding (Connectogram) trailed the STFT baseline by 0.032 macro-F1 (95\% CI 0.024--0.042), and no encoding showed the pre-registered advantage in noise robustness or computational cost.
-  \item A reproducible reference implementation (a Connectogram identical to the authors' reference code, whole-segment NVG and HVG, and RP) with noise and cost profiles for all six methods, released with the splits, run records and pre-registration, so that later encodings can be tested against the same baselines.
+  \item A pre-registered, leakage-controlled comparison of three graph-based encodings (Connectogram, NVG, HVG) and one recurrence-based encoding (RP) with a spectral baseline (STFT spectrogram + ResNet18 \cite{he2016}) and a raw-signal baseline (1D-ResNet), with identical splits, tuning budget and training seeds.
+  \item A negative result reported with effect sizes. On clean Bonn data, the best encoding (Connectogram) trailed the STFT baseline by 0.032 macro-F1 (95\% CI 0.024--0.042), and no encoding showed the registered advantage in noise robustness or cost. In the patient-independent test on CHB-MIT, the ranking was not shown to be preserved, and no encoding significantly exceeded STFT.
+  \item An analysis of when the encodings fail: which noise types and frequencies degrade them, whether training with noise closes the gap, and whether the result depends on the chosen parameters.
+  \item A reproducible reference implementation, including a Connectogram identical to the authors' reference code, with the splits, run records and pre-registrations, so that later encodings can be tested against the same baselines.
 \end{enumerate}
 
-All results are \emph{segment-level, subject-dependent} estimates. They describe how well the representations separate Bonn segments when segments of the same subject can occur in both training and test folds; they are not estimates of patient-independent generalization \cite{brookshire2024,saeb2017}.
+The Bonn results are \emph{segment-level, subject-dependent} estimates. They describe how well the representations separate Bonn segments when segments of the same subject can occur in both training and test folds; they are not estimates of patient-independent generalization \cite{brookshire2024,saeb2017}, which is what the CHB-MIT experiment addresses.
 
-The remainder of the paper is organized as follows. Section~\ref{sec:related} reviews related work. Section~\ref{sec:methods} describes the data, the representations, the classifier and the evaluation protocol. Section~\ref{sec:results} first reports the pre-registered comparison with the baselines and then secondary analyses of the four representations, Section~\ref{sec:discussion} discusses the results together with the limitations of the study, and Section~\ref{sec:conclusion} concludes.
+The remainder of the paper is organized as follows. Section~\ref{sec:related} reviews related work. Section~\ref{sec:methods} describes the data, the representations, the classifier and the evaluation protocol. Section~\ref{sec:results} reports the results by research question, Section~\ref{sec:discussion} discusses them together with the limitations of the study, and Section~\ref{sec:conclusion} concludes.

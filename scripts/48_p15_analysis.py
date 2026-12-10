@@ -314,7 +314,7 @@ for ax, metric, ttl in zip(axs, ["auprc", "balanced_acc", "auroc"], ["AUPRC (pri
             ax.plot(r_["mean"], y, MRK[m], color=COL[m] if j == 0 else "white", mec=COL[m], ms=4)
     if metric == "auprc":
         ax.axvline(prev, color=INK2, lw=0.7, ls=":")
-        ax.text(prev, -0.9, f" prevalence {prev:.4f}", fontsize=5.5, color=INK2)
+        ax.text(prev, -0.42, f" prevalence {prev:.4f}", fontsize=5.5, color=INK2, va="bottom")
     if metric in ("balanced_acc", "auroc"):
         ax.axvline(0.5, color=INK2, lw=0.7, ls=":")
     ax.set_yticks(range(len(M)), [LABEL[m] for m in M] if metric == "auprc" else [""] * len(M))

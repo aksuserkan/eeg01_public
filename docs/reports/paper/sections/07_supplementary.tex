@@ -1,5 +1,7 @@
 \renewcommand{\thetable}{S\arabic{table}}
 \setcounter{table}{0}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\setcounter{figure}{0}
 
 \section*{S1. Fold-level results}
 Tables~\ref{tab:s_p3} and \ref{tab:s_p2} list the macro-F1 of every run. Accuracy and ictal recall per fold are given in \path|results/tables/tableS1_fold_level_{P3,P2}.csv| (included in the supplementary package).
@@ -21,7 +23,7 @@ Tables~\ref{tab:s_p3} and \ref{tab:s_p2} list the macro-F1 of every run. Accurac
 \end{table}
 
 \section*{S2. Code and data availability}
-The Bonn EEG data are publicly available from the University of Bonn \cite{andrzejak2001}. The code (representations, splits, training, evaluation, statistics, tables and figures), the frozen fold files and the configuration will be released at \tocheck{repository URL / DOI}. The scripts run in order: download and QC, splits, image cache, cost benchmark, training, evaluation, noise cache and evaluation, report. Each step can be resumed, and each writes its configuration, seeds and code commit hash next to its outputs.
+The Bonn EEG data are publicly available from the University of Bonn \cite{andrzejak2001}, and the CHB-MIT data from PhysioNet \cite{guttag2010,goldberger2000} (ODC-By 1.0). The code (representations, splits, training, evaluation, statistics, tables and figures), the frozen fold files and the configuration will be released at \tocheck{repository URL / DOI}. The scripts run in order: download and QC, splits, image cache, cost benchmark, training, evaluation, noise cache and evaluation, report. Each step can be resumed, and each writes its configuration, seeds and code commit hash next to its outputs.
 
 \section*{S3. Reproducibility checklist}
 \begin{itemize}
@@ -33,5 +35,173 @@ The Bonn EEG data are publicly available from the University of Bonn \cite{andrz
   \item Clean predictions re-computed in D3 match the D1 predictions exactly (0 label differences in 120 runs; maximum absolute probability difference $3.0\times10^{-8}$).
   \item Software versions and hardware description stored with the results (Python 3.11, PyTorch 2.13, torchvision 0.28, ts2vg 1.2.5; AMD Ryzen 5 7600X, NVIDIA RTX 5060 Ti).
   \item All tables and figures are generated from the stored per-run results by scripts; every number typed into the text is checked against these results by a script.
-  \item A post hoc audit of all 120 run directories (\texttt{scripts/11\_repro\_check.py}) verifies that the logs contain only training and validation quantities, that each selected epoch is the first maximum of the validation macro-F1 and each stop is explained by the patience rule, that the out-of-fold and noisy predictions cover exactly the test segments of their fold, that splits, seeds and training settings are identical across methods, and that the training code is unchanged since the runs.
+  \item A post hoc audit (\texttt{scripts/11\_repro\_check.py}) covers the 120 runs of the secondary stage and all 3544 stored Bonn and CHB-MIT runs. It verifies that logs contain only training and validation quantities, that each selected epoch is the first maximum of the validation macro-F1, that each stop follows the patience rule, and that each run's commit exists in the repository. For the secondary stage it also checks that predictions cover exactly the test segments and that splits, seeds and settings are identical across methods. The training code was extended after the secondary stage; 1711 runs were started with uncommitted files in the working tree and are flagged in the run manifest.
+  \item CHB-MIT: SHA-256 of all source files equal to the official list; frozen patient-group folds; no group, record, seizure or window shared between training, validation and test sets; hashed selection file written before any test prediction.
+  \item All pre-registration documents are included in the supplementary package (Table~\ref{main-tab:prereg}).
 \end{itemize}
+
+\section*{S4. Secondary stage: the four representations among themselves}
+This stage preceded the registered comparison. It used a fixed learning rate, one training seed and the earlier Connectogram implementation (Section~\ref{main-sec:methods:design}), so its numbers are not interchangeable with those of the main text.
+
+\subsection*{Three-class task (P3)}\label{sec:results:p3}
+Table~\ref{tab:p3} lists the P3 results of the secondary stage. The Connectogram had the highest mean accuracy ($0.946\pm0.018$), macro-F1 ($0.948\pm0.018$), balanced accuracy and $\kappa$, followed by RP (macro-F1 $0.929\pm0.024$), HVG ($0.923\pm0.031$) and NVG ($0.905\pm0.028$). RP had the highest ictal recall ($0.950\pm0.050$), slightly above the Connectogram ($0.933\pm0.041$), whereas the two visibility graphs missed more ictal segments (HVG $0.850\pm0.071$, NVG $0.817\pm0.086$). The pooled out-of-fold confusion matrices (Fig.~\ref{fig:confusion}) show where the errors occur. NVG and HVG mostly labeled ictal segments as interictal (41 and 35 of the 300 pooled ictal cases, respectively). RP labeled more interictal segments as healthy (53 of 600, against 25--29 for the other three). Most Connectogram errors lay between the healthy and interictal classes. The amplitude-only logistic regression reached a macro-F1 of only $0.648\pm0.042$ on P3: it could separate ictal segments (recall $0.910$) but confused healthy and interictal ones.
+
+\begin{table*}[t]
+\centering
+\caption{D1, protocol P3 (Healthy / Interictal / Ictal; 500 segments): mean $\pm$ s.d. over 3 repetitions $\times$ 5 folds. Bold: best representation per column. The amplitude reference is a logistic regression on the standard deviation, minimum and maximum of the raw segment.}
+\label{tab:p3}
+\small
+\input{\tabdir/table3_p3.tex}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{confusion_oof.pdf}
+\caption{Out-of-fold confusion matrices pooled over the three repetitions (each segment counted three times), row-normalized, with counts. Top: P3; bottom: P2.}
+\label{fig:confusion}
+\end{figure*}
+
+\subsection*{Two-class intracranial task (P2)}\label{sec:results:p2}
+Without the surface recordings, the ordering at the top changed (Table~\ref{tab:p2}). RP had the highest mean on every metric in Table~\ref{tab:p2} (macro-F1 $0.967\pm0.021$, ROC-AUC $0.996\pm0.005$), closely followed by the Connectogram (macro-F1 $0.959\pm0.029$, ROC-AUC $0.993\pm0.009$). HVG ($0.911\pm0.040$) and NVG ($0.885\pm0.063$) were clearly lower, with low and variable ictal recall (NVG $0.777\pm0.131$). The amplitude reference reached a macro-F1 of $0.936\pm0.036$ on P2, higher than both visibility graphs. Within the intracranial recordings, interictal and ictal segments are therefore largely separable by simple amplitude statistics, and the P2 scores have to be read against this reference (Section~\ref{main-sec:disc:confound}).
+
+\begin{table*}[t]
+\centering
+\caption{D1, protocol P2 (Interictal / Ictal; intracranial only; 300 segments): mean $\pm$ s.d. over 15 runs.}
+\label{tab:p2}
+\small
+\resizebox{\linewidth}{!}{\input{\tabdir/table4_p2.tex}}
+\end{table*}
+
+\subsection*{Statistical comparison of the representations}\label{sec:results:stats}
+With the pre-specified corrected repeated $k$-fold $t$-test and Holm adjustment, \emph{no pair of representations differed significantly} in macro-F1 on either protocol (Table~\ref{tab:ttest}). Accuracy, ictal recall and ROC-AUC gave the same result (smallest adjusted $p$ = 0.19). Before adjustment, $p<0.05$ was obtained for Connectogram vs.\ NVG on P3 ($\Delta=+0.043$, $p=0.046$) and P2 ($\Delta=+0.075$, $p=0.045$), and for RP vs.\ NVG on P2 ($\Delta=+0.083$, $p=0.040$).
+
+The liberal rank-based analyses show a consistent ordering (Fig.~\ref{fig:cd}). The Friedman test rejected equal ranks on P3 ($\chi^2=18.04$, $p=4.3\times10^{-4}$; Iman--Davenport $F=9.37$) and on P2 ($\chi^2=27.54$, $p=4.5\times10^{-6}$). The mean ranks on P3 were Connectogram 1.53, HVG 2.47, RP 2.47 and NVG 3.53. Only Connectogram vs.\ NVG exceeded the critical difference (CD = 1.21; Holm-adjusted $p=1.3\times10^{-4}$). On P2, the mean ranks were RP 1.47, Connectogram 1.87, HVG 3.13 and NVG 3.53, and both RP and the Connectogram ranked significantly better than both visibility graphs (four pairs, Holm-adjusted $p\le0.022$), while neither RP vs.\ Connectogram nor HVG vs.\ NVG differed. Per-repetition McNemar tests on out-of-fold predictions agreed. On P3, only Connectogram vs.\ NVG in repetition 0 was significant (adjusted $p=0.009$). On P2, Connectogram $>$ NVG and RP $>$ NVG were significant in all three repetitions, Connectogram $>$ HVG and RP $>$ HVG in one of three, and the Connectogram and RP never differed.
+
+\begin{table*}[t]
+\centering
+\caption{Corrected repeated $k$-fold $t$-test on macro-F1 (Nadeau--Bengio; $n=15$, df $=14$). \emph{mean\_diff} = first minus second representation; $p_{\mathrm{holm}}$ adjusted over the six pairs within each protocol.}
+\label{tab:ttest}
+\small
+\input{\tabdir/table7_ttest_macro_f1.tex}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.8\linewidth]{cd_diagram.pdf}
+\caption{Critical-difference diagrams (Friedman + Nemenyi, $N=15$ runs, CD = 1.21) for macro-F1 on P3 and P2. Lower rank is better; representations connected by a bar are not significantly different. Because the runs share training data, this analysis is liberal (Section~\ref{main-sec:methods:stats}).}
+\label{fig:cd}
+\end{figure*}
+
+\subsection*{Computational cost of the transforms}\label{sec:results:cost}
+Table~\ref{tab:cost} and Fig.~\ref{fig:cost} summarize the cost. On one CPU core, the Connectogram transform took a median of 0.60~ms per segment (IQR 0.02), HVG 1.78~ms, NVG 5.87~ms (IQR 2.14; the time depends on the signal) and RP 99.94~ms (IQR 13.70). The Connectogram was therefore about 3, 10 and 170 times faster than HVG, NVG and RP, respectively. RP was also the most memory-intensive: its dense $4094\times4094$ binary plot needs 16~MB, and the peak Python-side memory reached 144~MB against 1.5--4.0~MB for the others. The NVG and HVG adjacency matrices are sparse in their native form (597~KB and 207~KB), whereas the Connectogram's native output is only 47~KB. The visibility-graph images compress best as PNG (3.8--6.1~KB, mostly empty off-diagonal regions), against 23.9~KB for the Connectogram and 75.7~KB for RP.
+
+Training cost did not depend on the representation: a P3 run took 4.3--5.7~s on average (0.26--0.30~s per epoch; all methods share the same input size and network). CNN inference on one CPU core took 27.4--30.5~ms per image for all methods, so the transform determined the differences in end-to-end latency: 28.9~ms (Connectogram), 29.8~ms (HVG), 33.5~ms (NVG) and 131.1~ms (RP) on one CPU core. With GPU inference (1.1~ms for the CNN), the transform dominated even more: 1.87, 3.02, 6.46 and 101.9~ms end to end. Figure~\ref{fig:pareto} relates P3 macro-F1 to end-to-end CPU latency. The Connectogram had both the highest mean macro-F1 and the lowest latency; RP gave similar accuracy at about 4.5 times the end-to-end latency.
+
+\begin{table*}[t]
+\centering
+\caption{D2, computational cost. Transform: single CPU core, median [IQR] over 100 segments after 10 warm-up calls; ``graph stage'' = signal$\rightarrow$matrix, the remainder is resampling to $224^2$. Raw size: dense (1 byte per cell) and native (Connectogram uint8; NVG/HVG sparse CSR; RP boolean). Peak RAM: Python-side allocations (\texttt{tracemalloc}); for NVG/HVG this excludes the internal allocations of the compiled \texttt{ts2vg} core. Training on GPU; CNN and end-to-end latency at batch size 1.}
+\label{tab:cost}
+\resizebox{\linewidth}{!}{\input{\tabdir/table5_d2_cost.tex}}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\subfloat[]{\includegraphics[width=0.52\linewidth]{d2_cost_log.pdf}\label{fig:cost}}\hfill
+\subfloat[]{\includegraphics[width=0.46\linewidth]{pareto_f1_time.pdf}\label{fig:pareto}}
+\caption{(a) Transform time and end-to-end CPU latency per segment (log scale, median and IQR). (b) P3 macro-F1 (mean $\pm$ s.d.) against end-to-end single-core CPU latency.}
+\end{figure*}
+
+\subsection*{Robustness of the representations to test-time noise}\label{sec:results:noise}
+Table~\ref{tab:noise} and Fig.~\ref{fig:snr} show macro-F1 under white Gaussian noise added to the test signals. At 30~dB, no representation was affected noticeably (largest drop in P3: HVG, from 0.923 to 0.910). At 20~dB, HVG dropped clearly on P3 ($0.834\pm0.048$), and the Connectogram was significantly better than HVG (Holm-adjusted $p=0.035$); no other pair differed. At 10~dB, all methods degraded on P3, but to very different degrees. RP kept a macro-F1 of $0.763\pm0.053$ ($\Delta\mathrm{F1}=0.167$), NVG and the Connectogram fell to $0.593$ and $0.581$, and HVG to $0.382$ ($\Delta\mathrm{F1}=0.541$). At this level, every pair except Connectogram vs.\ NVG differed significantly in macro-F1 (Holm-adjusted $p<0.015$). In terms of degradation $\Delta$F1, RP degraded significantly less than each of the other three (adjusted $p<0.023$) and HVG significantly more than each of the other three (adjusted $p<0.026$). Over all levels, RP had the largest area under the macro-F1 curve on P3 (AUC$_{\mathrm{F1}}$ $0.899\pm0.027$; relative to its clean score, 0.967), followed by the Connectogram ($0.881$), NVG ($0.846$) and HVG ($0.799$).
+
+The errors at 10~dB on P3 were not random: they shifted toward the \emph{healthy} class. In pooled predictions, the proportion of interictal segments labeled healthy rose from 4--9\% on clean data to 70.1\% (Connectogram), 67.1\% (NVG), 97.4\% (HVG) and 50.4\% (RP); for ictal segments the proportion labeled healthy rose to 47.3\%, 42.1\%, 65.9\% and 9.0\%, respectively.
+
+On P2, the degradation was milder: at 10~dB, macro-F1 was 0.901 (RP), 0.878 (Connectogram), 0.784 (NVG) and 0.758 (HVG). At 30~dB, the Connectogram and RP each scored significantly higher than NVG, and at 20~dB both scored significantly higher than both visibility graphs (four pairs, Holm-adjusted $p<0.013$), as on clean data. At 10~dB, no pair differed significantly because the variance across runs was large, and $\Delta$F1 did not differ between methods at any level. On P2, noise pushed predictions toward the ictal class. The proportion of interictal segments labeled ictal rose from 1.7--3.3\% to 12.7--27.4\%, while ictal recall stayed constant or increased (e.g.\ NVG $0.777\rightarrow0.871$). The loss of F1 therefore came from lost specificity.
+
+\begin{table*}[t]
+\centering
+\caption{D3, macro-F1 under white Gaussian noise added to the raw test signals only (mean $\pm$ s.d. over 15 runs; five noise realizations averaged within each run). $\Delta$F1 = clean $-$ 10~dB. AUC$_{\mathrm{F1}}$: normalized trapezoidal area over (10, 20, 30~dB, clean).}
+\label{tab:noise}
+\resizebox{\linewidth}{!}{\input{\tabdir/table6_d3.tex}}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.8\linewidth]{d3_snr_f1.pdf}
+\caption{Macro-F1 (mean $\pm$ s.d., 15 runs) against test-time SNR for P3 (left) and P2 (right). Models are trained on clean data and not retrained.}
+\label{fig:snr}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.48\linewidth]{d3_noise_grid.pdf}
+\caption{Effect of noise on the four representations for an ictal segment (S001, realization 0; chosen a priori) at clean, 30, 20 and 10~dB SNR.}
+\label{fig:noisegrid}
+\end{figure*}
+
+\section*{S5. Additional results on Bonn}
+Table~\ref{tab:s_effects} gives effect sizes and equivalence tests for all pairs. Figures~\ref{fig:s_band} and \ref{fig:s_types} show the effect of noise by frequency band and by type, Fig.~\ref{fig:s_reliability} the calibration, and Fig.~\ref{fig:s_curves} the training curves.
+
+\begin{table}[!h]
+\centering
+\caption{Macro-F1 differences on P3 (lr-tuned arm). Bootstrap: segments resampled within split-folds (test sampling only). Corrected-$t$: also covers variation between training sets. $p_{\mathrm{TOST}}$: equivalence within $\pm0.02$, unadjusted; after Holm adjustment all equal 1.}
+\label{tab:s_effects}
+\small
+\input{\tabdir/tableS5_effects.tex}
+\end{table}
+
+\begin{figure}[!h]
+\centering
+\includegraphics[width=0.9\linewidth]{band_sweep.pdf}
+\caption{One-octave noise at 10~dB on P3: effect of the center frequency.}
+\label{fig:s_band}
+\end{figure}
+
+\begin{figure}[!h]
+\centering
+\includegraphics[width=0.9\linewidth]{d3c_snr_f1_grid.pdf}
+\caption{P3 macro-F1 against SNR for each perturbation type.}
+\label{fig:s_types}
+\end{figure}
+
+\begin{figure}[!h]
+\centering
+\includegraphics[width=0.9\linewidth]{reliability.pdf}
+\caption{Reliability diagrams of the six methods.}
+\label{fig:s_reliability}
+\end{figure}
+
+\begin{figure}[!h]
+\centering
+\includegraphics[width=0.9\linewidth]{learning_curves.pdf}
+\caption{Training and validation curves, P3.}
+\label{fig:s_curves}
+\end{figure}
+
+\section*{S6. Additional results on CHB-MIT}
+Table~\ref{tab:s_contrasts} lists all registered contrasts, Table~\ref{tab:s_events} the event-level results and Table~\ref{tab:s_groups} the recall of each patient group.
+
+\begin{table}[!h]
+\centering
+\caption{Registered contrasts on CHB-MIT. R2: representation minus baseline; R3: tuned minus frozen. Patient-group bootstrap; $p$ adjusted within each family, arm and metric.}
+\label{tab:s_contrasts}
+\scriptsize
+\input{\tabdir/tableS3_chb_contrasts.tex}
+\end{table}
+
+\begin{table}[!h]
+\centering
+\caption{Event-level results (185 seizures, 30 of them shorter than 20~s; 65 without a fully ictal window).}
+\label{tab:s_events}
+\small
+\resizebox{\linewidth}{!}{\input{\tabdir/tableS4_chb_events.tex}}
+\end{table}
+
+\begin{table}[!h]
+\centering
+\caption{Ictal window recall per patient group (frozen arm, mean of three seeds). Groups P06 and P16 have no fully ictal window.}
+\label{tab:s_groups}
+\small
+\input{\tabdir/tableS6_chb_groups.tex}
+\end{table}
+\clearpage

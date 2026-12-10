@@ -27,4 +27,15 @@ R.~G. Andrzejak, K.~Lehnertz, F.~Mormann, C.~Rieke, P.~David, and C.~E. Elger,
   time series of brain electrical activity: Dependence on recording region and
   brain state,'' \emph{Physical Review E}, vol.~64, no.~6, p. 061907, 2001.
 
+\bibitem{guttag2010}
+J.~Guttag, ``{CHB-MIT} scalp {EEG} database (version 1.0.0),'' PhysioNet, 2010,
+  doi:10.13026/C2K01R.
+
+\bibitem{goldberger2000}
+A.~L. Goldberger, L.~A.~N. Amaral, L.~Glass, J.~M. Hausdorff, P.~C. Ivanov,
+  R.~G. Mark, J.~E. Mietus, G.~B. Moody, C.-K. Peng, and H.~E. Stanley,
+  ``{PhysioBank}, {PhysioToolkit}, and {PhysioNet}: Components of a new
+  research resource for complex physiologic signals,'' \emph{Circulation}, vol.
+  101, no.~23, p. e215, 2000.
+
 \end{thebibliography}
