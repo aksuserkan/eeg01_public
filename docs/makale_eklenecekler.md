@@ -10,8 +10,7 @@ Dosya: `docs/reports/paper/sections/05_statements.tex`
 
 - [x] **Funding:** "This research received no external funding." (2026-12-11, yazar beyanı)
 - [x] **Competing interests:** "The authors declare no competing interests." (diğer yazarlar da teyit etmeli)
-- [ ] **Author contributions:** S. Aksu'nun katkısı taslak olarak yazıldı; **G. Kutluana ve B. Akgül'ün katkıları** `[CHECK]` ile işaretli.
-  - Metin:
+- [x] **Author contributions:** eklendi (2026-12-11, kullanıcı onayı)
 - [ ] **Acknowledgements** (isteğe bağlı): boş kalacaksa başlık silinir.
   - Metin:
 

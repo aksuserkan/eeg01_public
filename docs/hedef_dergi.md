@@ -72,7 +72,7 @@ Sayım `scripts/12_check_numbers.py` içinde otomatik yapılır. Kaynak: [R7].
 - [ ] Clarivate Master Journal List'te SCIE durumu ve JCR çeyreği (gönderim günü)
 - [ ] Güncel APC ve kurum/TÜBİTAK desteği
 - [x] Sorumlu yazar ve e-posta
-- [ ] Finansman, çıkar çatışması, yazar katkıları, teşekkür
+- [x] Finansman, çıkar çatışması, yazar katkıları (teşekkür isteğe bağlı)
 - [x] Etik beyanı (iki açık veri seti için)
 - [x] **Büyük dil modeli kullanım beyanı:** dergi, kullanımın Methods'ta belirtilmesini istiyor [R7]
 - [ ] Depo URL'si / Zenodo DOI
