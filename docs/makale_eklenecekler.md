@@ -11,8 +11,7 @@ Dosya: `docs/reports/paper/sections/05_statements.tex`
 - [x] **Funding:** "This research received no external funding." (2026-12-11, yazar beyanı)
 - [x] **Competing interests:** "The authors declare no competing interests." (diğer yazarlar da teyit etmeli)
 - [x] **Author contributions:** eklendi (2026-12-11, kullanıcı onayı)
-- [ ] **Acknowledgements** (isteğe bağlı): boş kalacaksa başlık silinir.
-  - Metin:
+- [x] **Acknowledgements:** başlık silindi (2026-12-11, kullanıcı kararı)
 
 ## 2. Depo adresi / DOI
 
