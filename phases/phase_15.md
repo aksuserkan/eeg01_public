@@ -10,7 +10,7 @@
 - [x] **Hasta grupları:** aynı kişiye ait vakalar (chb01/chb21) tek `patient_group_id` altında. 23 grup.
 - [x] **Kanal ve pencere:** tek bipolar kanal ([redacted: internal project]: FP1-F7; seçim gerekçesi ve alternatif kullanıcıya sorulur). Bonn ile uyum için 23.6 s / 4096 örnek pencere (256 Hz → 173.61 Hz yeniden örnekleme) veya validation ile seçilen kısa pencere. Ön işleme Bonn ile aynı.
 - [x] **Sızıntı:** önce grup split'i (StratifiedGroupKFold, 5 fold veya LOPO), sonra pencere üretimi. Nöbet başlangıcı/bitişi etrafında buffer/embargo. İç validation grup koruyan. Assert: hasta grubu kesişimi boş.
-- [ ] **Dengesizlik:** eğitimde alt örnekleme/ağırlık yalnız train'de. Testte doğal dağılım; ayrıca önceden tanımlı dengeli senaryo ayrı rapor.
+- [x] **Dengesizlik:** eğitimde alt örnekleme/ağırlık yalnız train'de. Testte doğal dağılım; ayrıca önceden tanımlı dengeli senaryo ayrı rapor.
 - [ ] **Eğitim:** altı yöntem, Bonn protokolündeki hiperparametreler (Faz 9 `lr_tuned` kuralı). İki kol: Bonn'da seçilen konfigürasyon (donmuş) vs CHB-MIT iç validation ile ayarlı.
 - [ ] **Metrikler:**
   - pencere düzeyi: Macro-F1, sensitivity, specificity, BA, AUROC, **AUPRC**
