@@ -314,14 +314,13 @@ for ax, metric, ttl in zip(axs, ["auprc", "balanced_acc", "auroc"], ["AUPRC (pri
             ax.plot(r_["mean"], y, MRK[m], color=COL[m] if j == 0 else "white", mec=COL[m], ms=4)
     if metric == "auprc":
         ax.axvline(prev, color=INK2, lw=0.7, ls=":")
-        ax.text(prev, -0.42, f" prevalence {prev:.4f}", fontsize=5.5, color=INK2, va="bottom")
     if metric in ("balanced_acc", "auroc"):
         ax.axvline(0.5, color=INK2, lw=0.7, ls=":")
     ax.set_yticks(range(len(M)), [LABEL[m] for m in M] if metric == "auprc" else [""] * len(M))
     ax.invert_yaxis()
     ax.set_title(ttl, fontsize=7.5)
-axs[0].plot([], [], "o", color=INK2, ms=4, label="bonn_frozen")
-axs[0].plot([], [], "o", color="white", mec=INK2, ms=4, label="chb_tuned")
+axs[0].plot([], [], "o", color=INK2, ms=4, label="Frozen arm")
+axs[0].plot([], [], "o", color="white", mec=INK2, ms=4, label="Tuned arm")
 axs[0].legend(fontsize=5.5, loc="lower right", frameon=False)
 save(fig, "chb_window_metrics")
 

@@ -76,7 +76,7 @@ Sayım `scripts/12_check_numbers.py` içinde otomatik yapılır. Kaynak: [R7].
 - [x] Etik beyanı (iki açık veri seti için)
 - [x] **Büyük dil modeli kullanım beyanı:** dergi, kullanımın Methods'ta belirtilmesini istiyor [R7]
 - [ ] Depo URL'si / Zenodo DOI
-- [ ] Kapak mektubu (neden Scientific Reports'a uygun olduğu dahil)
+- [ ] Kapak mektubu: taslak hazır (`docs/reports/submission/cover_letter.md`); hakem önerileri ve teyitler yazarlardan
 
 ## 8. Kaynaklar (erişim: 2026-12-11)
 

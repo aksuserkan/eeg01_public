@@ -56,6 +56,11 @@
 - **Düzeltilen ifade:** Discussion'da P2 için "clearly outperformed" → "had higher means"; anlamlı fark yoktu.
 - **Sayı denetimi:** 228 kontrol; dergi sınırları ve ek materyal numaraları da denetleniyor (PDF'ler önce derlenmeli).
 
+### Gönderim paketi (2026-12-11)
+- `scripts/52_p16_submission.py` → `docs/reports/submission/`: tek dosyalık `manuscript.tex` ve PDF'i, `Figure1–4.pdf`, `Supplementary_Information.pdf`, şablon dosyaları.
+- `cover_letter.md`: elle yazılan taslak; hakem önerileri ve yazar teyitleri `[CHECK]`.
+- Figür 3 lejantı metindeki adlarla eşitlendi (Frozen/Tuned arm).
+
 ### Sapmalar / notlar
 - **Eski audit ifadesi düzeltildi:** "eğitim kodu koşulardan beri değişmedi" Faz 8'de doğruydu, kod sonra genişletildi. `11_repro_check.py` da `connectogram_v1` dizinine ve `val_loss` sütununa uyarlandı; kod farkı artık hata değil, kayıt.
 - **Dirty koşular:** 3544 koşunun 1711'i `dirty`; ek materyalde açıkça yazıldı.

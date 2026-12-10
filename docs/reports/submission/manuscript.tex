@@ -1,0 +1,729 @@
+\documentclass[pdflatex,sn-nature,lineno]{sn-jnl}
+\geometry{a4paper,hmargin=2.6cm,vmargin=2.5cm}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{xcolor}
+
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2014}{---}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+
+\newcommand{\tocheck}[1]{\textcolor{red}{[CHECK: #1]}}
+\makeatletter\let\table\tableorg\let\endtable\endtableorg\makeatother
+\setcounter{secnumdepth}{0}
+
+\begin{document}
+
+\title[Graph and recurrence EEG images versus spectral and raw-signal baselines]{Connectogram, visibility graph and recurrence plot EEG images versus spectral and raw-signal baselines for seizure classification: a pre-registered, leakage-controlled comparison}
+
+\author[1]{\fnm{G\"okhan} \sur{Kutluana}}
+\author[1]{\fnm{Bayram} \sur{Akg\"ul}}
+\author*[2]{\fnm{Serkan} \sur{Aksu}}\email{aksu@bartin.edu.tr}
+\affil[1]{\orgdiv{Department of Computer Engineering, Faculty of Engineering, Architecture and Design}, \orgname{Bart{\i}n University}, \orgaddress{\city{Bart{\i}n}, \country{T\"urkiye}}}
+\affil*[2]{\orgdiv{Department of Computer Technologies, Vocational School}, \orgname{Bart{\i}n University}, \orgaddress{\city{Bart{\i}n}, \country{T\"urkiye}}}
+
+\abstract{\unboldmath Single-channel electroencephalogram (EEG) segments are often converted into graph- or recurrence-based images and classified with convolutional networks, but rarely compared with strong conventional inputs without data leakage. We asked whether four such images (Connectogram, natural and horizontal visibility graphs, recurrence plot) improve seizure classification over a short-time Fourier transform (STFT) spectrogram with the same pretrained ResNet18 and a one-dimensional ResNet on the raw signal. All methods shared splits, tuning budget and seeds; decision rules were pre-registered. On the three-class Bonn task (segment-level, subject-dependent), macro-F1 was 0.980 for STFT, 0.965 for the one-dimensional ResNet and 0.908--0.948 for the images. The best image, the Connectogram, trailed STFT by 0.032 (95\% confidence interval (CI) 0.024--0.042; adjusted $p=0.060$): formally inconclusive, but favoring the baseline. No image significantly exceeded both baselines under any of five perturbation types or met the cost criterion. In a patient-independent test on CHB-MIT (23 patient groups, one channel), the Bonn ranking was not shown to be preserved (Kendall's $\tau_b=-0.07$, 95\% CI $-0.07$ to $0.73$), and performance was low for every method. These graph- and recurrence-based images showed no demonstrated advantage over spectral or raw-signal inputs.}
+
+\keywords{Electroencephalography, Epileptic seizure classification, Visibility graph, Recurrence plot, Data leakage, Pre-registration}
+
+\maketitle
+
+\section*{Introduction}
+Epilepsy affects tens of millions of people worldwide, with a pooled lifetime prevalence of about 7.6 per 1000 \cite{fiest2017}. Its diagnosis and monitoring rely on visual review of the electroencephalogram (EEG), a slow task that requires expert time, so automated detection of seizure activity has been studied for decades \cite{acharya2013}.
+
+A large body of this work turns a one-dimensional EEG segment into a two-dimensional object and lets a classifier learn from it. Complex-network methods map a time series to a graph whose topology reflects the dynamics of the signal \cite{zou2019}. The natural visibility graph (NVG) links samples that can ``see'' each other above the intervening values \cite{lacasa2008}, and the horizontal visibility graph (HVG) is its faster and more restrictive variant \cite{luque2009}. Both have been applied to seizure detection, usually through hand-crafted network features and a conventional classifier \cite{zhu2014,supriya2016,wang2017}. Recurrence plots (RP) mark when a reconstructed state returns close to an earlier one \cite{eckmann1987,marwan2007}; rendered as images, they can be classified directly with a convolutional neural network (CNN) \cite{hatami2018}. The Connectogram builds a graph of amplitude transitions for each short frame and stacks the flattened graphs along time, so that temporal order is kept. It derives from the graph-based audio representation of T\"urker and Aksu \cite{turker2022} and was proposed for EEG in our earlier conference paper \cite{aksu2025}; the present study evaluates it and does not introduce it as a new method.
+
+Three problems make published results hard to compare. First, studies differ in preprocessing, image size, network, augmentation and data split, so a difference in accuracy cannot be attributed to the representation.
+
+Second, EEG classification is particularly exposed to data leakage. Splitting at the level of segments instead of subjects can inflate accuracy substantially, by roughly 14 percentage points in one seizure-detection example, and only 27\% of the deep-learning EEG studies surveyed by Brookshire et al.\ clearly avoided this \cite{brookshire2024}. Similar problems are documented in clinical machine learning and across machine-learning-based science \cite{saeb2017,roberts2017,kapoor2023}. The Bonn dataset \cite{andrzejak2001}, a widely used benchmark for single-channel seizure classification, has an additional structural issue: its healthy sets were recorded from the scalp and its interictal and ictal sets intracranially, so a three-class model may partly learn the recording modality rather than the brain state. Bonn also publishes no subject identifiers, so subject-wise validation is impossible.
+
+Third, image encodings are usually compared with one another, or with accuracies obtained under other protocols, but rarely with strong conventional inputs trained under the same conditions. A time--frequency spectrogram classified by the same pretrained CNN and a one-dimensional CNN on the raw signal are obvious candidates. Recent raw-signal and sub-band models report high accuracies on Bonn \cite{kashefiamiri2025,ashraf2026}, and two benchmarks are close to ours: one compared seven tabular-to-image encodings on Bonn, according to its abstract without visibility graphs or recurrence plots \cite{sonmez2026}, and one compared ten visibility-graph variants as network features rather than images \cite{yan2026}. In a logged search of PubMed, Europe PMC, OpenAlex and arXiv (Scopus, Web of Science and IEEE Xplore were not queried), we found no study that compared graph- and recurrence-based EEG images with a spectral-image and a raw-signal baseline under identical splits, the same tuning budget and replicated training seeds.
+
+We therefore ask: \emph{do graph- and recurrence-based images of EEG improve seizure classification over spectral and raw-signal baselines when every method is trained and evaluated under the same leakage-controlled protocol?} We divide this into four research questions (RQ). Do the images exceed the baselines on clean data (RQ1)? Are they more robust to noise and artifact-like perturbations, and what explains the failures (RQ2)? Do they offer a better trade-off between accuracy and computational cost (RQ3)? Is the ranking of the methods preserved in a patient-independent evaluation on a second dataset, CHB-MIT (RQ4)? Endpoints and decision rules were registered before the corresponding experiments, and the answers were to be reported whatever they turned out to be. The answer to all four is negative or inconclusive, and we report it with effect sizes, an analysis of when the encodings fail, and a reference implementation that includes the splits, run records and pre-registrations.
+\section*{Results}
+
+\subsection*{Study overview}
+Figure~\ref{fig:overview} summarizes the comparison. Each 23.6~s Bonn segment was converted into four alternative images (Connectogram, NVG, HVG, RP), which were classified by the same ImageNet-pretrained ResNet18. Two baselines used the same segments: a short-time Fourier transform (STFT) spectrogram with the same ResNet18, and a one-dimensional ResNet (1D-ResNet) on the raw signal. The main protocol, P3, separates healthy, interictal and ictal segments; P2 separates interictal from ictal segments and contains intracranial recordings only. Two arms were run: \emph{lr-tuned} (primary; learning rate selected on inner validation) and \emph{fixed}. Bonn values are mean $\pm$ standard deviation over 15 split-folds. In the patient-independent test on CHB-MIT, values are pooled over 23 test groups and averaged over three seeds. Reproducibility checks are listed in Supplementary Section~S3, and an earlier stage that compared only the four images is in Supplementary Section~S4.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{Figure1.pdf}
+\caption{Overview of the compared methods. (a) Bonn sets, class protocols and preprocessing; example traces are the first 3~s of Z001, N001 and S001. (b)--(e) Construction of each representation on one ictal segment (S001): (b) Connectogram, one quantized frame with the jump-3 nodes, its jump-1 transition matrix and the full RGB image; (c) natural and (d) horizontal visibility graph of a 36-sample excerpt, its adjacency matrix and the area-pooled image of the whole $4096$-node graph; (e) recurrence plot (RP), a 2-D projection of the delay embedding ($m=3$) with the recurrences of one state, the binary plot of a 260-sample excerpt and the area-pooled image of the whole segment. Excerpts are illustrative; the networks receive only the $224\times224$ images, shown here with display gamma 0.5. (f) Classifier and evaluation, identical for all representations.}
+\label{fig:overview}
+\end{figure}
+
+\subsection*{Clean performance on Bonn (RQ1)}
+On P3, the STFT baseline reached the highest mean on every metric (macro-F1 $0.980\pm0.009$), followed by the 1D-ResNet ($0.965\pm0.013$), the Connectogram ($0.948\pm0.019$), RP ($0.941\pm0.017$), HVG ($0.917\pm0.027$) and NVG ($0.908\pm0.025$; Table~\ref{tab:d1b}, Fig.~\ref{fig:d1b}). Both baselines therefore scored above all four images. The fixed arm gave the same ordering of the two groups (STFT $0.970\pm0.015$, 1D-ResNet $0.963\pm0.011$, Connectogram $0.942\pm0.014$). On P2, RP ($0.968\pm0.022$) matched the 1D-ResNet ($0.968\pm0.020$; difference $-0.0001$) and both were close to STFT ($0.975\pm0.012$), whereas the Connectogram ($0.945\pm0.018$), HVG ($0.917\pm0.035$) and NVG ($0.898\pm0.045$) were lower.
+
+The registered decision rule compares the best image on P3 (Connectogram) with the best baseline (STFT). Their difference was $\Delta=-0.032$ (paired bootstrap 95\% CI $[-0.042, -0.024]$; corrected $t$-test $p=0.006$, Holm-adjusted over 15 pairs $p=0.060$). Because the adjusted $p$-value is above 0.05 and the interval lies entirely below $-0.02$, the registered outcome is \emph{inconclusive}: the baseline is not shown superior at the adjusted level, and the two methods are not shown to be competitive. Both the point estimate and the interval favor the baseline. In the fixed arm, the same difference ($-0.028$) was significant after Holm adjustment ($p=0.019$).
+
+On P3, STFT also scored significantly higher than NVG, HVG and RP (Holm-adjusted $p=0.007$, $0.006$ and $0.024$), and the 1D-ResNet significantly higher than NVG and HVG ($p=0.038$ and $0.042$). No pair of images differed significantly, and on P2 no pair of methods did. The corrected $t$-interval, which unlike the segment bootstrap also reflects variation between training sets, is wider for the decision pair, $[-0.054, -0.011]$, and still excludes zero before adjustment. In an equivalence analysis registered after these results were known (margin $\pm0.02$), none of the 15 pairs was equivalent (Supplementary Table~S8): a non-significant difference here means unresolved, not absent.
+
+The visibility graphs lost mainly ictal segments (error rate 0.19 for NVG and 0.17 for HVG in set S, at most 0.06 for the other methods). On clean data the expected calibration error followed the accuracy order, from 0.020 (STFT) to 0.065 (NVG); at 10~dB white noise it rose to 0.512 for HVG, so the degraded graph images were misclassified with high confidence.
+
+\begin{table}[t]
+\caption{Primary comparison of the six methods on clean Bonn data: mean $\pm$ s.d. over 15 split-folds (three training seeds averaged within each). lr-tuned: learning rate selected on inner validation from $\{1,3,10\}\times10^{-4}$; fixed: $10^{-4}$. Bold: best per column. The amplitude reference (logistic regression on the standard deviation, minimum and maximum of the raw segment) is not part of the comparison.}
+\label{tab:d1b}
+\resizebox{\linewidth}{!}{% Table 9: pre-registered six-method comparison (Phase 9), mean ± SD over 15 split-folds (3 training seeds averaged per split-fold)
+% auto-generated by scripts/24_p10_paper_tables.py — do not edit
+\begin{tabular}{lccccccc}
+\toprule
+ & \multicolumn{4}{c}{P3, lr-tuned (primary)} & P3, fixed lr & \multicolumn{2}{c}{P2, lr-tuned} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-6}\cmidrule(lr){7-8}
+Method & Accuracy & Macro-F1 & Ictal recall & $\kappa$ & Macro-F1 & Macro-F1 & ROC-AUC \\
+\midrule
+Connectogram & 0.948 $\pm$ 0.018 & 0.948 $\pm$ 0.019 & 0.936 $\pm$ 0.063 & 0.918 $\pm$ 0.028 & 0.942 $\pm$ 0.014 & 0.945 $\pm$ 0.018 & 0.993 $\pm$ 0.005 \\
+NVG & 0.918 $\pm$ 0.021 & 0.908 $\pm$ 0.025 & 0.806 $\pm$ 0.087 & 0.871 $\pm$ 0.033 & 0.907 $\pm$ 0.025 & 0.898 $\pm$ 0.045 & 0.965 $\pm$ 0.024 \\
+HVG & 0.924 $\pm$ 0.025 & 0.917 $\pm$ 0.027 & 0.832 $\pm$ 0.084 & 0.880 $\pm$ 0.039 & 0.916 $\pm$ 0.027 & 0.917 $\pm$ 0.035 & 0.970 $\pm$ 0.025 \\
+RP & 0.938 $\pm$ 0.017 & 0.941 $\pm$ 0.017 & 0.953 $\pm$ 0.042 & 0.904 $\pm$ 0.026 & 0.938 $\pm$ 0.017 & 0.968 $\pm$ 0.022 & 0.996 $\pm$ 0.005 \\
+\midrule
+STFT + ResNet18 & \textbf{0.981 $\pm$ 0.009} & \textbf{0.980 $\pm$ 0.009} & \textbf{0.973 $\pm$ 0.029} & \textbf{0.970 $\pm$ 0.015} & \textbf{0.970 $\pm$ 0.015} & \textbf{0.975 $\pm$ 0.012} & \textbf{0.999 $\pm$ 0.002} \\
+1D-ResNet & 0.965 $\pm$ 0.013 & 0.965 $\pm$ 0.013 & 0.946 $\pm$ 0.031 & 0.945 $\pm$ 0.020 & 0.963 $\pm$ 0.011 & 0.968 $\pm$ 0.020 & 0.995 $\pm$ 0.009 \\
+\midrule
+Amplitude LR (ref.) & 0.604 $\pm$ 0.046 & 0.648 $\pm$ 0.042 & 0.910 $\pm$ 0.076 & 0.381 $\pm$ 0.074 & -- & 0.936 $\pm$ 0.036 & -- \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{Figure2.pdf}
+\caption{Clean performance on Bonn. Macro-F1 of the six methods on P3 (left) and P2 (right): mean and paired-bootstrap 95\% CI over 15 split-folds. Filled markers: lr-tuned arm (primary); open markers: fixed learning rate. The dashed line separates the images from the baselines.}
+\label{fig:d1b}
+\end{figure}
+
+\subsection*{Patient-independent evaluation on CHB-MIT (RQ4)}
+Of 285,921 evaluated windows, 596 (0.21\%) were ictal, so a random classifier has an area under the precision--recall curve (AUPRC) of about 0.002. In the \emph{frozen} arm (primary), the Bonn settings were used unchanged; in the \emph{tuned} arm, parameters were selected on inner validation groups (Table~\ref{tab:chb}, Fig.~\ref{fig:chb}).
+
+\emph{The ranking was not shown to be preserved.} In the frozen arm, the AUPRC order was RP, STFT, NVG, HVG, Connectogram, 1D-ResNet, against STFT, 1D-ResNet, RP, Connectogram, HVG, NVG on Bonn P2. Kendall's $\tau_b$ was $-0.07$ (95\% CI $[-0.07, 0.73]$); with the P3 order it was $-0.20$ $[-0.20, 0.60]$, and in the tuned arm $0.33$ $[-0.07, 0.60]$ and $0.20$ $[-0.20, 0.47]$. All four fall in the registered category \emph{not preserved}. The wide intervals mean that preservation could not be established; they do not show that the order reversed.
+
+\emph{Images against baselines.} In the frozen arm no AUPRC contrast was significant (smallest Holm-adjusted $p=0.44$). Balanced accuracy was higher for STFT ($0.696$) than for each of the four images (adjusted $p\le0.012$). In the tuned arm, STFT had a higher AUPRC than the Connectogram, NVG and HVG ($p=0.004$ each) but not RP ($p=0.22$). No image significantly exceeded STFT on any of the three metrics (Supplementary Table~S9). The one significant contrast in favor of an image was the macro-F1 of NVG over the 1D-ResNet in the frozen arm ($+0.024$, $p=0.004$). Tuning changed the AUPRC of no method significantly (adjusted $p\ge0.86$); macro-F1 rose for HVG ($+0.017$, $p=0.003$) and fell for RP ($-0.010$, $p=0.035$).
+
+\emph{Events and heterogeneity.} Event sensitivity was 0.59--0.81 at 3.9--8.6 false alarms per hour, with the fewest false alarms for STFT in both arms (Supplementary Table~S10). Of the 185 seizures, 65 contain no fully ictal window and are visible only at the event level. Ictal recall differed by 0.78--0.97 between the best and worst of the 18 groups with at least 10 ictal windows, so every method in both arms was flagged as heterogeneous (Supplementary Table~S11).
+
+\emph{Post hoc checks.} The registered intervals compute the AUPRC from binned scores, which is coarse at this prevalence. An exact recomputation on the same resamples left every registered verdict unchanged (primary $\tau_b$ interval $[-0.20, 0.60]$). The pooled AUPRC also ranks the scores of five separately trained models together. Averaged within folds, the frozen-arm AUPRC was 0.171 for STFT and 0.050 for RP, so the nominal first place of RP in Table~\ref{tab:chb} reflects pooling and should not be read as an advantage. With this measure $\tau_b$ was 0.47, still below the registered threshold of 0.6.
+
+\begin{table}[t]
+\caption{CHB-MIT, patient-independent 5-fold evaluation (23 groups, channel F7--T7, natural class distribution; 0.21\% ictal). AUPRC is the registered primary metric; 95\% CI from a patient-group bootstrap. AUROC, area under the receiver operating characteristic curve; FA/h, false alarms per hour. Bold: best per column and arm; bold does not imply significance.}
+\label{tab:chb}
+\resizebox{\linewidth}{!}{% auto-generated by scripts/50_p16_paper_tables.py - do not edit
+\begin{tabular}{lcccccccc}
+\toprule
+ & \multicolumn{6}{c}{Window level, mean [95\% CI]} & \multicolumn{2}{c}{Event level} \\
+\cmidrule(lr){2-7}\cmidrule(lr){8-9}
+Method & AUPRC & AUROC & Balanced acc. & Macro-F1 & Sens. & Spec. & Sens. & FA/h \\
+\midrule
+\multicolumn{9}{l}{\emph{Frozen arm (primary)}} \\
+Connectogram & 0.007 [0.005, 0.024] & 0.617 [0.525, 0.735] & 0.606 [0.565, 0.664] & 0.471 & 0.339 & 0.873 & 0.690 & 7.86 \\
+NVG & 0.013 [0.005, 0.040] & 0.680 [0.581, 0.799] & 0.631 [0.580, 0.695] & 0.481 & 0.364 & 0.898 & 0.690 & 5.62 \\
+HVG & 0.009 [0.005, 0.021] & 0.659 [0.597, 0.735] & 0.602 [0.551, 0.663] & 0.452 & 0.393 & 0.812 & \textbf{0.750} & 8.01 \\
+RP & \textbf{0.028} [0.015, 0.049] & 0.685 [0.617, 0.770] & 0.651 [0.603, 0.714] & 0.478 & 0.414 & 0.887 & 0.695 & 7.57 \\
+STFT + ResNet18 & 0.024 [0.011, 0.141] & \textbf{0.759} [0.646, 0.878] & \textbf{0.696} [0.635, 0.768] & \textbf{0.486} & \textbf{0.484} & \textbf{0.908} & 0.676 & \textbf{4.32} \\
+1D-ResNet & 0.007 [0.004, 0.029] & 0.649 [0.566, 0.750] & 0.603 [0.547, 0.673] & 0.457 & 0.380 & 0.827 & 0.613 & 6.37 \\
+\midrule
+\multicolumn{9}{l}{\emph{Tuned arm}} \\
+Connectogram & 0.007 [0.004, 0.021] & 0.621 [0.545, 0.727] & 0.604 [0.557, 0.672] & 0.463 & 0.364 & 0.845 & 0.654 & 7.59 \\
+NVG & 0.016 [0.007, 0.050] & 0.696 [0.640, 0.759] & 0.620 [0.572, 0.676] & 0.479 & 0.345 & 0.895 & 0.663 & 6.18 \\
+HVG & 0.018 [0.006, 0.038] & 0.668 [0.620, 0.734] & 0.620 [0.583, 0.673] & 0.469 & 0.375 & 0.864 & 0.679 & 7.48 \\
+RP & 0.026 [0.014, 0.047] & 0.715 [0.652, 0.789] & 0.671 [0.623, 0.722] & 0.467 & 0.487 & 0.855 & \textbf{0.805} & 8.55 \\
+STFT + ResNet18 & \textbf{0.067} [0.029, 0.193] & \textbf{0.800} [0.712, 0.895] & \textbf{0.714} [0.641, 0.798] & \textbf{0.491} & \textbf{0.512} & \textbf{0.915} & 0.701 & \textbf{3.90} \\
+1D-ResNet & 0.008 [0.005, 0.026] & 0.643 [0.554, 0.758] & 0.609 [0.552, 0.680] & 0.471 & 0.346 & 0.873 & 0.586 & 4.63 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{Figure3.pdf}
+\caption{Window-level results on CHB-MIT with patient-group bootstrap 95\% CI. Filled markers: frozen arm (primary); open markers: tuned arm. Dotted lines: chance level.}
+\label{fig:chb}
+\end{figure}
+
+\subsection*{Robustness to noise and artifact-like perturbations (RQ2)}
+\emph{White noise.} Perturbations were added to the raw test signals, without retraining. The STFT baseline, best on clean data, degraded fastest at moderate white noise ($0.823\pm0.088$ at 20~dB), while the 1D-ResNet stayed highest at 20~dB ($0.953\pm0.014$; Table~\ref{tab:d3b}, Fig.~\ref{fig:d3b}). At 20~dB, the Connectogram ($0.932$) and RP ($0.933$) were about 0.11 above STFT but about 0.02 below the 1D-ResNet; at 10~dB, RP had the highest mean ($0.774\pm0.045$, against $0.669$ for STFT and $0.731$ for the 1D-ResNet). None of these advantages was significant after Holm adjustment over the 16 registered tests (smallest adjusted $p$ for an image above a baseline: 0.37), so no image met the registered criterion of exceeding both baselines.
+
+\emph{Other perturbations.} The criterion was not met for any of four further types either (Table~\ref{tab:noisetypes}). Under pink noise at 10~dB, the Connectogram and RP were about 0.15 above STFT but 0.03 below the 1D-ResNet. Under 50~Hz interference, both exceeded STFT at 20~dB (adjusted $p=0.046$ within the cell, $p\ge0.31$ over all 96 tests) but not the 1D-ResNet, and at 10~dB STFT was best. The baselines led under muscle-like (EMG) and eye-movement-like (EOG) perturbations.
+
+\emph{Which frequencies cause the failure.} With one-octave noise at 10~dB, the share of interictal and ictal segments labeled healthy stayed at its clean level for low-frequency noise (1--3.5~Hz) and rose for high-frequency noise (23--80~Hz), for example from 0.035 to 0.817 for HVG. The difference was significant for all six methods (adjusted $p\le0.004$; Supplementary Fig.~S6). The hypothesis that resizing the $4096\times4096$ graph matrix to $224\times224$ erases the visibility-graph information was not supported: raw-graph and image change were correlated (Spearman $\rho=0.77$ for NVG and $0.79$ for HVG, both above the registered limit of 0.5). The size of the change was compressed, however: at a median edge change of 17\%, the median image dissimilarity was only 0.002--0.003.
+
+\emph{Training with noise.} Adding random band-limited noise to the training folds raised the mean macro-F1 at 10~dB of every method at no significant cost on clean data (Supplementary Table~S15); on P3 the gain was significant for the Connectogram ($+0.127$, $p=0.014$) and NVG ($+0.064$, $p=0.022$). The spread between methods did not shrink (0.205 to 0.202), and the ranks still differed (Friedman $p=1.4\times10^{-11}$), so the registered outcome is that method differences persist. The baselines kept the two highest means on P3 (0.917 and 0.909, against 0.872 for the Connectogram).
+
+\begin{table}[t]
+\caption{White test-time noise and inference cost. Left: P3 macro-F1 (lr-tuned arm; mean $\pm$ s.d. over 15 split-folds, averaged over three seeds and five noise realizations). Right: network size (Params, parameters; GFLOPs, billion floating-point operations) and median time per segment at batch size 1; end-to-end = preprocessed signal to prediction. Bold: best per noise level.}
+\label{tab:d3b}
+\resizebox{\linewidth}{!}{% Table 10: P3 macro-F1 under test-time white noise (lr-tuned arm) and inference cost, six methods (Phase 9)
+% auto-generated by scripts/24_p10_paper_tables.py — do not edit
+\begin{tabular}{lcccccccc}
+\toprule
+ & \multicolumn{3}{c}{P3 macro-F1 (lr-tuned)} & \multicolumn{2}{c}{Network} & \multicolumn{3}{c}{Median time per segment (ms)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-9}
+Method & clean & 20~dB & 10~dB & Params (M) & GFLOPs & Transform & End-to-end CPU & End-to-end GPU \\
+\midrule
+Connectogram & 0.948 $\pm$ 0.019 & 0.932 $\pm$ 0.020 & 0.606 $\pm$ 0.069 & 11.18 & 3.63 & 0.61 & 29.3 & 1.88 \\
+NVG & 0.908 $\pm$ 0.025 & 0.871 $\pm$ 0.028 & 0.557 $\pm$ 0.061 & 11.18 & 3.63 & 5.77 & 33.9 & 6.46 \\
+HVG & 0.917 $\pm$ 0.027 & 0.820 $\pm$ 0.040 & 0.365 $\pm$ 0.054 & 11.18 & 3.63 & 1.77 & 30.3 & 3.40 \\
+RP & 0.941 $\pm$ 0.017 & 0.933 $\pm$ 0.021 & \textbf{0.774 $\pm$ 0.045} & 11.18 & 3.63 & 101.81 & 132.9 & 101.25 \\
+\midrule
+STFT + ResNet18 & \textbf{0.980 $\pm$ 0.009} & 0.823 $\pm$ 0.088 & 0.669 $\pm$ 0.090 & 11.18 & 3.63 & 0.25 & 30.0 & 1.49 \\
+1D-ResNet & 0.965 $\pm$ 0.013 & \textbf{0.953 $\pm$ 0.014} & 0.731 $\pm$ 0.097 & 3.85 & 1.39 & 0.02 & 11.0 & 0.88 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{Figure4.pdf}
+\caption{Robustness to white noise. Macro-F1 of the six methods (lr-tuned arm, mean of 15 split-folds) against the signal-to-noise ratio (SNR) of the test signals for P3 (left) and P2 (right). Models are trained on clean data and not retrained.}
+\label{fig:d3b}
+\end{figure}
+
+\begin{table}[t]
+\caption{P3 macro-F1 under five perturbation types added to the raw test signals (lr-tuned arm, clean-trained models; mean over 15 split-folds, three seeds and five realizations). Bold: best per column; bold does not imply significance.}
+\label{tab:noisetypes}
+\resizebox{\linewidth}{!}{% auto-generated by scripts/50_p16_paper_tables.py - do not edit
+\begin{tabular}{lccccccccccc}
+\toprule
+ & & \multicolumn{2}{c}{White} & \multicolumn{2}{c}{Pink} & \multicolumn{2}{c}{50 Hz} & \multicolumn{2}{c}{EMG-like} & \multicolumn{2}{c}{EOG-like} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}\cmidrule(lr){11-12}
+Method & Clean & 20 dB & 10 dB & 20 dB & 10 dB & 20 dB & 10 dB & 20 dB & 10 dB & 20 dB & 10 dB \\
+\midrule
+Connectogram & 0.948 & 0.932 & 0.606 & 0.944 & 0.891 & 0.913 & 0.439 & 0.941 & 0.857 & 0.948 & 0.930 \\
+NVG & 0.908 & 0.871 & 0.557 & 0.895 & 0.816 & 0.842 & 0.451 & 0.902 & 0.887 & 0.906 & 0.887 \\
+HVG & 0.917 & 0.820 & 0.365 & 0.892 & 0.706 & 0.729 & 0.300 & 0.905 & 0.882 & 0.909 & 0.894 \\
+RP & 0.941 & 0.933 & \textbf{0.774} & 0.939 & 0.894 & 0.924 & 0.586 & 0.919 & 0.870 & 0.943 & 0.934 \\
+\midrule
+STFT + ResNet18 & \textbf{0.980} & 0.823 & 0.669 & 0.937 & 0.738 & 0.760 & \textbf{0.772} & \textbf{0.973} & \textbf{0.956} & \textbf{0.980} & \textbf{0.979} \\
+1D-ResNet & 0.965 & \textbf{0.953} & 0.731 & \textbf{0.964} & \textbf{0.921} & \textbf{0.934} & 0.595 & 0.961 & 0.879 & 0.965 & 0.962 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection*{Computational cost (RQ3)}
+The 1D-ResNet was the smallest (3.85~M parameters, 1.39~GFLOPs, against 11.18~M and 3.63~GFLOPs for every image model) and the fastest method (median end-to-end 11.0~ms on one CPU core and 0.88~ms on the GPU). Among the image models, the CNN dominated CPU latency (29.3--33.9~ms for the Connectogram, STFT, HVG and NVG), while the RP transform raised its latency to 132.9~ms. On the GPU, the STFT pipeline (1.49~ms) was faster than every representation (1.88~ms for the Connectogram). No image therefore met the cost criterion. Together with the clean and noise results, this is the registered outcome in which no image shows an advantage on any axis.
+
+\subsection*{Sensitivity to the fixed parameters}
+To test whether fixed parameters put the images at a disadvantage, each method chose among seven candidates on inner validation (Supplementary Table~S16). No method changed significantly on either protocol (all adjusted $p\ge0.40$), and the best tuned image on P3 (RP, 0.957) trailed tuned STFT (0.980) by 0.023 ($p=0.054$; adjusted $p=0.29$). The selection was unstable (the most frequent candidate was chosen in 27--53\% of the P3 folds), because differences between candidates were mostly smaller than the seed-to-seed variation of a single fold (about 0.03). The fixed parameters therefore did not place the images at a material disadvantage.
+\section*{Discussion}
+Under one pre-registered, leakage-controlled protocol, graph- and recurrence-based images of single-channel EEG showed no demonstrated advantage over a spectral and a raw-signal baseline in accuracy, robustness or cost. On clean three-class Bonn data, both baselines had higher means than all four images; the best image, the Connectogram, trailed the STFT spectrogram by 0.032 macro-F1, with a 95\% interval that excludes differences smaller than 0.024. The registered test did not reach significance after adjustment over 15 pairs ($p=0.060$), so the formal outcome is inconclusive rather than ``baseline superior''. It is not evidence of equivalence either: the interval lies outside the registered $\pm0.02$ margin, the fixed arm gave a significant difference in the same direction, and no pair passed the equivalence test. On the two-class intracranial task, RP matched the 1D-ResNet and came close to STFT, so the gap is not uniform across tasks.
+
+The result does not seem to depend on the parameters we fixed. When each method could choose among seven candidates, the gap on P3 at the fixed learning rate narrowed from 0.028 to 0.023 and stayed in favor of STFT. The baselines were deliberately not optimized beyond the shared budget, and the 1D-ResNet was trained from scratch, so stronger baselines would be unlikely to reverse the direction.
+
+The CHB-MIT experiment gives two messages. First, the Bonn ranking could not be confirmed. The 1D-ResNet, second on Bonn, had the lowest AUPRC in the frozen arm, and the Connectogram, the best image on Bonn P3, was next to last. The interval for $\tau_b$ is wide, the two rankings use different metrics, and the datasets differ in electrode type, class balance and recording length, so the cause cannot be isolated. Second, the main conclusion did carry over: no image significantly exceeded the STFT baseline, which had the highest balanced accuracy in both arms. The absolute level also matters. With four to nine false alarms per hour and recall ranging from near zero to one between patients, none of these single-channel pipelines is usable as a detector, and near-ceiling scores on Bonn say little about such a setting. This agrees with the gap between segment-level and patient-level evaluation described by Brookshire et al.\ \cite{brookshire2024}.
+
+Each baseline had a weak point under noise. STFT, the most accurate method on clean data, lost about 0.16 at 20~dB white noise and also suffered under pink and line noise; the 1D-ResNet failed under strong line noise. It is therefore easy to find a condition in which an image beats \emph{one} baseline, and a comparison with a single baseline could have led to the opposite conclusion. The shift of errors toward the healthy class at 10~dB was tied to high-frequency noise in all six methods. Broadband noise may make intracranial segments resemble the scalp recordings of the healthy class, which would link this failure to the recording modality, but the association does not prove causation. Training with noise reduced the damage for every method, so part of the fragility comes from training on clean data only; since the spread between methods persisted, another part belongs to the method, that is, to the representation together with its network. For the visibility graphs, area pooling preserved the order of changes but made them very faint. Whether this limits their accuracy was not tested; graph-level features or graph neural networks would be the direct comparison.
+
+No accuracy--cost trade-off favored the images. The 1D-ResNet was the fastest and smallest method, and the STFT transform (0.25~ms) was cheaper than every graph transform. The RP transform was about 170 times slower than the Connectogram and grows quadratically with segment length. The timings describe optimized library implementations: for the NVG, a vectorized NumPy reference took 61.7~ms per segment against 4.87~ms for the compiled library.
+
+The Bonn data themselves limit what can be concluded. A logistic regression on three amplitude statistics reached only 0.648 macro-F1 on P3, so the three-class task is not solved by amplitude alone, but it reached 0.936 on P2, above both visibility graphs. All four images are amplitude-invariant by design and cannot use this cue directly, so on P2 their advantage over simple features is not established. On P3, part of the healthy-versus-interictal separation can be achieved by recognizing surface versus intracranial recordings, and we cannot rule out that the images differ in how well they pick up this signal. P2 removes this confound, although differences in recording site remain; there, the RP and the Connectogram had higher means than the visibility graphs.
+
+Our earlier conference study reported an accuracy of 91\% for Connectogram images classified with a ResNet50 on the same three Bonn classes \cite{aksu2025}. That number is \emph{not directly comparable} with the present results, in either direction. The earlier protocol added noisy and re-parameterized copies of the segments before splitting, so that copies of one segment could appear in both the training and the test set, a duplication-type leakage \cite{kapoor2023,wang2022doppelganger}; it also used geometric augmentation and a single train/test partition, and the network and image set differed. Under the present protocol, the Connectogram reaches an accuracy of $0.948\pm0.018$ on P3, which is our best estimate of its segment-level performance on Bonn.
+
+The study has several limitations. Bonn has no subject identifiers, so segments of the same subject can occur in training and test folds and the estimates are likely optimistic for new patients \cite{brookshire2024,saeb2017}; with 500 segments, the corrected test also has little power \cite{varoquaux2018,nadeau2003}. On CHB-MIT, only the channel F7--T7 was used, so seizures distant from it may be invisible; 65 of 185 seizures contain no fully ictal window, one patient group holds 22\% of all ictal windows, and the inner validation sets contain only three groups, which made model selection unstable. The variation between seeds was large as well (the tuned STFT reached an AUPRC of 0.014 to 0.132 across seeds). The image models started from ImageNet weights, whereas the 1D-ResNet did not, so the baselines differ in more than their input. One CNN, one image size and seven candidates per method were tested, which does not exclude better configurations. The artifact-like perturbations are synthetic, and eye-movement artifacts are implausible in intracranial recordings. The noise, structural and parameter studies on Bonn were registered before they were run but conceived after the primary results were known, and the exact and fold-wise AUPRC checks were not registered.
+
+A multichannel, patient-independent evaluation with more seizures, for example including the Siena Scalp EEG database \cite{detti2020}, would give more precise rankings, and a pretrained raw-signal network would remove the pretraining imbalance. Until then, rankings obtained on Bonn should not be carried over to clinical recordings, and new image encodings of EEG should be tested against strong spectral and raw-signal baselines, with patient-wise splits, before an advantage is claimed.
+\section*{Methods}
+
+Each Bonn segment is preprocessed identically, converted into four alternative images (Fig.~\ref{fig:overview}), and classified by the same network under the same evaluation protocol. Two baselines were evaluated on the same segments, splits and protocol. A second dataset, CHB-MIT, was used for a patient-independent test.
+
+\subsection*{Dataset}
+We used the publicly available Bonn EEG dataset \cite{andrzejak2001}, downloaded from the University of Bonn epileptology download page (SHA-256 checksums of the archives are recorded in the code repository). It consists of five sets, Z, O, N, F and S (also called A--E), each holding 100 single-channel segments of 23.6~s sampled at 173.61~Hz. According to the original description \cite{andrzejak2001}, sets Z and O are surface EEG recordings from healthy volunteers with eyes open and closed, and sets N, F and S are intracranial recordings from patients with epilepsy: N and F were recorded during seizure-free (interictal) intervals, from within and from outside the seizure-generating area, and S contains recordings of seizures. Our analysis does not depend on which of N and F was recorded within the seizure-generating area, because both sets form the interictal class in P3 and P2. The segments were cut from longer multichannel recordings after visual artifact rejection; the downloadable files keep the 0.5--85~Hz acquisition bandwidth without the 40~Hz low-pass filter described in the original paper.
+
+All 500 files contain 4097 samples; we truncated each to $N=4096$. No two files are byte-identical. Because several segments may come from the same recording, we screened all pairs for near-duplicates using the maximum normalized cross-correlation of the $z$-scored raw signals within a lag of $\pm256$ samples. The threshold of 0.98 was fixed before any model was trained. Six pairs exceeded it, all within the same set (two pairs in F, four in S), and they formed five connected groups covering 11 segments. These groups were kept in the same fold.
+
+\paragraph{Limitations of the dataset.} Bonn publishes no subject or recording identifiers, so subject-wise cross-validation is impossible and segments from the same person (and possibly the same recording) can fall into both training and test folds. In addition, the healthy sets were recorded from the scalp and the other three intracranially, which differ in amplitude, spectral content and noise; this is the \emph{modality confound} addressed by the two protocols below.
+
+\paragraph{Classification protocols.}
+\begin{itemize}
+  \item \textbf{P3 (main, 3 classes, 500 segments):} Healthy (Z, O) / Interictal (N, F) / Ictal (S).
+  \item \textbf{P2 (supporting, 2 classes, 300 segments):} Interictal (N, F) / Ictal (S). Z and O are excluded, so all segments are intracranial and the surface-versus-intracranial difference cannot be used. Differences in recording location between the interictal and ictal sets remain.
+\end{itemize}
+
+\subsection*{CHB-MIT: patient-independent evaluation}
+Bonn cannot show whether a ranking of methods carries over to new patients. We therefore used the CHB-MIT scalp EEG database \cite{guttag2010,goldberger2000} (PhysioNet, version 1.0.0). The aim was not to maximize detection performance but to test whether the ranking seen on Bonn is preserved under patient-independent, imbalanced, long-recording conditions. Channel, window, labels, splits, metrics and decision rules were registered before any CHB-MIT signal was processed for this study.
+
+\paragraph{Data and labels.} We used 673 records (970.6~h, 185 seizures) that contain the bipolar channel F7--T7. Cases chb01 and chb21 come from the same subject and were merged, giving 23 patient groups. The channel was resampled from 256 to 173.6~Hz and cut into 4096-sample windows (23.6~s) with 50\% overlap; each window then received the Bonn preprocessing and representation unchanged. A window is \emph{ictal} if it lies entirely inside a seizure and \emph{non-ictal} if it does not touch the interval from 300~s before to 300~s after any seizure. Windows in between, with conflicting annotations or with a flat signal were excluded from training and window-level metrics. This left 285,921 windows, of which 596 (0.21\%) were ictal.
+
+\paragraph{Splits and training.} The 23 groups were divided into five test folds before windowing, with inner validation groups taken from the training groups. Assertions verified that training, validation and test sets share no group, record, seizure or window. In training and validation only, non-ictal windows were subsampled to five times the number of ictal ones, and the loss was class-weighted; the test folds kept their natural distribution. The decision threshold was fixed at 0.5. Two arms were run with three seeds each. The \emph{frozen} arm (primary) uses the Bonn parameters and, for each method, the learning rate most often selected on Bonn P2. The \emph{tuned} arm selects one of the seven ablation candidates (see ``Experiments'') per fold on inner validation; the selection was hashed before any test prediction was made.
+
+\paragraph{Metrics and decision rules.} The primary metric is the window-level area under the precision--recall curve (AUPRC), pooled over the test groups; the area under the ROC curve (AUROC), balanced accuracy, macro-F1, sensitivity and specificity are also reported. For the event level, positive windows at most 60~s apart were merged; a seizure counts as detected if a merged detection overlaps it, and a detection overlapping no seizure is a false alarm. Confidence intervals and $p$-values come from 2000 bootstrap resamples of patient groups. Three rules were registered. \emph{R1}: the Bonn ranking is preserved if Kendall's $\tau_b$ between the Bonn P2 macro-F1 order and the CHB-MIT AUPRC order is at least 0.6 and the lower bound of its interval is above zero, partially preserved if only the latter holds, and not preserved otherwise. \emph{R2}: the eight representation-minus-baseline contrasts, Holm-adjusted. \emph{R3}: the tuned-minus-frozen contrast of each method, Holm-adjusted over six. A method is flagged as heterogeneous if its ictal recall spans more than 0.5 across groups with at least 10 ictal windows.
+
+\subsection*{Preprocessing}
+The same preprocessing was applied to each segment independently and identically for all methods: a 4th-order Butterworth band-pass filter (0.5--85~Hz) applied with zero phase (forward--backward, second-order sections). No dataset-level standardization was used, and every subsequent normalization is per sample.
+
+\subsection*{Representations}
+Each representation is a function $\mathcal{T}: \mathbb{R}^{4096} \rightarrow \{0,\dots,255\}^{224\times224\times3}$ that depends only on the segment itself. Supplementary Table~S12 lists the parameters, which were all fixed a priori; none was chosen by looking at test data. Representative images are shown in Supplementary Fig.~S10.
+
+\paragraph{Common image size.} The native outputs differ in size (Supplementary Table~S12). They were mapped to $224\times224$ by area-weighted resampling: each output pixel is the overlap-weighted mean of the input cells it covers. For downsampling this equals OpenCV's \texttt{INTER\_AREA}; for the one upsampling dimension (the 63 time columns of the Connectogram) it is a box filter that creates no new values. For a native matrix $A \in \mathbb{R}^{H\times W}$, the resized image is $L_H A L_W^{\top}$, where $L_n \in \mathbb{R}^{224 \times n}$ is the sparse area-weight matrix. For single-channel representations (NVG, HVG, RP), the pooled matrix was divided by its own maximum (per-sample scaling) and copied to three channels.
+
+\paragraph{Connectogram.} The Connectogram was proposed for EEG seizure classification in our earlier conference paper \cite{aksu2025}, building on a graph-based audio representation \cite{turker2022}; its parameters are taken unchanged from that conference paper. The segment is scaled by its peak absolute value $p=\max_n|x_n|$ and quantized to $S=2^b$ levels,
+\begin{equation}
+  q_n = \min\!\left(\left\lfloor S\,\frac{x_n + p}{2p} \right\rfloor,\; S-1\right), \qquad b = 4,\; S = 16.
+\end{equation}
+The quantized sequence is split into frames of $W=128$ samples with hop $H=64$, giving $F = \lfloor (N-W)/H \rfloor + 1 = 63$ frames. For a frame $f$ and a jump $j$, the nodes are the sub-sampled levels $s_i = q_{t_f + j i}$. Each node is linked from its $w=2$ preceding nodes; the sequence is left-padded with the first $w$ quantized samples of the frame. The directed transition counts form a $S\times S$ adjacency matrix
+\begin{equation}
+  A^{(j)}_f[a,c] = \sum_{i}\sum_{\ell=1}^{w} \mathbf{1}\!\left[s_{i-\ell}=a,\ s_i=c,\ |a-c|>\theta\right],
+\end{equation}
+with $\theta=-1$, so equal levels are also linked and the diagonal is not empty. Each matrix is divided by its maximum, flattened into an $S^2=256$-dimensional column, and the 63 columns are tiled along time. The three jumps $j\in\{1,3,5\}$ give the R, G and B channels, so the native output is $256\times63\times3$. Unlike the other representations, the horizontal axis of the Connectogram is time.
+
+Two implementations were used. The one used in the primary comparison (see ``Study design and pre-registration'') reproduces the authors' reference code exactly: its output is bit-identical for all 500 segments. In the reference code, the first $w$ levels of each frame are taken as a view of the frame array rather than a copy, so later in-place operations alter the frame and carry over between layers. The earlier implementation used in the secondary analyses copied them instead; across the 500 segments, the median mean absolute difference between the two outputs was 0.60\% of full scale (maximum 1.07\%).
+
+\paragraph{Natural and horizontal visibility graphs.} Each of the $N=4096$ samples $(t_a, x_a)$ is a node. In the NVG, nodes $a<b$ are connected if every intermediate sample lies below the line joining them \cite{lacasa2008},
+\begin{equation}
+  x_c < x_b + (x_a - x_b)\,\frac{t_b - t_c}{t_b - t_a}\quad \forall\, c:\ a<c<b ;
+\end{equation}
+in the HVG, the condition is $x_a, x_b > x_c$ for all intermediate $c$ \cite{luque2009}. Both graphs were built on the whole segment, undirected and unweighted, with \texttt{ts2vg} 1.2.5 \cite{ts2vg}. The binary $4096\times4096$ adjacency matrix was area-pooled to $224\times224$. Both graphs are invariant to affine transformations of the amplitude, so amplitude-level differences between surface and intracranial recordings are not passed on directly.
+
+\paragraph{Recurrence plot.} With embedding dimension $m=3$ and delay $\tau=1$, the state vectors are $\mathbf{v}_i = (x_i, x_{i+\tau}, x_{i+2\tau})$, $i=1,\dots,K$, with $K = N-(m-1)\tau = 4094$, and
+\begin{equation}
+  R_{ik} = \Theta\!\left(\varepsilon - \lVert \mathbf{v}_i - \mathbf{v}_k \rVert_2\right),
+\end{equation}
+where $\Theta$ is the Heaviside function \cite{eckmann1987,marwan2007}. The threshold $\varepsilon$ was set per segment to the 10th percentile of the off-diagonal distances, which fixes the recurrence rate at 10\% and makes the plot invariant to amplitude scale and offset \cite{marwan2011}. The delay was fixed a priori at $\tau=1$ rather than estimated by average mutual information \cite{fraser1986}. An estimated delay would have to be computed on the training fold of each split, which would make the transform fold-dependent. The $4094\times4094$ binary plot was area-pooled to $224\times224$.
+
+\subsection*{Baselines}
+Two baselines were added to test whether the representations help at all. Their parameters were fixed a priori and not tuned.
+
+\paragraph{STFT spectrogram + ResNet18 (spectral baseline).} The magnitude of the short-time Fourier transform was computed with a periodic Hann window of 256 samples (1.47~s), a hop of 32 samples and no padding, giving 121 frames. Magnitudes were converted to decibels with a floor of $10^{-10}$ times the segment's peak magnitude, the 126 frequency bins between 0 and 85~Hz were kept, and the result was min--max scaled per sample to $[0,1]$, placed with low frequencies at the bottom, area-resized to $224\times224$ and copied to three channels. The image is classified by the same ResNet18 as the four representations.
+
+\paragraph{1D-ResNet (raw-signal baseline).} The preprocessed 4096-sample signal, $z$-scored per sample, is classified by a one-dimensional counterpart of ResNet18: a stem of a convolution with kernel 7, stride 2 and 64 filters, batch normalization, ReLU and max pooling (kernel 3, stride 2); four stages of two one-dimensional BasicBlocks (kernel 3) with 64, 128, 256 and 512 channels and strides 1, 2, 2, 2; global average pooling; dropout ($p=0.25$); and a linear layer. It has 3.85~million parameters and is trained from scratch, because no pretrained weights of comparable standing exist for this input; the image models start from ImageNet weights.
+
+\subsection*{Classifier and training}
+\paragraph{Network architecture.} The classifier is the 18-layer residual network ResNet18 \cite{he2016} (Supplementary Fig.~S11). A $7\times7$ convolution with 64 filters and stride 2, followed by batch normalization, ReLU and $3\times3$ max pooling with stride 2, reduces the $224\times224\times3$ input to a $56\times56\times64$ feature map. Four stages of two residual \emph{BasicBlocks} each follow, with 64, 128, 256 and 512 channels. A BasicBlock computes $\mathbf{y}=\mathrm{ReLU}\big(\mathcal{F}(\mathbf{x})+\mathcal{S}(\mathbf{x})\big)$, where $\mathcal{F}$ consists of two $3\times3$ convolutions, each followed by batch normalization (with a ReLU between them), and $\mathcal{S}$ is the shortcut. The shortcut is the identity, except in the first block of stages 2--4, where the first convolution has stride 2 and $\mathcal{S}$ is a $1\times1$ convolution with stride 2 followed by batch normalization (projection shortcut). The spatial size is therefore halved and the number of channels doubled at each of these stages ($56\to28\to14\to7$), giving a $7\times7\times512$ map that global average pooling turns into a 512-dimensional feature vector. The original 1000-class ImageNet layer was replaced by a new head of dropout ($p=0.25$) and a linear layer $512\to K$ ($K=3$ for P3, $K=2$ for P2), followed by softmax. All 17 convolutional layers were initialized with ImageNet weights \cite{deng2009}, the head was randomly initialized, and every layer was updated during training. The network has 11.18~million trainable parameters (11,178,051 for $K=3$). We chose ResNet18 because it is a widely used, comparatively small network that can be fine-tuned on a few hundred images, and because one fixed, standard architecture keeps the comparison focused on the representations rather than on the classifier.
+
+\paragraph{Training.} All representations were classified with the same network and settings (Supplementary Table~S13): the ResNet18 described above, fully fine-tuned. Images were normalized with the fixed ImageNet mean and standard deviation. Training used AdamW \cite{loshchilov2019} with a one-epoch linear warm-up followed by a per-step cosine schedule, and a class-weighted cross-entropy loss with weights $n/(K n_c)$ computed on the training part of each fold only. No data augmentation of any kind was used. Each model was trained for at most 60 epochs; training stopped after 10 epochs without improvement in inner-validation macro-F1, and the checkpoint with the best validation macro-F1 was kept. Training was deterministic (fixed seeds, deterministic cuDNN kernels) with automatic mixed precision. The 1D-ResNet was trained with the same optimizer, schedule, loss, batch size, stopping rule and seeds. All methods received the same hyperparameters and the same tuning budget (see ``Study design and pre-registration'').
+
+\paragraph{Amplitude reference.} To check whether a trivial amplitude cue can solve the task, we also trained a logistic regression (balanced class weights, standardized inputs) on three amplitude statistics of the raw segment (standard deviation, minimum, maximum), on the same folds. It is reported as a reference and is not part of the statistical comparison.
+
+\subsection*{Study design and pre-registration}
+The study consists of a registered primary comparison on Bonn, a set of later registered extensions, and an earlier secondary stage.
+
+The authors had run unpublished pilot experiments on both datasets before registration.
+
+\emph{Primary comparison (pre-registered).} Before any baseline model of this study was trained, a pre-registration fixing the six methods, the tuning budget, the endpoints, the statistical analysis and the decision rule was committed to the code repository (supplementary material). All six methods used the same learning-rate grid $\{1, 3, 10\}\times10^{-4}$; nothing else was tuned. For each protocol, method, split-fold and training seed, the learning rate was selected on inner validation data only (highest validation macro-F1; ties broken by the lower class-weighted validation cross-entropy, then by the smaller learning rate). The selection file was written and hashed before any test prediction of the new runs was made, and each run records this hash. Each configuration was trained with three seeds, giving $6 \times 2 \text{ protocols} \times 3 \text{ learning rates} \times 15 \text{ split-folds} \times 3 \text{ seeds} = 1620$ runs. The \emph{lr-tuned} arm (selected learning rate) is primary; the \emph{fixed} arm ($10^{-4}$ for every method) is reported as a sensitivity analysis. The primary endpoint is macro-F1 on P3 in the lr-tuned arm.
+
+\emph{Registered extensions.} Each extension was registered in the code repository before its own analysis or training began (Supplementary Table~S14). The Bonn extensions were, however, designed after the primary results were known, and several follow up patterns seen there. Their decision rules were fixed in advance, but they generate hypotheses and cannot change the primary outcome.
+
+\emph{Secondary analyses.} An earlier stage compared only the four representations, with a fixed learning rate of $10^{-4}$, one training seed per split ($4 \times 2 \times 15 = 120$ models) and the earlier Connectogram implementation. Its confusion matrices, rank-based tests, detailed cost measurements and noise analyses are reported in Supplementary Section~S4. They describe the representations among themselves and do not enter the decision rule.
+
+\subsection*{Evaluation protocol and leakage controls}
+Supplementary Fig.~S12 summarizes the protocol. The unit of analysis is the original 23.6~s segment; every image, noisy copy or prediction derived from a segment stays in that segment's fold. We used three repetitions ($r\in\{0,1,2\}$) of stratified 5-fold cross-validation with near-duplicate groups kept together (stratified group $k$-fold). Within each outer training part, one stratified, grouped inner fold out of seven (about 14\%; 57 of 400 segments in P3, 35 of 240 in P2) served as the validation set for early stopping and checkpoint selection. Outer test folds contain 100 (P3) and 60 (P2) segments, and every segment is tested exactly once per repetition. The same split files were used for all methods and all Bonn experiments (see ``Study design and pre-registration'').
+
+The following controls were applied:
+\begin{enumerate}
+  \item \emph{Split first, derive later.} The fold files were generated once from the raw data, before any representation was computed, frozen, and reused unchanged by every method and experiment. All comparisons are therefore paired.
+  \item \emph{No offline augmentation and no geometric augmentation.} No noisy, shifted or re-parameterized copy of a segment exists in any training set; the only exception is the training-with-noise experiment, where noise is added online to training segments.
+  \item \emph{Per-sample statistics only.} All transforms use statistics of the segment itself (peak scaling, recurrence-rate threshold, max scaling). The only dataset-level quantities, the class weights, come from the training part.
+  \item \emph{Model selection on inner validation only.} The test fold is used once, after training, with the checkpoint selected on validation data; no hyperparameter, stopping epoch or representation parameter was chosen from test results \cite{cawley2010}.
+  \item \emph{Near-duplicate grouping.} The 11 segments in near-duplicate groups (see ``Dataset'') are always in the same fold \cite{wang2022doppelganger}.
+  \item \emph{Automated checks.} Every training and evaluation run asserts that the train, validation and test segment sets are disjoint, and in the noise experiments that noisy test images are loaded for test segments only.
+  \item \emph{Reproducibility.} Each run stores its configuration, seeds and the code commit hash. The noise-free predictions of the noise experiment reproduce the original test predictions (0 label differences in the 120 secondary runs and in the 973 primary runs re-evaluated for noise). A post hoc audit of all stored runs (3544 run directories, Bonn and CHB-MIT) confirmed that the logs contain no test quantities, that every selected epoch is the validation optimum, that every stop follows the patience rule, and that the selection files are unchanged since the test predictions (Supplementary Section~S3).
+\end{enumerate}
+Because subject identity is unknown, these controls remove leakage caused by processing but not the dependence between segments of the same subject. The evaluation is therefore \emph{segment-level and subject-dependent} \cite{brookshire2024,saeb2017}.
+
+\subsection*{Experiments}
+\paragraph{D1: classification performance.} For each run we computed accuracy, macro-F1 (the primary metric), ictal recall, balanced accuracy and Cohen's $\kappa$, plus the area under the receiver operating characteristic curve (ROC-AUC) for P2. We report the mean $\pm$ standard deviation over the 15 split-folds (3 repetitions $\times$ 5 folds); in the primary comparison, each split-fold value is first averaged over the three training seeds. The variance across seeds and across split-folds was separated with a one-way random-effects decomposition. Confusion matrices are pooled over the out-of-fold predictions of the three repetitions.
+
+\paragraph{D2: computational cost.} All timings were taken on a single CPU core (process affinity fixed to one core, one BLAS/OpenMP thread) of an AMD Ryzen 5 7600X with 30~GB of RAM. After 10 warm-up calls, 100 timed calls were made with a monotonic nanosecond clock, and we report the median and interquartile range (IQR). The timing segments were every fifth segment (100, class-balanced, chosen a priori). We measured the transform time, split into the graph/matrix stage and the resampling stage (band-pass filtering is common to all methods and was excluded); the native matrix size in memory; peak Python-side memory (\texttt{tracemalloc}); PNG size; training time per run (NVIDIA RTX 5060 Ti, 16~GB); CNN inference with batch size 1 on one CPU core and on the GPU (fp32, including host--device transfers); and end-to-end latency (transform plus CNN). For the primary comparison, end-to-end inference time (preprocessed signal to prediction, batch size 1) was measured in the same way for all six methods, on one CPU core and on the GPU. The NVG and HVG use the compiled \texttt{ts2vg} library, the Connectogram and RP vectorized NumPy/SciPy code, so the times describe optimized library implementations rather than algorithms in the abstract. Software: Python 3.11, PyTorch 2.13, torchvision 0.28, NumPy 2.4, SciPy 1.17.
+
+\paragraph{D3: robustness to noise.} White Gaussian noise was added to the raw (truncated, unfiltered) test signal of each segment at a per-sample signal-to-noise ratio $\mathrm{SNR}\in\{30,20,10\}$~dB, $\sigma^2 = \overline{x^2}/10^{\mathrm{SNR}/10}$, in five independent realizations. The random seed depends only on the segment and the realization, so all methods and folds see the same noise (common random numbers). The noisy signal then went through the same band-pass filter and transform (for the 1D-ResNet, the same per-sample $z$-scoring), and the D1 checkpoints were evaluated without retraining. Per run, the metrics were averaged over the five realizations. We report macro-F1 per level, the degradation $\Delta\mathrm{F1} = \mathrm{F1}_{\text{clean}} - \mathrm{F1}_{\text{SNR}}$, and AUC$_{\mathrm{F1}}$, the trapezoidal area under macro-F1 over the ordered levels (10, 20, 30~dB, clean; equally spaced), normalized to $[0,1]$.
+
+\paragraph{Colored noise and artifact-like perturbations.} Four further types were added to the raw test signals at the same SNR levels, with five realizations and without retraining: pink ($1/f$) noise; a 50~Hz sinusoid (line interference); EMG-like bursts (noise band-passed at 20--80~Hz under a burst envelope); and EOG-like slow pulses below 4~Hz. The ``-like'' types are synthetic. The SNR is defined on the raw signal, so the effective SNR after the band-pass filter differs between types.
+
+\paragraph{Structural stability.} To examine which noise frequencies cause the errors, Gaussian noise limited to one octave (eight center frequencies, 1--80~Hz) was added at 10~dB. The registered test compared the share of non-healthy P3 segments labeled healthy between the three highest and three lowest bands. To examine the effect of area pooling, the change of the native structure under noise (for the visibility graphs, the share of edges that differ) was correlated with the change of the image (one minus the structural similarity index); pooling was to be considered destructive if the upper confidence bound of Spearman's $\rho$ was below 0.5.
+
+\paragraph{Training with noise.} All six methods were retrained once per split-fold (learning rate $10^{-4}$, one seed) with band-limited Gaussian noise of random band and SNR (5--35~dB), added online to half of the training segments per epoch. Validation and test segments were never altered by it, and the generator differs from every test perturbation. The endpoint is macro-F1 at 10~dB averaged over the five perturbation types. The registered outcome is that method differences persist if a Friedman test in the noise-trained arm gives $p<0.05$ and the spread between methods stays above half its clean-trained value.
+
+\paragraph{Ablation.} Each method received seven candidates: the fixed default, five variants of its own parameters, and omission of the band-pass filter. The variants cover window length, number of jumps (Connectogram); windowing and density scaling (NVG, HVG); delay, recurrence rate and thresholding (RP); window length and magnitude scaling (STFT); and stem kernel size and input normalization (1D-ResNet). One candidate per split-fold was selected on inner-validation macro-F1 at a learning rate of $10^{-4}$, hashed, and retrained with two further seeds. Test data were not loaded during the search.
+
+\subsection*{Statistical analysis}
+\paragraph{Primary comparison.} All 15 pairs of the six methods were compared with the corrected repeated $k$-fold $t$-test below on the 15 seed-averaged split-fold values, with Holm adjustment over the 15 pairs within each protocol and arm. A paired bootstrap 95\% confidence interval of the mean macro-F1 difference was computed by resampling test segments with replacement within each split-fold (the same indices for both methods and all seeds; $B=10{,}000$; percentile interval). The pre-registered decision rule compares the best representation $R^*$ with the better baseline $B^*$, with $\Delta = \mathrm{F1}(R^*) - \mathrm{F1}(B^*)$: \emph{representation superior} if the Holm-adjusted $p<0.05$ and $\Delta>0$; \emph{baseline superior} if $p<0.05$ and $\Delta<0$; \emph{competitive} if $p\geq0.05$ and the confidence interval lies inside $[-0.02, +0.02]$; and \emph{inconclusive} otherwise. A non-significant difference is never described as equivalence. Two further axes were assessed for every outcome. A representation has a \emph{noise advantage} if, at 20 or 10~dB, its macro-F1 exceeds that of both baselines with Holm-adjusted $p<0.05$ (16 tests: 4 representations $\times$ 2 baselines $\times$ 2 levels). It has a \emph{cost advantage} if its median end-to-end inference time is at most half that of both baselines on one CPU core or on the GPU, with non-overlapping IQRs.
+
+\paragraph{Secondary analyses.} The pre-specified primary test of the secondary stage was the corrected repeated $k$-fold $t$-test \cite{nadeau2003,bouckaert2004} on paired per-run differences $d_1,\dots,d_n$ ($n=15$),
+\begin{equation}
+  t = \frac{\bar d}{\sqrt{\left(\frac{1}{n} + \frac{n_{\text{test}}}{n_{\text{train}}}\right) s_d^2}}, \qquad \frac{n_{\text{test}}}{n_{\text{train}}} = 0.25,\quad \mathrm{df} = n-1,
+\end{equation}
+which accounts for the overlap between training sets that makes ordinary paired $t$-tests over cross-validation runs too liberal \cite{dietterich1998}. $p$-values were adjusted with Holm's method \cite{holm1979}; in the secondary analyses, over the six representation pairs within each protocol and metric (and, for D3, each SNR level). As secondary, more liberal analyses, we used (i) the Friedman test \cite{friedman1937} with the Iman--Davenport correction \cite{iman1980} over the 15 runs as blocks, followed by the Nemenyi critical difference ($\mathrm{CD} = q_{0.05}\sqrt{k(k+1)/6N} = 1.21$ for $k=4$, $N=15$) and Holm-adjusted rank $z$-tests \cite{demsar2006}; and (ii) exact McNemar tests \cite{mcnemar1947} on the out-of-fold correctness of each segment, separately per repetition, with Holm adjustment. Both secondary analyses treat overlapping training sets as independent and are therefore liberal; we report them to describe the consistency of the rankings, not as confirmatory evidence. The significance level was $\alpha=0.05$. The amplitude reference was not included in the pairwise tests.
+
+\subsection*{Ethics declarations}
+This study is a secondary analysis of two publicly available EEG datasets: the Bonn data \cite{andrzejak2001}, which are distributed without subject identifiers, and the CHB-MIT Scalp EEG Database \cite{guttag2010}, in which all protected health information was replaced with surrogate information before release. The authors recruited no participants, collected no new data, had no contact with the recorded individuals and had no access to identifying information. No additional ethics approval or informed consent was therefore required for this study. Information on the original recordings is given by the data providers. The data were used in accordance with the providers' terms and all analyses were performed in accordance with the relevant guidelines and regulations.
+
+\subsection*{Use of large language models}
+The large language models Claude Opus 5.5 and Claude Sonnet 5.5 (Anthropic), accessed through the Claude Code command-line tool, were used to write and test the analysis code, run the experiments, prepare tables and figures with code, draft the pre-registration documents and analysis plans, search the literature, and draft and edit the manuscript. No figure was produced by generative image models, and the models were not used as classifiers or as a source of data. The authors decided on the study design and approved its stages, reviewed the manuscript, and take full responsibility for its content. No large language model is listed as an author.
+\backmatter
+
+\section*{Data availability}
+The Bonn EEG data analyzed in this study are publicly available from the University of Bonn \cite{andrzejak2001}, and the CHB-MIT Scalp EEG Database is available from PhysioNet (\url{https://doi.org/10.13026/C2K01R}) \cite{guttag2010,goldberger2000}. The frozen fold files, per-run predictions and result tables are available with the code.
+
+\section*{Code availability}
+The code (representations, splits, training, evaluation, statistics, tables and figures), the configuration file, the pre-registration documents and the reproducibility audit will be released at \tocheck{repository URL / DOI}.
+
+% The four sections below are to be written by the authors.
+\section*{Acknowledgements}
+\tocheck{to be added by the authors (optional section)}
+
+\section*{Funding}
+\tocheck{to be added by the authors}
+
+\section*{Author contributions}
+\tocheck{to be added by the authors}
+
+\section*{Competing interests}
+\tocheck{to be added by the authors}
+
+\begin{thebibliography}{10}
+\expandafter\ifx\csname url\endcsname\relax
+  \def\url#1{\burl{#1}}\fi
+\expandafter\ifx\csname urlprefix\endcsname\relax\def\urlprefix{URL }\fi
+\providecommand{\bibinfo}[2]{#2}
+\providecommand{\eprint}[2][]{\url{#2}}
+\providecommand{\doi}[1]{\url{https://doi.org/#1}}
+\bibcommenthead
+
+\bibitem{fiest2017}
+\bibinfo{author}{Fiest, K.~M.} \emph{et~al.}
+\newblock \bibinfo{title}{Prevalence and incidence of epilepsy: A systematic
+  review and meta-analysis of international studies}.
+\newblock \emph{\bibinfo{journal}{Neurology}} \textbf{\bibinfo{volume}{88}},
+  \bibinfo{pages}{296--303} (\bibinfo{year}{2017}).
+
+\bibitem{acharya2013}
+\bibinfo{author}{Acharya, U.~R.}, \bibinfo{author}{Vinitha~Sree, S.},
+  \bibinfo{author}{Swapna, G.}, \bibinfo{author}{Martis, R.~J.} \&
+  \bibinfo{author}{Suri, J.~S.}
+\newblock \bibinfo{title}{Automated {EEG} analysis of epilepsy: A review}.
+\newblock \emph{\bibinfo{journal}{Knowledge-Based Systems}}
+  \textbf{\bibinfo{volume}{45}}, \bibinfo{pages}{147--165}
+  (\bibinfo{year}{2013}).
+
+\bibitem{zou2019}
+\bibinfo{author}{Zou, Y.}, \bibinfo{author}{Donner, R.~V.},
+  \bibinfo{author}{Marwan, N.}, \bibinfo{author}{Donges, J.~F.} \&
+  \bibinfo{author}{Kurths, J.}
+\newblock \bibinfo{title}{Complex network approaches to nonlinear time series
+  analysis}.
+\newblock \emph{\bibinfo{journal}{Physics Reports}}
+  \textbf{\bibinfo{volume}{787}}, \bibinfo{pages}{1--97}
+  (\bibinfo{year}{2019}).
+
+\bibitem{lacasa2008}
+\bibinfo{author}{Lacasa, L.}, \bibinfo{author}{Luque, B.},
+  \bibinfo{author}{Ballesteros, F.}, \bibinfo{author}{Luque, J.} \&
+  \bibinfo{author}{Nu{\~n}o, J.~C.}
+\newblock \bibinfo{title}{From time series to complex networks: The visibility
+  graph}.
+\newblock \emph{\bibinfo{journal}{Proceedings of the National Academy of
+  Sciences}} \textbf{\bibinfo{volume}{105}}, \bibinfo{pages}{4972--4975}
+  (\bibinfo{year}{2008}).
+
+\bibitem{luque2009}
+\bibinfo{author}{Luque, B.}, \bibinfo{author}{Lacasa, L.},
+  \bibinfo{author}{Ballesteros, F.} \& \bibinfo{author}{Luque, J.}
+\newblock \bibinfo{title}{Horizontal visibility graphs: Exact results for
+  random time series}.
+\newblock \emph{\bibinfo{journal}{Physical Review E}}
+  \textbf{\bibinfo{volume}{80}}, \bibinfo{pages}{046103}
+  (\bibinfo{year}{2009}).
+
+\bibitem{zhu2014}
+\bibinfo{author}{Zhu, G.}, \bibinfo{author}{Li, Y.} \& \bibinfo{author}{Wen,
+  P.~P.}
+\newblock \bibinfo{title}{Epileptic seizure detection in {EEGs} signals using a
+  fast weighted horizontal visibility algorithm}.
+\newblock \emph{\bibinfo{journal}{Computer Methods and Programs in
+  Biomedicine}} \textbf{\bibinfo{volume}{115}}, \bibinfo{pages}{64--75}
+  (\bibinfo{year}{2014}).
+
+\bibitem{supriya2016}
+\bibinfo{author}{Supriya, S.}, \bibinfo{author}{Siuly, S.},
+  \bibinfo{author}{Wang, H.}, \bibinfo{author}{Cao, J.} \&
+  \bibinfo{author}{Zhang, Y.}
+\newblock \bibinfo{title}{Weighted visibility graph with complex network
+  features in the detection of epilepsy}.
+\newblock \emph{\bibinfo{journal}{IEEE Access}} \textbf{\bibinfo{volume}{4}},
+  \bibinfo{pages}{6554--6566} (\bibinfo{year}{2016}).
+
+\bibitem{wang2017}
+\bibinfo{author}{Wang, L.}, \bibinfo{author}{Long, X.},
+  \bibinfo{author}{Arends, J. B. A.~M.} \& \bibinfo{author}{Aarts, R.~M.}
+\newblock \bibinfo{title}{{EEG} analysis of seizure patterns using visibility
+  graphs for detection of generalized seizures}.
+\newblock \emph{\bibinfo{journal}{Journal of Neuroscience Methods}}
+  \textbf{\bibinfo{volume}{290}}, \bibinfo{pages}{85--94}
+  (\bibinfo{year}{2017}).
+
+\bibitem{eckmann1987}
+\bibinfo{author}{Eckmann, J.-P.}, \bibinfo{author}{Kamphorst, S.~O.} \&
+  \bibinfo{author}{Ruelle, D.}
+\newblock \bibinfo{title}{Recurrence plots of dynamical systems}.
+\newblock \emph{\bibinfo{journal}{Europhysics Letters}}
+  \textbf{\bibinfo{volume}{4}}, \bibinfo{pages}{973--977}
+  (\bibinfo{year}{1987}).
+
+\bibitem{marwan2007}
+\bibinfo{author}{Marwan, N.}, \bibinfo{author}{Romano, M.~C.},
+  \bibinfo{author}{Thiel, M.} \& \bibinfo{author}{Kurths, J.}
+\newblock \bibinfo{title}{Recurrence plots for the analysis of complex
+  systems}.
+\newblock \emph{\bibinfo{journal}{Physics Reports}}
+  \textbf{\bibinfo{volume}{438}}, \bibinfo{pages}{237--329}
+  (\bibinfo{year}{2007}).
+
+\bibitem{hatami2018}
+\bibinfo{author}{Hatami, N.}, \bibinfo{author}{Gavet, Y.} \&
+  \bibinfo{author}{Debayle, J.}
+\newblock \bibinfo{title}{Classification of time-series images using deep
+  convolutional neural networks}.
+\newblock \bibinfo{howpublished}{In \emph{Tenth International Conference on
+  Machine Vision (ICMV 2017)}, Proc. SPIE \textbf{10696}, 106960Y}
+  (\bibinfo{year}{2018}).
+
+\bibitem{turker2022}
+\bibinfo{author}{T{\"u}rker, {\.I}.} \& \bibinfo{author}{Aksu, S.}
+\newblock \bibinfo{title}{Connectogram -- a graph-based time dependent
+  representation for sounds}.
+\newblock \emph{\bibinfo{journal}{Applied Acoustics}}
+  \textbf{\bibinfo{volume}{191}}, \bibinfo{pages}{108660}
+  (\bibinfo{year}{2022}).
+
+\bibitem{aksu2025}
+\bibinfo{author}{Aksu, S.}, \bibinfo{author}{Akg{\"u}l, B.} \&
+  \bibinfo{author}{Din{\c{c}}, F.}
+\newblock \bibinfo{title}{Connectogram: A novel time-aware graph representation
+  for {EEG}-based epileptic seizure detection}.
+\newblock \bibinfo{howpublished}{In \emph{5th International Artificial
+  Intelligence and Data Science Congress (ICADA 2025): Full Papers and
+  Abstracts} (eds Alaybeyo{\u{g}}lu, A. \& {\c{C}}ak{\i}r, S.), 287--298
+  ({\.I}zmir K{\^a}tip {\c{C}}elebi University Press)} (\bibinfo{year}{2025}).
+
+\bibitem{brookshire2024}
+\bibinfo{author}{Brookshire, G.} \emph{et~al.}
+\newblock \bibinfo{title}{Data leakage in deep learning studies of
+  translational {EEG}}.
+\newblock \emph{\bibinfo{journal}{Frontiers in Neuroscience}}
+  \textbf{\bibinfo{volume}{18}}, \bibinfo{pages}{1373515}
+  (\bibinfo{year}{2024}).
+
+\bibitem{saeb2017}
+\bibinfo{author}{Saeb, S.}, \bibinfo{author}{Lonini, L.},
+  \bibinfo{author}{Jayaraman, A.}, \bibinfo{author}{Mohr, D.~C.} \&
+  \bibinfo{author}{Kording, K.~P.}
+\newblock \bibinfo{title}{The need to approximate the use-case in clinical
+  machine learning}.
+\newblock \emph{\bibinfo{journal}{GigaScience}} \textbf{\bibinfo{volume}{6}},
+  \bibinfo{pages}{gix019} (\bibinfo{year}{2017}).
+
+\bibitem{roberts2017}
+\bibinfo{author}{Roberts, D.~R.} \emph{et~al.}
+\newblock \bibinfo{title}{Cross-validation strategies for data with temporal,
+  spatial, hierarchical, or phylogenetic structure}.
+\newblock \emph{\bibinfo{journal}{Ecography}} \textbf{\bibinfo{volume}{40}},
+  \bibinfo{pages}{913--929} (\bibinfo{year}{2017}).
+
+\bibitem{kapoor2023}
+\bibinfo{author}{Kapoor, S.} \& \bibinfo{author}{Narayanan, A.}
+\newblock \bibinfo{title}{Leakage and the reproducibility crisis in
+  machine-learning-based science}.
+\newblock \emph{\bibinfo{journal}{Patterns}} \textbf{\bibinfo{volume}{4}},
+  \bibinfo{pages}{100804} (\bibinfo{year}{2023}).
+
+\bibitem{andrzejak2001}
+\bibinfo{author}{Andrzejak, R.~G.} \emph{et~al.}
+\newblock \bibinfo{title}{Indications of nonlinear deterministic and
+  finite-dimensional structures in time series of brain electrical activity:
+  Dependence on recording region and brain state}.
+\newblock \emph{\bibinfo{journal}{Physical Review E}}
+  \textbf{\bibinfo{volume}{64}}, \bibinfo{pages}{061907}
+  (\bibinfo{year}{2001}).
+
+\bibitem{kashefiamiri2025}
+\bibinfo{author}{Kashefi~Amiri, H.}, \bibinfo{author}{Zarei, M.} \&
+  \bibinfo{author}{Daliri, M.~R.}
+\newblock \bibinfo{title}{Epileptic seizure detection from electroencephalogram
+  signals based on {1D} {CNN-LSTM} deep learning model using discrete wavelet
+  transform}.
+\newblock \emph{\bibinfo{journal}{Scientific Reports}}
+  \textbf{\bibinfo{volume}{15}}, \bibinfo{pages}{32820} (\bibinfo{year}{2025}).
+
+\bibitem{ashraf2026}
+\bibinfo{author}{Ashraf, O.}, \bibinfo{author}{Nagy, S.} \&
+  \bibinfo{author}{Salem, M.}
+\newblock \bibinfo{title}{Sparse spiking recurrent networks for seizure-related
+  {EEG} classification: Competitive accuracy and noise tolerance under a
+  leakage-safe protocol}.
+\newblock \bibinfo{howpublished}{Research Square preprint (not peer reviewed)}
+  (\bibinfo{year}{2026}).
+
+\bibitem{sonmez2026}
+\bibinfo{author}{S{\"o}nmez, M.~E.}
+\newblock \bibinfo{title}{Comparative evaluation of tabular-to-image deep
+  learning pipelines for {EEG}-based epileptic seizure recognition: A
+  comprehensive benchmark with statistical analysis and explainable {AI}}.
+\newblock \emph{\bibinfo{journal}{Computers in Biology and Medicine}}
+  \textbf{\bibinfo{volume}{214}}, \bibinfo{pages}{111896}
+  (\bibinfo{year}{2026}).
+
+\bibitem{yan2026}
+\bibinfo{author}{Yan, H.} \& \bibinfo{author}{Zhu, F.}
+\newblock \bibinfo{title}{Identification of epileptic seizure {EEG} signals
+  based on network features of different visibility graphs}.
+\newblock \emph{\bibinfo{journal}{Egyptian Informatics Journal}}
+  \textbf{\bibinfo{volume}{34}}, \bibinfo{pages}{100986}
+  (\bibinfo{year}{2026}).
+
+\bibitem{wang2022doppelganger}
+\bibinfo{author}{Wang, L.~R.}, \bibinfo{author}{Wong, L.} \&
+  \bibinfo{author}{Goh, W. W.~B.}
+\newblock \bibinfo{title}{How doppelg{\"a}nger effects in biomedical data
+  confound machine learning}.
+\newblock \emph{\bibinfo{journal}{Drug Discovery Today}}
+  \textbf{\bibinfo{volume}{27}}, \bibinfo{pages}{678--685}
+  (\bibinfo{year}{2022}).
+
+\bibitem{varoquaux2018}
+\bibinfo{author}{Varoquaux, G.}
+\newblock \bibinfo{title}{Cross-validation failure: Small sample sizes lead to
+  large error bars}.
+\newblock \emph{\bibinfo{journal}{NeuroImage}} \textbf{\bibinfo{volume}{180}},
+  \bibinfo{pages}{68--77} (\bibinfo{year}{2018}).
+
+\bibitem{nadeau2003}
+\bibinfo{author}{Nadeau, C.} \& \bibinfo{author}{Bengio, Y.}
+\newblock \bibinfo{title}{Inference for the generalization error}.
+\newblock \emph{\bibinfo{journal}{Machine Learning}}
+  \textbf{\bibinfo{volume}{52}}, \bibinfo{pages}{239--281}
+  (\bibinfo{year}{2003}).
+
+\bibitem{detti2020}
+\bibinfo{author}{Detti, P.}, \bibinfo{author}{Vatti, G.} \&
+  \bibinfo{author}{Zabalo Manrique~de Lara, G.}
+\newblock \bibinfo{title}{{EEG} synchronization analysis for seizure
+  prediction: A study on data of noninvasive recordings}.
+\newblock \emph{\bibinfo{journal}{Processes}} \textbf{\bibinfo{volume}{8}},
+  \bibinfo{pages}{846} (\bibinfo{year}{2020}).
+
+\bibitem{guttag2010}
+\bibinfo{author}{Guttag, J.}
+\newblock \bibinfo{title}{{CHB-MIT} scalp {EEG} database (version 1.0.0)}.
+\newblock \bibinfo{howpublished}{PhysioNet} (\bibinfo{year}{2010}).
+\newblock \bibinfo{note}{Doi:10.13026/C2K01R}.
+
+\bibitem{goldberger2000}
+\bibinfo{author}{Goldberger, A.~L.} \emph{et~al.}
+\newblock \bibinfo{title}{{PhysioBank}, {PhysioToolkit}, and {PhysioNet}:
+  Components of a new research resource for complex physiologic signals}.
+\newblock \emph{\bibinfo{journal}{Circulation}} \textbf{\bibinfo{volume}{101}},
+  \bibinfo{pages}{e215} (\bibinfo{year}{2000}).
+
+\bibitem{ts2vg}
+\bibinfo{author}{Bergillos~Varela, C.}
+\newblock \bibinfo{title}{ts2vg: Build visibility graphs from time series
+  data}.
+\newblock
+  \bibinfo{howpublished}{\url{https://github.com/CarlosBergillos/ts2vg}}
+  (\bibinfo{year}{2024}).
+\newblock \bibinfo{note}{Python package, version 1.2.5}.
+
+\bibitem{marwan2011}
+\bibinfo{author}{Marwan, N.}
+\newblock \bibinfo{title}{How to avoid potential pitfalls in recurrence plot
+  based data analysis}.
+\newblock \emph{\bibinfo{journal}{International Journal of Bifurcation and
+  Chaos}} \textbf{\bibinfo{volume}{21}}, \bibinfo{pages}{1003--1017}
+  (\bibinfo{year}{2011}).
+
+\bibitem{fraser1986}
+\bibinfo{author}{Fraser, A.~M.} \& \bibinfo{author}{Swinney, H.~L.}
+\newblock \bibinfo{title}{Independent coordinates for strange attractors from
+  mutual information}.
+\newblock \emph{\bibinfo{journal}{Physical Review A}}
+  \textbf{\bibinfo{volume}{33}}, \bibinfo{pages}{1134--1140}
+  (\bibinfo{year}{1986}).
+
+\bibitem{he2016}
+\bibinfo{author}{He, K.}, \bibinfo{author}{Zhang, X.}, \bibinfo{author}{Ren,
+  S.} \& \bibinfo{author}{Sun, J.}
+\newblock \bibinfo{title}{Deep residual learning for image recognition}.
+\newblock \bibinfo{howpublished}{In \emph{Proceedings of the IEEE Conference on
+  Computer Vision and Pattern Recognition (CVPR)}, 770--778}
+  (\bibinfo{year}{2016}).
+
+\bibitem{deng2009}
+\bibinfo{author}{Deng, J.} \emph{et~al.}
+\newblock \bibinfo{title}{{ImageNet}: A large-scale hierarchical image
+  database}.
+\newblock \bibinfo{howpublished}{In \emph{Proceedings of the IEEE Conference on
+  Computer Vision and Pattern Recognition (CVPR)}, 248--255}
+  (\bibinfo{year}{2009}).
+
+\bibitem{loshchilov2019}
+\bibinfo{author}{Loshchilov, I.} \& \bibinfo{author}{Hutter, F.}
+\newblock \bibinfo{title}{Decoupled weight decay regularization}.
+\newblock \bibinfo{howpublished}{In \emph{International Conference on Learning
+  Representations (ICLR)}} (\bibinfo{year}{2019}).
+
+\bibitem{cawley2010}
+\bibinfo{author}{Cawley, G.~C.} \& \bibinfo{author}{Talbot, N. L.~C.}
+\newblock \bibinfo{title}{On over-fitting in model selection and subsequent
+  selection bias in performance evaluation}.
+\newblock \emph{\bibinfo{journal}{Journal of Machine Learning Research}}
+  \textbf{\bibinfo{volume}{11}}, \bibinfo{pages}{2079--2107}
+  (\bibinfo{year}{2010}).
+
+\bibitem{bouckaert2004}
+\bibinfo{author}{Bouckaert, R.~R.} \& \bibinfo{author}{Frank, E.}
+\newblock \bibinfo{title}{Evaluating the replicability of significance tests
+  for comparing learning algorithms}.
+\newblock \bibinfo{howpublished}{In \emph{Advances in Knowledge Discovery and
+  Data Mining (PAKDD 2004)}, Lecture Notes in Computer Science \textbf{3056},
+  3--12 (Springer)} (\bibinfo{year}{2004}).
+
+\bibitem{dietterich1998}
+\bibinfo{author}{Dietterich, T.~G.}
+\newblock \bibinfo{title}{Approximate statistical tests for comparing
+  supervised classification learning algorithms}.
+\newblock \emph{\bibinfo{journal}{Neural Computation}}
+  \textbf{\bibinfo{volume}{10}}, \bibinfo{pages}{1895--1923}
+  (\bibinfo{year}{1998}).
+
+\bibitem{holm1979}
+\bibinfo{author}{Holm, S.}
+\newblock \bibinfo{title}{A simple sequentially rejective multiple test
+  procedure}.
+\newblock \emph{\bibinfo{journal}{Scandinavian Journal of Statistics}}
+  \textbf{\bibinfo{volume}{6}}, \bibinfo{pages}{65--70} (\bibinfo{year}{1979}).
+
+\bibitem{friedman1937}
+\bibinfo{author}{Friedman, M.}
+\newblock \bibinfo{title}{The use of ranks to avoid the assumption of normality
+  implicit in the analysis of variance}.
+\newblock \emph{\bibinfo{journal}{Journal of the American Statistical
+  Association}} \textbf{\bibinfo{volume}{32}}, \bibinfo{pages}{675--701}
+  (\bibinfo{year}{1937}).
+
+\bibitem{iman1980}
+\bibinfo{author}{Iman, R.~L.} \& \bibinfo{author}{Davenport, J.~M.}
+\newblock \bibinfo{title}{Approximations of the critical region of the
+  {Friedman} statistic}.
+\newblock \emph{\bibinfo{journal}{Communications in Statistics -- Theory and
+  Methods}} \textbf{\bibinfo{volume}{9}}, \bibinfo{pages}{571--595}
+  (\bibinfo{year}{1980}).
+
+\bibitem{demsar2006}
+\bibinfo{author}{Dem{\v{s}}ar, J.}
+\newblock \bibinfo{title}{Statistical comparisons of classifiers over multiple
+  data sets}.
+\newblock \emph{\bibinfo{journal}{Journal of Machine Learning Research}}
+  \textbf{\bibinfo{volume}{7}}, \bibinfo{pages}{1--30} (\bibinfo{year}{2006}).
+
+\bibitem{mcnemar1947}
+\bibinfo{author}{McNemar, Q.}
+\newblock \bibinfo{title}{Note on the sampling error of the difference between
+  correlated proportions or percentages}.
+\newblock \emph{\bibinfo{journal}{Psychometrika}}
+  \textbf{\bibinfo{volume}{12}}, \bibinfo{pages}{153--157}
+  (\bibinfo{year}{1947}).
+
+\end{thebibliography}
+
+
+\end{document}
