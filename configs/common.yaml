@@ -68,3 +68,27 @@ reps:
     m: 3
     tau: 1                     # a priori (AMI yok): transform() fold-bağımsız kalır
     recurrence_rate: 0.10      # örnek başına eps = off-diagonal uzaklıkların %10 kantili
+
+# Faz 15: CHB-MIT (docs/reports/preregistration_phase15.md). Değiştirmeden önce kullanıcıya sor.
+chbmit:
+  source_raw: [redacted: local path]/raw/chbmit          # salt okunur kaynak; data_root/chbmit/raw -> bağlantı
+  source_manifest: [redacted: local path]/manifests/q1/chbmit_raw_sha256.csv
+  same_subject: {chb21: chb01}
+  channel: F7-T7
+  fs_in: 256
+  resample_up: 217
+  resample_down: 320            # 256 * 217 / 320 = 173.6 Hz
+  window: 4096
+  hop: 2048
+  buffer_s: 300
+  flat_max_fraction: 0.5
+  n_folds: 5
+  split_seed: 42
+  val_frac: 0.15
+  nonictal_ratio: 5
+  seeds_t: [0, 1, 2]            # eğitim tohumu 42 + 100 t + fold
+  lr: {connectogram: 1.0e-3, nvg: 1.0e-4, hvg: 1.0e-4, rp: 1.0e-3, stft: 1.0e-3, resnet1d: 1.0e-3}
+  cooldown_s: 60
+  short_seizure_s: 20
+  n_boot: 2000
+  boot_seed: 42
