@@ -1,6 +1,6 @@
 # Faz 13 — Validation-only duyarlılık ve ablasyon (2–4 gün)
 
-**Durum:** TAMAMLANDI (Faz 14 onayı bekleniyor; başlatma onayı 2026-12-09: "uygula") · **Önkoşul:** Faz 12 raporu onaylandı + **eğitim için açık onay** · **Okunacaklar:** CLAUDE.md (Temsiller, Sızıntı), `todo.md` §2.2 (L6, L7), §4, `docs/reports/[redacted: internal project]_karsilastirma_ve_oneriler.md` §5 madde 9
+**Durum:** TAMAMLANDI (Faz 14 onaylandı 2026-12-10; başlatma onayı 2026-12-09: "uygula") · **Önkoşul:** Faz 12 raporu onaylandı + **eğitim için açık onay** · **Okunacaklar:** CLAUDE.md (Temsiller, Sızıntı), `todo.md` §2.2 (L6, L7), §4, `docs/reports/[redacted: internal project]_karsilastirma_ve_oneriler.md` §5 madde 9
 
 **İlke:** Dondurulmuş (a priori) sonuçlar ana sonuç olarak kalır. Ayarlı sürümler ayrı etiketle (`tuned`) raporlanır. Seçim yalnız iç validation ile yapılır; dış test fold'u arama sırasında hiç okunmaz. **Her yöntem (STFT baseline dahil) eşit deneme bütçesi alır.**
 
