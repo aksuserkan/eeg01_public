@@ -1,0 +1,24 @@
+{
+ "note": "Secondary (`tuned` label). The pre-registered Phase 9 decision (frozen parameters) is unchanged.",
+ "selection_sha256": "0b5877c392800ef168f5123e0983aaa4c0d768bdb230b89fc27140669bd952dd",
+ "P3": {
+  "best_rep": "rp",
+  "best_base": "stft",
+  "f1_rep": 0.9566483934486081,
+  "f1_base": 0.9799164147782536,
+  "delta": -0.02326802132964556,
+  "p": 0.05397458306531747,
+  "p_holm": 0.28559372103837494,
+  "nb_mean_diff": -0.02326802132964547
+ },
+ "P2": {
+  "best_rep": "rp",
+  "best_base": "resnet1d",
+  "f1_rep": 0.9717943890371675,
+  "f1_base": 0.9729481168552103,
+  "delta": -0.0011537278180427935,
+  "p": 0.9159564802214797,
+  "p_holm": 1.0,
+  "nb_mean_diff": -0.0011537278180428082
+ }
+}

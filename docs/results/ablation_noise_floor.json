@@ -1,0 +1,20 @@
+{
+ "source": "Phase 9 runs, lr=1e-4, t in {0,1,2}: best internal-val macro-F1; cells = 6 methods x 15 split-folds",
+ "rule": "15-fold mean difference indistinguishable if |d| < delta_mean15 = 1.96 sigma sqrt(2/15); single fold if |d| < delta_single = 1.96 sigma sqrt(2)",
+ "P3": {
+  "sigma_seed": 0.01235493537512516,
+  "delta_mean15": 0.008842313687260144,
+  "delta_single": 0.03424613365270044,
+  "median_abs_pair_diff": 0.0112472240131814,
+  "p95_abs_pair_diff": 0.03706442147122068,
+  "n_cells": 90
+ },
+ "P2": {
+  "sigma_seed": 0.010841442652587005,
+  "delta_mean15": 0.007759120857048179,
+  "delta_single": 0.030050945860558224,
+  "median_abs_pair_diff": 0.0,
+  "p95_abs_pair_diff": 0.03237742830712298,
+  "n_cells": 90
+ }
+}

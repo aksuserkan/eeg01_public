@@ -203,22 +203,23 @@ for P, name in (("P3", "ablation_candidates"), ("P2", "ablation_candidates_p2"))
         x = np.arange(len(a))
         base = a.loc["c0", "val_f1_mean"]
         ax.axhspan(base - fl[P]["delta_mean15"], base + fl[P]["delta_mean15"], color="#dddddd", lw=0, zorder=0)
-        ax.bar(x - 0.18, a.val_f1_mean, 0.34, color=COL[m], label="internal val (selection)", zorder=2)
-        ax.bar(x + 0.18, a.test_f1_mean_t0, 0.34, color="white", edgecolor=COL[m], hatch="////", lw=0.8,
-               label="test, t=0 (descriptive)", zorder=2)
-        for xi, n in zip(x, a.n_selected):
-            ax.text(xi, 0.705, str(n), ha="center", va="bottom", fontsize=6, color=INK2)
-        ax.set_xticks(x, [lab.replace(" (frozen)", "*") for lab in a.label], rotation=55, ha="right", fontsize=5.5)
+        ax.scatter(x - 0.12, a.val_f1_mean, s=22, color=COL[m], label="internal val (selection)", zorder=3)
+        ax.scatter(x + 0.12, a.test_f1_mean_t0, s=22, color="white", edgecolor=COL[m], lw=1.2, marker="s",
+                   label="test, t=0 (descriptive)", zorder=3)
+        ax.set_xticks(x, [f"{lab.replace(' (frozen)', '*')} ({n})" for lab, n in zip(a.label, a.n_selected)],
+                      rotation=55, ha="right", fontsize=5.5)
         ax.set_title(LABEL[m], fontsize=7.5)
-        ax.set_ylim(0.70, 1.005)
+        ax.set_ylim(0.86, 1.0)
     axes[0, 0].set_ylabel("Macro-F1 (mean of 15 split-folds)")
     axes[1, 0].set_ylabel("Macro-F1 (mean of 15 split-folds)")
     h, lab = axes[0, 0].get_legend_handles_labels()
-    fig.legend(h, lab, loc="upper center", ncol=2, frameon=False, fontsize=7)
+    fig.legend(h, lab, loc="upper center", ncol=2, frameon=False, fontsize=7, bbox_to_anchor=(0.5, 1.0))
     fig.text(0.01, 0.005, f"{P}. * frozen default. Grey band: c0 val ± retraining floor δ = {fl[P]['delta_mean15']:.3f}."
-             " Numbers above axis: times selected (of 15).", fontsize=5.5, color=INK2)
-    fig.subplots_adjust(top=0.9)
-    save(fig, name)
+             " (n): times selected (of 15).", fontsize=5.5, color=INK2)
+    fig.tight_layout(rect=(0, 0.02, 1, 0.94))
+    for ext in ("png", "pdf"):
+        fig.savefig(FIG / f"{name}.{ext}", dpi=300)
+    plt.close(fig)
 
 # selection histogram heatmap
 fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.4))
