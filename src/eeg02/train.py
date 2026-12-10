@@ -33,10 +33,17 @@ IMNET_STD = (0.229, 0.224, 0.225)
 SIGNAL_METHODS = {"resnet1d"}   # ham sinyal girdili yöntemler; diğerleri PNG önbelleğinden görüntü
 
 
+AUG_SUFFIX = "_noiseaug"   # Faz 14 B: aynı yöntem, eğitim fold'una çevrimiçi gürültü (önbellek/model = taban yöntem)
+
+
+def base_method(method: str) -> str:
+    return method.removesuffix(AUG_SUFFIX)
+
+
 def is_signal(method: str) -> bool:
-    """'resnet1d' ya da Faz 13 varyantı 'p13_resnet1d_cX'."""
+    """'resnet1d' ya da Faz 13 varyantı 'p13_resnet1d_cX' (Faz 14 '_noiseaug' soneki yok sayılır)."""
     from .phase13 import is_signal_method
-    return is_signal_method(method)
+    return is_signal_method(base_method(method))
 LR_GRID = (1e-4, 3e-4, 1e-3)
 
 
@@ -126,6 +133,7 @@ def load_signal_inputs(cfg: dict, seg_ids: list[str], subdir: str = "clean", spe
 
 
 def load_inputs(cfg: dict, method: str, seg_ids: list[str], subdir: str = "clean") -> torch.Tensor:
+    method = base_method(method)
     if is_signal(method):
         from .phase13 import signal_spec
         return load_signal_inputs(cfg, seg_ids, subdir, signal_spec(method))
@@ -145,6 +153,7 @@ def prep_fn(method: str):
 
 
 def build_net(method: str, n_classes: int, dropout: float, pretrained: bool = True) -> nn.Module:
+    method = base_method(method)
     if is_signal(method):
         from .models_1d import build_resnet1d
         from .phase13 import signal_spec
@@ -201,9 +210,11 @@ def _labels(cfg: dict, protocol: str, sp: dict) -> tuple[dict, int]:
 
 def run_fold(cfg: dict, protocol: str, method: str, rep: int, fold: int, force: bool = False,
              max_epochs: int | None = None, lr: float | None = None, t: int = 0, train_only: bool = False,
-             out_dir: Path | None = None) -> dict:
+             out_dir: Path | None = None, epoch_aug=None) -> dict:
     """Bir koşu. train_only=True: yalnız eğitim + iç val (test YÜKLENMEZ); test tahmini sonra `predict_test` ile.
-    train_only=False: mevcut D1 davranışı (eğitimden hemen sonra test tahmini)."""
+    train_only=False: mevcut D1 davranışı (eğitimden hemen sonra test tahmini).
+    epoch_aug (Faz 14 B): callable(epoch, train_seg_ids) -> (positions, tensor) | None; yalnız eğitim girdilerinin
+    o epoch'luk kopyasındaki satırları değiştirir (val/test temiz önbellekten)."""
     tc = cfg["train"]
     lr = tc["lr"] if lr is None else float(lr)
     d = out_dir or run_dir(cfg, protocol, method, rep, fold, lr, t)
@@ -251,6 +262,13 @@ def run_fold(cfg: dict, protocol: str, method: str, rep: int, fold: int, force: 
         t0 = time.perf_counter()
         model.train()
         perm = torch.randperm(n, generator=gen).to(dev)
+        Xtr_ep = Xtr_gpu
+        if epoch_aug is not None:
+            a = epoch_aug(ep, sp["train"])
+            if a is not None:
+                pos, xa = a
+                Xtr_ep = Xtr_gpu.clone()
+                Xtr_ep[torch.as_tensor(pos, device=dev)] = xa.to(dev, dtype=Xtr_ep.dtype)
         tl = 0.0
         for i in range(0, n, bs):
             idx = perm[i:i + bs]
@@ -259,7 +277,7 @@ def run_fold(cfg: dict, protocol: str, method: str, rep: int, fold: int, force: 
                 continue
             for g in opt.param_groups:
                 g["lr"] = lr_at(step, spe, tc["warmup_epochs"], total, lr)
-            xb = prep(Xtr_gpu[idx])
+            xb = prep(Xtr_ep[idx])
             with torch.autocast("cuda", dtype=torch.float16, enabled=dev.type == "cuda"):
                 loss = crit(model(xb).float(), ytr[idx])
             if not torch.isfinite(loss):
