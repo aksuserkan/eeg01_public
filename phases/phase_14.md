@@ -1,6 +1,6 @@
 # Faz 14 — Yapısal kararlılık ve gürültüyle eğitim (2–3 gün)
 
-**Durum:** TAMAMLANDI (Faz 15 onayı bekleniyor; başlatma onayı 2026-12-10: "Faz 14 uygula") · **Önkoşul:** Faz 13 raporu onaylandı + **eğitim için açık onay** (bölüm B) · **Okunacaklar:** CLAUDE.md (Sızıntı: çoğaltma yalnız eğitim fold'unda), `todo.md` §2.2 (L3, L11), `phases/phase_5.md` Rapor (bulgular), `docs/reports/[redacted: internal project]_karsilastirma_ve_oneriler.md` §5 madde 10, 11
+**Durum:** TAMAMLANDI (Faz 15 onayı bekleniyor; başlatma onayı 2026-12-10: "Faz 14 uygula") · **Önkoşul:** Faz 13 raporu onaylandı + **eğitim için açık onay** (bölüm B) · **Okunacaklar:** CLAUDE.md (Sızıntı: çoğaltma yalnız eğitim fold'unda), `todo.md` §2.2 (L3, L11), `phases/phase_5.md` Rapor (bulgular), iç değerlendirme notu
 
 Amaç: Tartışmadaki test edilmemiş hipotezleri sınamak. (H1) 10 dB'de Healthy'ye kayma yüksek frekans içeriğinden kaynaklanıyor. (H2) Alan havuzlama NVG/HVG bilgisini siliyor. (H3) Kırılganlık temsilden mi yoksa eğitim politikasından mı geliyor?
 

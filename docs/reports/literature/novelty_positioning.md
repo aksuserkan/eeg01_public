@@ -115,9 +115,8 @@ state that the spectral and raw-signal baselines scored higher on clean data.
 ## 7. Relation to earlier work by the authors
 
 Decision 2026-12-08: eeg02 is an **independent study**. The authors' only published earlier work is the ICADA 2025
-conference paper (`aksu2025`), which applied the Connectogram to Bonn with an image-level split. The trial project
-[redacted: internal project] was not published and was discontinued; it is not cited and its results are not used as evidence. Its code,
-search queries and templates were reused internally only.
+conference paper (`aksu2025`), which applied the Connectogram to Bonn with an image-level split. Unpublished
+internal trials are not cited and their results are not used as evidence.
 
 ## 8. Open items
 

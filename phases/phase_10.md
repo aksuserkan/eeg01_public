@@ -1,11 +1,11 @@
 # Faz 10 — Literatür ve yenilik denetimi, başlık/çerçeve, künye ve yazar maddeleri (1–2 gün)
 
-**Durum:** TAMAMLANDI (2026-12-09; yalnız yazar girdisi gerektiren 3 madde açık, Faz 16'ya devredildi) · **Önkoşul:** Faz 9 raporu onaylandı (senaryo A/B/C belli) · **Okunacaklar:** CLAUDE.md (Makale yapısı), `docs/reports/[redacted: internal project]_karsilastirma_ve_oneriler.md` §4, §5 madde 4, 5, 7, `phases/phase_9.md` Rapor
+**Durum:** TAMAMLANDI (2026-12-09; yalnız yazar girdisi gerektiren 3 madde açık, Faz 16'ya devredildi) · **Önkoşul:** Faz 9 raporu onaylandı (senaryo A/B/C belli) · **Okunacaklar:** CLAUDE.md (Makale yapısı), iç değerlendirme notu, `phases/phase_9.md` Rapor
 
 Deney yok. Çerçeve Faz 9 senaryosuna göre kurulur.
 
 ## Görevler
-- [x] **Kayıtlı literatür taraması:** `[redacted: internal project]/docs/q1/literature/{search_log.md, evidence_matrix.csv, novelty_positioning.md}` başlangıç alınır, güncellenip eeg02'ye taşınır → `docs/reports/literature/{search_log.md, evidence_matrix.csv}`. Her sorgu için tarih, veri tabanı, sorgu metni ve sonuç sayısı kaydedilir. PubMed + Google Scholar/Crossref erişimle yapılır; Scopus, WoS ve IEEE Xplore erişimi yoksa açık madde olarak bırakılır. PRISMA şartları karşılanmadan "systematic review" denmez.
+- [x] **Kayıtlı literatür taraması:** önceki iç tarama başlangıç alınır, güncellenip eeg02'ye taşınır → `docs/reports/literature/{search_log.md, evidence_matrix.csv}`. Her sorgu için tarih, veri tabanı, sorgu metni ve sonuç sayısı kaydedilir. PubMed + Google Scholar/Crossref erişimle yapılır; Scopus, WoS ve IEEE Xplore erişimi yoksa açık madde olarak bırakılır. PRISMA şartları karşılanmadan "systematic review" denmez.
 - [ ] **En yakın rakip** *(kısmen: künye doğrulandı, `refs.bib`'e eklendi, Related Work'te özete dayalı fark yazıldı; tam metin okunmadı — kapalı erişim, yazardan istenir → Faz 16)*: Sönmez 2026 (Comput. Biol. Med.; Bonn, sızıntı kontrollü, 7 görüntü kodlaması × 10 omurga, Holm) künyesi doğrulanır, tam metin okunur (kapalı erişimse kullanıcıdan istenir). GroupKFold grubu, gürültü/maliyet raporu olup olmadığı ve VG/RP içerip içermediği matrise yazılır. `refs.bib`'e eklenir, Related Work'te fark açıklanır.
 - [x] 2025–2026 VG/RP/görüntü dönüşümü + EEG nöbet çalışmaları ve STFT/1D-CNN Bonn sonuçları taranır. Faz 9 baseline'ları için literatür bağlamı (tipik Bonn spektrogram/1D-CNN skorları, protokol farkıyla) yazılır.
 - [x] **Yenilik iddiaları:** "first", "novel" vb. ifadeler taramaya göre sınırlanır. En fazla 3 test edilebilir boşluk. Katkı listesi Faz 9 senaryosuna göre yeniden yazılır.
@@ -15,10 +15,10 @@ Deney yok. Çerçeve Faz 9 senaryosuna göre kurulur.
   - C: kullanıcıyla birlikte belirlenir.
 
   Seçilen başlık CLAUDE.md "Proje" satırına ve `todo.md` başlığına işlenir (kullanıcı onayıyla).
-- [x] **[redacted: internal project] ile ilişki (yayın etiği):** iki projenin aynı soruyu farklı tasarımla yanıtlaması kullanıcıyla konuşulur. Karar kaydedilir: birleştirme / ayrı konumlama / birini geri çekme. Ayrı konumlanırsa fark (tam-segment VG, tekrarlı gruplu CV, Nadeau-Bengio, baseline'lar) Introduction'da açıkça yazılır.
-- [ ] **Künye** *(kısmen: künye tamamlandı; basılı başlığın teyidi yazardan → Faz 16)*: `aksu2025` → *5th International Artificial Intelligence and Data Science Congress (ICADA 2025): Full Papers and Abstracts*, ed. Alaybeyoğlu & Çakır, İzmir Kâtip Çelebi University Press, s. 287–298, E-ISBN 978-625-95496-4-4 ([redacted: internal project] `plan/faz-07-son-kontrol.md` Ek 3). Basılı başlık kullanıcıyla teyit edilir.
-- [ ] **Açık yazar maddeleri** *(yazar girdisi bekleniyor → Faz 16)* (yalnız kullanıcıdan alınır, uydurulmaz): hedef dergi + Clarivate MJL'de gönderim tarihindeki çeyrek (aday listesi: [redacted: internal project] `docs/q1/manuscript/journal_fit_matrix.csv`), İKÇÜ telif politikası, Zenodo DOI ve repo URL, finansman, çıkar çatışması, yazar katkıları (CRediT), ~~Andrzejak 2001 N/F konumları~~ (çözüldü 2026-12-09, metin özete indirildi).
-- [x] `docs/reports/reviewer_risks.md`: [redacted: internal project] R1–R11 biçiminde hakem eleştirisi → çalışmanın yanıtı → kalan risk tablosu (öneri madde 18).
+- [x] **yayımlanmamış iç deneme ile ilişki (yayın etiği):** iki projenin aynı soruyu farklı tasarımla yanıtlaması kullanıcıyla konuşulur. Karar kaydedilir: birleştirme / ayrı konumlama / birini geri çekme. Ayrı konumlanırsa fark (tam-segment VG, tekrarlı gruplu CV, Nadeau-Bengio, baseline'lar) Introduction'da açıkça yazılır.
+- [ ] **Künye** *(kısmen: künye tamamlandı; basılı başlığın teyidi yazardan → Faz 16)*: `aksu2025` → *5th International Artificial Intelligence and Data Science Congress (ICADA 2025): Full Papers and Abstracts*, ed. Alaybeyoğlu & Çakır, İzmir Kâtip Çelebi University Press, s. 287–298, E-ISBN 978-625-95496-4-4. Basılı başlık kullanıcıyla teyit edilir.
+- [ ] **Açık yazar maddeleri** *(yazar girdisi bekleniyor → Faz 16)* (yalnız kullanıcıdan alınır, uydurulmaz): hedef dergi + Clarivate MJL'de gönderim tarihindeki çeyrek (aday listesi: iç dergi listesi), İKÇÜ telif politikası, Zenodo DOI ve repo URL, finansman, çıkar çatışması, yazar katkıları (CRediT), ~~Andrzejak 2001 N/F konumları~~ (çözüldü 2026-12-09, metin özete indirildi).
+- [x] `docs/reports/reviewer_risks.md`: R1–R11 biçiminde hakem eleştirisi → çalışmanın yanıtı → kalan risk tablosu (öneri madde 18).
 
 ## Çıktılar
 `docs/reports/literature/`, `docs/reports/reviewer_risks.md`, güncel `refs.bib`, kararlar Rapor'da.
@@ -29,12 +29,12 @@ Deney yok. Çerçeve Faz 9 senaryosuna göre kurulur.
 
 ---
 ## Rapor
-**Durum:** son rapor (2026-12-09). Ara rapor 2026-12-08. Başlık ve [redacted: internal project] kararları verildi; makale çerçevesi yeni başlığa göre yeniden yazıldı. Yalnız yazar girdisi gerektiren 3 madde açık ve Faz 16'ya devredildi (aşağıda).
+**Durum:** son rapor (2026-12-09). Ara rapor 2026-12-08. Başlık ve yayımlanmamış iç deneme kararları verildi; makale çerçevesi yeni başlığa göre yeniden yazıldı. Yalnız yazar girdisi gerektiren 3 madde açık ve Faz 16'ya devredildi (aşağıda).
 
 ### Yapılanlar
 - **Literatür taraması:** 2026-12-07 güncelleme koşusu commit'lendi (`scripts/23_p10_literature_search.py`, `configs/literature.yaml`, `docs/reports/literature/{search_log.md, evidence_matrix.csv, search_runs/20261207/}`).
   - Taranan veri tabanları: PubMed, Europe PMC, OpenAlex, arXiv. Q1–Q9 sorguları, hiçbiri hata vermedi.
-  - 1301 tekil kayıt; bunların 484'ü [redacted: internal project]'in taramasında yoktu. Bu yenilerden E31–E36 matrise eklendi.
+  - 1301 tekil kayıt; bunların 484'ü yayımlanmamış iç denemenin taramasında yoktu. Bu yenilerden E31–E36 matrise eklendi.
   - "Systematic review" denmiyor. Scopus, WoS ve IEEE Xplore taranmadı (açık madde).
 - **Bağlam, yenilik denetimi, boşluklar, katkılar, başlık adayları:** `docs/reports/literature/novelty_positioning.md`.
   - Taslakta "first/novel/SOTA/outperform" ifadesi yok. Tek yanlış ifade başlıktaki "Graph-Based" (RP bir graf değil).
@@ -43,11 +43,11 @@ Deney yok. Çerçeve Faz 9 senaryosuna göre kurulur.
 - **Künyeler (`refs.bib`):**
   - `aksu2025` tamamlandı: editörler, İKÇÜ Yayınevi, s. 287–298, E-ISBN. Önceki dosyadaki fazladan `}` satırı da kaldırıldı.
   - Crossref ile doğrulanıp eklendi: `sonmez2026` (CBM 214:111896), `yan2026` (EIJ 34:100986), `ashraf2026` (preprint), `kashefiamiri2025` (Sci Rep 15:32820). BibTeX hatasız.
-- **`docs/reports/reviewer_risks.md`:** R1–R15. Yeni maddeler: R4 baseline'lar/negatif sonuç, R5 ayar adaleti, R11 post-hoc gürültü hikâyesi, R13 Sönmez örtüşmesi, R14 [redacted: internal project] örtüşmesi.
+- **`docs/reports/reviewer_risks.md`:** R1–R15. Yeni maddeler: R4 baseline'lar/negatif sonuç, R5 ayar adaleti, R11 post-hoc gürültü hikâyesi, R13 Sönmez örtüşmesi, R14 yayımlanmamış iç deneme örtüşmesi.
 
 ### Açık (yalnız yazardan)
 1. ~~Başlık~~ → **karar verildi** (aşağıda).
-2. ~~[redacted: internal project] ilişkisi~~ → **karar verildi** (aşağıda).
+2. ~~yayımlanmamış iç deneme ilişkisi~~ → **karar verildi** (aşağıda).
 3. **Sönmez 2026 tam metni** (kapalı erişim; okunmadı).
 4. **ICADA 2025 basılı başlığı.**
 5. **Diğer yazar maddeleri:** hedef dergi + MJL çeyreği, İKÇÜ telif politikası, Zenodo DOI/repo URL, finansman, çıkar çatışması, CRediT. ~~Andrzejak 2001 N/F konumları~~ → çözüldü 2026-12-09 (aşağıda).
@@ -57,10 +57,10 @@ Deney yok. Çerçeve Faz 9 senaryosuna göre kurulur.
   - İşlendiği yerler: CLAUDE.md, `todo.md`, `main.tex` (başlık + kısa başlık), `supplementary.tex`. PDF'ler yeniden derlendi.
   - **Güncelleme 2026-12-09 — Başlık = T1-C** (kullanıcı kararı): *Connectogram, Visibility Graph and Recurrence Plot Images of EEG versus Spectral and Raw-Signal Baselines for Seizure Classification: A Pre-Registered, Leakage-Controlled Comparison*. Gerekçe: Connectogram (ICADA 2025'te önerilen yöntem) başlıkta görünür, ama dört yöntem eşit adlandırıldığı için "önerilen yöntem kazandı" izlenimi verilmez; "Graph-based" aile adı kalktığından RP sorunu da çözülür. Kısa başlık: *Connectogram, VG and RP EEG Images vs. Strong Baselines*. Metinde Connectogram'ın ICADA 2025'te önerildiği açıkça yazılır; bu makalede yeni yöntem olarak sunulmaz.
   - Özet ve metin henüz eski çerçevede. Çerçeve Faz 16'da yeniden yazılacak.
-- **[redacted: internal project]:** yayımlanmamış, deneme olarak yapılmış ve sonlandırılmış bir çalışma. **eeg02 bağımsız bir çalışma.**
-  - [redacted: internal project]'e atıf ya da gönderme yapılmaz; [redacted: internal project] sonuçları kanıt olarak kullanılmaz. Kural CLAUDE.md'ye eklendi.
+- **İç deneme:** yayımlanmamış, deneme olarak yapılmış ve sonlandırılmış bir çalışma. **eeg02 bağımsız bir çalışma.**
+  - Yayımlanmamış iç denemeye atıf ya da gönderme yapılmaz; yayımlanmamış iç deneme sonuçları kanıt olarak kullanılmaz. Kural CLAUDE.md'ye eklendi.
   - Bölünmüş yayın riski yok; `reviewer_risks.md` R14 "Low" olarak güncellendi.
-  - Makale metninde zaten [redacted: internal project] göndermesi yoktu (grep ile kontrol edildi).
+  - Makale metninde zaten yayımlanmamış iç deneme göndermesi yoktu (grep ile kontrol edildi).
 
 ### Makale çerçevesinin yeniden yazılması (2026-12-09, kullanıcı isteğiyle)
 Kullanıcı, Faz 16'ya bırakılan iki açık maddenin şimdi uygulanmasını istedi: (1) özet ve metnin yeni çerçeveye (Senaryo C-ii, başlık T1-C) göre yeniden yazılması, (2) Connectogram'ın ICADA 2025'te önerildiğinin Introduction ve Methods'ta açıkça yazılması.

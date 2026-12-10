@@ -11,7 +11,7 @@ is low or heterogeneous, the generalisation claim is narrowed, not the protocol 
 
 ## 1. Data
 - PhysioNet CHB-MIT Scalp EEG Database v1.0.0 (ODC-By 1.0). Source: the existing read-only copy (856 files) at
-  `[redacted: local path]/raw/chbmit`, linked read-only as `data_root/chbmit/raw`. Every file's SHA-256 is
+  a local read-only directory, linked read-only as `data_root/chbmit/raw`. Every file's SHA-256 is
   recomputed and must equal both the official `SHA256SUMS.txt` and the stored manifest. No file is modified.
 - Patient groups: chb21 = chb01 (same subject, PhysioNet description) → 23 groups (`P01`…`P24`, no `P21`); chb24
   has no SUBJECT-INFO row and is its own group (assumption, reported).
@@ -96,3 +96,5 @@ Decision: argmax (p_ictal > 0.5); no threshold tuning.
 ## 9. Not allowed
 Test windows in any selection (lr, candidate, epoch, threshold, window length, channel). Re-running with other
 settings after seeing test results without a new, labelled pre-registration amendment.
+
+> *Edited 2026-12-11 after the fact: one reference to an internal path or project was replaced; nothing else changed. The registered text is in commit `804fd83`.*

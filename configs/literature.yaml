@@ -1,4 +1,4 @@
-# Phase 10: structured (not PRISMA-systematic) literature search. Q1-Q7 = [redacted: internal project] Q1 Phase 1 queries (2026-10-27),
+# Phase 10: structured (not PRISMA-systematic) literature search. Q1-Q7 = queries of an earlier internal search (2026-10-27),
 # Q8-Q9 added for the Phase 9 baselines and leakage-controlled Bonn benchmarks. Scopus, Web of Science and IEEE
 # Xplore need subscription/API key -> logged as not queried.
 window: {from_year: 2023, to_year: 2026}

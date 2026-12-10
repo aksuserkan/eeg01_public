@@ -27,7 +27,7 @@
 ### Yapılanlar
 - `src/eeg02/reps/{common,_visibility,connectogram,nvg,hvg,rp}.py`; `reps/__init__.py` → `METHODS`, `transform(method, x)`. Arayüz: `transform(x: float[4096]) -> uint8[224,224,3]`; her modül `raw_shape(n)` ile ham çıktı boyutunu verir. Parametreler `configs/common.yaml` altında `reps:` bölümünde (CLAUDE.md'deki değerler, yeni karar yok).
 - **Yeniden boyutlandırma:** tam alan-ağırlıklı örnekleme (`area_matrix`); küçültmede `cv2.INTER_AREA` ile aynı (testle doğrulandı), büyütmede (Connectogram 63→224 sütun) yeni değer üretmeyen kutu süzgeç.
-- **Connectogram:** [redacted: internal project]'deki doğrulanmış yeniden uygulama temel alındı, vektörize (63 pencere × 3 jump, ~5 ms/segment). Ham boyut **256×63×3**. min-max = matris/maks (min her sütunda 0, testle doğrulandı).
+- **Connectogram:** yayımlanmamış iç denemedeki doğrulanmış yeniden uygulama temel alındı, vektörize (63 pencere × 3 jump, ~5 ms/segment). Ham boyut **256×63×3**. min-max = matris/maks (min her sütunda 0, testle doğrulandı).
 - **NVG/HVG:** `ts2vg`, tüm segment, yönsüz, ağırlıksız (`weighted=None`); seyrek komşuluk → alan havuzlama (4096→224) → 3 kanal. ~2–20 ms.
 - **RP:** m=3, **τ=1 (a priori seçildi; AMI kullanılmadı, böylece `transform` fold-bağımsız ve L6'ya uygun)**, Öklid, ε = off-diagonal uzaklıkların %10 kantili (örnek başına), ikili 4094×4094 → alan havuzlama → 3 kanal. ~0.1 s.
 - **Yoğunluk ölçeği (yeni, belgelenmesi gereken karar):** NVG/HVG/RP havuzlanmış yoğunluğu ham halde çok sönük olduğundan örnek başına **maksimuma bölünür** (örnek-başı, L5'e uygun, afin değişmezliği bozmaz). Protokol bu konuda sessizdi; itiraz varsa söyleyin.
@@ -43,7 +43,7 @@
 | RP | 4094×4094 | 16 760 836 | 150 528 |
 
 ### Sapma — Connectogram ≠ yazarların kodu (karar gerekebilir)
-Kabul koşulu "bildirideki çıktıyla uyuşmazsa dur ve bildir". Bildiride sayısal bir çıktı yok; yazarların `gGram` kodu (`/mnt/data/yedek/.../graph/graphGramSlice.py`) ile 500 segmentte karşılaştırıldı: **hiçbir segment birebir aynı değil**. Medyan ortalama |fark| = %0.60 tam ölçek (maks %1.07), pencere sütunlarının medyan %78'i değişiyor. Neden: orijinalde `prev = y[:windowSize]` bir *görünümdür* ve pencereyi yerinde bozar, katmanlar arasında sızar; ben ([redacted: internal project] D5 kararındaki gibi) kopyalıyorum. Kopya sürümü, orijinal iç döngünün birebir portuyla (alias yok) testte tam eşit. Orijinal davranışı istiyorsanız `alias` uyumluluk seçeneği eklenebilir; bu ancak sizin kararınızla olur (protokol değişikliği).
+Kabul koşulu "bildirideki çıktıyla uyuşmazsa dur ve bildir". Bildiride sayısal bir çıktı yok; yazarların `gGram` kodu (`/mnt/data/yedek/.../graph/graphGramSlice.py`) ile 500 segmentte karşılaştırıldı: **hiçbir segment birebir aynı değil**. Medyan ortalama |fark| = %0.60 tam ölçek (maks %1.07), pencere sütunlarının medyan %78'i değişiyor. Neden: orijinalde `prev = y[:windowSize]` bir *görünümdür* ve pencereyi yerinde bozar, katmanlar arasında sızar; ben kopyalıyorum. Kopya sürümü, orijinal iç döngünün birebir portuyla (alias yok) testte tam eşit. Orijinal davranışı istiyorsanız `alias` uyumluluk seçeneği eklenebilir; bu ancak sizin kararınızla olur (protokol değişikliği).
 
 ### Diğer notlar
 - NVG/HVG görüntüleri tüm segmentte köşegene yığılıyor (yerel görünürlük); bu temsilin doğası, ayar yapılmadı.

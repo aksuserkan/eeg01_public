@@ -1,6 +1,6 @@
 # Faz 11 — İstatistik genişletme: etki büyüklüğü, kalibrasyon, hata analizi (1–2 gün)
 
-**Durum:** TAMAMLANDI (2026-12-09; Faz 12 onayı bekleniyor) · **Önkoşul:** Faz 10 raporu onaylandı · **Okunacaklar:** CLAUDE.md (Deneyler D1), `todo.md` §10 (istatistik kaynakları), `docs/reports/[redacted: internal project]_karsilastirma_ve_oneriler.md` §5 madde 3, 13
+**Durum:** TAMAMLANDI (2026-12-09; Faz 12 onayı bekleniyor) · **Önkoşul:** Faz 10 raporu onaylandı · **Okunacaklar:** CLAUDE.md (Deneyler D1), `todo.md` §10 (istatistik kaynakları), iç değerlendirme notu
 
 **Eğitim yok.** Yalnız mevcut OOF olasılıklarını okur (D1, Faz 9 `d1b`, D3).
 

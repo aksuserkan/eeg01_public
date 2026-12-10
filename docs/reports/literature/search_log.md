@@ -3,8 +3,7 @@
 This is a **structured, logged search**, not a systematic review (single screener, no registered protocol, no
 risk-of-bias assessment, three databases not queried). The paper must not call it a systematic review.
 
-Baseline: the [redacted: internal project] Q1 Phase 1 search (2026-10-27; 951 unique records screened, evidence entries E01–E30), copied
-from `[redacted: internal project]/docs/q1/literature/`. This log adds an update run on **2026-12-07** with the same seven queries (Q1–Q7)
+Baseline: an earlier internal search (2026-10-27; 951 unique records screened, evidence entries E01–E30). This log adds an update run on **2026-12-07** with the same seven queries (Q1–Q7)
 and two new ones (Q8, Q9) for the Phase 9 baselines and for leakage-controlled Bonn work.
 
 ## 1. Databases
@@ -22,7 +21,7 @@ and two new ones (Q8, Q9) for the Phase 9 baselines and for leakage-controlled B
 
 Queries: `configs/literature.yaml`; run: `python scripts/23_p10_literature_search.py`; outputs:
 `docs/reports/literature/search_runs/20261207/` (`search_counts.csv`, `screening_candidates.csv`,
-`new_since_[redacted: internal project].csv`, `search_meta.json`); raw responses under `<data_root>/logs/literature/20261207/`.
+`new_since_baseline.csv`, `search_meta.json`); raw responses under `<data_root>/logs/literature/20261207/`.
 No query failed.
 
 | Query | PubMed | Europe PMC | OpenAlex | arXiv |
@@ -37,7 +36,7 @@ No query failed.
 | Q8 (new) Bonn + spectrogram/STFT/1D-CNN | 6 / 10 | 145 / 248 | 116 / 153 | 0 / 2 |
 | Q9 (new) seizure + leakage/subject-wise + Bonn | 1 / 3 | 88 / 317 | 92 / 103 | 3 / 3 |
 
-1301 unique records (≤ 200 per query and database); **484 not among the 951 [redacted: internal project] records**.
+1301 unique records (≤ 200 per query and database); **484 not among the 951 records of the earlier search**.
 OpenAlex counts rose sharply versus 2026-10-27 (e.g. Q3 882 → 1243) because its relevance search is not Boolean;
 only screened records matter.
 
@@ -71,5 +70,5 @@ only screened records matter.
 
 ## 5. Limitations
 
-As in [redacted: internal project]: single screener; no Scopus/WoS/IEEE Xplore; Europe PMC full-text matching and OpenAlex ranking
+Single screener; no Scopus/WoS/IEEE Xplore; Europe PMC full-text matching and OpenAlex ranking
 inflate counts. Re-run shortly before submission and screen the difference.

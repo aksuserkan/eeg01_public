@@ -21,7 +21,7 @@
   6. ablasyon
 - [x] **Methods:** baseline tanımları, lr bütçesi, seed/split tasarımı, yeni gürültü türleri, ablasyon arama uzayı ve ön-kayıtlar (commit hash'leriyle).
 - [x] **Discussion/Limitations:** desteklenen ilişkiler ile hipotezler ayrılır. 1D-ResNet'in ImageNet ön-eğitimsiz olduğu, Bonn segment-düzeyi değerlendirmenin iyimserliği, CHB-MIT tek kanal sınırı ve negatif bulgular yazılır.
-- [x] Önceki bildiri (%91, ResNet50; `aksu2025`) ile ilişki ve bu çalışmanın ona göre genişlemesi yazılır. [redacted: internal project]'e atıf ya da gönderme yapılmaz (Faz 10 kararı: eeg02 bağımsız çalışma; CLAUDE.md).
+- [x] Önceki bildiri (%91, ResNet50; `aksu2025`) ile ilişki ve bu çalışmanın ona göre genişlemesi yazılır. Yayımlanmamış iç denemeye atıf ya da gönderme yapılmaz (Faz 10 kararı: eeg02 bağımsız çalışma; CLAUDE.md).
 - [x] `scripts/12_check_numbers.py` ve `11_repro_check.py` tüm yeni tablolara genişletilir. Tablolar ve figürler yalnız script çıktısından alınır.
 - [x] Ek materyal paketi güncellenir: tüm config'ler, fold/hasta manifestleri, ön-kayıt dosyaları, ek figürler, `env.txt`.
 - [ ] Dergi şablonu (Faz 10'da seçilen), kelime/özet sınırları, beyanlar (yalnız kullanıcı girdisiyle), Zenodo arşivi ve DOI.
@@ -50,12 +50,16 @@
 ### Sapmalar / notlar
 - **Eski audit ifadesi düzeltildi:** "eğitim kodu koşulardan beri değişmedi" Faz 8'de doğruydu, kod sonra genişletildi. `11_repro_check.py` da `connectogram_v1` dizinine ve `val_loss` sütununa uyarlandı; kod farkı artık hata değil, kayıt.
 - **Dirty koşular:** 3544 koşunun 1711'i `dirty`; ek materyalde açıkça yazıldı.
-- **[redacted: internal project] izleri:** ek paketteki iki ön-kayıt kopyasında ve `common.yaml`'da gizlendi; ön-kayıtlarda işaretli, özgün SHA-256 listeli. **Git deposunda izler duruyor; depo herkese açılmadan önce karar gerekir.**
+- **İç deneme izleri:** 2026-12-11'de çalışma ağacından kaldırıldı; git geçmişi yeniden yazılmadı (makaledeki ön-kayıt commit hash'leri geçerli kalsın diye).
 
 ### Açık (yazardan)
-1. Hedef dergi (şablon ve sınırlar buna bağlı; şu an IEEEtran).
+1. ~~Hedef dergi~~ → **Scientific Reports** (2026-12-11; seçimi kullanıcı Claude'a bıraktı). Yedek: PLOS ONE.
+   - Gerekçe: dergi yalnız bilimsel geçerliliğe bakıyor ve negatif sonuçları açıkça kabul ediyor ("report negative results"). Kabul oranı adaylar içinde en yüksek görünen (≈ %50; 2022 tarihli bilgi, güncelliği doğrulanmadı). PLOS ONE ≈ %26 (ikincil kaynak), IEEE Access %27.
+   - Sınırlar: başlık ≤ 20 sözcük (bizimki 21), özet ≤ 200 (bizimki ≈ 220), ana metin ≤ 4500 (Methods hariç), figür + tablo ≤ 8, Springer Nature LaTeX şablonu.
+   - Açık: APC (≈ 2700–2850 USD, doğrulanmadı), gönderim günü Clarivate MJL'de SCIE durumu.
 2. Depo URL'si ve Zenodo DOI (metindeki iki `[CHECK]`).
 3. Finansman, çıkar çatışması, CRediT.
 4. Sönmez 2026 tam metni; ICADA 2025 basılı başlığı; İKÇÜ telif politikası.
 5. Dış okuma: bir alan uzmanının eleştirel okuması önerilir.
 6. P2 maddeleri (EfficientNet-B0, Grad-CAM, GNN, Siena): ayrı onay.
+7. **Ön-kayıt beyanı:** Bonn baseline'ları ve CHB-MIT daha önce yayımlanmamış bir iç denemede çalışılmıştı (phase_9.md, phase_15.md). Makaledeki "Blind" sütunu bu yüzden kaldırıldı. Bunun makalede açıkça beyan edilip edilmeyeceği yazar kararı.

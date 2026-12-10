@@ -4,7 +4,7 @@ Raw-Signal Baselines for Seizure Classification: A Pre-Registered, Leakage-Contr
 supplementary.pdf      Supplementary Material (S1-S6)
 results/               All result tables behind the paper; results/tables: tables of the paper
 figures/               All figures (PDF)
-preregistrations/      Pre-registration documents; SHA256.txt lists the hash of each original and marks redacted copies
+preregistrations/      Pre-registration documents; SHA256.txt lists their hashes
 reproducibility/       Configuration, frozen Bonn fold files, run manifests (seeds, commits), audit results
                        (checklist.json), number check of the manuscript text, software versions, hardware
 chbmit/                CHB-MIT data card and frozen patient-group folds (no EEG data)

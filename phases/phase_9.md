@@ -1,13 +1,13 @@
 # Faz 9 — Güçlü baseline'lar ve "temsile neden gerek var?" karar kapısı (2–3 gün)
 
-**Durum:** TAMAMLANDI (2026-12-08; Senaryo C, kullanıcı kararı ii + iii) · **Önkoşul:** Faz 8 tamam + **bu faz için açık onay** (protokol genişlemesi: yeni yöntemler, yeni eğitimler) · **Okunacaklar:** CLAUDE.md (Sızıntı, Ortak hiperparametreler), `todo.md` §2.2 (L5–L8), §4, `docs/reports/[redacted: internal project]_karsilastirma_ve_oneriler.md` §5 madde 1, 6, 12
+**Durum:** TAMAMLANDI (2026-12-08; Senaryo C, kullanıcı kararı ii + iii) · **Önkoşul:** Faz 8 tamam + **bu faz için açık onay** (protokol genişlemesi: yeni yöntemler, yeni eğitimler) · **Okunacaklar:** CLAUDE.md (Sızıntı, Ortak hiperparametreler), `todo.md` §2.2 (L5–L8), §4, iç değerlendirme notu
 
-**Neden ilk faz:** [redacted: internal project] Q1 Faz 9–10'da, temiz Bonn verisinde STFT spektrogram + ResNet18 (macro-F1 0.973) ve ham sinyal 1D-ResNet (0.957) dört temsilin hepsini geçti; farkların çoğu Holm sonrası anlamlıydı. eeg02 bu baseline'ları içermiyor. Hakemin "temsile neden gerek var?" sorusu şu an yanıtsız. Bu fazın sonucu makalenin çerçevesini, başlığını (Faz 10) ve sonraki fazların önceliğini belirler. Bu yüzden diğer fazlardan önce yapılır.
+**Neden ilk faz:** Yayımlanmamış bir iç denemede, temiz Bonn verisinde STFT spektrogram + ResNet18 (macro-F1 0.973) ve ham sinyal 1D-ResNet (0.957) dört temsilin hepsini geçti; farkların çoğu Holm sonrası anlamlıydı. eeg02 bu baseline'ları içermiyor. Hakemin "temsile neden gerek var?" sorusu şu an yanıtsız. Bu fazın sonucu makalenin çerçevesini, başlığını (Faz 10) ve sonraki fazların önceliğini belirler. Bu yüzden diğer fazlardan önce yapılır.
 
 **Değişmeyenler:** dondurulmuş 30 split (`splits/{P3,P2}/`, gruplu), iç validation (%15), ağırlıklı CE (ağırlıklar eğitim fold'undan), augmentation yok, D3 gürültü üreteci ve tohumları. Mevcut 120 D1 koşusu ve D1–D3 sonuç dosyaları **üzerine yazılmaz**. Yeni sonuçlar ayrı dosyalara yazılır.
 
 ## 0. Ön karar (eğitimden önce kullanıcıya sorulur)
-- [x] **Connectogram uyumu** (öneri madde 6). (a) Yazarların `gGram` koduyla birebir uyumlu hale getir (`prev` kopya semantiği; [redacted: internal project] Q1 F2'de 500/500 eşitlik sağlandı), Connectogram önbelleği ile D1/D3 koşularını **yeni sürüm olarak** yeniden üret. (b) Mevcut sürümü koru, fark ek tabloda raporlanır. Seçim (a) ise bu fazdaki tüm karşılaştırmalar yeni Connectogram ile yapılır. Böylece baseline karşılaştırması sonradan tekrarlanmaz. Eski Connectogram sonuçları `connectogram_v1` etiketiyle saklanır.
+- [x] **Connectogram uyumu** (öneri madde 6). (a) Yazarların `gGram` koduyla birebir uyumlu hale getir (`prev` kopya semantiği), Connectogram önbelleği ile D1/D3 koşularını **yeni sürüm olarak** yeniden üret. (b) Mevcut sürümü koru, fark ek tabloda raporlanır. Seçim (a) ise bu fazdaki tüm karşılaştırmalar yeni Connectogram ile yapılır. Böylece baseline karşılaştırması sonradan tekrarlanmaz. Eski Connectogram sonuçları `connectogram_v1` etiketiyle saklanır.
 
 ## 1. Ön-kayıt (herhangi bir baseline eğitilmeden önce commit'lenir)
 - [x] `docs/reports/preregistration_phase9.md`: yöntem tanımları, hiperparametreler, ayar bütçesi, birincil sonlanım (P3 macro-F1), istatistik planı ve **karar kuralı (§4)**. Bu dosyanın commit hash'i Rapor'a yazılır. Sonuç görüldükten sonra yapılan her değişiklik *exploratory* diye etiketlenir.
@@ -33,7 +33,7 @@
 - [x] **Karar kuralı (ön-kayıtlı; birincil: P3, `lr_tuned`, macro-F1):**
   - **Senaryo A — rekabetçi:** en iyi temsil ile en iyi baseline arasında Holm sonrası anlamlı fark yok **ve** fark CI'ı [−0.02, +0.02] içinde. Çerçeve: "temsiller güçlü baseline'larla rekabetçi; ek olarak maliyet/dayanıklılık profili".
   - **Senaryo B — doğrulukta geride, başka eksende önde:** baseline temizde anlamlı üstün, ama en az bir temsil 10 veya 20 dB'de ya da uçtan uca maliyette baseline'dan anlamlı/açık biçimde üstün. Çerçeve: "doğruluk–dayanıklılık–maliyet ödünleşimi". Başlık ve özet temizde baseline'ların üstün olduğunu açıkça söyler.
-  - **Senaryo C — hiçbir eksende üstünlük yok:** katkı "sızıntı kontrollü karşılaştırma + negatif sonuç" düzeyine iner. Kullanıcıyla karar: (i) [redacted: internal project] ile tek makalede birleştirme, (ii) hedef dergiyi/iddiayı düşürme, (iii) Faz 12–15'teki deneylerle başka bir eksen arama (sonuç görülerek kurulan hipotez *exploratory* etiketlenir).
+  - **Senaryo C — hiçbir eksende üstünlük yok:** katkı "sızıntı kontrollü karşılaştırma + negatif sonuç" düzeyine iner. Kullanıcıyla karar: (i) yayımlanmamış iç deneme ile tek makalede birleştirme, (ii) hedef dergiyi/iddiayı düşürme, (iii) Faz 12–15'teki deneylerle başka bir eksen arama (sonuç görülerek kurulan hipotez *exploratory* etiketlenir).
 - [x] Rapor'da **"Temsile neden gerek var?"** sorusuna verilen yanıt tek paragrafta, yalnız bu fazın sayılarıyla yazılır.
 
 ## Çıktılar

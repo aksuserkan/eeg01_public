@@ -71,8 +71,8 @@ reps:
 
 # Faz 15: CHB-MIT (docs/reports/preregistration_phase15.md). Değiştirmeden önce kullanıcıya sor.
 chbmit:
-  source_raw: [redacted]          # salt okunur kaynak; data_root/chbmit/raw -> bağlantı
-  source_manifest: [redacted]
+  source_raw: null          # salt okunur kaynak: EEG02_CHBMIT_SOURCE ortam değişkeni; data_root/chbmit/raw -> bağlantı
+  source_manifest: null     # null: yalnız resmi SHA256SUMS.txt ile karşılaştırılır
   same_subject: {chb21: chb01}
   channel: F7-T7
   fs_in: 256

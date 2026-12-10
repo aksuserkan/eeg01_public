@@ -10,8 +10,8 @@
   },
   "n_records": 1786,
   "n_unique": 1301,
-  "n_new_vs_[redacted: internal project]": 484,
-  "[redacted: internal project]_baseline": "[redacted: local path]/results/q1_extension/20261027T103208Z_e532cf0_e4e845cefdfb/literature/screening_candidates.csv",
+  "n_new_vs_baseline": 484,
+  "baseline": "internal screening list of 2026-10-27",
   "raw_dir": "/mnt/data/datasets/eeg02/logs/literature/20261207",
   "not_queried": {
     "Scopus": "subscription required",

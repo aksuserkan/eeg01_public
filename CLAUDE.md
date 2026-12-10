@@ -16,10 +16,7 @@ Bu dosya, bu projede çalışan Claude oturumları için kalıcı kurallardır. 
 - Makale: *Connectogram, Visibility Graph and Recurrence Plot Images of EEG versus Spectral and Raw-Signal Baselines for Seizure Classification: A Pre-Registered, Leakage-Controlled Comparison* (SCI dergi; başlık T1-C, Faz 10'da 2026-12-09 kullanıcı onayıyla: dört yöntem adıyla, Connectogram ilk sırada; Senaryo C-ii çerçevesi. Önceki adaylar: T1 *Do Graph- and Recurrence-Based Image Representations of EEG Improve Seizure Classification? A Pre-Registered, Leakage-Controlled Comparison with Spectral and Raw-Signal Baselines* (2026-12-08); ilk başlık: *A Comparative Evaluation of Graph-Based EEG Representations for Epileptic Seizure Classification*).
 - Temel: Aksu, Akgül, Dinç (2025) Connectogram bildirisi; Türker & Aksu (2022) Appl. Acoust.
 - Karşılaştırılan temsiller: **Connectogram, NVG, HVG, RP**. Veri seti: **Bonn** (Z, O, N, F, S).
-- **[redacted: internal project] ile ilişki (kullanıcı kararı, 2026-12-08):** [redacted: internal project] yayımlanmamış, deneme olarak yapılmış ve sonlandırılmış bir çalışmadır. **eeg02 bağımsız bir çalışmadır.** Bu yüzden:
-  - Makalede, ek materyalde ve kapak mektubunda [redacted: internal project]'e atıf, gönderme ya da "önceki çalışmamız" ifadesi yoktur. [redacted: internal project] sonuçları eeg02 bulgusu ya da kanıtı olarak kullanılmaz.
-  - [redacted: internal project] yalnız iç kaynaktır: kod, literatür taraması ve şablonlar yeniden kullanılabilir. eeg02'nin sonuçları yalnız eeg02'nin kendi deneylerinden gelir.
-  - Bölünmüş yayın (salami) riski yoktur. [redacted: internal project] ile "ayrı konumlama" ya da birleştirme gerekmez. Yayımlanmış tek önceki çalışma ICADA 2025 bildirisidir (`aksu2025`).
+- **Bağımsız çalışma (kullanıcı kararı, 2026-12-08; izler 2026-12-11'de kaldırıldı):** eeg02 bağımsız bir çalışmadır. Yayımlanmış tek önceki çalışma ICADA 2025 bildirisidir (`aksu2025`). Yayımlanmamış iç denemelerin adı depoda, makalede, ek materyalde ve kapak mektubunda geçmez; sonuçları eeg02 bulgusu ya da kanıtı olarak kullanılmaz. Ön-kayıtlar için "hiçbir sonuç bilinmeden yazıldı" (blind) iddiası yazılmaz.
 - Kullanıcıyla iletişim **Türkçe**. Kod, yorumlar, figür etiketleri ve makale metni **İngilizce**.
 
 ## Çalışma kuralları
@@ -89,7 +86,7 @@ Bu dosya, bu projede çalışan Claude oturumları için kalıcı kurallardır. 
 
 ## CHB-MIT (Faz 15, ikinci veri seti; ayrıntı `docs/reports/preregistration_phase15.md`)
 
-- Kaynak: [redacted: internal project]'deki salt okunur kopya (`[redacted: local path]/raw/chbmit`, SHA-256 doğrulanır), `data_root/chbmit/raw` bağlantısı. Lisans ODC-By 1.0. [redacted: internal project]'e atıf yok; yalnız ham veri kaynağı.
+- Kaynak: PhysioNet CHB-MIT v1.0.0'ın yerel salt okunur kopyası (SHA-256 doğrulanır), `data_root/chbmit/raw` bağlantısı. Lisans ODC-By 1.0.
 - **Birim = hasta grubu** (chb21 = chb01 → 23 grup). Önce grup split'i (5 fold, dondurulmuş), sonra pencere. İç validation grup koruyan. Assert: train/val/test grup, kayıt, nöbet ve pencere hash kesişimi boş.
 - Kanal F7-T7; 256 → 173.6 Hz yeniden örnekleme; pencere 4096 örnek, hop 2048; pencere başına Bonn ön işlemesi aynen. Etiket: tam iktal = 1, ±300 s buffer dışı = 0; sınır/peri-iktal/çatışma/düz pencereler eğitim ve pencere metriklerinden hariç.
 - Dengesizlik yalnız train/val'de (non-iktal alt örnekleme 5×, ağırlıklı CE). Test doğal dağılım; dengeli senaryo ayrı. Eşik ayarı yok.

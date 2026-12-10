@@ -42,7 +42,7 @@
 
 Belgelenmiş kararlar:
 - NVG/HVG/RP'de havuzlanmış yoğunluk, örnek başına maksimuma bölünüyor. Protokol bu konuda bir şey söylemiyordu; karar Faz 2 raporunda bildirildi.
-- Connectogram çıktısı yazarların `gGram` koduyla birebir aynı değil: ortalama fark tam ölçeğin %0.60'ı. Nedeni orijinal koddaki NumPy *view* aliasing hatası. Kopya kullanan doğru sürüm benimsendi ([redacted: internal project] D5 kararıyla aynı).
+- Connectogram çıktısı yazarların `gGram` koduyla birebir aynı değil: ortalama fark tam ölçeğin %0.60'ı. Nedeni orijinal koddaki NumPy *view* aliasing hatası. Kopya kullanan doğru sürüm benimsendi.
 
 ## 4. D1 — Performans (Faz 4, 6)
 

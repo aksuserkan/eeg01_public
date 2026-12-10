@@ -99,7 +99,7 @@ Her faz kendi dosyasında (`phases/phase_<N>.md`): görevler, çıktılar, kabul
 | 7 | Makale taslağı (`reports/paper/`) | [phase_7.md](phases/phase_7.md) | 4–5 g | TAMAMLANDI |
 | 8 | İç gözden geçirme, dil, dergi formatı | [phase_8.md](phases/phase_8.md) | 2 g | TAMAMLANDI |
 
-**Kabul edilebilirlik genişlemesi (Faz 9–16)** — kaynak: `docs/reports/[redacted: internal project]_karsilastirma_ve_oneriler.md` §5. Hepsi protokol genişlemesi; her faz ayrı açık onay ister. Faz 9 önce gelir, çünkü sonucu (Senaryo A/B/C) makalenin çerçevesini ve sonraki fazların önceliğini belirler.
+**Kabul edilebilirlik genişlemesi (Faz 9–16)** — kaynak: iç kabul edilebilirlik değerlendirmesi. Hepsi protokol genişlemesi; her faz ayrı açık onay ister. Faz 9 önce gelir, çünkü sonucu (Senaryo A/B/C) makalenin çerçevesini ve sonraki fazların önceliğini belirler.
 
 | Faz | İş | Dosya | Süre | Durum |
 |---|---|---|---|---|

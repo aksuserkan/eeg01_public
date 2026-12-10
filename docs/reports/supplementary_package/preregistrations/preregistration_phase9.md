@@ -81,10 +81,12 @@ Scenario:
   and at least one representation has a noise or cost advantage. Title and abstract state plainly that baselines are
   better (or not distinguishable) on clean data.
 - **C — no advantage on any axis**: clean outcome BASELINE_SUPERIOR or INCONCLUSIVE and no noise/cost advantage.
-  Options are put to the user: (i) [redacted: internal project], (ii) lower target/claim, (iii) search another axis in Phases
+  Options are put to the user: (i) merge with another manuscript, (ii) lower target/claim, (iii) search another axis in Phases
   12–15 (any hypothesis formed after seeing these results is exploratory).
 - INCONCLUSIVE is reported as such inside B or C (no claim of equivalence or of inferiority).
 
 ## 6. Stopping rules
 1D-ResNet collapse, NaN, or val macro-F1 persistently < 0.33 → stop and report. No architecture change based on test
 data. If the measured time estimate exceeds 6 h, ask before continuing.
+
+> *Edited 2026-12-11 after the fact: one reference to an internal path or project was replaced; nothing else changed. The registered text is in commit `ce1fce5`.*

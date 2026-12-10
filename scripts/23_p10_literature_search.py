@@ -1,10 +1,12 @@
 """Phase 10: run the logged queries (configs/literature.yaml); save counts and screening candidates.
 
 Outputs: docs/reports/literature/search_runs/<UTC date>/{search_counts.csv, screening_candidates.csv,
-new_since_[redacted: internal project].csv, search_meta.json}; raw API responses under <data_root>/logs/literature/<UTC date>/ (large).
-new_since_[redacted: internal project].csv = candidates (2023-2026) not among the [redacted: internal project] Q1 run's 951 screened records (DOI/title match).
+new_since_baseline.csv, search_meta.json}; raw API responses under <data_root>/logs/literature/<UTC date>/ (large).
+new_since_baseline.csv = candidates (2023-2026) not among the records of an earlier internal screening list (DOI/title
+match; path in EEG02_LIT_BASELINE).
 """
 import json
+import os
 import sys
 import time
 from datetime import datetime, timezone
@@ -18,8 +20,7 @@ from eeg02.config import data_root, docs_root, load_config  # noqa: E402
 from eeg02.literature import RECORD_FIELDS, SEARCHERS, dedupe, norm_doi, norm_title, query_text  # noqa: E402
 from eeg02.train import git_info  # noqa: E402
 
-[redacted: internal project]_CAND = Path("[redacted: local path]/results/q1_extension/20261027T103208Z_e532cf0_e4e845cefdfb/"
-                  "literature/screening_candidates.csv")
+BASELINE = Path(os.environ["EEG02_LIT_BASELINE"])
 cfg = load_config()
 code = Path(cfg["paths"]["code_root"])
 lcfg = yaml.safe_load((code / "configs" / "literature.yaml").read_text())
@@ -45,15 +46,15 @@ for qid, q in lcfg["queries"].items():
 pd.DataFrame(counts).to_csv(out / "search_counts.csv", index=False)
 cand = pd.DataFrame(dedupe(records)).sort_values(["n_hits", "year"], ascending=False)
 cand.to_csv(out / "screening_candidates.csv", index=False)
-old = pd.read_csv([redacted: internal project]_CAND)
+old = pd.read_csv(BASELINE)
 old_keys = {norm_doi(d) for d in old.doi.fillna("") if d} | {norm_title(t) for t in old.title.fillna("")}
 new = cand[[not ((norm_doi(d) and norm_doi(d) in old_keys) or norm_title(t) in old_keys)
             for d, t in zip(cand.doi.fillna(""), cand.title.fillna(""))]]
-new.to_csv(out / "new_since_[redacted: internal project].csv", index=False)
+new.to_csv(out / "new_since_baseline.csv", index=False)
 (out / "search_meta.json").write_text(json.dumps(dict(
     searched_utc=datetime.now(timezone.utc).isoformat(timespec="seconds"), git=git_info(cfg),
-    window=lcfg["window"], n_records=len(records), n_unique=len(cand), n_new_vs_[redacted: internal project]=len(new),
-    [redacted: internal project]_baseline=str([redacted: internal project]_CAND), raw_dir=str(raw_dir),
+    window=lcfg["window"], n_records=len(records), n_unique=len(cand), n_new_vs_baseline=len(new),
+    baseline=BASELINE.name, raw_dir=str(raw_dir),
     not_queried={"Scopus": "subscription required", "Web of Science": "subscription required",
                  "IEEE Xplore": "API key required"}), indent=2))
-print(f"{len(cand)} unique, {len(new)} new vs [redacted: internal project] -> {out}")
+print(f"{len(cand)} unique, {len(new)} new vs baseline -> {out}")

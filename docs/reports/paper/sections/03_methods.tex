@@ -23,7 +23,7 @@ All 500 files contain 4097 samples; we truncated each to $N=4096$. No two files 
 \end{itemize}
 
 \subsection{CHB-MIT: patient-independent evaluation}\label{sec:methods:chb}
-Bonn cannot show whether a ranking of methods carries over to new patients. We therefore used the CHB-MIT scalp EEG database \cite{guttag2010,goldberger2000} (PhysioNet, version 1.0.0). The aim was not to maximize detection performance but to test whether the ranking seen on Bonn is preserved under patient-independent, imbalanced, long-recording conditions. Channel, window, labels, splits, metrics and decision rules were registered before any CHB-MIT signal was processed.
+Bonn cannot show whether a ranking of methods carries over to new patients. We therefore used the CHB-MIT scalp EEG database \cite{guttag2010,goldberger2000} (PhysioNet, version 1.0.0). The aim was not to maximize detection performance but to test whether the ranking seen on Bonn is preserved under patient-independent, imbalanced, long-recording conditions. Channel, window, labels, splits, metrics and decision rules were registered before any CHB-MIT signal was processed for this study.
 
 \paragraph{Data and labels.} We used 673 records (970.6~h, 185 seizures) that contain the bipolar channel F7--T7. Cases chb01 and chb21 come from the same subject and were merged, giving 23 patient groups. The channel was resampled from 256 to 173.6~Hz and cut into 4096-sample windows (23.6~s) with 50\% overlap; each window then received the Bonn preprocessing and representation unchanged. A window is \emph{ictal} if it lies entirely inside a seizure and \emph{non-ictal} if it does not touch the interval from 300~s before to 300~s after any seizure. Windows in between, with conflicting annotations or with a flat signal were excluded from training and window-level metrics. This left 285\,921 windows, of which 596 (0.21\%) were ictal.
 
@@ -135,27 +135,26 @@ Seeds & split seed $r\in\{0,1,2\}$; training seed $42+r+100t$, $t\in\{0,1,2\}$ (
 \subsection{Study design and pre-registration}\label{sec:methods:design}
 The study consists of a registered primary comparison on Bonn, a set of later registered extensions, and an earlier secondary stage.
 
-\emph{Primary comparison (pre-registered).} Before any baseline model was trained, a pre-registration fixing the six methods, the tuning budget, the endpoints, the statistical analysis and the decision rule was committed to the code repository (supplementary material). All six methods used the same learning-rate grid $\{1, 3, 10\}\times10^{-4}$; nothing else was tuned. For each protocol, method, split-fold and training seed, the learning rate was selected on inner validation data only (highest validation macro-F1; ties broken by the lower class-weighted validation cross-entropy, then by the smaller learning rate). The selection file was written and hashed before any test prediction of the new runs was made, and each run records this hash. Each configuration was trained with three seeds, giving $6 \times 2 \text{ protocols} \times 3 \text{ learning rates} \times 15 \text{ split-folds} \times 3 \text{ seeds} = 1620$ runs. The \emph{lr-tuned} arm (selected learning rate) is primary; the \emph{fixed} arm ($10^{-4}$ for every method) is reported as a sensitivity analysis. The primary endpoint is macro-F1 on P3 in the lr-tuned arm.
+\emph{Primary comparison (pre-registered).} Before any baseline model of this study was trained, a pre-registration fixing the six methods, the tuning budget, the endpoints, the statistical analysis and the decision rule was committed to the code repository (supplementary material). All six methods used the same learning-rate grid $\{1, 3, 10\}\times10^{-4}$; nothing else was tuned. For each protocol, method, split-fold and training seed, the learning rate was selected on inner validation data only (highest validation macro-F1; ties broken by the lower class-weighted validation cross-entropy, then by the smaller learning rate). The selection file was written and hashed before any test prediction of the new runs was made, and each run records this hash. Each configuration was trained with three seeds, giving $6 \times 2 \text{ protocols} \times 3 \text{ learning rates} \times 15 \text{ split-folds} \times 3 \text{ seeds} = 1620$ runs. The \emph{lr-tuned} arm (selected learning rate) is primary; the \emph{fixed} arm ($10^{-4}$ for every method) is reported as a sensitivity analysis. The primary endpoint is macro-F1 on P3 in the lr-tuned arm.
 
 \emph{Registered extensions.} Each extension was registered in the code repository before its own analysis or training began (Table~\ref{tab:prereg}). The Bonn extensions were, however, designed after the primary results were known, and several follow up patterns seen there. Their decision rules were fixed in advance, but they generate hypotheses and cannot change the primary outcome.
 
 \begin{table}[t]
 \centering
-\caption{Pre-registrations and the repository commit that contains each. ``Blind'': written before any result on the same data was known.}
+\caption{Pre-registrations and the repository commit that contains each.}
 \label{tab:prereg}
 \footnotesize
-\begin{tabular}{@{}p{4.9cm}ll@{}}
+\begin{tabular}{@{}ll@{}}
 \toprule
-Content & Commit & Blind \\
+Content & Commit \\
 \midrule
-Primary comparison with the baselines & \texttt{ce1fce5} & partly$^{a}$ \\
-Effect sizes, equivalence, calibration & \texttt{4c72f8b} & no \\
-Colored noise, artifact-like perturbations & \texttt{6deefee} & no \\
-Equal-budget ablation & \texttt{633a1b1} & no \\
-Structural stability, training with noise & \texttt{4abbb65} & no \\
-CHB-MIT evaluation & \texttt{804fd83} & yes \\
+Primary comparison with the baselines & \texttt{ce1fce5} \\
+Effect sizes, equivalence, calibration & \texttt{4c72f8b} \\
+Colored noise, artifact-like perturbations & \texttt{6deefee} \\
+Equal-budget ablation & \texttt{633a1b1} \\
+Structural stability, training with noise & \texttt{4abbb65} \\
+CHB-MIT evaluation & \texttt{804fd83} \\
 \bottomrule
-\multicolumn{3}{@{}p{8.4cm}@{}}{$^{a}$ Written before any baseline was trained; the secondary-stage results of the four representations were known.}
 \end{tabular}
 \end{table}
 

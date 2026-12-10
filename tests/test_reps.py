@@ -207,5 +207,5 @@ def test_against_authors_gGram_first_layer_first_columns(sig):
     ours = cg.native(sig, {"gGram_compat": False})                  # v1
     assert ref.shape == ours.shape
     # v1: yazarların kodu `prev`'i y'nin görünümü olarak yerinde bozar (bilinçli sapma): tam eşitlik beklenmez,
-    # ama sapma küçük olmalı ([redacted: internal project] ölçümü: ortalama |fark| ~ %0.5 tam ölçek).
+    # ama sapma küçük olmalı (önceki ölçüm: ortalama |fark| ~ %0.5 tam ölçek).
     assert np.abs(ref.astype(int) - ours.astype(int)).mean() / 255 < 0.02

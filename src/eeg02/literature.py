@@ -1,6 +1,6 @@
 """Phase 10: query free bibliographic APIs (PubMed, Europe PMC, OpenAlex, arXiv) and normalise the records.
 
-Port of [redacted: internal project] `eegbench.q1.literature` (same queries/semantics). Only metadata is collected; screening and
+Port of an earlier internal module (same queries/semantics). Only metadata is collected; screening and
 full-text reading are manual and recorded in docs/reports/literature/. Generic client name, no personal contact.
 """
 from __future__ import annotations

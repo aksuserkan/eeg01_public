@@ -3,7 +3,7 @@ train/val sampling and event scoring. Rules: docs/reports/preregistration_phase1
 
 Everything here is a deterministic function of one record (resampling, per-window preprocessing) or of annotation
 metadata (labels, folds); nothing is fitted on any patient. EDF / summary / WFDB parsing follows the PhysioNet file
-formats (reader re-used from the internal [redacted: internal project] code base).
+formats (reader re-used from earlier internal code).
 """
 from __future__ import annotations
 
