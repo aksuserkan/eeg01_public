@@ -8,11 +8,9 @@ Scientific Reports gönderiminden önce yazarların tamamlaması gerekenler (202
 
 Dosya: `docs/reports/paper/sections/05_statements.tex`
 
-- [ ] **Funding:** destekleyen kurum ve proje numarası; destek yoksa bunu belirten cümle.
-  - Metin:
-- [ ] **Author contributions:** her yazarın katkısı (G. Kutluana, B. Akgül, S. Aksu).
-  - Metin:
-- [ ] **Competing interests:** her yazar için; çatışma yoksa *"The authors declare no competing interests."*
+- [x] **Funding:** "This research received no external funding." (2026-12-11, yazar beyanı)
+- [x] **Competing interests:** "The authors declare no competing interests." (diğer yazarlar da teyit etmeli)
+- [ ] **Author contributions:** S. Aksu'nun katkısı taslak olarak yazıldı; **G. Kutluana ve B. Akgül'ün katkıları** `[CHECK]` ile işaretli.
   - Metin:
 - [ ] **Acknowledgements** (isteğe bağlı): boş kalacaksa başlık silinir.
   - Metin:
