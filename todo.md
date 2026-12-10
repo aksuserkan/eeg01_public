@@ -109,7 +109,7 @@ Her faz kendi dosyasında (`phases/phase_<N>.md`): görevler, çıktılar, kabul
 | 12 | Renkli gürültü ve artefaktlar (pink, 50 Hz, EMG-/EOG-benzeri) | [phase_12.md](phases/phase_12.md) | 1–2 g | TAMAMLANDI |
 | 13 | Validation-only duyarlılık/ablasyon (eşit bütçe) | [phase_13.md](phases/phase_13.md) | 2–4 g | TAMAMLANDI |
 | 14 | Yapısal kararlılık + gürültüyle eğitim | [phase_14.md](phases/phase_14.md) | 2–3 g | TAMAMLANDI |
-| 15 | CHB-MIT hasta-bağımsız değerlendirme | [phase_15.md](phases/phase_15.md) | 4–7 g | DEVAM EDİYOR (onay 2026-12-10) |
+| 15 | CHB-MIT hasta-bağımsız değerlendirme | [phase_15.md](phases/phase_15.md) | 4–7 g | RAPOR DOLDURULDU (2026-12-11), onay bekliyor |
 | 16 | Makale yeniden yapılandırma ve gönderime hazırlık | [phase_16.md](phases/phase_16.md) | 3–5 g | TASLAK |
 
 Asgari gönderilebilir paket: Faz 9 + 10 + 11 + 12 (+ 16). Q1 hedefi için ayrıca 13, 14, 15.
