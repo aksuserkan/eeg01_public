@@ -1,6 +1,6 @@
 <!-- Draft. Items marked [CHECK] are to be completed by the authors. -->
 
-[CHECK: date]
+11 December 2026
 
 To the Editors, *Scientific Reports*
 
@@ -14,7 +14,7 @@ We believe the work suits *Scientific Reports* because the journal assesses scie
 
 The Connectogram was introduced for EEG in our earlier conference paper (ICADA 2025), which is cited and discussed. The present manuscript evaluates it under a different protocol, with new baselines, experiments and data. The use of large language models is documented in the Methods.
 
-[CHECK, to be confirmed by the authors: This manuscript has not been published and is not under consideration elsewhere. All authors have approved the submission. We have had no prior discussions with a *Scientific Reports* Editor about this work.]
+This manuscript has not been published and is not under consideration elsewhere. All authors have approved the submission. We have had no prior discussions with a *Scientific Reports* Editor about this work.
 
 Suggested reviewers: [CHECK: names and contact information]
 Reviewers to exclude: [CHECK: names, or "none"]

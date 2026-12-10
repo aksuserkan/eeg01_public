@@ -24,11 +24,11 @@ Dosya: `docs/reports/paper/sections/05_statements.tex`
 
 Dosya: `docs/reports/submission/cover_letter.md`
 
-- [ ] Tarih
+- [x] Tarih: 11 December 2026 (gönderim günü farklıysa güncellenir)
 - [ ] Önerilen hakemler (ad ve iletişim) ve varsa istenmeyen hakemler
-- [ ] Teyit: makale yayımlanmadı ve başka yerde değerlendirilmiyor
-- [ ] Teyit: tüm yazarlar gönderimi onayladı
-- [ ] Teyit: dergi editörüyle önceden görüşülmedi
+- [x] Teyit: makale yayımlanmadı ve başka yerde değerlendirilmiyor
+- [x] Teyit: tüm yazarlar gönderimi onayladı
+- [x] Teyit: dergi editörüyle önceden görüşülmedi
 
 ## 4. Yazarların doğrulaması gereken, metinde yazılı ifadeler
 
