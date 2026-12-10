@@ -1,6 +1,6 @@
 # Faz 16 — Makale yeniden yapılandırma ve gönderime hazırlık (3–5 gün)
 
-**Durum:** TASLAK — onay bekleniyor · **Önkoşul:** Faz 15 raporu onaylandı (veya Faz 15 kullanıcı kararıyla atlandı) · **Okunacaklar:** CLAUDE.md (Makale yapısı), Faz 9–15 Rapor bölümleri, `docs/reports/reviewer_risks.md`
+**Durum:** DEVAM EDİYOR — onay 2026-12-11 · **Önkoşul:** Faz 15 raporu onaylandı (veya Faz 15 kullanıcı kararıyla atlandı) · **Okunacaklar:** CLAUDE.md (Makale yapısı), Faz 9–15 Rapor bölümleri, `docs/reports/reviewer_risks.md`
 
 **Deney yok** (P2 maddeleri hariç; onay gerekir). Mevcut sürüm `docs/reports/paper_phase8_backup/`'a kopyalanır, sonra düzenlenir.
 
