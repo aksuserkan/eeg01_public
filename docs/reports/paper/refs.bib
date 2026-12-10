@@ -1,3 +1,5 @@
+% Conference papers are entered as misc entries with a complete howpublished field: sn-nature.bst drops the book title
+% of inproceedings entries (and raises errors). aksu2025: E-ISBN 978-625-95496-4-4.
 % Bibliography for the EEG02 paper draft.
 % Verification status (2026-11-27): "verified" = volume/issue/pages/year checked against Crossref (DOI)
 % or the publisher's own bibliographic record; "UNVERIFIED" = could not be checked online, see Phase 7 report.
@@ -145,14 +147,10 @@
   doi     = {10.1023/A:1024068626366}
 }
 % bouckaert2004: verified (Crossref)
-@inproceedings{bouckaert2004,
+@misc{bouckaert2004,
   author    = {Bouckaert, Remco R. and Frank, Eibe},
   title     = {Evaluating the replicability of significance tests for comparing learning algorithms},
-  booktitle = {Advances in Knowledge Discovery and Data Mining (PAKDD 2004)},
-  series    = {Lecture Notes in Computer Science},
-  volume    = {3056},
-  pages     = {3--12},
-  publisher = {Springer},
+  howpublished = {In \emph{Advances in Knowledge Discovery and Data Mining (PAKDD 2004)}, Lecture Notes in Computer Science \textbf{3056}, 3--12 (Springer)},
   year      = {2004},
   doi       = {10.1007/978-3-540-24775-3_3}
 }
@@ -320,13 +318,10 @@
   doi     = {10.1103/PhysRevA.33.1134}
 }
 % hatami2018: verified (SPIE Digital Library: Proc. SPIE 10696, 106960Y, 13 April 2018), Phase 8
-@inproceedings{hatami2018,
+@misc{hatami2018,
   author    = {Hatami, Nima and Gavet, Yann and Debayle, Johan},
   title     = {Classification of time-series images using deep convolutional neural networks},
-  booktitle = {Tenth International Conference on Machine Vision (ICMV 2017)},
-  series    = {Proc. SPIE},
-  volume    = {10696},
-  pages     = {106960Y},
+  howpublished = {In \emph{Tenth International Conference on Machine Vision (ICMV 2017)}, Proc. SPIE \textbf{10696}, 106960Y},
   year      = {2018},
   doi       = {10.1117/12.2309486}
 }
@@ -353,16 +348,11 @@
 % aksu2025: Phase 10 (2026-12-08). Proceedings data from the proceedings imprint page supplied by the authors
 % (2026-10-22): editors, publisher, E-ISBN, pp. 287-298. No DOI. OPEN: the printed
 % paper title must be confirmed by the authors (manuscript versions carry different titles).
-@inproceedings{aksu2025,
+@misc{aksu2025,
   author    = {Aksu, Serkan and Akg{\"u}l, Bayram and Din{\c{c}}, Fatih},
   title     = {Connectogram: A novel time-aware graph representation for {EEG}-based epileptic seizure detection},
-  booktitle = {5th International Artificial Intelligence and Data Science Congress (ICADA 2025): Full Papers and Abstracts},
-  editor    = {Alaybeyo{\u{g}}lu, A. and {\c{C}}ak{\i}r, S.},
-  publisher = {{\.I}zmir K{\^a}tip {\c{C}}elebi University Press},
-  address   = {{\.I}zmir, T{\"u}rkiye},
-  pages     = {287--298},
+  howpublished = {In \emph{5th International Artificial Intelligence and Data Science Congress (ICADA 2025): Full Papers and Abstracts} (eds Alaybeyo{\u{g}}lu, A. \& {\c{C}}ak{\i}r, S.), 287--298 ({\.I}zmir K{\^a}tip {\c{C}}elebi University Press)},
   year      = {2025},
-  note      = {E-ISBN 978-625-95496-4-4. Presented at ICADA 2025, Zonguldak, 24--25 April 2025}
 }
 % ts2vg: verified (PyPI metadata; version used: 1.2.5)
 @misc{ts2vg,
@@ -375,28 +365,26 @@
 
 % ---------------------------------------------------------------- deep learning
 % he2016: verified (Crossref)
-@inproceedings{he2016,
+@misc{he2016,
   author    = {He, Kaiming and Zhang, Xiangyu and Ren, Shaoqing and Sun, Jian},
   title     = {Deep residual learning for image recognition},
-  booktitle = {Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
-  pages     = {770--778},
+  howpublished = {In \emph{Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)}, 770--778},
   year      = {2016},
   doi       = {10.1109/CVPR.2016.90}
 }
 % deng2009: verified (Crossref)
-@inproceedings{deng2009,
+@misc{deng2009,
   author    = {Deng, Jia and Dong, Wei and Socher, Richard and Li, Li-Jia and Li, Kai and Fei-Fei, Li},
   title     = {{ImageNet}: A large-scale hierarchical image database},
-  booktitle = {Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
-  pages     = {248--255},
+  howpublished = {In \emph{Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)}, 248--255},
   year      = {2009},
   doi       = {10.1109/CVPR.2009.5206848}
 }
 % loshchilov2019: verified (arXiv:1711.05101 record: "Published as a conference paper at ICLR 2019")
-@inproceedings{loshchilov2019,
+@misc{loshchilov2019,
   author    = {Loshchilov, Ilya and Hutter, Frank},
   title     = {Decoupled weight decay regularization},
-  booktitle = {International Conference on Learning Representations (ICLR)},
+  howpublished = {In \emph{International Conference on Learning Representations (ICLR)}},
   year      = {2019}
 }
 

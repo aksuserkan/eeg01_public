@@ -1,0 +1,91 @@
+\section*{Results}
+
+\subsection*{Study overview}
+Figure~\ref{fig:overview} summarizes the comparison. Each 23.6~s Bonn segment was converted into four alternative images (Connectogram, NVG, HVG, RP), which were classified by the same ImageNet-pretrained ResNet18. Two baselines used the same segments: a short-time Fourier transform (STFT) spectrogram with the same ResNet18, and a one-dimensional ResNet (1D-ResNet) on the raw signal. The main protocol, P3, separates healthy, interictal and ictal segments; P2 separates interictal from ictal segments and contains intracranial recordings only. Two arms were run: \emph{lr-tuned} (primary; learning rate selected on inner validation) and \emph{fixed}. Bonn values are mean $\pm$ standard deviation over 15 split-folds. In the patient-independent test on CHB-MIT, values are pooled over 23 test groups and averaged over three seeds. Reproducibility checks are listed in Supplementary Section~S3, and an earlier stage that compared only the four images is in Supplementary Section~S4.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{methods_overview.pdf}
+\caption{Overview of the compared methods. (a) Bonn sets, class protocols and preprocessing; example traces are the first 3~s of Z001, N001 and S001. (b)--(e) Construction of each representation on one ictal segment (S001): (b) Connectogram, one quantized frame with the jump-3 nodes, its jump-1 transition matrix and the full RGB image; (c) natural and (d) horizontal visibility graph of a 36-sample excerpt, its adjacency matrix and the area-pooled image of the whole $4096$-node graph; (e) recurrence plot (RP), a 2-D projection of the delay embedding ($m=3$) with the recurrences of one state, the binary plot of a 260-sample excerpt and the area-pooled image of the whole segment. Excerpts are illustrative; the networks receive only the $224\times224$ images, shown here with display gamma 0.5. (f) Classifier and evaluation, identical for all representations.}
+\label{fig:overview}
+\end{figure}
+
+\subsection*{Clean performance on Bonn (RQ1)}
+On P3, the STFT baseline reached the highest mean on every metric (macro-F1 $0.980\pm0.009$), followed by the 1D-ResNet ($0.965\pm0.013$), the Connectogram ($0.948\pm0.019$), RP ($0.941\pm0.017$), HVG ($0.917\pm0.027$) and NVG ($0.908\pm0.025$; Table~\ref{tab:d1b}, Fig.~\ref{fig:d1b}). Both baselines therefore scored above all four images. The fixed arm gave the same ordering of the two groups (STFT $0.970\pm0.015$, 1D-ResNet $0.963\pm0.011$, Connectogram $0.942\pm0.014$). On P2, RP ($0.968\pm0.022$) matched the 1D-ResNet ($0.968\pm0.020$; difference $-0.0001$) and both were close to STFT ($0.975\pm0.012$), whereas the Connectogram ($0.945\pm0.018$), HVG ($0.917\pm0.035$) and NVG ($0.898\pm0.045$) were lower.
+
+The registered decision rule compares the best image on P3 (Connectogram) with the best baseline (STFT). Their difference was $\Delta=-0.032$ (paired bootstrap 95\% CI $[-0.042, -0.024]$; corrected $t$-test $p=0.006$, Holm-adjusted over 15 pairs $p=0.060$). Because the adjusted $p$-value is above 0.05 and the interval lies entirely below $-0.02$, the registered outcome is \emph{inconclusive}: the baseline is not shown superior at the adjusted level, and the two methods are not shown to be competitive. Both the point estimate and the interval favor the baseline. In the fixed arm, the same difference ($-0.028$) was significant after Holm adjustment ($p=0.019$).
+
+On P3, STFT also scored significantly higher than NVG, HVG and RP (Holm-adjusted $p=0.007$, $0.006$ and $0.024$), and the 1D-ResNet significantly higher than NVG and HVG ($p=0.038$ and $0.042$). No pair of images differed significantly, and on P2 no pair of methods did. The corrected $t$-interval, which unlike the segment bootstrap also reflects variation between training sets, is wider for the decision pair, $[-0.054, -0.011]$, and still excludes zero before adjustment. In an equivalence analysis registered after these results were known (margin $\pm0.02$), none of the 15 pairs was equivalent (Supplementary Table~S8): a non-significant difference here means unresolved, not absent.
+
+The visibility graphs lost mainly ictal segments (error rate 0.19 for NVG and 0.17 for HVG in set S, at most 0.06 for the other methods). On clean data the expected calibration error followed the accuracy order, from 0.020 (STFT) to 0.065 (NVG); at 10~dB white noise it rose to 0.512 for HVG, so the degraded graph images were misclassified with high confidence.
+
+\begin{table}[t]
+\caption{Primary comparison of the six methods on clean Bonn data: mean $\pm$ s.d. over 15 split-folds (three training seeds averaged within each). lr-tuned: learning rate selected on inner validation from $\{1,3,10\}\times10^{-4}$; fixed: $10^{-4}$. Bold: best per column. The amplitude reference (logistic regression on the standard deviation, minimum and maximum of the raw segment) is not part of the comparison.}
+\label{tab:d1b}
+\resizebox{\linewidth}{!}{\input{\tabdir/table9_d1b.tex}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{d1b_macro_f1_ci.pdf}
+\caption{Clean performance on Bonn. Macro-F1 of the six methods on P3 (left) and P2 (right): mean and paired-bootstrap 95\% CI over 15 split-folds. Filled markers: lr-tuned arm (primary); open markers: fixed learning rate. The dashed line separates the images from the baselines.}
+\label{fig:d1b}
+\end{figure}
+
+\subsection*{Patient-independent evaluation on CHB-MIT (RQ4)}
+Of 285,921 evaluated windows, 596 (0.21\%) were ictal, so a random classifier has an area under the precision--recall curve (AUPRC) of about 0.002. In the \emph{frozen} arm (primary), the Bonn settings were used unchanged; in the \emph{tuned} arm, parameters were selected on inner validation groups (Table~\ref{tab:chb}, Fig.~\ref{fig:chb}).
+
+\emph{The ranking was not shown to be preserved.} In the frozen arm, the AUPRC order was RP, STFT, NVG, HVG, Connectogram, 1D-ResNet, against STFT, 1D-ResNet, RP, Connectogram, HVG, NVG on Bonn P2. Kendall's $\tau_b$ was $-0.07$ (95\% CI $[-0.07, 0.73]$); with the P3 order it was $-0.20$ $[-0.20, 0.60]$, and in the tuned arm $0.33$ $[-0.07, 0.60]$ and $0.20$ $[-0.20, 0.47]$. All four fall in the registered category \emph{not preserved}. The wide intervals mean that preservation could not be established; they do not show that the order reversed.
+
+\emph{Images against baselines.} In the frozen arm no AUPRC contrast was significant (smallest Holm-adjusted $p=0.44$). Balanced accuracy was higher for STFT ($0.696$) than for each of the four images (adjusted $p\le0.012$). In the tuned arm, STFT had a higher AUPRC than the Connectogram, NVG and HVG ($p=0.004$ each) but not RP ($p=0.22$). No image significantly exceeded STFT on any of the three metrics (Supplementary Table~S9). The one significant contrast in favor of an image was the macro-F1 of NVG over the 1D-ResNet in the frozen arm ($+0.024$, $p=0.004$). Tuning changed the AUPRC of no method significantly (adjusted $p\ge0.86$); macro-F1 rose for HVG ($+0.017$, $p=0.003$) and fell for RP ($-0.010$, $p=0.035$).
+
+\emph{Events and heterogeneity.} Event sensitivity was 0.59--0.81 at 3.9--8.6 false alarms per hour, with the fewest false alarms for STFT in both arms (Supplementary Table~S10). Of the 185 seizures, 65 contain no fully ictal window and are visible only at the event level. Ictal recall differed by 0.78--0.97 between the best and worst of the 18 groups with at least 10 ictal windows, so every method in both arms was flagged as heterogeneous (Supplementary Table~S11).
+
+\emph{Post hoc checks.} The registered intervals compute the AUPRC from binned scores, which is coarse at this prevalence. An exact recomputation on the same resamples left every registered verdict unchanged (primary $\tau_b$ interval $[-0.20, 0.60]$). The pooled AUPRC also ranks the scores of five separately trained models together. Averaged within folds, the frozen-arm AUPRC was 0.171 for STFT and 0.050 for RP, so the nominal first place of RP in Table~\ref{tab:chb} reflects pooling and should not be read as an advantage. With this measure $\tau_b$ was 0.47, still below the registered threshold of 0.6.
+
+\begin{table}[t]
+\caption{CHB-MIT, patient-independent 5-fold evaluation (23 groups, channel F7--T7, natural class distribution; 0.21\% ictal). AUPRC is the registered primary metric; 95\% CI from a patient-group bootstrap. AUROC, area under the receiver operating characteristic curve; FA/h, false alarms per hour. Bold: best per column and arm; bold does not imply significance.}
+\label{tab:chb}
+\resizebox{\linewidth}{!}{\input{\tabdir/table11_chb.tex}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{chb_window_metrics.pdf}
+\caption{Window-level results on CHB-MIT with patient-group bootstrap 95\% CI. Filled markers: frozen arm (primary); open markers: tuned arm. Dotted lines: chance level.}
+\label{fig:chb}
+\end{figure}
+
+\subsection*{Robustness to noise and artifact-like perturbations (RQ2)}
+\emph{White noise.} Perturbations were added to the raw test signals, without retraining. The STFT baseline, best on clean data, degraded fastest at moderate white noise ($0.823\pm0.088$ at 20~dB), while the 1D-ResNet stayed highest at 20~dB ($0.953\pm0.014$; Table~\ref{tab:d3b}, Fig.~\ref{fig:d3b}). At 20~dB, the Connectogram ($0.932$) and RP ($0.933$) were about 0.11 above STFT but about 0.02 below the 1D-ResNet; at 10~dB, RP had the highest mean ($0.774\pm0.045$, against $0.669$ for STFT and $0.731$ for the 1D-ResNet). None of these advantages was significant after Holm adjustment over the 16 registered tests (smallest adjusted $p$ for an image above a baseline: 0.37), so no image met the registered criterion of exceeding both baselines.
+
+\emph{Other perturbations.} The criterion was not met for any of four further types either (Table~\ref{tab:noisetypes}). Under pink noise at 10~dB, the Connectogram and RP were about 0.15 above STFT but 0.03 below the 1D-ResNet. Under 50~Hz interference, both exceeded STFT at 20~dB (adjusted $p=0.046$ within the cell, $p\ge0.31$ over all 96 tests) but not the 1D-ResNet, and at 10~dB STFT was best. The baselines led under muscle-like (EMG) and eye-movement-like (EOG) perturbations.
+
+\emph{Which frequencies cause the failure.} With one-octave noise at 10~dB, the share of interictal and ictal segments labeled healthy stayed at its clean level for low-frequency noise (1--3.5~Hz) and rose for high-frequency noise (23--80~Hz), for example from 0.035 to 0.817 for HVG. The difference was significant for all six methods (adjusted $p\le0.004$; Supplementary Fig.~S6). The hypothesis that resizing the $4096\times4096$ graph matrix to $224\times224$ erases the visibility-graph information was not supported: raw-graph and image change were correlated (Spearman $\rho=0.77$ for NVG and $0.79$ for HVG, both above the registered limit of 0.5). The size of the change was compressed, however: at a median edge change of 17\%, the median image dissimilarity was only 0.002--0.003.
+
+\emph{Training with noise.} Adding random band-limited noise to the training folds raised the mean macro-F1 at 10~dB of every method at no significant cost on clean data (Supplementary Table~S15); on P3 the gain was significant for the Connectogram ($+0.127$, $p=0.014$) and NVG ($+0.064$, $p=0.022$). The spread between methods did not shrink (0.205 to 0.202), and the ranks still differed (Friedman $p=1.4\times10^{-11}$), so the registered outcome is that method differences persist. The baselines kept the two highest means on P3 (0.917 and 0.909, against 0.872 for the Connectogram).
+
+\begin{table}[t]
+\caption{White test-time noise and inference cost. Left: P3 macro-F1 (lr-tuned arm; mean $\pm$ s.d. over 15 split-folds, averaged over three seeds and five noise realizations). Right: network size (Params, parameters; GFLOPs, billion floating-point operations) and median time per segment at batch size 1; end-to-end = preprocessed signal to prediction. Bold: best per noise level.}
+\label{tab:d3b}
+\resizebox{\linewidth}{!}{\input{\tabdir/table10_d3b_d2b.tex}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{d3b_snr_f1.pdf}
+\caption{Robustness to white noise. Macro-F1 of the six methods (lr-tuned arm, mean of 15 split-folds) against the signal-to-noise ratio (SNR) of the test signals for P3 (left) and P2 (right). Models are trained on clean data and not retrained.}
+\label{fig:d3b}
+\end{figure}
+
+\begin{table}[t]
+\caption{P3 macro-F1 under five perturbation types added to the raw test signals (lr-tuned arm, clean-trained models; mean over 15 split-folds, three seeds and five realizations). Bold: best per column; bold does not imply significance.}
+\label{tab:noisetypes}
+\resizebox{\linewidth}{!}{\input{\tabdir/table12_noise_types.tex}}
+\end{table}
+
+\subsection*{Computational cost (RQ3)}
+The 1D-ResNet was the smallest (3.85~M parameters, 1.39~GFLOPs, against 11.18~M and 3.63~GFLOPs for every image model) and the fastest method (median end-to-end 11.0~ms on one CPU core and 0.88~ms on the GPU). Among the image models, the CNN dominated CPU latency (29.3--33.9~ms for the Connectogram, STFT, HVG and NVG), while the RP transform raised its latency to 132.9~ms. On the GPU, the STFT pipeline (1.49~ms) was faster than every representation (1.88~ms for the Connectogram). No image therefore met the cost criterion. Together with the clean and noise results, this is the registered outcome in which no image shows an advantage on any axis.
+
+\subsection*{Sensitivity to the fixed parameters}
+To test whether fixed parameters put the images at a disadvantage, each method chose among seven candidates on inner validation (Supplementary Table~S16). No method changed significantly on either protocol (all adjusted $p\ge0.40$), and the best tuned image on P3 (RP, 0.957) trailed tuned STFT (0.980) by 0.023 ($p=0.054$; adjusted $p=0.29$). The selection was unstable (the most frequent candidate was chosen in 27--53\% of the P3 folds), because differences between candidates were mostly smaller than the seed-to-seed variation of a single fold (about 0.03). The fixed parameters therefore did not place the images at a material disadvantage.

@@ -29,7 +29,7 @@ The Bonn EEG data are publicly available from the University of Bonn \cite{andrz
 \begin{itemize}
   \item Archive checksums (SHA-256) of the Bonn data; truncation to 4096 samples; near-duplicate screening (threshold 0.98, $|\text{lag}|\le256$) with its groups.
   \item Frozen split files for P3 and P2 (3 repetitions $\times$ 5 folds; train/validation/test segment lists), used unchanged by all methods and experiments.
-  \item One configuration file holding all preprocessing, representation and training parameters (Tables~\ref{main-tab:rep_params} and \ref{main-tab:hyper} of the main text); split seed $r$, training seed $42+r$, deterministic mode.
+  \item One configuration file holding all preprocessing, representation and training parameters (Tables~\ref{tab:rep_params} and \ref{tab:hyper}); split seed $r$, training seed $42+r$, deterministic mode.
   \item Automated assertions: disjoint train/validation/test segment sets in every run; noisy images only for test segments in D3.
   \item The test fold is used once per run, with the checkpoint selected on inner-validation macro-F1; training logs record the validation curve and the selected epoch.
   \item Clean predictions re-computed in D3 match the D1 predictions exactly (0 label differences in 120 runs; maximum absolute probability difference $3.0\times10^{-8}$).
@@ -37,13 +37,13 @@ The Bonn EEG data are publicly available from the University of Bonn \cite{andrz
   \item All tables and figures are generated from the stored per-run results by scripts; every number typed into the text is checked against these results by a script.
   \item A post hoc audit (\texttt{scripts/11\_repro\_check.py}) covers the 120 runs of the secondary stage and all 3544 stored Bonn and CHB-MIT runs. It verifies that logs contain only training and validation quantities, that each selected epoch is the first maximum of the validation macro-F1, that each stop follows the patience rule, and that each run's commit exists in the repository. For the secondary stage it also checks that predictions cover exactly the test segments and that splits, seeds and settings are identical across methods. The training code was extended after the secondary stage; 1711 runs were started with uncommitted files in the working tree and are flagged in the run manifest.
   \item CHB-MIT: SHA-256 of all source files equal to the official list; frozen patient-group folds; no group, record, seizure or window shared between training, validation and test sets; hashed selection file written before any test prediction.
-  \item All pre-registration documents are included in the supplementary package (Table~\ref{main-tab:prereg}).
+  \item All pre-registration documents are included in the supplementary package (Table~\ref{tab:prereg}).
 \end{itemize}
 
 \section*{S4. Secondary stage: the four representations among themselves}
-This stage preceded the registered comparison. It used a fixed learning rate, one training seed and the earlier Connectogram implementation (Section~\ref{main-sec:methods:design}), so its numbers are not interchangeable with those of the main text.
+This stage preceded the registered comparison. It used a fixed learning rate, one training seed and the earlier Connectogram implementation (Methods, ``Study design and pre-registration''), so its numbers are not interchangeable with those of the main text.
 
-\subsection*{Three-class task (P3)}\label{sec:results:p3}
+\subsection*{Three-class task (P3)}
 Table~\ref{tab:p3} lists the P3 results of the secondary stage. The Connectogram had the highest mean accuracy ($0.946\pm0.018$), macro-F1 ($0.948\pm0.018$), balanced accuracy and $\kappa$, followed by RP (macro-F1 $0.929\pm0.024$), HVG ($0.923\pm0.031$) and NVG ($0.905\pm0.028$). RP had the highest ictal recall ($0.950\pm0.050$), slightly above the Connectogram ($0.933\pm0.041$), whereas the two visibility graphs missed more ictal segments (HVG $0.850\pm0.071$, NVG $0.817\pm0.086$). The pooled out-of-fold confusion matrices (Fig.~\ref{fig:confusion}) show where the errors occur. NVG and HVG mostly labeled ictal segments as interictal (41 and 35 of the 300 pooled ictal cases, respectively). RP labeled more interictal segments as healthy (53 of 600, against 25--29 for the other three). Most Connectogram errors lay between the healthy and interictal classes. The amplitude-only logistic regression reached a macro-F1 of only $0.648\pm0.042$ on P3: it could separate ictal segments (recall $0.910$) but confused healthy and interictal ones.
 
 \begin{table*}[t]
@@ -51,7 +51,7 @@ Table~\ref{tab:p3} lists the P3 results of the secondary stage. The Connectogram
 \caption{D1, protocol P3 (Healthy / Interictal / Ictal; 500 segments): mean $\pm$ s.d. over 3 repetitions $\times$ 5 folds. Bold: best representation per column. The amplitude reference is a logistic regression on the standard deviation, minimum and maximum of the raw segment.}
 \label{tab:p3}
 \small
-\input{\tabdir/table3_p3.tex}
+\resizebox{\linewidth}{!}{\input{\tabdir/table3_p3.tex}}
 \end{table*}
 
 \begin{figure*}[t]
@@ -61,8 +61,8 @@ Table~\ref{tab:p3} lists the P3 results of the secondary stage. The Connectogram
 \label{fig:confusion}
 \end{figure*}
 
-\subsection*{Two-class intracranial task (P2)}\label{sec:results:p2}
-Without the surface recordings, the ordering at the top changed (Table~\ref{tab:p2}). RP had the highest mean on every metric in Table~\ref{tab:p2} (macro-F1 $0.967\pm0.021$, ROC-AUC $0.996\pm0.005$), closely followed by the Connectogram (macro-F1 $0.959\pm0.029$, ROC-AUC $0.993\pm0.009$). HVG ($0.911\pm0.040$) and NVG ($0.885\pm0.063$) were clearly lower, with low and variable ictal recall (NVG $0.777\pm0.131$). The amplitude reference reached a macro-F1 of $0.936\pm0.036$ on P2, higher than both visibility graphs. Within the intracranial recordings, interictal and ictal segments are therefore largely separable by simple amplitude statistics, and the P2 scores have to be read against this reference (Section~\ref{main-sec:disc:confound}).
+\subsection*{Two-class intracranial task (P2)}
+Without the surface recordings, the ordering at the top changed (Table~\ref{tab:p2}). RP had the highest mean on every metric in Table~\ref{tab:p2} (macro-F1 $0.967\pm0.021$, ROC-AUC $0.996\pm0.005$), closely followed by the Connectogram (macro-F1 $0.959\pm0.029$, ROC-AUC $0.993\pm0.009$). HVG ($0.911\pm0.040$) and NVG ($0.885\pm0.063$) were clearly lower, with low and variable ictal recall (NVG $0.777\pm0.131$). The amplitude reference reached a macro-F1 of $0.936\pm0.036$ on P2, higher than both visibility graphs. Within the intracranial recordings, interictal and ictal segments are therefore largely separable by simple amplitude statistics, and the P2 scores have to be read against this reference (see Discussion).
 
 \begin{table*}[t]
 \centering
@@ -72,7 +72,7 @@ Without the surface recordings, the ordering at the top changed (Table~\ref{tab:
 \resizebox{\linewidth}{!}{\input{\tabdir/table4_p2.tex}}
 \end{table*}
 
-\subsection*{Statistical comparison of the representations}\label{sec:results:stats}
+\subsection*{Statistical comparison of the representations}
 With the pre-specified corrected repeated $k$-fold $t$-test and Holm adjustment, \emph{no pair of representations differed significantly} in macro-F1 on either protocol (Table~\ref{tab:ttest}). Accuracy, ictal recall and ROC-AUC gave the same result (smallest adjusted $p$ = 0.19). Before adjustment, $p<0.05$ was obtained for Connectogram vs.\ NVG on P3 ($\Delta=+0.043$, $p=0.046$) and P2 ($\Delta=+0.075$, $p=0.045$), and for RP vs.\ NVG on P2 ($\Delta=+0.083$, $p=0.040$).
 
 The liberal rank-based analyses show a consistent ordering (Fig.~\ref{fig:cd}). The Friedman test rejected equal ranks on P3 ($\chi^2=18.04$, $p=4.3\times10^{-4}$; Iman--Davenport $F=9.37$) and on P2 ($\chi^2=27.54$, $p=4.5\times10^{-6}$). The mean ranks on P3 were Connectogram 1.53, HVG 2.47, RP 2.47 and NVG 3.53. Only Connectogram vs.\ NVG exceeded the critical difference (CD = 1.21; Holm-adjusted $p=1.3\times10^{-4}$). On P2, the mean ranks were RP 1.47, Connectogram 1.87, HVG 3.13 and NVG 3.53, and both RP and the Connectogram ranked significantly better than both visibility graphs (four pairs, Holm-adjusted $p\le0.022$), while neither RP vs.\ Connectogram nor HVG vs.\ NVG differed. Per-repetition McNemar tests on out-of-fold predictions agreed. On P3, only Connectogram vs.\ NVG in repetition 0 was significant (adjusted $p=0.009$). On P2, Connectogram $>$ NVG and RP $>$ NVG were significant in all three repetitions, Connectogram $>$ HVG and RP $>$ HVG in one of three, and the Connectogram and RP never differed.
@@ -82,17 +82,17 @@ The liberal rank-based analyses show a consistent ordering (Fig.~\ref{fig:cd}). 
 \caption{Corrected repeated $k$-fold $t$-test on macro-F1 (Nadeau--Bengio; $n=15$, df $=14$). \emph{mean\_diff} = first minus second representation; $p_{\mathrm{holm}}$ adjusted over the six pairs within each protocol.}
 \label{tab:ttest}
 \small
-\input{\tabdir/table7_ttest_macro_f1.tex}
+\resizebox{\linewidth}{!}{\input{\tabdir/table7_ttest_macro_f1.tex}}
 \end{table*}
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.8\linewidth]{cd_diagram.pdf}
-\caption{Critical-difference diagrams (Friedman + Nemenyi, $N=15$ runs, CD = 1.21) for macro-F1 on P3 and P2. Lower rank is better; representations connected by a bar are not significantly different. Because the runs share training data, this analysis is liberal (Section~\ref{main-sec:methods:stats}).}
+\caption{Critical-difference diagrams (Friedman + Nemenyi, $N=15$ runs, CD = 1.21) for macro-F1 on P3 and P2. Lower rank is better; representations connected by a bar are not significantly different. Because the runs share training data, this analysis is liberal (Methods, ``Statistical analysis'').}
 \label{fig:cd}
 \end{figure*}
 
-\subsection*{Computational cost of the transforms}\label{sec:results:cost}
+\subsection*{Computational cost of the transforms}
 Table~\ref{tab:cost} and Fig.~\ref{fig:cost} summarize the cost. On one CPU core, the Connectogram transform took a median of 0.60~ms per segment (IQR 0.02), HVG 1.78~ms, NVG 5.87~ms (IQR 2.14; the time depends on the signal) and RP 99.94~ms (IQR 13.70). The Connectogram was therefore about 3, 10 and 170 times faster than HVG, NVG and RP, respectively. RP was also the most memory-intensive: its dense $4094\times4094$ binary plot needs 16~MB, and the peak Python-side memory reached 144~MB against 1.5--4.0~MB for the others. The NVG and HVG adjacency matrices are sparse in their native form (597~KB and 207~KB), whereas the Connectogram's native output is only 47~KB. The visibility-graph images compress best as PNG (3.8--6.1~KB, mostly empty off-diagonal regions), against 23.9~KB for the Connectogram and 75.7~KB for RP.
 
 Training cost did not depend on the representation: a P3 run took 4.3--5.7~s on average (0.26--0.30~s per epoch; all methods share the same input size and network). CNN inference on one CPU core took 27.4--30.5~ms per image for all methods, so the transform determined the differences in end-to-end latency: 28.9~ms (Connectogram), 29.8~ms (HVG), 33.5~ms (NVG) and 131.1~ms (RP) on one CPU core. With GPU inference (1.1~ms for the CNN), the transform dominated even more: 1.87, 3.02, 6.46 and 101.9~ms end to end. Figure~\ref{fig:pareto} relates P3 macro-F1 to end-to-end CPU latency. The Connectogram had both the highest mean macro-F1 and the lowest latency; RP gave similar accuracy at about 4.5 times the end-to-end latency.
@@ -111,7 +111,7 @@ Training cost did not depend on the representation: a P3 run took 4.3--5.7~s on 
 \caption{(a) Transform time and end-to-end CPU latency per segment (log scale, median and IQR). (b) P3 macro-F1 (mean $\pm$ s.d.) against end-to-end single-core CPU latency.}
 \end{figure*}
 
-\subsection*{Robustness of the representations to test-time noise}\label{sec:results:noise}
+\subsection*{Robustness of the representations to test-time noise}
 Table~\ref{tab:noise} and Fig.~\ref{fig:snr} show macro-F1 under white Gaussian noise added to the test signals. At 30~dB, no representation was affected noticeably (largest drop in P3: HVG, from 0.923 to 0.910). At 20~dB, HVG dropped clearly on P3 ($0.834\pm0.048$), and the Connectogram was significantly better than HVG (Holm-adjusted $p=0.035$); no other pair differed. At 10~dB, all methods degraded on P3, but to very different degrees. RP kept a macro-F1 of $0.763\pm0.053$ ($\Delta\mathrm{F1}=0.167$), NVG and the Connectogram fell to $0.593$ and $0.581$, and HVG to $0.382$ ($\Delta\mathrm{F1}=0.541$). At this level, every pair except Connectogram vs.\ NVG differed significantly in macro-F1 (Holm-adjusted $p<0.015$). In terms of degradation $\Delta$F1, RP degraded significantly less than each of the other three (adjusted $p<0.023$) and HVG significantly more than each of the other three (adjusted $p<0.026$). Over all levels, RP had the largest area under the macro-F1 curve on P3 (AUC$_{\mathrm{F1}}$ $0.899\pm0.027$; relative to its clean score, 0.967), followed by the Connectogram ($0.881$), NVG ($0.846$) and HVG ($0.799$).
 
 The errors at 10~dB on P3 were not random: they shifted toward the \emph{healthy} class. In pooled predictions, the proportion of interictal segments labeled healthy rose from 4--9\% on clean data to 70.1\% (Connectogram), 67.1\% (NVG), 97.4\% (HVG) and 50.4\% (RP); for ictal segments the proportion labeled healthy rose to 47.3\%, 42.1\%, 65.9\% and 9.0\%, respectively.
@@ -203,5 +203,131 @@ Table~\ref{tab:s_contrasts} lists all registered contrasts, Table~\ref{tab:s_eve
 \label{tab:s_groups}
 \small
 \input{\tabdir/tableS6_chb_groups.tex}
+\end{table}
+\section*{S7. Additional methods, training with noise and ablation}
+Figure~\ref{fig:rep_examples} shows example images, Fig.~\ref{fig:resnet} the classifier and Fig.~\ref{fig:protocol} the evaluation protocol. Tables~\ref{tab:rep_params} and \ref{tab:hyper} list the parameters and Table~\ref{tab:prereg} the pre-registrations. Tables~\ref{tab:noiseaware} and \ref{tab:ablation} give the results of training with noise and of the ablation.
+
+\begin{figure}[!h]
+\centering
+\includegraphics[width=0.6\linewidth]{rep_examples.pdf}
+\caption{Example images of the four representations for one healthy (Z001), one interictal (N001) and one ictal (S001) segment (the first file of each class, chosen a priori). Connectogram: vertical axis = flattened $16\times16$ transition matrix, horizontal axis = time (63 frames), RGB = jumps 1, 3, 5. NVG/HVG: area-pooled adjacency matrices, whose mass concentrates near the diagonal because most visibility links are local. RP: area-pooled recurrence plot at a 10\% recurrence rate.}
+\label{fig:rep_examples}
+\end{figure}
+
+
+\begin{figure}[!h]
+\centering
+\includegraphics[width=\textwidth]{resnet18.pdf}
+\caption{ResNet18 classifier used for all four representations. Top: stage-level architecture with the feature-map size (height $\times$ width $\times$ channels) after each stage for a $224\times224\times3$ input; ``/2'' denotes stride 2. The convolutional trunk is initialized with ImageNet weights and fully fine-tuned; the head (dropout + linear) is new. Bottom: the two residual block types (identity and projection shortcut) and the training settings, which are identical for every representation (Table~\ref{tab:hyper}).}
+\label{fig:resnet}
+\end{figure}
+
+
+\begin{figure}[!h]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=10mm, text width=34mm, fill=white},
+  test/.style={box, fill=orange!12}, train/.style={box, fill=blue!8}, arr/.style={-{Latex[length=2mm]}}]
+\node[box] (raw)   at (0,0)    {Bonn raw segments\\(500; Z, O, N, F, S)};
+\node[box] (qc)    at (4.6,0)  {QC: SHA-256 +\\near-duplicate groups};
+\node[box] (split) at (9.2,0)  {Frozen splits: $3\times$\\stratified group 5-fold};
+\node[train] (tr)  at (2.3,-2.2) {Outer train (80\%)\\$\rightarrow$ inner train / val};
+\node[test]  (te)  at (6.9,-2.2) {Outer test (20\%)\\used once};
+\node[train] (pre1) at (2.3,-4.2) {Band-pass 0.5--85 Hz\\$\rightarrow$ per-sample transform};
+\node[test]  (noise) at (6.9,-4.2) {D3 only: white noise\\added to raw test signal};
+\node[train] (cnn) at (2.3,-6.2) {ResNet18 training;\\early stop on val macro-F1};
+\node[test]  (pre2) at (6.9,-6.2) {Band-pass 0.5--85 Hz\\$\rightarrow$ per-sample transform};
+\node[box, text width=62mm] (eval) at (4.6,-8.2) {Single prediction with selected checkpoint\\$\rightarrow$ D1 metrics, D3 robustness, statistics};
+\draw[arr] (raw) -- (qc); \draw[arr] (qc) -- (split);
+\draw[arr] (split.south) -- ++(0,-0.6) -| (tr.north);
+\draw[arr] (split.south) -- ++(0,-0.6) -| (te.north);
+\draw[arr] (tr) -- (pre1); \draw[arr] (pre1) -- (cnn);
+\draw[arr] (te) -- (noise); \draw[arr] (noise) -- (pre2);
+\draw[arr] (cnn) -- (eval); \draw[arr] (pre2) -- (eval);
+\node[draw=red!60, dashed, rounded corners, fit=(tr)(te), inner sep=2.5mm] (fitb) {};
+\node[red!60!black, anchor=west, align=left] at (fitb.east) {assert:\\seg\_id sets\\disjoint};
+\end{tikzpicture}
+\caption{Evaluation protocol. Splits are produced once from raw data and frozen; every representation is computed per segment, after splitting, with no dataset-level statistics. The test fold is used exactly once. In the noise experiment (D3), noise is added only to the raw test signals, and the clean-trained checkpoints are reused.}
+\label{fig:protocol}
+\end{figure}
+
+
+\begin{table}[!h]
+\centering
+\caption{Representation parameters (fixed a priori) and native output size before resampling to $224\times224\times3$.}
+\label{tab:rep_params}
+\small
+\begin{tabular}{@{}lp{6.6cm}ll@{}}
+\toprule
+Representation & Parameters & Native output & Channels \\
+\midrule
+Connectogram & $b=4$ ($S=16$), $w=2$, jumps $\{1,3,5\}$, $\theta=-1$, $W=128$, $H=64$, per-frame max scaling & $256\times63\times3$ & R,G,B = jumps \\
+NVG & whole segment, undirected, unweighted & $4096\times4096$ & copied \\
+HVG & whole segment, undirected, unweighted & $4096\times4096$ & copied \\
+RP & $m=3$, $\tau=1$, Euclidean, recurrence rate 10\% (per segment), binary & $4094\times4094$ & copied \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\begin{table}[!h]
+\centering
+\caption{Training settings, identical for all methods and protocols. The 1D-ResNet uses the same settings with a 4096-sample input instead of an image.}
+\label{tab:hyper}
+\small
+\begin{tabular}{@{}lp{11.5cm}@{}}
+\toprule
+Setting & Value \\
+\midrule
+Network & ResNet18, ImageNet weights, full fine-tuning; head = dropout 0.25 + linear \\
+Input & $224\times224\times3$, ImageNet mean/std normalization \\
+Optimizer & AdamW, weight decay $10^{-4}$ \\
+Learning rate & primary: grid $\{1, 3, 10\}\times10^{-4}$, selected per run on inner validation; secondary: $10^{-4}$ \\
+Schedule & 1 epoch linear warm-up, then cosine decay (per step) \\
+Batch size & 32 \\
+Epochs & $\leq 60$; early stopping, patience 10 on inner-validation macro-F1 \\
+Loss & cross-entropy, class weights $n/(K n_c)$ from the training part only \\
+Augmentation & none (no noise, no flip/rotation/transposition) \\
+Precision / determinism & automatic mixed precision; deterministic mode \\
+Seeds & split seed $r\in\{0,1,2\}$; training seed $42+r+100t$, $t\in\{0,1,2\}$ (primary) or $t=0$ (secondary) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\begin{table}[!h]
+\centering
+\caption{Pre-registrations and the repository commit that contains each.}
+\label{tab:prereg}
+\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+Content & Commit \\
+\midrule
+Primary comparison with the baselines & \texttt{ce1fce5} \\
+Effect sizes, equivalence, calibration & \texttt{4c72f8b} \\
+Colored noise, artifact-like perturbations & \texttt{6deefee} \\
+Equal-budget ablation & \texttt{633a1b1} \\
+Structural stability, training with noise & \texttt{4abbb65} \\
+CHB-MIT evaluation & \texttt{804fd83} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!h]
+\centering
+\caption{Training with noise: macro-F1 at 10~dB averaged over the five perturbation types (fixed learning rate, one seed). Gain and clean-data change: noise-trained minus clean-trained; in parentheses, corrected $t$-test $p$ adjusted over the six methods.}
+\label{tab:noiseaware}
+\resizebox{\linewidth}{!}{\input{\tabdir/table13_noise_aware.tex}}
+\end{table}
+
+
+\begin{table}[!h]
+\centering
+\caption{Ablation: macro-F1 on Bonn with the fixed parameters and with parameters selected per fold on inner validation (seven candidates per method, learning rate $10^{-4}$, three seeds). In parentheses, corrected $t$-test $p$ adjusted over the six methods.}
+\label{tab:ablation}
+\small
+\input{\tabdir/table14_ablation.tex}
 \end{table}
 \clearpage

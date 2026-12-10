@@ -24,7 +24,7 @@
 - [x] Önceki bildiri (%91, ResNet50; `aksu2025`) ile ilişki ve bu çalışmanın ona göre genişlemesi yazılır. Yayımlanmamış iç denemeye atıf ya da gönderme yapılmaz (Faz 10 kararı: eeg02 bağımsız çalışma; CLAUDE.md).
 - [x] `scripts/12_check_numbers.py` ve `11_repro_check.py` tüm yeni tablolara genişletilir. Tablolar ve figürler yalnız script çıktısından alınır.
 - [x] Ek materyal paketi güncellenir: tüm config'ler, fold/hasta manifestleri, ön-kayıt dosyaları, ek figürler, `env.txt`.
-- [ ] Dergi şablonu (Faz 10'da seçilen), kelime/özet sınırları, beyanlar (yalnız kullanıcı girdisiyle), Zenodo arşivi ve DOI.
+- [ ] *(şablon ve sınırlar tamam; beyanlar, arşiv ve DOI yazardan bekleniyor)* Dergi şablonu (Faz 10'da seçilen), kelime/özet sınırları, beyanlar (yalnız kullanıcı girdisiyle), Zenodo arşivi ve DOI.
 - [x] Dış okuma: bir alan uzmanına eleştirel okuma yaptırılması kullanıcıya hatırlatılır.
 - [ ] **P2 (isteğe bağlı, her biri ayrı onay):** EfficientNet-B0 ile omurga kontrolü; Grad-CAM (Connectogram ve STFT); NVG/HVG için graf öznitelikli veya GNN sınıflandırıcı; Siena Scalp EEG.
 
@@ -47,6 +47,15 @@
 - **Ek paket:** `scripts/51_p16_supplementary_package.py` ile sıfırdan üretiliyor; artık ön-kayıtları ve CHB-MIT fold'larını da içeriyor.
 - **Künye:** `guttag2010` (CHB-MIT, PhysioNet sayfasından doğrulandı).
 
+### Scientific Reports dönüşümü (2026-12-11)
+- **Şablon:** `sn-jnl` + `sn-nature` (Aralık 2024). IEEEtran sürümü git'te (`3b3b146`).
+- **Yapı:** Related Work → Introduction; Conclusion → Discussion (alt başlıksız); Methods sonda.
+- **Sayım:** başlık 20, özet 185, ana metin ≈ 3300 sözcük, 4 figür + 4 tablo. Ana PDF 18, ek materyal 15 sayfa.
+- **Ek materyale taşınan (S7):** 3 figür, 5 tablo.
+- **Başlık:** T1-C'nin 20 sözcüğe indirilmiş hali ("Images of EEG" → "EEG images").
+- **Düzeltilen ifade:** Discussion'da P2 için "clearly outperformed" → "had higher means"; anlamlı fark yoktu.
+- **Sayı denetimi:** 228 kontrol; dergi sınırları ve ek materyal numaraları da denetleniyor (PDF'ler önce derlenmeli).
+
 ### Sapmalar / notlar
 - **Eski audit ifadesi düzeltildi:** "eğitim kodu koşulardan beri değişmedi" Faz 8'de doğruydu, kod sonra genişletildi. `11_repro_check.py` da `connectogram_v1` dizinine ve `val_loss` sütununa uyarlandı; kod farkı artık hata değil, kayıt.
 - **Dirty koşular:** 3544 koşunun 1711'i `dirty`; ek materyalde açıkça yazıldı.
@@ -55,11 +64,11 @@
 ### Açık (yazardan)
 1. ~~Hedef dergi~~ → **Scientific Reports** (2026-12-11; seçimi kullanıcı Claude'a bıraktı). Yedek: PLOS ONE.
    - Gerekçe: dergi yalnız bilimsel geçerliliğe bakıyor ve negatif sonuçları açıkça kabul ediyor ("report negative results"). Kabul oranı adaylar içinde en yüksek görünen (≈ %50; 2022 tarihli bilgi, güncelliği doğrulanmadı). PLOS ONE ≈ %26 (ikincil kaynak), IEEE Access %27.
-   - Sınırlar: başlık ≤ 20 sözcük (bizimki 21), özet ≤ 200 (bizimki ≈ 220), ana metin ≤ 4500 (Methods hariç), figür + tablo ≤ 8, Springer Nature LaTeX şablonu.
+   - Ayrıntı: `docs/hedef_dergi.md`.
    - Açık: APC (≈ 2700–2850 USD, doğrulanmadı), gönderim günü Clarivate MJL'de SCIE durumu.
-2. Depo URL'si ve Zenodo DOI (metindeki iki `[CHECK]`).
-3. Finansman, çıkar çatışması, CRediT.
+2. Depo URL'si ve Zenodo DOI (Code availability ve ek materyal S2).
+3. Finansman, çıkar çatışması, CRediT, teşekkür, sorumlu yazar/e-posta, etik beyanı, **büyük dil modeli kullanım beyanı** (dergi zorunlu tutuyor).
 4. Sönmez 2026 tam metni; ICADA 2025 basılı başlığı; İKÇÜ telif politikası.
 5. Dış okuma: bir alan uzmanının eleştirel okuması önerilir.
 6. P2 maddeleri (EfficientNet-B0, Grad-CAM, GNN, Siena): ayrı onay.
-7. **Ön-kayıt beyanı:** Bonn baseline'ları ve CHB-MIT daha önce yayımlanmamış bir iç denemede çalışılmıştı (phase_9.md, phase_15.md). Makaledeki "Blind" sütunu bu yüzden kaldırıldı. Bunun makalede açıkça beyan edilip edilmeyeceği yazar kararı.
+7. ~~Ön-kayıt beyanı~~ → kullanıcı onayıyla Methods'a eklendi (2026-12-11): "The authors had run unpublished pilot experiments on both datasets before registration."

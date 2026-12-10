@@ -410,6 +410,38 @@ def main() -> None:
     t3 = pd.read_csv(R / "tables" / "table3_p3.csv")
     rows.append(dict(check="table3 rows", expected="5 methods", ok=len(t3) == 5))
 
+    # ---- journal limits (Scientific Reports) and hard-coded supplementary references ---------------------------
+    pd_ = docs / "reports" / "paper"
+    sec = {p.stem[:2]: p.read_text() for p in sorted((pd_ / "sections").glob("*.tex"))}
+
+    def words(t: str) -> int:
+        t = re.sub(r"(?m)(?<!\\)%.*$", "", t)
+        t = re.sub(r"\\begin\{(figure|table)\*?\}.*?\\end\{\1\*?\}", " ", t, flags=re.S)
+        t = re.sub(r"\$[^$]*\$", " X ", t)
+        t = re.sub(r"~?\\(cite|label|ref)\{[^}]*\}", " ", t)
+        t = re.sub(r"\\[a-zA-Z]+\*?", " ", t)
+        return sum(bool(re.search(r"\w", w)) for w in re.sub(r"[{}~\\]", " ", t).split())
+
+    body = sec["01"] + sec["02"] + sec["03"]
+    title = re.search(r"\\title\[[^]]*\]\{([^}]*)\}", (pd_ / "main.tex").read_text()).group(1)
+    abstract = re.search(r"\\abstract\{(.*)\}\s*\n\s*\n\\keywords", sec["00"], re.S).group(1)
+    for d_, n_, lim in (("title words", len(title.split()), 20), ("abstract words", words(abstract), 200),
+                        ("main text words", words(body), 4500),
+                        ("display items", len(re.findall(r"\\begin\{(?:figure|table)\*?\}", body + sec["04"])), 8)):
+        rows.append(dict(check=f"journal limit: {d_}", expected=f"{n_} <= {lim}", ok=n_ <= lim))
+        print(f"{d_}: {n_} (limit {lim})")
+    aux_f = pd_ / "supplementary.aux"  # produced by building the PDFs
+    lab = dict(re.findall(r"\\newlabel\{((?:tab|fig):[^}]*)\}\{\{([^}]*)\}", aux_f.read_text())) if aux_f.exists() else {}
+    want = {"tab:s_effects": "S8", "tab:s_contrasts": "S9", "tab:s_events": "S10", "tab:s_groups": "S11",
+            "tab:rep_params": "S12", "tab:hyper": "S13", "tab:prereg": "S14", "tab:noiseaware": "S15",
+            "tab:ablation": "S16", "fig:s_band": "S6", "fig:rep_examples": "S10", "fig:resnet": "S11",
+            "fig:protocol": "S12"}
+    for k_, v_ in want.items():
+        rows.append(dict(check=f"supplementary number {k_}", expected=v_, ok=lab.get(k_) == v_))
+    used = set(re.findall(r"Supplementary (Table|Fig\.)~(S\d+)", body + sec["04"]))
+    known = {("Table" if k_.startswith("tab") else "Fig.", v_) for k_, v_ in want.items()}
+    rows.append(dict(check="supplementary references resolved", expected=str(sorted(used)), ok=used <= known))
+
     out = pd.DataFrame(rows)
     out.to_csv(docs / "reports" / "repro" / "number_check.csv", index=False)
     bad = out[~out.ok]

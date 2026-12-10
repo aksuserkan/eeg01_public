@@ -39,10 +39,10 @@ for f in sorted(rep.glob("preregistration_phase*.md"), key=lambda p: int(re.sear
     (pk / "preregistrations" / f.name).write_text(txt)
     lines.append(f"{f.name}  sha256={hashlib.sha256(txt.encode()).hexdigest()}")
 (pk / "preregistrations" / "SHA256.txt").write_text("\n".join(lines) + "\n")
-(pk / "README.txt").write_text("""Supplementary package: "Connectogram, Visibility Graph and Recurrence Plot Images of EEG versus Spectral and
-Raw-Signal Baselines for Seizure Classification: A Pre-Registered, Leakage-Controlled Comparison"
+(pk / "README.txt").write_text("""Supplementary package: "Connectogram, visibility graph and recurrence plot EEG images versus spectral and
+raw-signal baselines for seizure classification: a pre-registered, leakage-controlled comparison"
 
-supplementary.pdf      Supplementary Material (S1-S6)
+supplementary.pdf      Supplementary Information (S1-S7)
 results/               All result tables behind the paper; results/tables: tables of the paper
 figures/               All figures (PDF)
 preregistrations/      Pre-registration documents; SHA256.txt lists their hashes

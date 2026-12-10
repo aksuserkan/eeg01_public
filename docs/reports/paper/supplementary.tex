@@ -1,29 +1,37 @@
-% Supplementary Material for the EEG02 manuscript (compiled separately; cross-references to main.tex via xr).
-% Build after main.tex: pdflatex supplementary && bibtex supplementary && pdflatex supplementary && pdflatex supplementary
-\documentclass[onecolumn,11pt]{IEEEtran}
+% Supplementary Information of the EEG02 manuscript (single file, compiled separately from main.tex).
+% Build: pdflatex supplementary && bibtex supplementary && pdflatex supplementary && pdflatex supplementary
+\documentclass[11pt]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.2cm]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage[caption=false,font=footnotesize]{subfig}
-\usepackage{cite}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+\usepackage[numbers,super,sort&compress]{natbib}
 \usepackage{xcolor}
 \usepackage{url}
-\usepackage{xr-hyper}
 \usepackage[hidelinks]{hyperref}
-\externaldocument[main-]{main}
 \DeclareUnicodeCharacter{2212}{\ensuremath{-}}
 \DeclareUnicodeCharacter{2014}{---}
 \DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
 \graphicspath{{../../figures/}}
 \newcommand{\tabdir}{../../results/tables}
 \newcommand{\tocheck}[1]{\textcolor{red}{[CHECK: #1]}}
+\renewcommand{\tablename}{Supplementary Table}
+\renewcommand{\figurename}{Supplementary Figure}
+\setlength{\belowcaptionskip}{6pt}
+\providecommand{\bibcommenthead}{}
 \begin{document}
-\title{Supplementary Material for ``Connectogram, Visibility Graph and Recurrence Plot Images of EEG versus Spectral and Raw-Signal Baselines for Seizure Classification: A Pre-Registered, Leakage-Controlled Comparison''}
-\author{G\"okhan~Kutluana, Bayram~Akg\"ul, and Serkan~Aksu}
-\maketitle
-\input{sections/07_supplementary}
-\bibliographystyle{IEEEtran}
+\begin{center}
+{\Large\bfseries Supplementary Information\par}\medskip
+{\large Connectogram, visibility graph and recurrence plot EEG images versus spectral and raw-signal baselines for seizure classification: a pre-registered, leakage-controlled comparison\par}\medskip
+G\"okhan Kutluana, Bayram Akg\"ul and Serkan Aksu
+\end{center}
+\input{sections/06_supplementary}
+\bibliographystyle{sn-nature}
 \bibliography{refs}
 \end{document}

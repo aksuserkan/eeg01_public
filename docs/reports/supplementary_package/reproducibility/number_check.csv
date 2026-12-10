@@ -209,3 +209,21 @@ ablation frozen gap,narrowed from 0.028 to 0.023,True
 audit runs,3544 run directories,True
 audit dirty,1711 runs were started,True
 table3 rows,5 methods,True
+journal limit: title words,20 <= 20,True
+journal limit: abstract words,185 <= 200,True
+journal limit: main text words,3309 <= 4500,True
+journal limit: display items,8 <= 8,True
+supplementary number tab:s_effects,S8,True
+supplementary number tab:s_contrasts,S9,True
+supplementary number tab:s_events,S10,True
+supplementary number tab:s_groups,S11,True
+supplementary number tab:rep_params,S12,True
+supplementary number tab:hyper,S13,True
+supplementary number tab:prereg,S14,True
+supplementary number tab:noiseaware,S15,True
+supplementary number tab:ablation,S16,True
+supplementary number fig:s_band,S6,True
+supplementary number fig:rep_examples,S10,True
+supplementary number fig:resnet,S11,True
+supplementary number fig:protocol,S12,True
+supplementary references resolved,"[('Fig.', 'S10'), ('Fig.', 'S11'), ('Fig.', 'S12'), ('Fig.', 'S6'), ('Table', 'S10'), ('Table', 'S11'), ('Table', 'S12'), ('Table', 'S13'), ('Table', 'S14'), ('Table', 'S15'), ('Table', 'S16'), ('Table', 'S8'), ('Table', 'S9')]",True
