@@ -174,12 +174,12 @@ CHB order,"order was RP, STFT, NVG, HVG, Connectogram, 1D-ResNet, against STFT, 
 CHB R2 frozen min p,(smallest Holm-adjusted $p=0.44$),True
 CHB STFT BA,higher for STFT ($0.696$),True
 CHB BA bound,(adjusted $p\le0.012$). In the tuned arm (max=0.01200),True
-CHB tuned auprc,"($p=0.004$ each, the lowest value that 2000 resamples allow after adjustment) but not RP ($p=0.22$)",True
+CHB tuned auprc,"($p\le0.004$ each, the lowest value that 2000 resamples allow after adjustment) but not RP ($p=0.22$)",True
 CHB no rep significantly above STFT,0,True
 CHB single rep>baseline contrast,NVG > 1D macro-F1 frozen,True
-CHB NVG-1D,"($+0.024$, $p=0.004$)",True
+CHB NVG-1D,"($+0.024$, $p\le0.004$)",True
 CHB R3 auprc p>=0.86,0.858,True
-CHB R3 hvg,"($+0.017$, $p=0.003$)",True
+CHB R3 hvg,"($+0.017$, $p\le0.003$)",True
 CHB R3 rp,"($-0.010$, $p=0.035$)",True
 CHB events,0.59--0.81 at 3.9--8.6 false alarms per hour,True
 CHB STFT fewest FA,stft,True
@@ -213,7 +213,7 @@ audit dirty,1711 runs were started,True
 table3 rows,5 methods,True
 journal limit: title words,20 <= 20,True
 journal limit: abstract words,200 <= 200,True
-journal limit: main text words,4331 <= 4500,True
+journal limit: main text words,4362 <= 4500,True
 journal limit: display items,8 <= 8,True
 supplementary number tab:s_effects,S8,True
 supplementary number tab:s_contrasts,S9,True
@@ -246,6 +246,10 @@ event above chance,"for STFT (0.45 and 0.48, against 0.27--0.39 for the images)"
 HVG above chance,smallest margins (0.28),True
 alarm time,15--36\% of the recorded time,True
 longest alarm about 4 h,14416 s,True
+lr tuning Connectogram P2,(0.945 against 0.956),True
+Connectogram versions,"was 0.943 with the reference version and 0.948 with the other, and on P2 0.966 and 0.959",True
+50 Hz STFT 10 dB above 20 dB in both arms and protocols,yes,True
+CHB p floors 0.004 (R2) and 0.003 (R3),2000 resamples,True
 lr ties,in 35\% of the P3 and 86\% of the P2,True
 zero pixels,97--98\% of the pixels,True
 connectogram versions,was 0.943 with the reference version and 0.948,True

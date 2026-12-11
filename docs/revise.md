@@ -124,13 +124,13 @@ Okur özette dar bir aralıkla *p* = 0.060'ı yan yana görünce çelişki sanı
 
 ### A6. Metindeki hatalı veya eksik ifadeler
 
-- [ ] **Genlik değişmezliği** (Tartışma): "All four images are amplitude-invariant" doğru ama eksik. STFT (min–max) ve 1D-ResNet (z-skor) de genlikten bağımsız. Bu haliyle görüntüler özel olarak dezavantajlıymış gibi okunuyor.
-- [ ] **SNR tanımı:** gürültü gücü, DC kayması çıkarılmadan hesaplanıyor ([noise.py:31](../src/eeg02/noise.py#L31)). Filtre sonrası etkin SNR medyanda 0–0.9 dB, uçta 13 dB daha düşük; sapma S setinde çok az [T]. Yani gürültü **sınıfa göre değişiyor**. Metinde yalnız gürültü türleri arasındaki fark anlatılıyor. En az sınırlılık olarak yaz; tercihen DC çıkarılmış kontrol yap.
-- [ ] **lr seçimi:** "lr-tuned" birincil kol, ama iç validation çok küçük. P2 hücrelerinin %86'sında, P3'ün %35'inde val F1 eşitliği var [T]; seçimi çoğu kez val kaybı belirliyor. Connectogram P2'de ayarla kötüleşti (0.956 → 0.945). Sınırlılıklara ekle.
-- [ ] **Connectogram sürümü:** birincil kolda dizi görünümü yan etkisi olan referans kod kullanılmış. Hakem "neden hatalı sürüm?" diye sorar; gerekçeyi ve iki sürümün yakın sonucunu (0.942 ve 0.948) yaz. Tasarımlar tam aynı değil (üç tohum, tek tohum).
-- [ ] **50 Hz'de STFT** monoton değil (20 dB 0.760, 10 dB 0.772). Bir cümleyle açıkla veya açıklanamadığını yaz.
-- [ ] **Friedman *p* = 1.4 × 10⁻¹¹:** bağımlı fold'lar yüzünden liberal. Methods bunu söylüyor, sonucun yanında uyarı yok.
-- [ ] **CHB-MIT'te *p* = 0.004:** B = 2000 bootstrap'in ulaşabildiği alt sınır (8 × 0.0005). "*p* ≤ 0.004" yaz.
+- [x] **Genlik değişmezliği** (Tartışma): "All four images are amplitude-invariant" doğru ama eksik. STFT (min–max) ve 1D-ResNet (z-skor) de genlikten bağımsız. Bu haliyle görüntüler özel olarak dezavantajlıymış gibi okunuyor.
+- [x] **SNR tanımı:** gürültü gücü, DC kayması çıkarılmadan hesaplanıyor ([noise.py:31](../src/eeg02/noise.py#L31)). Filtre sonrası etkin SNR medyanda 0–0.9 dB, uçta 13 dB daha düşük; sapma S setinde çok az [T]. Yani gürültü **sınıfa göre değişiyor**. Metinde yalnız gürültü türleri arasındaki fark anlatılıyor. En az sınırlılık olarak yaz; tercihen DC çıkarılmış kontrol yap. *(Sınırlılık yazıldı; DC çıkarılmış kontrol yapılmadı.)*
+- [x] **lr seçimi:** "lr-tuned" birincil kol, ama iç validation çok küçük. P2 hücrelerinin %86'sında, P3'ün %35'inde val F1 eşitliği var [T]; seçimi çoğu kez val kaybı belirliyor. Connectogram P2'de ayarla kötüleşti (0.956 → 0.945). Sınırlılıklara ekle.
+- [x] **Connectogram sürümü:** birincil kolda dizi görünümü yan etkisi olan referans kod kullanılmış. Hakem "neden hatalı sürüm?" diye sorar; gerekçeyi ve iki sürümün yakın sonucunu (0.942 ve 0.948) yaz. Tasarımlar tam aynı değil (üç tohum, tek tohum).
+- [x] **50 Hz'de STFT** monoton değil (20 dB 0.760, 10 dB 0.772). Bir cümleyle açıkla veya açıklanamadığını yaz.
+- [x] **Friedman *p* = 1.4 × 10⁻¹¹:** bağımlı fold'lar yüzünden liberal. Methods bunu söylüyor, sonucun yanında uyarı yok.
+- [x] **CHB-MIT'te *p* = 0.004:** B = 2000 bootstrap'in ulaşabildiği alt sınır (8 × 0.0005). "*p* ≤ 0.004" yaz.
 
 ### A7. Depo ve gönderim paketi
 

@@ -344,18 +344,18 @@ def main() -> None:
     ba_ = r2.loc[("bonn_frozen", "balanced_acc")].xs("stft", level="b")
     bound("CHB BA bound", ba_.p_holm, 0.0121, "(adjusted $p\\le0.012$). In the tuned arm")
     ap_ = r2.loc[("chb_tuned", "auprc")].xs("stft", level="b").p_holm
-    have("CHB tuned auprc", f"($p={ap_[['connectogram', 'nvg', 'hvg']].max():.3f}$ each, the lowest value that 2000 resamples allow after adjustment) but not RP ($p={ap_['rp']:.2f}$)")
+    have("CHB tuned auprc", f"($p\\le{ap_[['connectogram', 'nvg', 'hvg']].max():.3f}$ each, the lowest value that 2000 resamples allow after adjustment) but not RP ($p={ap_['rp']:.2f}$)")
     st_ = r2.xs("stft", level="b")
     rows.append(dict(check="CHB no rep significantly above STFT", expected="0", ok=((st_["diff"] > 0) & (st_.p_holm < 0.05)).sum() == 0))
     up_ = r2[(r2["diff"] > 0) & (r2.p_holm < 0.05)]
     rows.append(dict(check="CHB single rep>baseline contrast", expected="NVG > 1D macro-F1 frozen",
                      ok=list(up_.index) == [("bonn_frozen", "macro_f1", "nvg", "resnet1d")]))
-    have("CHB NVG-1D", f"($+{up_['diff'].iloc[0]:.3f}$, $p={up_.p_holm.iloc[0]:.3f}$)")
+    have("CHB NVG-1D", f"($+{up_['diff'].iloc[0]:.3f}$, $p\\le{up_.p_holm.iloc[0]:.3f}$)")
     rows.append(dict(check="CHB R3 auprc p>=0.86", expected=f"{r3.loc['auprc'].p_holm.min():.3f}",
                      ok=round(r3.loc["auprc"].p_holm.min(), 2) >= 0.86 and "(adjusted $p\\ge0.86$)" in flat))
     for m, sgn in (("hvg", "+"), ("rp", "")):
         z = r3.loc[("macro_f1", m)]
-        have(f"CHB R3 {m}", f"(${sgn}{z['diff']:.3f}$, $p={z.p_holm:.3f}$)")
+        have(f"CHB R3 {m}", f"(${sgn}{z['diff']:.3f}$, $p{chr(92) + 'le' if z.p_boot <= 1 / 2000 else '='}{z.p_holm:.3f}$)")
     ce = pd.read_csv(R / "chb_events.csv")
     have("CHB events", f"{ce.event_sensitivity.min():.2f}--{ce.event_sensitivity.max():.2f} at "
          f"{ce.fa_per_hour.min():.1f}--{ce.fa_per_hour.max():.1f} false alarms per hour")
@@ -472,6 +472,16 @@ def main() -> None:
     have("alarm time", f"{100 * cc_.alarm_time_share.min():.0f}--{100 * cc_.alarm_time_share.max():.0f}\\% of the recorded time")
     rows.append(dict(check="longest alarm about 4 h", expected=f"{cc_.longest_alarm_s.max():.0f} s", ok=abs(cc_.longest_alarm_s.max() / 3600 - 4) < .05))
     rd = json.loads((R / "revision_diagnostics.json").read_text())
+    b6 = pd.read_csv(R / "d1b_summary.csv").set_index(["arm", "protocol", "method"]).macro_f1_mean
+    have("lr tuning Connectogram P2", f"({b6[('lr_tuned', 'P2', 'connectogram')]:.3f} against {b6[('fixed', 'P2', 'connectogram')]:.3f})")
+    v6 = rd["connectogram_versions_fixed_lr_seed0"]
+    have("Connectogram versions", f"was {v6['P3']['v2']:.3f} with the reference version and {v6['P3']['v1']:.3f} with the other, and on P2 {v6['P2']['v2']:.3f} and {v6['P2']['v1']:.3f}")
+    n6 = pd.read_csv(R / "d3c_noise_summary.csv").query("method == 'stft' and type == 'powerline'").assign(snr=lambda d: d.snr.astype(str)).set_index(["arm", "protocol", "snr"]).macro_f1_mean
+    rows.append(dict(check="50 Hz STFT 10 dB above 20 dB in both arms and protocols", expected="yes",
+                     ok=all(n6[(a, P, "10")] > n6[(a, P, "20")] for a in ("fixed", "lr_tuned") for P in ("P2", "P3"))))
+    c6 = pd.read_csv(R / "chb_contrasts.csv")
+    rows.append(dict(check="CHB p floors 0.004 (R2) and 0.003 (R3)", expected="2000 resamples",
+                     ok=abs(c6.p_boot.min() - 1 / 2000) < 1e-12))
     have("lr ties", f"in {100 * rd['lr_tie_share']['P3']:.0f}\\% of the P3 and {100 * rd['lr_tie_share']['P2']:.0f}\\% of the P2")
     z_ = rd["zero_pixel_share"]
     have("zero pixels", f"{100 * z_['nvg']:.0f}--{100 * z_['hvg']:.0f}\\% of the pixels")
