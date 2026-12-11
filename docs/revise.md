@@ -117,10 +117,10 @@ Okur özette dar bir aralıkla *p* = 0.060'ı yan yana görünce çelişki sanı
 - Ek paketteki bazı ön-kayıtlarda "sonradan düzenlendi" notu var.
 
 **Yapılacak**
-- [ ] Methods'a ekle: temsillerin aynı fold'lardaki ilk sonuçları kayıttan önce biliniyordu; kayıtlı olan, baseline karşılaştırmasıdır.
-- [ ] Kaydın özel depoda tutulduğunu ve üçüncü taraf zaman damgası olmadığını yaz.
-- [ ] Ek pakete ön-kayıtların ilgili commit'teki özgün hallerini koy; pilot cümlesine gönderme yapan bir not ekle.
-- [ ] **Karar (yazarlar):** başlık kalsın mı? Önerim: kalsın, ama ancak yukarıdaki üç açıklama eklenirse.
+- [x] Methods'a ekle: temsillerin aynı fold'lardaki ilk sonuçları kayıttan önce biliniyordu; kayıtlı olan, baseline karşılaştırmasıdır.
+- [x] Kaydın özel depoda tutulduğunu ve üçüncü taraf zaman damgası olmadığını yaz.
+- [x] Ek pakete ön-kayıtların ilgili commit'teki özgün hallerini koy; pilot cümlesine gönderme yapan bir not ekle. *(Uygulanan: açıklama notu. Özgün haller konmadı; kaldırılan iç deneme adını geri getirirdi.)*
+- [x] **Karar (yazarlar):** başlık kalsın mı? Önerim: kalsın, ama ancak yukarıdaki üç açıklama eklenirse. *(Karar, 2026-12-11: kalıyor.)*
 
 ### A6. Metindeki hatalı veya eksik ifadeler
 

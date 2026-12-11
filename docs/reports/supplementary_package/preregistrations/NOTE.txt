@@ -5,5 +5,9 @@ How to read these documents
 - Statements such as "before any model is trained" or "before any signal is seen by a model" refer to the runs of this
   study. The authors had run unpublished pilot experiments on both datasets before registration (Methods, "Study
   design and pre-registration").
-- preregistration_phase9.md: the first results of the four images on the same test folds were already known.
+- preregistration_phase9.md: the first results of the four images on the same test folds were already known,
+  including those under white noise and the computation times.
+- preregistration_phase9.md and preregistration_phase15.md were edited on 2026-12-11: in each, one reference to an
+  internal path or project was replaced, as the note at its end says. Data, methods, endpoints and decision rules are
+  unchanged; the registered text is in the commit given in Table S14.
 - preregistration_lp40.md and preregistration_graph_features.md: post hoc checks, conceived after all other results.
