@@ -211,7 +211,7 @@ audit dirty,1711 runs were started,True
 table3 rows,5 methods,True
 journal limit: title words,20 <= 20,True
 journal limit: abstract words,185 <= 200,True
-journal limit: main text words,3325 <= 4500,True
+journal limit: main text words,3363 <= 4500,True
 journal limit: display items,8 <= 8,True
 supplementary number tab:s_effects,S8,True
 supplementary number tab:s_contrasts,S9,True
