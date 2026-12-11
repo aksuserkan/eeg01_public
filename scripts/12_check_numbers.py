@@ -364,6 +364,7 @@ def main() -> None:
     xr_ = json.loads((R / "chb_auprc_exact_rank.json").read_text())["bonn_frozen|P2"]
     have("CHB fold-mean AUPRC", f"{f3(xe[('bonn_frozen', 'stft')])} for STFT and {f3(xe[('bonn_frozen', 'rp')])} for RP")
     have("CHB exact tau CI", f"interval $[{xr_['ci_lo']:.2f}, {xr_['ci_hi']:.2f}]$")
+    have("CHB tau discussion", f"($\\tau_b={pre['tau_b']:.2f}$ pooled over folds, ${xr_['tau_b_fold_mean']:.2f}$ averaged within folds)")
     have("CHB fold-mean tau", f"$\\tau_b$ was {xr_['tau_b_fold_mean']:.2f}, still below")
     cs = pd.read_csv(R / "chb_metrics_seed.csv").query("arm=='chb_tuned' and method=='stft'").auprc
     have("CHB seed range", f"{f3(cs.min())} to {f3(cs.max())} across seeds")

@@ -94,10 +94,10 @@ Okur özette dar bir aralıkla *p* = 0.060'ı yan yana görünce çelişki sanı
    Tabloda en yüksek duyarlılığı gösteren HVG, şansa göre en düşük kazancı verenlerden. Dört saate varan birleşik alarmlar tek yanlış alarm sayıldığı için FA/saat de olduğundan iyi görünüyor.
 
 **Yapılacak**
-- [ ] Özette τ_b yerine asıl bulguyu yaz: hiçbir görüntü STFT'yi geçmedi ve başarım düşüktü. τ_b Results'ta kalsın.
-- [ ] RQ4'ün yanıtını "korunmadı" yerine "bu tasarımla belirlenemedi" diye yaz; nedenini (madde 1) söyle. Kayıtlı kategori adı yine belirtilsin.
-- [ ] Fold içi AUPRC'yi Tablo 2'ye sütun olarak ekle ("post hoc").
-- [ ] Olay tablosuna şans düzeyini ve alarm altındaki süreyi ekle.
+- [x] Özette τ_b yerine asıl bulguyu yaz: hiçbir görüntü STFT'yi geçmedi ve başarım düşüktü. τ_b Results'ta kalsın.
+- [x] RQ4'ün yanıtını "korunmadı" yerine "bu tasarımla belirlenemedi" diye yaz; nedenini (madde 1) söyle. Kayıtlı kategori adı yine belirtilsin.
+- [x] Fold içi AUPRC'yi Tablo 2'ye sütun olarak ekle ("post hoc").
+- [x] Olay tablosuna şans düzeyini ve alarm altındaki süreyi ekle.
 
 ### A4. RQ3: maliyet ölçütü baştan sağlanamazdı
 
