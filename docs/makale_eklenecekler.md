@@ -34,8 +34,8 @@ Dosya: `docs/reports/submission/cover_letter.md`
 
 Dosya: `docs/reports/paper/sections/04_methods.tex`
 
-- [ ] **Dil modeli beyanı:** "yazarlar tasarıma karar verdi, makaleyi inceledi, sorumluluğu üstleniyor" ifadesi üç yazar için de doğru mu?
-- [ ] **Etik beyanı:** "ek etik onay gerekmedi" ifadesi kurum kurallarına uyuyor mu? Bonn ve CHB-MIT özgün kayıtlarının onam/etik kurul bilgisi bulunamadı; dergi sorabilir.
+- [x] **Dil modeli beyanı:** "yazarlar tasarıma karar verdi, makaleyi inceledi, sorumluluğu üstleniyor" ifadesi üç yazar için de doğru (2026-12-11, kullanıcı teyidi; metin "All authors" yapıldı)
+- [x] **Etik beyanı:** "ek etik onay gerekmedi" ifadesi kurum kurallarına uyuyor (2026-12-11, kullanıcı teyidi; metne eklendi). Not: Bonn ve CHB-MIT özgün kayıtlarının onam/etik kurul bilgisi bulunamadı; dergi sorabilir.
 - [ ] **Pilot deney cümlesi:** diğer yazarlar gördü mü?
 
 ## 5. Kaynak kontrolleri
