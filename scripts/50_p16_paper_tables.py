@@ -38,25 +38,29 @@ def write(name, spec, head, lines):
 # ---- 11: CHB-MIT window and event level
 c = pd.read_csv(R / "chb_metrics.csv").set_index(["arm", "method", "metric"])
 ev = pd.read_csv(R / "chb_events.csv").set_index(["arm", "method"])
+xf = pd.read_csv(R / "chb_auprc_exact.csv").set_index(["arm", "method"]).auprc_fold_mean
+evc = pd.read_csv(R / "chb_event_chance.csv").set_index(["arm", "method"])
 cols = ["auprc", "auroc", "balanced_acc", "macro_f1", "sensitivity", "specificity"]
 lines = []
 for a, t in (("bonn_frozen", "Frozen arm (primary)"), ("chb_tuned", "Tuned arm")):
-    lines.append(("\\midrule\n" if lines else "") + f"\\multicolumn{{9}}{{l}}{{\\emph{{{t}}}}} \\\\")
+    lines.append(("\\midrule\n" if lines else "") + f"\\multicolumn{{10}}{{l}}{{\\emph{{{t}}}}} \\\\")
     best = {k: max(M, key=lambda m: c.loc[(a, m, k), "mean"]) for k in cols}
     for m in M:
         cells = []
         for k in cols:
             r = c.loc[(a, m, k)]
             s = b(num(r["mean"]), m == best[k])
-            cells.append(f"{s} [{r.ci_lo:.3f}, {r.ci_hi:.3f}]" if k in cols[:3] else s)
+            cells.append(f"{s} [{r.ci_lo:.3f}, {r.ci_hi:.3f}]" if k in ("auprc", "balanced_acc") else s)
+            if k == "auprc":
+                cells.append(b(num(xf[(a, m)]), xf[(a, m)] == xf.loc[a].max()))
         e = ev.loc[(a, m)]
         cells += [b(num(e.event_sensitivity), e.event_sensitivity == ev.loc[a].event_sensitivity.max()),
                   b(num(e.fa_per_hour, 2), e.fa_per_hour == ev.loc[a].fa_per_hour.min())]
         lines.append(f"{LAB[m]} & " + " & ".join(cells) + " \\\\")
-write("table11_chb", "lcccccccc",
-      " & \\multicolumn{6}{c}{Window level, mean [95\\% CI]} & \\multicolumn{2}{c}{Event level} \\\\\n"
-      "\\cmidrule(lr){2-7}\\cmidrule(lr){8-9}\n"
-      "Method & AUPRC & AUROC & Balanced acc. & Macro-F1 & Sens. & Spec. & Sens. & FA/h \\\\\n", lines)
+write("table11_chb", "lccccccccc",
+      " & \\multicolumn{7}{c}{Window level, mean [95\\% CI]} & \\multicolumn{2}{c}{Event level} \\\\\n"
+      "\\cmidrule(lr){2-8}\\cmidrule(lr){9-10}\n"
+      "Method & AUPRC & Within-fold AUPRC & AUROC & Balanced acc. & Macro-F1 & Sens. & Spec. & Sens. & FA/h \\\\\n", lines)
 
 # ---- 12: noise types, P3 lr-tuned
 n = pd.read_csv(R / "d3c_noise_summary.csv", dtype={"snr": str}).query("arm=='lr_tuned' and protocol=='P3'")
@@ -131,22 +135,25 @@ for a in ("bonn_frozen", "chb_tuned"):
     for m in M:
         e = ev.loc[(a, m)]
         lines.append(f"{an[a]} & {LAB[m]} & {e.event_sensitivity:.3f} [{e.event_sensitivity_ci_lo:.3f}, "
-                     f"{e.event_sensitivity_ci_hi:.3f}] & {e.sens_short:.3f} & {e.sens_long:.3f} & "
-                     f"{e.sens_without_window:.3f} & {e.fa_per_hour:.2f} [{e.fa_per_hour_ci_lo:.2f}, {e.fa_per_hour_ci_hi:.2f}] \\\\")
-write("tableS4_chb_events", "llccccc",
-      "Arm & Method & Event sens. [95\\% CI] & $<$20 s & $\\geq$20 s & No full window & False alarms/h [95\\% CI] \\\\\n", lines)
+                     f"{e.event_sensitivity_ci_hi:.3f}] & {evc.loc[(a, m), 'chance']:.3f} & {e.sens_short:.3f} & {e.sens_long:.3f} & "
+                     f"{e.sens_without_window:.3f} & {e.fa_per_hour:.2f} [{e.fa_per_hour_ci_lo:.2f}, {e.fa_per_hour_ci_hi:.2f}] & "
+                     f"{100 * evc.loc[(a, m), 'alarm_time_share']:.1f}\\% \\\\")
+write("tableS4_chb_events", "llccccccc",
+      "Arm & Method & Event sens. [95\\% CI] & Chance & $<$20 s & $\\geq$20 s & No full window & False alarms/h [95\\% CI] & Time in alarm \\\\\n", lines)
 
 # ---- S5: effect sizes and equivalence (Bonn primary cell)
 ef = pd.read_csv(R / "stats_effects_d1c.csv")
 ef = ef[ef.primary]
 ts = pd.read_csv(R / "stats_tost_d1c.csv")
 ts = ts[ts.primary].set_index(["method_a", "method_b"])
+cl = pd.read_csv(R / "stats_bootstrap_cluster.csv").query("protocol=='P3'").set_index(["method_a", "method_b"])
 pc = next(k for k in ("nb_p_tost", "p_tost", "nb_tost_p", "p_tost_nb") if k in ts.columns)
 lines = [f"{LAB[r.method_a]} $-$ {LAB[r.method_b]} & {num(r.mean_diff)} & [{num(r.boot_ci_lo)}, {num(r.boot_ci_hi)}] & "
+         f"[{num(cl.loc[(r.method_a, r.method_b), 'ci_lo'])}, {num(cl.loc[(r.method_a, r.method_b), 'ci_hi'])}] & "
          f"[{num(r.nb_ci_lo)}, {num(r.nb_ci_hi)}] & {pval(r.nb_p_holm)} & {pval(ts.loc[(r.method_a, r.method_b), pc])} \\\\"
          for _, r in ef.iterrows()]
-write("tableS5_effects", "lccccc",
-      "Pair & Difference & Bootstrap 95\\% CI & Corrected-$t$ 95\\% CI & $p_{\\mathrm{Holm}}$ & $p_{\\mathrm{TOST}}$ \\\\\n", lines)
+write("tableS5_effects", "lcccccc",
+      "Pair & Difference & Bootstrap 95\\% CI & Clustered bootstrap & Corrected-$t$ 95\\% CI & $p_{\\mathrm{Holm}}$ & $p_{\\mathrm{TOST}}$ \\\\\n", lines)
 
 # ---- S6: per-group recall (frozen)
 g = pd.read_csv(R / "chb_group_metrics.csv").query("arm=='bonn_frozen' and n_ictal>0").set_index(["patient_group_id", "method"])

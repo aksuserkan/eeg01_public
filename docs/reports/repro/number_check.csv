@@ -124,7 +124,6 @@ D1b P2 tuned nvg,0.898\pm0.045,True
 D1b P3 conn acc,0.948\pm0.018,True
 decision delta,$\Delta=-0.032$,True
 decision CI,"$[-0.042, -0.024]$",True
-decision CI abs,0.024--0.042,True
 decision p raw,$p=0.006$,True
 decision p holm,$p=0.060$,True
 decision outcome,INCONCLUSIVE/C,True
@@ -149,7 +148,7 @@ D2b rp e2e,132.9~ms,True
 D2b gpu stft conn,STFT pipeline (1.49~ms) was faster than every representation (1.88~ms,True
 D2b stft gpu fastest image,stft<reps,True
 D2b stft transform,STFT transform (0.25~ms),True
-table9 rows,7,True
+table9 rows,8,True
 d1c point estimates = d1b,max dev 3.3e-16,True
 d1c bootstrap rows,2 arms x (P3 5 + P2 6 metrics) x (6 + 15),True
 d1c NB p = d1b,210 rows,True
@@ -164,7 +163,6 @@ near-duplicate segments,11 per protocol x method,True
 "learning curves: 45 runs, epoch 0 complete",45,True
 val_loss missing only in reused Phase 4 runs,"P3 11, P2 16",True
 CHB tau primary,"$-0.07$ (95\% CI $[-0.07, 0.73]$)",True
-CHB tau abstract,"$\tau_b=-0.07$, 95\% CI $-0.07$ to $0.73$",True
 CHB tau bonn_frozen|P3,"it was $-0.20$ $[-0.20, 0.60]$",True
 CHB tau chb_tuned|P2,"tuned arm $0.33$ $[-0.07, 0.60]$",True
 CHB tau chb_tuned|P3,"and $0.20$ $[-0.20, 0.47]$",True
@@ -173,7 +171,7 @@ CHB order,"order was RP, STFT, NVG, HVG, Connectogram, 1D-ResNet, against STFT, 
 CHB R2 frozen min p,(smallest Holm-adjusted $p=0.44$),True
 CHB STFT BA,higher for STFT ($0.696$),True
 CHB BA bound,(adjusted $p\le0.012$). In the tuned arm (max=0.01200),True
-CHB tuned auprc,($p=0.004$ each) but not RP ($p=0.22$),True
+CHB tuned auprc,"($p=0.004$ each, the lowest value that 2000 resamples allow after adjustment) but not RP ($p=0.22$)",True
 CHB no rep significantly above STFT,0,True
 CHB single rep>baseline contrast,NVG > 1D macro-F1 frozen,True
 CHB NVG-1D,"($+0.024$, $p=0.004$)",True
@@ -210,8 +208,8 @@ audit runs,3544 run directories,True
 audit dirty,1711 runs were started,True
 table3 rows,5 methods,True
 journal limit: title words,20 <= 20,True
-journal limit: abstract words,185 <= 200,True
-journal limit: main text words,3363 <= 4500,True
+journal limit: abstract words,200 <= 200,True
+journal limit: main text words,3970 <= 4500,True
 journal limit: display items,8 <= 8,True
 supplementary number tab:s_effects,S8,True
 supplementary number tab:s_contrasts,S9,True
@@ -222,8 +220,33 @@ supplementary number tab:hyper,S13,True
 supplementary number tab:prereg,S14,True
 supplementary number tab:noiseaware,S15,True
 supplementary number tab:ablation,S16,True
+supplementary number tab:lp40,S17,False
+supplementary number tab:graphfeat,S18,False
 supplementary number fig:s_band,S6,True
 supplementary number fig:rep_examples,S10,True
 supplementary number fig:resnet,S11,True
 supplementary number fig:protocol,S12,True
-supplementary references resolved,"[('Fig.', 'S10'), ('Fig.', 'S11'), ('Fig.', 'S12'), ('Fig.', 'S6'), ('Table', 'S10'), ('Table', 'S11'), ('Table', 'S12'), ('Table', 'S13'), ('Table', 'S14'), ('Table', 'S15'), ('Table', 'S16'), ('Table', 'S8'), ('Table', 'S9')]",True
+supplementary references resolved,"[('Fig.', 'S10'), ('Fig.', 'S11'), ('Fig.', 'S12'), ('Fig.', 'S6'), ('Table', 'S10'), ('Table', 'S11'), ('Table', 'S12'), ('Table', 'S13'), ('Table', 'S14'), ('Table', 'S15'), ('Table', 'S16'), ('Table', 'S18'), ('Table', 'S8'), ('Table', 'S9')]",True
+cluster bootstrap,"$[-0.046, -0.021]$ (post hoc)",True
+corrected CI results,"$[-0.054, -0.011]$ before adjustment",True
+corrected CI abstract,0.011--0.054; adjusted,True
+corrected CI discussion,interval 0.011 to 0.054),True
+band-power LR P3,$0.946\pm0.022$ on P3,True
+band-power LR P2,$0.969\pm0.027$ on P2,True
+band-power LR abstract,"added post hoc, reached 0.946",True
+confusion 0->1,3.7\% against 0.7\% of healthy,True
+confusion 1->0,4.4\% against 1.9\% in the other,True
+missed ictal,(6.4\% against 2.7\%),True
+event chance,"still 0.22--0.47, and",True
+event above chance,"for STFT (0.45 and 0.48, against 0.27--0.39 for the images)",True
+HVG above chance,smallest margins (0.28),True
+alarm time,15--36\% of the recorded time,False
+longest alarm about 4 h,14416 s,True
+lr ties,in 35\% of the P3 and 86\% of the P2,True
+zero pixels,97--98\% of the pixels,True
+connectogram versions,was 0.943 with the reference version and 0.948,True
+SNR loss,by 0.5~dB in the median and by up to 13~dB,True
+graph features F1,"$0.941$ for NVG and $0.939$ for HVG, against $0.908$ and $0.917$",True
+graph features diff,"($+0.033$, 95\% CI $[-0.006, 0.071]$, and $+0.022$ $[-0.022, 0.066]$)",True
+graph features p,(adjusted $p=0.18$ and $0.31$),True
+"graph features: 8/8 above image, all below STFT","8, 8",True

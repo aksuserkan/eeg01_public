@@ -34,15 +34,25 @@ for n in ("env.txt", "hardware.txt"):
 shutil.copy(root / "chbmit" / "splits" / "group5.csv", pk / "chbmit" / "splits")
 shutil.copy(rep / "chb_data_card.md", pk / "chbmit")
 lines = []
-for f in sorted(rep.glob("preregistration_phase*.md"), key=lambda p: int(re.search(r"(\d+)\.md", p.name).group(1))):
+for f in sorted(rep.glob("preregistration_*.md"), key=lambda p: (int((re.search(r"(\d+)\.md", p.name) or [0, 99])[1]), p.name)):
     txt = f.read_text()
     (pk / "preregistrations" / f.name).write_text(txt)
     lines.append(f"{f.name}  sha256={hashlib.sha256(txt.encode()).hexdigest()}")
 (pk / "preregistrations" / "SHA256.txt").write_text("\n".join(lines) + "\n")
+(pk / "preregistrations" / "NOTE.txt").write_text("""How to read these documents
+
+- They are commits in a repository that was private during the study; they carry no independent time stamp. Supplementary
+  Table S14 gives the commit of each.
+- Statements such as "before any model is trained" or "before any signal is seen by a model" refer to the runs of this
+  study. The authors had run unpublished pilot experiments on both datasets before registration (Methods, "Study
+  design and pre-registration").
+- preregistration_phase9.md: the first results of the four images on the same test folds were already known.
+- preregistration_lp40.md and preregistration_graph_features.md: post hoc checks, conceived after all other results.
+""")
 (pk / "README.txt").write_text("""Supplementary package: "Connectogram, visibility graph and recurrence plot EEG images versus spectral and
 raw-signal baselines for seizure classification: a pre-registered, leakage-controlled comparison"
 
-supplementary.pdf      Supplementary Information (S1-S7)
+supplementary.pdf      Supplementary Information (S1-S8)
 results/               All result tables behind the paper; results/tables: tables of the paper
 figures/               All figures (PDF)
 preregistrations/      Pre-registration documents; SHA256.txt lists their hashes

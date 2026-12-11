@@ -221,7 +221,6 @@ def main() -> None:
     lo, hi = dec["bootstrap_ci95"]
     have("decision delta", f"$\\Delta={dec['delta']:.3f}$")
     have("decision CI", f"$[{lo:.3f}, {hi:.3f}]$")
-    have("decision CI abs", f"{-hi:.3f}--{-lo:.3f}")
     have("decision p raw", f"$p={dec['p_raw']:.3f}$")
     have("decision p holm", f"$p={dec['p_holm']:.3f}$")
     rows.append(dict(check="decision outcome", expected="INCONCLUSIVE/C",
@@ -265,7 +264,7 @@ def main() -> None:
                      ok=all(cb.loc["stft", "e2e_gpu_ms_median"] < cb.loc[m, "e2e_gpu_ms_median"] for m in M4)))
     have("D2b stft transform", f"STFT transform ({cb.loc['stft', 'transform_ms_median']:.2f}~ms)")
     t9 = pd.read_csv(R / "tables" / "table9_d1b.csv")
-    rows.append(dict(check="table9 rows", expected="7", ok=len(t9) == 7 and abs(
+    rows.append(dict(check="table9 rows", expected="8", ok=len(t9) == 8 and abs(
         t9.set_index("method").loc["stft", "lr_tuned_P3_macro_f1_mean"] - b.loc[("lr_tuned", "P3", "stft"), "macro_f1_mean"]) < 1e-12))
 
     # ---- Phase 11: effect sizes, TOST, calibration, error analysis (consistency with Phase 9 files) ------------
@@ -323,7 +322,6 @@ def main() -> None:
     sg_ = lambda x: f"{x:.2f}"  # noqa: E731
     pre = rk_["bonn_frozen|P2"]
     have("CHB tau primary", f"${sg_(pre['tau_b'])}$ (95\\% CI $[{sg_(pre['ci_lo'])}, {sg_(pre['ci_hi'])}]$)")
-    have("CHB tau abstract", f"$\\tau_b={sg_(pre['tau_b'])}$, 95\\% CI ${sg_(pre['ci_lo'])}$ to ${sg_(pre['ci_hi'])}$")
     for k_, lead in (("bonn_frozen|P3", "it was "), ("chb_tuned|P2", "tuned arm "), ("chb_tuned|P3", "and ")):
         z = rk_[k_]
         have(f"CHB tau {k_}", f"{lead}${sg_(z['tau_b'])}$ $[{sg_(z['ci_lo'])}, {sg_(z['ci_hi'])}]$")
@@ -340,7 +338,7 @@ def main() -> None:
     ba_ = r2.loc[("bonn_frozen", "balanced_acc")].xs("stft", level="b")
     bound("CHB BA bound", ba_.p_holm, 0.0121, "(adjusted $p\\le0.012$). In the tuned arm")
     ap_ = r2.loc[("chb_tuned", "auprc")].xs("stft", level="b").p_holm
-    have("CHB tuned auprc", f"($p={ap_[['connectogram', 'nvg', 'hvg']].max():.3f}$ each) but not RP ($p={ap_['rp']:.2f}$)")
+    have("CHB tuned auprc", f"($p={ap_[['connectogram', 'nvg', 'hvg']].max():.3f}$ each, the lowest value that 2000 resamples allow after adjustment) but not RP ($p={ap_['rp']:.2f}$)")
     st_ = r2.xs("stft", level="b")
     rows.append(dict(check="CHB no rep significantly above STFT", expected="0", ok=((st_["diff"] > 0) & (st_.p_holm < 0.05)).sum() == 0))
     up_ = r2[(r2["diff"] > 0) & (r2.p_holm < 0.05)]
@@ -434,13 +432,53 @@ def main() -> None:
     lab = dict(re.findall(r"\\newlabel\{((?:tab|fig):[^}]*)\}\{\{([^}]*)\}", aux_f.read_text())) if aux_f.exists() else {}
     want = {"tab:s_effects": "S8", "tab:s_contrasts": "S9", "tab:s_events": "S10", "tab:s_groups": "S11",
             "tab:rep_params": "S12", "tab:hyper": "S13", "tab:prereg": "S14", "tab:noiseaware": "S15",
-            "tab:ablation": "S16", "fig:s_band": "S6", "fig:rep_examples": "S10", "fig:resnet": "S11",
+            "tab:ablation": "S16", "tab:lp40": "S17", "tab:graphfeat": "S18", "fig:s_band": "S6", "fig:rep_examples": "S10", "fig:resnet": "S11",
             "fig:protocol": "S12"}
     for k_, v_ in want.items():
         rows.append(dict(check=f"supplementary number {k_}", expected=v_, ok=lab.get(k_) == v_))
     used = set(re.findall(r"Supplementary (Table|Fig\.)~(S\d+)", body + sec["04"]))
     known = {("Table" if k_.startswith("tab") else "Fig.", v_) for k_, v_ in want.items()}
     rows.append(dict(check="supplementary references resolved", expected=str(sorted(used)), ok=used <= known))
+
+    # ---- Revision (post hoc analyses; scripts/54-56) ----------------------------------------------------------
+    cb_ = pd.read_csv(R / "stats_bootstrap_cluster.csv").set_index(["protocol", "method_a", "method_b"]).loc[("P3", "connectogram", "stft")]
+    have("cluster bootstrap", f"$[{cb_.ci_lo:.3f}, {cb_.ci_hi:.3f}]$ (post hoc)")
+    ef_ = pd.read_csv(R / "stats_effects_d1c.csv")
+    ef_ = ef_[ef_.primary & (ef_.method_a == "connectogram") & (ef_.method_b == "stft")].iloc[0]
+    have("corrected CI results", f"$[{ef_.nb_ci_lo:.3f}, {ef_.nb_ci_hi:.3f}]$ before adjustment")
+    have("corrected CI abstract", f"{-ef_.nb_ci_hi:.3f}--{-ef_.nb_ci_lo:.3f}; adjusted")
+    have("corrected CI discussion", f"interval {-ef_.nb_ci_hi:.3f} to {-ef_.nb_ci_lo:.3f})")
+    bl = pd.read_csv(R / "bandpower_lr.csv").groupby(["band_hz", "protocol"]).macro_f1.agg(["mean", "std"])
+    for P in ("P3", "P2"):
+        have(f"band-power LR {P}", f"${pm(*bl.loc[('0.5-85', P)])}$ on {P}")
+    have("band-power LR abstract", f"added post hoc, reached {bl.loc[('0.5-85', 'P3'), 'mean']:.3f}")
+    cf = pd.read_csv(R / "d1b_confusion.csv").query("protocol=='P3'").set_index(["method", "true", "pred"]).share * 100
+    for a_, b_, tx in ((0, 1, "{:.1f}\\% against {:.1f}\\% of healthy"), (1, 0, "{:.1f}\\% against {:.1f}\\% in the other")):
+        have(f"confusion {a_}->{b_}", tx.format(cf[("connectogram", a_, b_)], cf[("stft", a_, b_)]))
+    have("missed ictal", "({:.1f}\\% against {:.1f}\\%)".format(*[100 - cf[(m, 2, 2)] for m in ("connectogram", "stft")]))
+    cc_ = pd.read_csv(R / "chb_event_chance.csv").set_index(["arm", "method"])
+    have("event chance", f"still {cc_.chance.min():.2f}--{cc_.chance.max():.2f}, and")
+    im_ = cc_.above_chance[[i for i in cc_.index if i[1] in M4]]
+    have("event above chance", f"for STFT ({cc_.above_chance[('bonn_frozen', 'stft')]:.2f} and {cc_.above_chance[('chb_tuned', 'stft')]:.2f}, "
+         f"against {im_.min():.2f}--{im_.max():.2f} for the images)")
+    have("HVG above chance", f"smallest margins ({cc_.above_chance[('bonn_frozen', 'hvg')]:.2f})")
+    have("alarm time", f"{100 * cc_.alarm_time_share.min():.0f}--{100 * cc_.alarm_time_share.max():.0f}\\% of the recorded time")
+    rows.append(dict(check="longest alarm about 4 h", expected=f"{cc_.longest_alarm_s.max():.0f} s", ok=abs(cc_.longest_alarm_s.max() / 3600 - 4) < .05))
+    rd = json.loads((R / "revision_diagnostics.json").read_text())
+    have("lr ties", f"in {100 * rd['lr_tie_share']['P3']:.0f}\\% of the P3 and {100 * rd['lr_tie_share']['P2']:.0f}\\% of the P2")
+    z_ = rd["zero_pixel_share"]
+    have("zero pixels", f"{100 * z_['nvg']:.0f}--{100 * z_['hvg']:.0f}\\% of the pixels")
+    v_ = rd["connectogram_versions_fixed_lr_seed0"]["P3"]
+    have("connectogram versions", f"was {v_['v2']:.3f} with the reference version and {v_['v1']:.3f}")
+    have("SNR loss", f"by {rd['snr_loss_all']['median']:.1f}~dB in the median and by up to {rd['snr_loss_all']['max']:.0f}~dB")
+    gf = json.loads((R / "graph_features_decision.json").read_text())
+    n_, h_ = gf["nvg"], gf["hvg"]
+    have("graph features F1", f"${n_['f1_features']:.3f}$ for NVG and ${h_['f1_features']:.3f}$ for HVG, against ${n_['f1_image']:.3f}$ and ${h_['f1_image']:.3f}$")
+    have("graph features diff", f"($+{n_['difference']:.3f}$, 95\\% CI $[{n_['ci'][0]:.3f}, {n_['ci'][1]:.3f}]$, and $+{h_['difference']:.3f}$ $[{h_['ci'][0]:.3f}, {h_['ci'][1]:.3f}]$)")
+    have("graph features p", f"(adjusted $p={n_['p_holm']:.2f}$ and ${h_['p_holm']:.2f}$)")
+    gt = pd.read_csv(R / "graph_features_tests.csv")
+    rows.append(dict(check="graph features: 8/8 above image, all below STFT", expected="8, 8",
+                     ok=(gt[gt.against == "image"].mean_diff > 0).sum() == 8 and (gt[gt.against == "stft"].mean_diff < 0).all()))
 
     out = pd.DataFrame(rows)
     out.to_csv(docs / "reports" / "repro" / "number_check.csv", index=False)

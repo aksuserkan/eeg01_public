@@ -1,15 +1,35 @@
 # EEG02
 
-Comparison of graph-based EEG representations (Connectogram, NVG, HVG, RP) for epileptic seizure classification on the Bonn dataset.
-Protocol and rules: `CLAUDE.md`; plan: `todo.md`; phase tasks and reports: `phases/phase_<N>.md`.
+Code, results and manuscript for *Connectogram, visibility graph and recurrence plot EEG images versus spectral and
+raw-signal baselines for seizure classification: a pre-registered, leakage-controlled comparison*.
 
-Code lives here; data, checkpoints and results live under `paths.data_root` (`configs/common.yaml`, override with `EEG02_DATA_ROOT`).
+Four EEG images (Connectogram, NVG, HVG, RP; ResNet18) are compared with an STFT spectrogram (ResNet18) and a 1D-ResNet
+on the raw signal, on Bonn (segment-level, subject-dependent) and CHB-MIT (patient-independent).
+
+| Where | What |
+|---|---|
+| `src/eeg02/` | representations, splits, training, evaluation, statistics |
+| `scripts/NN_*.py` | pipeline, in numerical order; each script states its inputs and outputs |
+| `configs/common.yaml` | all hyper-parameters and paths |
+| `docs/results/`, `docs/figures/` | result tables and figures |
+| `docs/reports/preregistration_*.md` | pre-registrations |
+| `docs/reports/paper/` | manuscript (LaTeX) |
+| `CLAUDE.md`, `todo.md`, `phases/` | protocol, plan and phase reports (Turkish) |
+
+## Setup
 
 ```
-python scripts/00_env.py          # reports/env.txt, hardware.txt
-python scripts/01_download.py     # Bonn zips -> bonn/raw (read-only), SHA-256
-python scripts/01b_meta_qc.py     # bonn/meta.csv, duplicate QC
-python scripts/02_splits.py       # frozen splits
-pytest tests/                     # unit + leakage tests
-pytest tests/test_splits.py::test_no_leak   # single test
+pip install -r requirements.txt          # Python 3.11
+export EEG02_DATA_ROOT=/path/to/data     # raw data, caches and checkpoints (large; not in git)
+python scripts/01_download.py            # Bonn; CHB-MIT 1.0.0 comes from PhysioNet (https://doi.org/10.13026/C2K01R)
+```
+
+Set `paths.code_root` and `paths.docs_root` in `configs/common.yaml` to your clone.
+
+## Checks
+
+```
+pytest tests/                            # unit and leakage tests (some need the Bonn data)
+pytest tests/test_data_splits.py         # one file
+python scripts/12_check_numbers.py       # every number in the manuscript against docs/results
 ```

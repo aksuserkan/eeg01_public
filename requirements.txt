@@ -1,15 +1,16 @@
-# Python 3.11. Kesin sürümler reports/env.txt içinde (scripts/00_env.py üretir).
-numpy
-scipy
-pandas
-scikit-learn
-statsmodels
-PyWavelets
-ts2vg
-matplotlib
-pillow
-pyyaml
-requests
-pytest
-torch
-torchvision
+# Python 3.11; versions used for the reported results (full list: docs/reports/env.txt)
+numpy==2.4.6
+scipy==1.17.1
+pandas==3.0.5
+scikit-learn==1.9.0
+statsmodels==0.15.0
+PyWavelets==1.9.0
+ts2vg==1.2.5
+matplotlib==3.11.1
+pillow==12.3.0
+pyyaml==6.0.3
+requests==2.34.2
+pytest==9.1.1
+networkx==3.6.1
+torch==2.13.0
+torchvision==0.28.0

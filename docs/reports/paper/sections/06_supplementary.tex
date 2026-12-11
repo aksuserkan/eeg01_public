@@ -144,7 +144,7 @@ Table~\ref{tab:s_effects} gives effect sizes and equivalence tests for all pairs
 
 \begin{table}[!h]
 \centering
-\caption{Macro-F1 differences on P3 (lr-tuned arm). Bootstrap: segments resampled within split-folds (test sampling only). Corrected-$t$: also covers variation between training sets. $p_{\mathrm{TOST}}$: equivalence within $\pm0.02$, unadjusted; after Holm adjustment all equal 1.}
+\caption{Macro-F1 differences on P3 (lr-tuned arm). Bootstrap: segments resampled within split-folds (test sampling only). Clustered bootstrap (post hoc): each segment resampled once for all repetitions. Corrected-$t$: also covers variation between training sets. $p_{\mathrm{TOST}}$: equivalence within $\pm0.02$, unadjusted; after Holm adjustment all equal 1.}
 \label{tab:s_effects}
 \small
 \input{\tabdir/tableS5_effects.tex}
@@ -191,7 +191,7 @@ Table~\ref{tab:s_contrasts} lists all registered contrasts, Table~\ref{tab:s_eve
 
 \begin{table}[!h]
 \centering
-\caption{Event-level results (185 seizures, 30 of them shorter than 20~s; 65 without a fully ictal window).}
+\caption{Event-level results (185 seizures, 30 of them shorter than 20~s; 65 without a fully ictal window). Chance (post hoc): mean sensitivity after moving the seizures to random times in the same recordings. Time in alarm: share of the recorded time covered by merged detections.}
 \label{tab:s_events}
 \small
 \resizebox{\linewidth}{!}{\input{\tabdir/tableS4_chb_events.tex}}
@@ -311,6 +311,8 @@ Colored noise, artifact-like perturbations & \texttt{6deefee} \\
 Equal-budget ablation & \texttt{633a1b1} \\
 Structural stability, training with noise & \texttt{4abbb65} \\
 CHB-MIT evaluation & \texttt{804fd83} \\
+40~Hz low-pass check & \texttt{90ef44a} \\
+Graph features & \texttt{2654480} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -329,5 +331,23 @@ CHB-MIT evaluation & \texttt{804fd83} \\
 \label{tab:ablation}
 \small
 \input{\tabdir/table14_ablation.tex}
+\end{table}
+
+\clearpage
+\section*{S8. Post hoc checks on Bonn}
+Table~\ref{tab:lp40} gives the results with the 0.5--40~Hz filter and Table~\ref{tab:graphfeat} those of the graph features.
+
+\begin{table}[!h]
+\centering
+\caption{Macro-F1 on Bonn with the original (0.5--85~Hz) and a narrower (0.5--40~Hz) band-pass filter (learning rate $10^{-4}$, three seeds; mean $\pm$ s.d. over 15 split-folds). In parentheses, corrected $t$-test $p$ adjusted over the six methods. The band-power logistic regression is a reference.}
+\label{tab:lp40}
+\resizebox{\linewidth}{!}{\input{\tabdir/tableS7_lp40.tex}}
+\end{table}
+
+\begin{table}[!h]
+\centering
+\caption{Macro-F1 of the visibility graphs as images (lr-tuned arm) and as 24 network features with a logistic regression (LR, primary) or a random forest (RF); mean $\pm$ s.d. over 15 split-folds.}
+\label{tab:graphfeat}
+\resizebox{\linewidth}{!}{\input{\tabdir/tableS8_graph_features.tex}}
 \end{table}
 \clearpage
