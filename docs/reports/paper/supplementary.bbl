@@ -1,0 +1,32 @@
+\begin{thebibliography}{1}
+\expandafter\ifx\csname url\endcsname\relax
+  \def\url#1{\burl{#1}}\fi
+\expandafter\ifx\csname urlprefix\endcsname\relax\def\urlprefix{URL }\fi
+\providecommand{\bibinfo}[2]{#2}
+\providecommand{\eprint}[2][]{\url{#2}}
+\providecommand{\doi}[1]{\url{https://doi.org/#1}}
+\bibcommenthead
+
+\bibitem{andrzejak2001}
+\bibinfo{author}{Andrzejak, R.~G.} \emph{et~al.}
+\newblock \bibinfo{title}{Indications of nonlinear deterministic and
+  finite-dimensional structures in time series of brain electrical activity:
+  Dependence on recording region and brain state}.
+\newblock \emph{\bibinfo{journal}{Physical Review E}}
+  \textbf{\bibinfo{volume}{64}}, \bibinfo{pages}{061907}
+  (\bibinfo{year}{2001}).
+
+\bibitem{guttag2010}
+\bibinfo{author}{Guttag, J.}
+\newblock \bibinfo{title}{{CHB-MIT} scalp {EEG} database (version 1.0.0)}.
+\newblock \bibinfo{howpublished}{PhysioNet} (\bibinfo{year}{2010}).
+\newblock \bibinfo{note}{Doi:10.13026/C2K01R}.
+
+\bibitem{goldberger2000}
+\bibinfo{author}{Goldberger, A.~L.} \emph{et~al.}
+\newblock \bibinfo{title}{{PhysioBank}, {PhysioToolkit}, and {PhysioNet}:
+  Components of a new research resource for complex physiologic signals}.
+\newblock \emph{\bibinfo{journal}{Circulation}} \textbf{\bibinfo{volume}{101}},
+  \bibinfo{pages}{e215} (\bibinfo{year}{2000}).
+
+\end{thebibliography}

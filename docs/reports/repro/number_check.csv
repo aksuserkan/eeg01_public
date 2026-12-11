@@ -204,12 +204,12 @@ noise-aware spread,(0.205 to 0.202),True
 ablation gap,"(RP, 0.957) trailed tuned STFT (0.980) by 0.023 ($p=0.054$; adjusted $p=0.29$)",True
 ablation none significant,min 0.407,True
 ablation frozen gap,narrowed from 0.028 to 0.023,True
-audit runs,3544 run directories,True
+audit runs,4084 run directories,True
 audit dirty,1711 runs were started,True
 table3 rows,5 methods,True
 journal limit: title words,20 <= 20,True
 journal limit: abstract words,200 <= 200,True
-journal limit: main text words,3970 <= 4500,True
+journal limit: main text words,4152 <= 4500,True
 journal limit: display items,8 <= 8,True
 supplementary number tab:s_effects,S8,True
 supplementary number tab:s_contrasts,S9,True
@@ -220,13 +220,13 @@ supplementary number tab:hyper,S13,True
 supplementary number tab:prereg,S14,True
 supplementary number tab:noiseaware,S15,True
 supplementary number tab:ablation,S16,True
-supplementary number tab:lp40,S17,False
-supplementary number tab:graphfeat,S18,False
+supplementary number tab:lp40,S17,True
+supplementary number tab:graphfeat,S18,True
 supplementary number fig:s_band,S6,True
 supplementary number fig:rep_examples,S10,True
 supplementary number fig:resnet,S11,True
 supplementary number fig:protocol,S12,True
-supplementary references resolved,"[('Fig.', 'S10'), ('Fig.', 'S11'), ('Fig.', 'S12'), ('Fig.', 'S6'), ('Table', 'S10'), ('Table', 'S11'), ('Table', 'S12'), ('Table', 'S13'), ('Table', 'S14'), ('Table', 'S15'), ('Table', 'S16'), ('Table', 'S18'), ('Table', 'S8'), ('Table', 'S9')]",True
+supplementary references resolved,"[('Fig.', 'S10'), ('Fig.', 'S11'), ('Fig.', 'S12'), ('Fig.', 'S6'), ('Table', 'S10'), ('Table', 'S11'), ('Table', 'S12'), ('Table', 'S13'), ('Table', 'S14'), ('Table', 'S15'), ('Table', 'S16'), ('Table', 'S17'), ('Table', 'S18'), ('Table', 'S8'), ('Table', 'S9')]",True
 cluster bootstrap,"$[-0.046, -0.021]$ (post hoc)",True
 corrected CI results,"$[-0.054, -0.011]$ before adjustment",True
 corrected CI abstract,0.011--0.054; adjusted,True
@@ -240,7 +240,7 @@ missed ictal,(6.4\% against 2.7\%),True
 event chance,"still 0.22--0.47, and",True
 event above chance,"for STFT (0.45 and 0.48, against 0.27--0.39 for the images)",True
 HVG above chance,smallest margins (0.28),True
-alarm time,15--36\% of the recorded time,False
+alarm time,15--36\% of the recorded time,True
 longest alarm about 4 h,14416 s,True
 lr ties,in 35\% of the P3 and 86\% of the P2,True
 zero pixels,97--98\% of the pixels,True
@@ -250,3 +250,11 @@ graph features F1,"$0.941$ for NVG and $0.939$ for HVG, against $0.908$ and $0.9
 graph features diff,"($+0.033$, 95\% CI $[-0.006, 0.071]$, and $+0.022$ $[-0.022, 0.066]$)",True
 graph features p,(adjusted $p=0.18$ and $0.31$),True
 "graph features: 8/8 above image, all below STFT","8, 8",True
+lp40 gap,"from $0.028$ to $0.012$ (95\% CI $[-0.010, 0.034]$)",True
+lp40 change,"($-0.016$, $[-0.043, 0.012]$, $p=0.25$)",True
+lp40 stft change,"($-0.022$, adjusted $p=0.30$)",True
+lp40 category; others <= 0.006 on P3,GAP_SHRINKS,True
+lp40 P3 means,"(STFT $0.948$, 1D-ResNet $0.960$, images at most $0.936$)",True
+lp40 P3 baselines above images,yes,True
+lp40 P2 means,RP ($0.961$) lay between the 1D-ResNet ($0.965$) and STFT ($0.959$),True
+band-power LR 40 Hz,$0.865$ on P3 and $0.888$ on P2,True

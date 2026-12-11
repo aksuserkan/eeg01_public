@@ -41,7 +41,7 @@
   "C3_cache_dirs": 64,
   "C4_conditions_checked": 1920,
   "C7_hashes_checked": 2445,
-  "C6_runs": 3544,
+  "C6_runs": 4084,
   "C6_dirty": 1711,
   "runs": 120,
   "split_files": 30
@@ -51,9 +51,9 @@
  ],
  "any_dirty": true,
  "n_dirty": 102,
- "audit_head": "39ddfea910a98a4f425ea27006ef8f5670ca5632",
+ "audit_head": "b8c6a7bcedd322f33abbaf0371416edb170f51fe",
  "training_code_diff_vs_run_commit": {
-  "f639beea4f354528fa53f6af6a75c47f2047d512": "configs/common.yaml            |  28 ++++-\n configs/literature.yaml        |  43 ++++++++\n src/eeg02/config.py            |   8 ++\n src/eeg02/reps/__init__.py     |  10 +-\n src/eeg02/reps/connectogram.py |  52 +++++++--\n src/eeg02/reps/stft.py         |  46 ++++++++\n src/eeg02/train.py             | 245 +++++++++++++++++++++++++++++++++++------\n 7 files changed, 384 insertions(+), 48 deletions(-)"
+  "f639beea4f354528fa53f6af6a75c47f2047d512": "configs/common.yaml            |  28 ++++-\n configs/literature.yaml        |  43 +++++++\n src/eeg02/config.py            |   8 ++\n src/eeg02/reps/__init__.py     |  10 +-\n src/eeg02/reps/connectogram.py |  52 +++++++--\n src/eeg02/reps/stft.py         |  46 ++++++++\n src/eeg02/train.py             | 260 +++++++++++++++++++++++++++++++++++------\n 7 files changed, 399 insertions(+), 48 deletions(-)"
  },
  "stopped_by": {
   "patience": 120

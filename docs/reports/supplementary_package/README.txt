@@ -1,7 +1,7 @@
 Supplementary package: "Connectogram, visibility graph and recurrence plot EEG images versus spectral and
 raw-signal baselines for seizure classification: a pre-registered, leakage-controlled comparison"
 
-supplementary.pdf      Supplementary Information (S1-S7)
+supplementary.pdf      Supplementary Information (S1-S8)
 results/               All result tables behind the paper; results/tables: tables of the paper
 figures/               All figures (PDF)
 preregistrations/      Pre-registration documents; SHA256.txt lists their hashes

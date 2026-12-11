@@ -1,0 +1,9 @@
+How to read these documents
+
+- They are commits in a repository that was private during the study; they carry no independent time stamp. Supplementary
+  Table S14 gives the commit of each.
+- Statements such as "before any model is trained" or "before any signal is seen by a model" refer to the runs of this
+  study. The authors had run unpublished pilot experiments on both datasets before registration (Methods, "Study
+  design and pre-registration").
+- preregistration_phase9.md: the first results of the four images on the same test folds were already known.
+- preregistration_lp40.md and preregistration_graph_features.md: post hoc checks, conceived after all other results.

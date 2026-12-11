@@ -2,6 +2,10 @@
 
 **Tarih:** 2026-12-11 · **İncelenen sürüm:** `1c91ffe` · **Kapsam:** makale, ek materyal, ön-kayıtlar, sonuç dosyaları, istatistik ve CHB-MIT kodu
 
+> **Durum (2026-12-11):** A1–A6, C1 ve A7'nin teknik kısmı uygulandı; sonuçlar `phases/phase_16.md` sonundaki "Revizyon" bölümünde. Aşağıdaki metin, düzeltmelerden **önceki** sürümün incelemesidir.
+>
+> **Açık kalanlar:** depo adresi/DOI ve git geçmişi kararı, `LICENSE`, hakem önerileri, yazar katkısı ifadeleri, B3 (literatür), B4 (okunabilirlik), dış okuma. A5'teki özgün ön-kayıtları pakete koyma önerisi, kaldırılan iç deneme adını geri getireceği için uygulanmadı; yerine açıklama notu eklendi.
+
 ## Özet
 
 Çalışmanın altyapısı sağlam: 140 test ve 228 sayı denetiminin tümü geçiyor, derginin biçim sınırları sağlanıyor, negatif sonuç gizlenmemiş. **Yine de bu haliyle gönderilmesini önermiyorum.** Hakemin kolayca bulabileceği beş sorun var:

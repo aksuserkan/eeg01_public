@@ -480,6 +480,20 @@ def main() -> None:
     rows.append(dict(check="graph features: 8/8 above image, all below STFT", expected="8, 8",
                      ok=(gt[gt.against == "image"].mean_diff > 0).sum() == 8 and (gt[gt.against == "stft"].mean_diff < 0).all()))
 
+    lq = json.loads((R / "lp40_decision.json").read_text())["P3"]
+    have("lp40 gap", f"from ${lq['gap_85']:.3f}$ to ${lq['gap_40']:.3f}$ (95\\% CI $[{lq['gap_40_ci'][0]:.3f}, {lq['gap_40_ci'][1]:.3f}]$)")
+    have("lp40 change", f"(${lq['change']:.3f}$, $[{lq['change_ci'][0]:.3f}, {lq['change_ci'][1]:.3f}]$, $p={lq['change_p']:.2f}$)")
+    lc = pd.read_csv(R / "lp40_change.csv").set_index(["protocol", "method"])
+    z_ = lc.loc[("P3", "stft")]
+    have("lp40 stft change", f"(${z_.mean_diff:.3f}$, adjusted $p={z_.p_holm:.2f}$)")
+    rows.append(dict(check="lp40 category; others <= 0.006 on P3", expected="GAP_SHRINKS", ok=lq["category"] == "GAP_SHRINKS"
+                     and round(lc.loc["P3"].mean_diff.drop("stft").abs().max(), 3) <= .006))
+    l4 = lc.f1_40
+    have("lp40 P3 means", f"(STFT ${l4[('P3', 'stft')]:.3f}$, 1D-ResNet ${l4[('P3', 'resnet1d')]:.3f}$, images at most ${l4['P3'][M4].max():.3f}$)")
+    rows.append(dict(check="lp40 P3 baselines above images", expected="yes", ok=l4["P3"][["stft", "resnet1d"]].min() > l4["P3"][M4].max()))
+    have("lp40 P2 means", f"RP (${l4[('P2', 'rp')]:.3f}$) lay between the 1D-ResNet (${l4[('P2', 'resnet1d')]:.3f}$) and STFT (${l4[('P2', 'stft')]:.3f}$)")
+    have("band-power LR 40 Hz", f"${bl.loc[('0.5-40', 'P3'), 'mean']:.3f}$ on P3 and ${bl.loc[('0.5-40', 'P2'), 'mean']:.3f}$ on P2")
+
     out = pd.DataFrame(rows)
     out.to_csv(docs / "reports" / "repro" / "number_check.csv", index=False)
     bad = out[~out.ok]

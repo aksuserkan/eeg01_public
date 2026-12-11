@@ -30,10 +30,11 @@
 
 ### Revizyon (2026-12-11; `docs/revise.md`, kullanıcı onayı: A maddeleri + 40 Hz deneyi; başlık kalıyor)
 - [x] R1: 40 Hz kontrolü ön-kaydı ve kodu (`preregistration_lp40.md`, `scripts/53_lp40_run.py`)
-- [ ] R2: 40 Hz eğitimi (540 koşu) ve analizi
-- [ ] R3: yeniden üretilebilir tanı analizleri (bant gücü LR, kümelenmiş bootstrap, CHB-MIT olay şans düzeyi)
-- [ ] R4: makale düzeltmeleri (A1–A6), tablolar, sayı denetimi
-- [ ] R5: depo hazırlığı (A7'nin yazar kararı gerektirmeyen kısmı), paketler
+- [x] R2: 40 Hz eğitimi (540 koşu) ve analizi
+- [x] R3: yeniden üretilebilir tanı analizleri (bant gücü LR, kümelenmiş bootstrap, CHB-MIT olay şans düzeyi)
+- [x] R4: makale düzeltmeleri (A1–A6), tablolar, sayı denetimi
+- [x] R6: NVG/HVG çizge öznitelikleri (kullanıcı onayı 2026-12-11; `preregistration_graph_features.md`, `scripts/56_graph_features.py`)
+- [x] R5: depo hazırlığı (A7'nin yazar kararı gerektirmeyen kısmı), paketler
 
 ## Kabul / Durdurma
 - Sayı denetimi %100 geçti, tanımsız atıf/referans yok, `[CHECK]` kalmadı (ya da yalnız yazar girdisi bekleyen maddeler listelendi).
@@ -84,3 +85,12 @@
 5. Dış okuma: bir alan uzmanının eleştirel okuması önerilir.
 6. P2 maddeleri (EfficientNet-B0, Grad-CAM, GNN, Siena): ayrı onay.
 7. ~~Ön-kayıt beyanı~~ → kullanıcı onayıyla Methods'a eklendi (2026-12-11): "The authors had run unpublished pilot experiments on both datasets before registration."
+
+### Revizyon (2026-12-11; `docs/revise.md`)
+- **40 Hz kontrolü** (ön-kayıt `90ef44a`; 540 koşu, hepsi temiz commit'te, ≈ 33 dk): hüküm **GAP_SHRINKS**. P3'te STFT − Connectogram farkı 0.028 → 0.012 [−0.010, 0.034]; değişim −0.016 [−0.043, 0.012], p = 0.25, yani anlamlı değil. İki baseline P3'te yine dört görüntünün üstünde (1D-ResNet 0.960, STFT 0.948, en iyi görüntü 0.936).
+- **Çizge öznitelikleri** (ön-kayıt `2654480`): NVG 0.941, HVG 0.939 (görüntü: 0.908, 0.917); Holm p = 0.18 ve 0.31, hüküm **UNRESOLVED**. Ortalama 8/8 hücrede görüntüden yüksek, STFT'den düşük.
+- **Post hoc analizler** (`scripts/54_revision_analysis.py`): bant gücü LR (P3 0.946, P2 0.969), kümelenmiş bootstrap [−0.046, −0.021], CHB-MIT olay şans düzeyi (0.22–0.47), etkin SNR.
+- **Makale:** A1–A6 uygulandı; özet 200, ana metin ≈ 4150 sözcük, 8 figür + tablo; ek materyalde yeni S8 (Tablo S17, S18). Başlık değişmedi (kullanıcı kararı).
+- **Denetim:** sayı 259/259, test 145/145, yeniden üretim C1–C7 geçti (4084 koşu).
+- **Depo:** README, `requirements.txt` (sürümlü), `CITATION.cff`; eski makale yedekleri çalışma ağacından kaldırıldı (git geçmişinde).
+- **Yapılmayan:** ön-kayıtların özgün hallerinin ek pakete konması (kaldırılan iç deneme adını geri getirirdi; yerine `preregistrations/NOTE.txt` eklendi); `LICENSE` (seçim yazarların).

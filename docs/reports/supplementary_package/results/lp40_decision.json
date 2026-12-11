@@ -1,0 +1,43 @@
+{
+ "P3": {
+  "gap_85": 0.027547966347132545,
+  "gap_40": 0.01191727703860337,
+  "gap_40_ci": [
+   -0.01019540320223873,
+   0.034029957279445466
+  ],
+  "change": -0.015630689308529178,
+  "change_ci": [
+   -0.043497801419694226,
+   0.012236422802635868
+  ],
+  "change_p": 0.24892162846854626,
+  "category": "GAP_SHRINKS",
+  "primary": true,
+  "images_with_higher_mean_than_both_baselines": []
+ },
+ "P2": {
+  "gap_85": 0.006573144626931941,
+  "gap_40": 0.004852356624415988,
+  "gap_40_ci": [
+   -0.02840708230975187,
+   0.03811179555858384
+  ],
+  "change": -0.0017207880025159532,
+  "change_ci": [
+   -0.05236808455454877,
+   0.04892650854951686
+  ],
+  "change_p": 0.9429395821409878,
+  "category": "GAP_PERSISTS",
+  "primary": false,
+  "images_with_higher_mean_than_both_baselines": []
+ },
+ "runs_by_commit": [
+  {
+   "commit": "90ef44a7eb4ac14c1fe576f2daf13ed03404a1e6",
+   "dirty": false,
+   "n": 540
+  }
+ ]
+}
