@@ -52,9 +52,9 @@ Ana sonuç ("görüntülerin üstünlüğü gösterilemedi") bunların hiçbiriy
 - STFT 85 Hz'e kadar gördüğü için P3'teki üstünlüğünün bir kısmı aynı kaynaktan gelebilir. Makale bunu sınamıyor.
 
 **Yapılacak**
-- [ ] Bant gücü LR'yi referans olarak Tablo 1'e ekle; "post hoc" diye etiketle.
-- [ ] Altı yöntemi 0.5–40 Hz filtreyle yeniden eğit (6 × 2 protokol × 15 × 3 tohum = 540 koşu; önceki hızla yaklaşık 30 dk + önbellek). Önce ön-kayıt yaz. **Kullanıcı onayı gerekir.**
-- [ ] Tartışma'ya 40 Hz üzeri kısayol olasılığını yaz.
+- [x] Bant gücü LR'yi referans olarak Tablo 1'e ekle; "post hoc" diye etiketle.
+- [x] Altı yöntemi 0.5–40 Hz filtreyle yeniden eğit (6 × 2 protokol × 15 × 3 tohum = 540 koşu; önceki hızla yaklaşık 30 dk + önbellek). Önce ön-kayıt yaz. **Kullanıcı onayı gerekir.**
+- [x] Tartışma'ya 40 Hz üzeri kısayol olasılığını yaz.
 
 ### A2. Özetteki güven aralığı fazla dar
 
