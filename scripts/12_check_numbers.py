@@ -446,7 +446,7 @@ def main() -> None:
     ef_ = pd.read_csv(R / "stats_effects_d1c.csv")
     ef_ = ef_[ef_.primary & (ef_.method_a == "connectogram") & (ef_.method_b == "stft")].iloc[0]
     have("corrected CI results", f"$[{ef_.nb_ci_lo:.3f}, {ef_.nb_ci_hi:.3f}]$ before adjustment")
-    have("corrected CI abstract", f"{-ef_.nb_ci_hi:.3f}--{-ef_.nb_ci_lo:.3f}; adjusted")
+    have("corrected CI abstract", f"unadjusted 95\\% confidence interval {-ef_.nb_ci_hi:.3f}--{-ef_.nb_ci_lo:.3f}; adjusted")
     have("corrected CI discussion", f"interval {-ef_.nb_ci_hi:.3f} to {-ef_.nb_ci_lo:.3f})")
     bl = pd.read_csv(R / "bandpower_lr.csv").groupby(["band_hz", "protocol"]).macro_f1.agg(["mean", "std"])
     for P in ("P3", "P2"):

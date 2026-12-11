@@ -209,7 +209,7 @@ audit dirty,1711 runs were started,True
 table3 rows,5 methods,True
 journal limit: title words,20 <= 20,True
 journal limit: abstract words,200 <= 200,True
-journal limit: main text words,4152 <= 4500,True
+journal limit: main text words,4175 <= 4500,True
 journal limit: display items,8 <= 8,True
 supplementary number tab:s_effects,S8,True
 supplementary number tab:s_contrasts,S9,True
@@ -229,7 +229,7 @@ supplementary number fig:protocol,S12,True
 supplementary references resolved,"[('Fig.', 'S10'), ('Fig.', 'S11'), ('Fig.', 'S12'), ('Fig.', 'S6'), ('Table', 'S10'), ('Table', 'S11'), ('Table', 'S12'), ('Table', 'S13'), ('Table', 'S14'), ('Table', 'S15'), ('Table', 'S16'), ('Table', 'S17'), ('Table', 'S18'), ('Table', 'S8'), ('Table', 'S9')]",True
 cluster bootstrap,"$[-0.046, -0.021]$ (post hoc)",True
 corrected CI results,"$[-0.054, -0.011]$ before adjustment",True
-corrected CI abstract,0.011--0.054; adjusted,True
+corrected CI abstract,unadjusted 95\% confidence interval 0.011--0.054; adjusted,True
 corrected CI discussion,interval 0.011 to 0.054),True
 band-power LR P3,$0.946\pm0.022$ on P3,True
 band-power LR P2,$0.969\pm0.027$ on P2,True

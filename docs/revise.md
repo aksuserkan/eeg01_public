@@ -71,8 +71,8 @@ Ana sonuç ("görüntülerin üstünlüğü gösterilemedi") bunların hiçbiriy
 Okur özette dar bir aralıkla *p* = 0.060'ı yan yana görünce çelişki sanır. Ayrıca Tartışma'daki "excludes differences smaller than 0.024" ve "lies outside the ±0.02 margin" ifadeleri düzeltilmiş *t* aralığıyla **doğru değil**.
 
 **Yapılacak**
-- [ ] Özet ve Tartışma'da düzeltilmiş *t* aralığını kullan. Kayıtlı bootstrap'i Results'ta bırak ve neyi kapsamadığını yaz.
-- [ ] Kümelenmiş bootstrap'i duyarlılık analizi olarak ekle. Kayıtlı hüküm (*inconclusive*) değişmiyor.
+- [x] Özet ve Tartışma'da düzeltilmiş *t* aralığını kullan. Kayıtlı bootstrap'i Results'ta bırak ve neyi kapsamadığını yaz.
+- [x] Kümelenmiş bootstrap'i duyarlılık analizi olarak ekle. Kayıtlı hüküm (*inconclusive*) değişmiyor.
 
 ### A3. CHB-MIT: sıralama testi bilgi vermiyor
 
