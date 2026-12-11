@@ -41,8 +41,8 @@ Dosya: `docs/reports/paper/sections/04_methods.tex`
 ## 5. Kaynak kontrolleri
 
 - [ ] Sönmez 2026 tam metni: makaledeki ifade yalnız özete dayanıyor
-- [ ] ICADA 2025 bildirisinin basılı başlığı (`aksu2025`)
-- [ ] İKÇÜ (bildiri kitabı) telif hakkı politikası
+- [x] ICADA 2025 bildirisinin basılı başlığı (`aksu2025`): *Connectogram: A Novel Time-Aware Graph Representation for EEG-Based Epileptic Seizure Detection* (2026-12-11, kullanıcı teyidi; `refs.bib` ile aynı)
+- [x] İKÇÜ (bildiri kitabı) telif hakkı politikası: kamuya açık web sayfasında bağımsız bir politika metni yayımlanmamış (2026-12-11, kullanıcı bilgisi). Not: bu, yeniden kullanım izni anlamına gelmez
 
 ## 6. Gönderim günü
 

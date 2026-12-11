@@ -73,7 +73,7 @@
    - Açık: APC (≈ 2700–2850 USD, doğrulanmadı), gönderim günü Clarivate MJL'de SCIE durumu.
 2. Depo URL'si ve Zenodo DOI (Code availability ve ek materyal S2).
 3. Finansman, çıkar çatışması, CRediT: eklendi (2026-12-11); teşekkür başlığı silindi. Sorumlu yazar (S. Aksu), etik ve büyük dil modeli beyanları eklendi (2026-12-11); özgün kayıtların onam/kurul bilgisi kaynaklarda doğrulanamadı, metinde iddia edilmedi.
-4. Sönmez 2026 tam metni; ICADA 2025 basılı başlığı; İKÇÜ telif politikası.
+4. Sönmez 2026 tam metni. (ICADA 2025 basılı başlığı ve İKÇÜ telif politikası: 2026-12-11'de yanıtlandı.)
 5. Dış okuma: bir alan uzmanının eleştirel okuması önerilir.
 6. P2 maddeleri (EfficientNet-B0, Grad-CAM, GNN, Siena): ayrı onay.
 7. ~~Ön-kayıt beyanı~~ → kullanıcı onayıyla Methods'a eklendi (2026-12-11): "The authors had run unpublished pilot experiments on both datasets before registration."

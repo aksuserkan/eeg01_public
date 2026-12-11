@@ -29,5 +29,6 @@ decision 2026-12-08: (ii) lower the claim + (iii) exploratory noise axis in Phas
 - Printed ICADA 2025 paper title.
 - Target journal and quartile in the Clarivate MJL on the submission date (candidate list reused internally:
   CBM, BSPC, CMPB, JBHI, J. Neural Eng.; CBM fit must weigh the Sönmez 2026 overlap).
-- İKÇÜ press copyright policy, Zenodo DOI and repository URL, funding, competing interests, and CRediT roles. (N/F electrode positions in Andrzejak 2001: resolved 2026-12-09 by
+- İKÇÜ press copyright policy: no separate policy is published on the public web page (author information, 2026-12-11).
+- Zenodo DOI and repository URL, funding, competing interests, and CRediT roles. (N/F electrode positions in Andrzejak 2001: resolved 2026-12-09 by
   restricting the Methods text to what the open abstract states; the analysis does not depend on the N/F mapping.)
