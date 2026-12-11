@@ -262,7 +262,13 @@ def main() -> None:
     have("D2b gpu stft conn", f"STFT pipeline ({cb.loc['stft', 'e2e_gpu_ms_median']:.2f}~ms) was faster than every representation ({cb.loc['connectogram', 'e2e_gpu_ms_median']:.2f}~ms")
     rows.append(dict(check="D2b stft gpu fastest image", expected="stft<reps",
                      ok=all(cb.loc["stft", "e2e_gpu_ms_median"] < cb.loc[m, "e2e_gpu_ms_median"] for m in M4)))
-    have("D2b stft transform", f"STFT transform ({cb.loc['stft', 'transform_ms_median']:.2f}~ms)")
+    tm_ = cb.transform_ms_median
+    have("D2b transform order", f"was {tm_['stft']:.2f}~ms for STFT, against {tm_['connectogram']:.2f} (Connectogram), {tm_['hvg']:.2f} (HVG), {tm_['nvg']:.2f} (NVG) and {tm_['rp']:.1f}~ms (RP)")
+    lim_ = {c: cb.loc[["stft", "resnet1d"], f"e2e_{c}_ms_median"].min() / 2 for c in ("cpu1", "gpu")}
+    have("D2b criterion", f"({lim_['cpu1']:.1f}~ms on the CPU, {lim_['gpu']:.2f}~ms on the GPU)")
+    rows.append(dict(check="D2b CNN alone exceeds the criterion", expected="yes",
+                     ok=all(cb.loc[M4, f"cnn_{c}_ms_median"].min() > lim_[c] for c in lim_)))
+    have("D2b stft transform", f"the STFT ({cb.loc['stft', 'transform_ms_median']:.2f}~ms)")
     t9 = pd.read_csv(R / "tables" / "table9_d1b.csv")
     rows.append(dict(check="table9 rows", expected="8", ok=len(t9) == 8 and abs(
         t9.set_index("method").loc["stft", "lr_tuned_P3_macro_f1_mean"] - b.loc[("lr_tuned", "P3", "stft"), "macro_f1_mean"]) < 1e-12))

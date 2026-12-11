@@ -147,7 +147,10 @@ D2b cpu range,29.3--33.9~ms,True
 D2b rp e2e,132.9~ms,True
 D2b gpu stft conn,STFT pipeline (1.49~ms) was faster than every representation (1.88~ms,True
 D2b stft gpu fastest image,stft<reps,True
-D2b stft transform,STFT transform (0.25~ms),True
+D2b transform order,"was 0.25~ms for STFT, against 0.61 (Connectogram), 1.77 (HVG), 5.77 (NVG) and 101.8~ms (RP)",True
+D2b criterion,"(5.5~ms on the CPU, 0.44~ms on the GPU)",True
+D2b CNN alone exceeds the criterion,yes,True
+D2b stft transform,the STFT (0.25~ms),True
 table9 rows,8,True
 d1c point estimates = d1b,max dev 3.3e-16,True
 d1c bootstrap rows,2 arms x (P3 5 + P2 6 metrics) x (6 + 15),True
@@ -210,7 +213,7 @@ audit dirty,1711 runs were started,True
 table3 rows,5 methods,True
 journal limit: title words,20 <= 20,True
 journal limit: abstract words,200 <= 200,True
-journal limit: main text words,4202 <= 4500,True
+journal limit: main text words,4300 <= 4500,True
 journal limit: display items,8 <= 8,True
 supplementary number tab:s_effects,S8,True
 supplementary number tab:s_contrasts,S9,True

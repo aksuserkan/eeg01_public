@@ -104,9 +104,9 @@ Okur özette dar bir aralıkla *p* = 0.060'ı yan yana görünce çelişki sanı
 **Sorun.** Ölçüt, uçtan uca sürenin her iki baseline'ın en çok yarısı olması. 1D-ResNet CPU'da 11.0 ms olduğundan sınır 5.5 ms; ResNet18 tek başına yaklaşık 27 ms. GPU'da sınır 0.44 ms, CNN yaklaşık 1.1 ms. Yani dönüşüm sıfır sürse bile hiçbir görüntü geçemezdi. RQ3'ün olumsuz yanıtı görüntülerin değil, ağın özelliği.
 
 **Yapılacak**
-- [ ] Bunu Results ve Tartışma'da açıkça yaz.
-- [ ] Bilgi veren karşılaştırmayı öne al: aynı ağla *dönüşüm* süreleri (STFT 0.25, Connectogram 0.61, HVG 1.77, NVG 5.77, RP 101.8 ms).
-- [ ] RP'nin yoğun NumPy koduyla, NVG/HVG'nin derlenmiş kütüphaneyle ölçüldüğünü yanında belirt.
+- [x] Bunu Results ve Tartışma'da açıkça yaz.
+- [x] Bilgi veren karşılaştırmayı öne al: aynı ağla *dönüşüm* süreleri (STFT 0.25, Connectogram 0.61, HVG 1.77, NVG 5.77, RP 101.8 ms).
+- [x] RP'nin yoğun NumPy koduyla, NVG/HVG'nin derlenmiş kütüphaneyle ölçüldüğünü yanında belirt.
 
 ### A5. "Pre-registered" iddiası
 
