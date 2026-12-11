@@ -18,14 +18,13 @@ decision 2026-12-08: (ii) lower the claim + (iii) exploratory noise axis in Phas
 | R10 | Noise realism (white Gaussian only) | AWGN on the raw signal before preprocessing and transform, test segments only, 5 realizations, clean = OOF sanity; Phase 12 adds pink, 50 Hz, EMG-/EOG-like ("-like" naming) | Medium until Phase 12 |
 | R11 | Post-hoc noise story (e.g. "RP is robust at 10 dB") | Pre-registered noise criterion not met by any encoding; RP at 10 dB (P3 0.775 vs 0.731/0.669; P2 0.934 vs 0.862/0.647) reported as **exploratory**; Phases 12–15 under a new pre-registration | Medium: must stay labelled exploratory |
 | R12 | Cost numbers from one machine | Single-core CPU + GPU, 10 warm-up + 100 timed, median/IQR, hardware manifest; end-to-end and parameter/FLOP counts for all six methods | Low |
-| R13 | Overlap with the closest competitor (Sönmez 2026, CBM) | Cited; difference stated (graph/recurrence encodings, spectral and raw baselines, raw-signal noise, cost) based on the **abstract only** | Medium until the full text is read |
+| R13 | Overlap with the closest competitor (Sönmez 2026, CBM) | Cited; difference stated (graph/recurrence encodings, spectral and raw baselines, raw-signal noise, cost) checked against the full text (2026-12-11): it also has 1-s grouped Bonn folds, descriptor-based image-free baselines and leave-one-subject-out CHB-MIT tests (10 patients, 3 encodings), but no visibility graph, recurrence plot, spectrogram image or raw-signal network | Medium |
 | R14 | Overlap with the authors' own work (ICADA 2025) | ICADA 2025 cited with full imprint; its 91 % result not compared numerically (different protocol); the extension over the conference paper is stated. eeg02 is an independent study (no other related manuscript by the authors) | Low |
 | R15 | Novelty claim rests on a limited search | Logged search (PubMed, Europe PMC, OpenAlex, arXiv; 2026-12-07), not called systematic; access level marked per entry | Medium: Scopus/WoS/IEEE Xplore not queried |
 
 ## Pre-submission items that need the authors
 
 - Paper title (candidates in `docs/reports/literature/novelty_positioning.md` §6).
-- Full text of Sönmez 2026 (closed access).
 - Printed ICADA 2025 paper title.
 - Target journal and quartile in the Clarivate MJL on the submission date (candidate list reused internally:
   CBM, BSPC, CMPB, JBHI, J. Neural Eng.; CBM fit must weigh the Sönmez 2026 overlap).
