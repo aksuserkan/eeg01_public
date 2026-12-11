@@ -28,6 +28,13 @@
 - [x] Dış okuma: bir alan uzmanına eleştirel okuma yaptırılması kullanıcıya hatırlatılır.
 - [ ] **P2 (isteğe bağlı, her biri ayrı onay):** EfficientNet-B0 ile omurga kontrolü; Grad-CAM (Connectogram ve STFT); NVG/HVG için graf öznitelikli veya GNN sınıflandırıcı; Siena Scalp EEG.
 
+### Revizyon (2026-12-11; `docs/revise.md`, kullanıcı onayı: A maddeleri + 40 Hz deneyi; başlık kalıyor)
+- [x] R1: 40 Hz kontrolü ön-kaydı ve kodu (`preregistration_lp40.md`, `scripts/53_lp40_run.py`)
+- [ ] R2: 40 Hz eğitimi (540 koşu) ve analizi
+- [ ] R3: yeniden üretilebilir tanı analizleri (bant gücü LR, kümelenmiş bootstrap, CHB-MIT olay şans düzeyi)
+- [ ] R4: makale düzeltmeleri (A1–A6), tablolar, sayı denetimi
+- [ ] R5: depo hazırlığı (A7'nin yazar kararı gerektirmeyen kısmı), paketler
+
 ## Kabul / Durdurma
 - Sayı denetimi %100 geçti, tanımsız atıf/referans yok, `[CHECK]` kalmadı (ya da yalnız yazar girdisi bekleyen maddeler listelendi).
 - Bitince **Rapor**'u doldur, kullanıcıya gönderim kontrol listesini sun.

@@ -40,10 +40,16 @@ def base_method(method: str) -> str:
     return method.removesuffix(AUG_SUFFIX)
 
 
+def _net_method(method: str) -> str:
+    """Ağ/girdi türünü belirleyen ad: '_noiseaug' soneki ve 'lp40_' öneki atılır."""
+    from .lp40 import PREFIX
+    return base_method(method).removeprefix(PREFIX)
+
+
 def is_signal(method: str) -> bool:
     """'resnet1d' ya da Faz 13 varyantı 'p13_resnet1d_cX' (Faz 14 '_noiseaug' soneki yok sayılır)."""
     from .phase13 import is_signal_method
-    return is_signal_method(base_method(method))
+    return is_signal_method(_net_method(method))
 LR_GRID = (1e-4, 3e-4, 1e-3)
 
 
@@ -133,7 +139,16 @@ def load_signal_inputs(cfg: dict, seg_ids: list[str], subdir: str = "clean", spe
 
 
 def load_inputs(cfg: dict, method: str, seg_ids: list[str], subdir: str = "clean") -> torch.Tensor:
+    from .lp40 import is_lp40, lp40_cfg
     method = base_method(method)
+    if is_signal(method) and is_lp40(method):
+        from .data import load_signals
+        from .models_1d import signal_tensor
+        assert subdir == "clean", "lp40 is defined for clean data only"
+        missing = [s for s in seg_ids if ("lp40", s) not in _SIG_CACHE]
+        if missing:
+            _SIG_CACHE.update({("lp40", s): x for s, x in zip(*load_signals(lp40_cfg(cfg), missing, preprocessed=True))})
+        return signal_tensor(np.stack([_SIG_CACHE[("lp40", s)] for s in seg_ids]))
     if is_signal(method):
         from .phase13 import signal_spec
         return load_signal_inputs(cfg, seg_ids, subdir, signal_spec(method))
@@ -153,7 +168,7 @@ def prep_fn(method: str):
 
 
 def build_net(method: str, n_classes: int, dropout: float, pretrained: bool = True) -> nn.Module:
-    method = base_method(method)
+    method = _net_method(method)
     if is_signal(method):
         from .models_1d import build_resnet1d
         from .phase13 import signal_spec
