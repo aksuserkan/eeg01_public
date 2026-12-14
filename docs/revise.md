@@ -134,12 +134,12 @@ Okur özette dar bir aralıkla *p* = 0.060'ı yan yana görünce çelişki sanı
 
 ### A7. Depo ve gönderim paketi
 
-- [ ] Depo adresi / Zenodo DOI (metinde hâlâ `[CHECK]`: `05_statements.tex`, `06_supplementary.tex`). Açmadan önce git geçmişi kararı verilmeli ([makale_eklenecekler.md](makale_eklenecekler.md) §2).
-- [ ] `LICENSE` ve `CITATION.cff` yok; ekle.
-- [ ] `README.md` eski: yalnız dört yöntemi ve Bonn'u anlatıyor, var olmayan `tests/test_splits.py` dosyasını gösteriyor.
-- [ ] `requirements.txt` sürümsüz; `env.txt`'ten sabitle.
-- [ ] `paper_phase7_backup/` ve `paper_phase8_backup/` yayımlanacak sürümden çıkarılsın (git geçmişinde duruyor).
-- [ ] Data availability'ye Bonn indirme adresini ekle.
+- [ ] Depo adresi / Zenodo DOI *(2026-12-14 kararı: geçmiş temizlenecek, hash'ler güncellenecek; temiz kopya `eeg02_public`)* (metinde hâlâ `[CHECK]`: `05_statements.tex`, `06_supplementary.tex`). Açmadan önce git geçmişi kararı verilmeli ([makale_eklenecekler.md](makale_eklenecekler.md) §2).
+- [x] `LICENSE` ve `CITATION.cff` yok; ekle. *(2026-12-14: kod MIT `LICENSE`, belgeler CC BY 4.0 `LICENSE-docs`; CITATION'a lisans.)*
+- [x] `README.md` eski: yalnız dört yöntemi ve Bonn'u anlatıyor, var olmayan `tests/test_splits.py` dosyasını gösteriyor.
+- [x] `requirements.txt` sürümsüz; `env.txt`'ten sabitle.
+- [x] `paper_phase7_backup/` ve `paper_phase8_backup/` yayımlanacak sürümden çıkarılsın (git geçmişinde duruyor). *(phase8 silindi; phase7 git'te izlenmiyor, yayına girmez.)*
+- [x] Data availability'ye Bonn indirme adresini ekle.
 - [ ] Kapak mektubu: hakem önerileri ve üstteki "Draft" yorumu.
 - [ ] **Yazarlar konuşmalı:** ilk yazarın katkısı "methodology, interpretation, revision" diye, tasarım–yazılım–deney–yazım ise S.A. için yazılı. Editör sırayı sorgulayabilir. Ayrıca dil modeli beyanı "All authors decided on the study design", katkı beyanı "S.A. designed the study" diyor; uyumlu hale getirin.
 

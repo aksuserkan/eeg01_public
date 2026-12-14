@@ -4,7 +4,8 @@ Code, results and manuscript for *Connectogram, visibility graph and recurrence 
 raw-signal baselines for seizure classification: a pre-registered, leakage-controlled comparison*.
 
 Four EEG images (Connectogram, NVG, HVG, RP; ResNet18) are compared with an STFT spectrogram (ResNet18) and a 1D-ResNet
-on the raw signal, on Bonn (segment-level, subject-dependent) and CHB-MIT (patient-independent).
+on the raw signal, on Bonn (segment-level, subject-dependent) and CHB-MIT (patient-independent). A post hoc check repeats the
+Bonn image comparison with EfficientNet-B0 in place of ResNet18.
 
 | Where | What |
 |---|---|
@@ -33,3 +34,8 @@ pytest tests/                            # unit and leakage tests (some need the
 pytest tests/test_data_splits.py         # one file
 python scripts/12_check_numbers.py       # every number in the manuscript against docs/results
 ```
+
+## License
+
+Code (`src/`, `scripts/`, `tests/`, `configs/`): MIT, see `LICENSE`. Documents, results and figures (`docs/`): CC BY 4.0,
+see `LICENSE-docs` (the Springer Nature template files are excluded). No EEG data are included.
