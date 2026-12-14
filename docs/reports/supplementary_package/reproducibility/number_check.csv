@@ -208,7 +208,8 @@ noise-aware spread,(0.205 to 0.202),True
 ablation gap,"(RP, 0.957) trailed tuned STFT (0.980) by 0.023 ($p=0.054$; adjusted $p=0.29$)",True
 ablation none significant,min 0.407,True
 ablation frozen gap,narrowed from 0.028 to 0.023,True
-audit runs,4084 run directories,True
+audit runs,4534 run directories,True
+audit runs supplementary,all 4534 stored Bonn and CHB-MIT runs,True
 audit dirty,1711 runs were started,True
 table3 rows,5 methods,True
 journal limit: title words,20 <= 20,True

@@ -141,7 +141,7 @@ Okur özette dar bir aralıkla *p* = 0.060'ı yan yana görünce çelişki sanı
 - [x] `paper_phase7_backup/` ve `paper_phase8_backup/` yayımlanacak sürümden çıkarılsın (git geçmişinde duruyor). *(phase8 silindi; phase7 git'te izlenmiyor, yayına girmez.)*
 - [x] Data availability'ye Bonn indirme adresini ekle.
 - [ ] Kapak mektubu: hakem önerileri ve üstteki "Draft" yorumu.
-- [ ] **Yazarlar konuşmalı:** ilk yazarın katkısı "methodology, interpretation, revision" diye, tasarım–yazılım–deney–yazım ise S.A. için yazılı. Editör sırayı sorgulayabilir. Ayrıca dil modeli beyanı "All authors decided on the study design", katkı beyanı "S.A. designed the study" diyor; uyumlu hale getirin.
+- [ ] **Yazarlar konuşmalı:** ilk yazarın katkısı "methodology, interpretation, revision" diye, tasarım–yazılım–deney–yazım ise S.A. için yazılı. Editör sırayı sorgulayabilir. Ayrıca dil modeli beyanı "All authors decided on the study design", katkı beyanı "S.A. designed the study" diyor; uyumlu hale getirin. *(2026-12-14: yazar sırası Serkan Aksu, Bayram Akgül, Gökhan Kutluana yapıldı; ilk yazar artık tasarım, yazılım, deney ve yazımı üstlenen S.A. Dil modeli beyanı ile katkı beyanı arasındaki ifade farkı hâlâ yazar kararı bekliyor.)*
 
 ## B. Önerilir (yeni eğitim yok)
 

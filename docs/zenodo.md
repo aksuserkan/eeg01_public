@@ -49,7 +49,7 @@ bakın.
 Zenodo yazarları, başlığı ve lisansı depodaki `CITATION.cff` dosyasından okur. Dosyada şu an şunlar var:
 
 - başlık, tür (`software`)
-- üç yazar: Gökhan Kutluana, Bayram Akgül, Serkan Aksu
+- üç yazar: Serkan Aksu, Bayram Akgül, Gökhan Kutluana
 - lisans: MIT
 
 **Eksik olanlar:** yazarların ORCID numaraları, kurumları ve kısa bir özet (`abstract`). Bunlar olmadan da kayıt
