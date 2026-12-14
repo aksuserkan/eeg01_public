@@ -25,7 +25,11 @@ export EEG02_DATA_ROOT=/path/to/data     # raw data, caches and checkpoints (lar
 python scripts/01_download.py            # Bonn; CHB-MIT 1.0.0 comes from PhysioNet (https://doi.org/10.13026/C2K01R)
 ```
 
-Set `paths.code_root` and `paths.docs_root` in `configs/common.yaml` to your clone.
+Set `paths.code_root` and `paths.docs_root` in `configs/common.yaml` to your clone (or the environment variables
+`EEG02_CODE_ROOT` and `EEG02_DOCS_ROOT`).
+
+Runs record the commit hash of the history in which they were made. That history was rewritten before release
+(see Methods); `docs/reports/repro/commit_map.csv` maps every recorded hash to the released one.
 
 ## Checks
 

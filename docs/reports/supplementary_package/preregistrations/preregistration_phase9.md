@@ -89,4 +89,4 @@ Scenario:
 1D-ResNet collapse, NaN, or val macro-F1 persistently < 0.33 → stop and report. No architecture change based on test
 data. If the measured time estimate exceeds 6 h, ask before continuing.
 
-> *Edited 2026-12-11 after the fact: one reference to an internal path or project was replaced; nothing else changed. The registered text is in commit `ce1fce5`.*
+> *Edited 2026-12-11 after the fact: one reference to an internal path or project was replaced; nothing else changed. The registered text is in commit `b70d0c4`.*

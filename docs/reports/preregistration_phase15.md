@@ -97,4 +97,4 @@ Decision: argmax (p_ictal > 0.5); no threshold tuning.
 Test windows in any selection (lr, candidate, epoch, threshold, window length, channel). Re-running with other
 settings after seeing test results without a new, labelled pre-registration amendment.
 
-> *Edited 2026-12-11 after the fact: one reference to an internal path or project was replaced; nothing else changed. The registered text is in commit `804fd83`.*
+> *Edited 2026-12-11 after the fact: one reference to an internal path or project was replaced; nothing else changed. The registered text is in commit `19d30cb`.*

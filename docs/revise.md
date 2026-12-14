@@ -134,7 +134,7 @@ Okur özette dar bir aralıkla *p* = 0.060'ı yan yana görünce çelişki sanı
 
 ### A7. Depo ve gönderim paketi
 
-- [ ] Depo adresi / Zenodo DOI *(2026-12-14 kararı: geçmiş temizlenecek, hash'ler güncellenecek; temiz kopya `eeg02_public`)* (metinde hâlâ `[CHECK]`: `05_statements.tex`, `06_supplementary.tex`). Açmadan önce git geçmişi kararı verilmeli ([makale_eklenecekler.md](makale_eklenecekler.md) §2).
+- [ ] Depo adresi / Zenodo DOI *(2026-12-14: geçmiş yeniden yazıldı (iç proje adı, yerel yollar ve bir iç not; 160 → 158 commit), Tablo S14 yeni hash'lerde, eşleme `docs/reports/repro/commit_map.csv`; denetimler C1–C7 ve 273 sayı geçti. GitHub deposu ve DOI kullanıcı onayı bekliyor.)* (metinde hâlâ `[CHECK]`: `05_statements.tex`, `06_supplementary.tex`). Açmadan önce git geçmişi kararı verilmeli ([makale_eklenecekler.md](makale_eklenecekler.md) §2).
 - [x] `LICENSE` ve `CITATION.cff` yok; ekle. *(2026-12-14: kod MIT `LICENSE`, belgeler CC BY 4.0 `LICENSE-docs`; CITATION'a lisans.)*
 - [x] `README.md` eski: yalnız dört yöntemi ve Bonn'u anlatıyor, var olmayan `tests/test_splits.py` dosyasını gösteriyor.
 - [x] `requirements.txt` sürümsüz; `env.txt`'ten sabitle.

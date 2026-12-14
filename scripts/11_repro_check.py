@@ -176,9 +176,14 @@ def main() -> None:
     train_paths = ["src/eeg02/train.py", "src/eeg02/data.py", "src/eeg02/reps", "src/eeg02/splits.py",
                    "src/eeg02/config.py", "configs", "scripts/03_cache.py", "scripts/04_train.py"]
     code = Path(cfg["paths"]["code_root"])
+    # Runs record the commit of the private history; the released history was rewritten (Methods). The map
+    # docs/reports/repro/commit_map.csv translates recorded hashes to released ones (identity if absent).
+    cmap_f = docs / "reports" / "repro" / "commit_map.csv"
+    cmap = dict(pd.read_csv(cmap_f, usecols=[0, 1]).itertuples(index=False)) if cmap_f.exists() else {}
+    rel = lambda c_: cmap.get(c_, c_)  # noqa: E731
     train_code_diff = {}
     for cm in man["commit"].unique():
-        r_ = subprocess.run(["git", "diff", "--stat", cm, "HEAD", "--", *train_paths], cwd=code,
+        r_ = subprocess.run(["git", "diff", "--stat", rel(cm), "HEAD", "--", *train_paths], cwd=code,
                             capture_output=True, text=True, check=True)
         train_code_diff[cm] = r_.stdout.strip()
     head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=code, capture_output=True, text=True).stdout.strip()
@@ -198,7 +203,7 @@ def main() -> None:
         if not (s["n_epochs_run"] - 1 - s["best_epoch"] == patience or s["n_epochs_run"] == max_ep):
             fails["C6"].append(f"{tag}: stop not explained")
         g_ = json.loads((d / "config.json").read_text()).get("git", {})
-        if g_.get("commit") not in known:
+        if rel(g_.get("commit")) not in known:
             fails["C6"].append(f"{tag}: commit missing or not in history")
         tp = d / "test_pred.json"
         if tp.exists():

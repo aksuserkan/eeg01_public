@@ -107,3 +107,9 @@
 - **Beklenmedik:** B0, görünürlük çizgesi görüntülerinde (NVG/HVG) ortalamada düşük; anlamlı değil, lr 1e-4 sınırı ön-kayıtta yazılıydı.
 - **Makaleye işlendi (kullanıcı onayı 2026-12-14):** Results "Post hoc checks" paragrafı, Methods cümlesi, Discussion maliyet cümlesi (B0 13.8 ms), Ek Tablo S19 (`tableS9_effb0.tex`), ön-kayıt tablosunda `bf68d98`, künye `tan2019` (PMLR sayfasından doğrulandı). Ana metin 4454/4500 sözcük; sayı denetimi 273/273.
 
+### Yayın hazırlığı, A7 (2026-12-14)
+- Lisans: kod MIT (`LICENSE`), belgeler CC BY 4.0 (`LICENSE-docs`); `CITATION.cff` lisanslı; README güncel.
+- Git geçmişi (kullanıcı kararı: temizle, hash'leri güncelle): `git filter-repo` ile yayımlanmamış iç proje adı ve yerel yollar `[redacted: …]` ile değiştirildi, bir iç karşılaştırma notu silindi; 160 → 158 commit (yalnız o notu içeren iki commit düştü). Son hâl orijinalle birebir aynı ağaç. Ön-kayıtların kayıtlı metinleri yalnız karartma kadar farklı (Faz 9 ve 15'te birer satır).
+- Tablo S14 yeni hash'lerle; Methods'a yeniden yazım açıklaması; `docs/reports/repro/commit_map.csv` eski → yeni; `11_repro_check.py` eşlemeyi kullanıyor (C1–C7 geçti, 4534 koşu). `EEG02_CODE_ROOT` ortam değişkeni eklendi.
+- Özel depo ve eski yerel kopya değiştirilmedi. Açık: GitHub'da yeni açık depo, Zenodo DOI, `[CHECK]` adresi, hakem önerileri, yazar katkısı uyumu.
+

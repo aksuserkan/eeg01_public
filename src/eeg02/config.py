@@ -1,4 +1,4 @@
-"""Config yükleme. Yollar yalnızca configs/common.yaml'dan (ve EEG02_DATA_ROOT'tan) gelir."""
+"""Config yükleme. Yollar configs/common.yaml'dan gelir; EEG02_CODE_ROOT, EEG02_DATA_ROOT ve EEG02_DOCS_ROOT ezer."""
 from __future__ import annotations
 
 import os
@@ -16,6 +16,9 @@ def load_config(path: str | os.PathLike | None = None) -> dict:
     env = os.environ.get("EEG02_DATA_ROOT")
     if env:
         cfg["paths"]["data_root"] = env
+    env_code = os.environ.get("EEG02_CODE_ROOT")
+    if env_code:
+        cfg["paths"]["code_root"] = env_code
     env_docs = os.environ.get("EEG02_DOCS_ROOT")
     if env_docs:
         cfg["paths"]["docs_root"] = env_docs
