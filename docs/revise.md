@@ -156,7 +156,7 @@ Okur özette dar bir aralıkla *p* = 0.060'ı yan yana görünce çelişki sanı
 |---|---|---|---|
 | C1 | NVG/HVG için çizge öznitelikleri + basit sınıflandırıcı | B1'deki "fikir mi, küçültme mi?" sorusunu yanıtlar | **En değerlisi** |
 | C2 | CHB-MIT'te çok kanal ve daha sık iktal pencere | Taban etkisini azaltır, RQ4'ü anlamlı kılar | Değerli ama pahalı |
-| C3 | İkinci omurga (EfficientNet-B0) | "Tek CNN" eleştirisini karşılar | Ret gelirse |
+| C3 | İkinci omurga (EfficientNet-B0) | "Tek CNN" eleştirisini karşılar | Ret gelirse; ön-kayıt ve kod hazır (2026-12-14, `preregistration_effb0.md`), eğitim onay bekliyor |
 
 Grad-CAM ve Siena'yı bu gönderim için önermiyorum: ilki sonucu değiştirmez, ikincisi ayrı bir çalışma büyüklüğünde.
 

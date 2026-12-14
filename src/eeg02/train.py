@@ -41,9 +41,10 @@ def base_method(method: str) -> str:
 
 
 def _net_method(method: str) -> str:
-    """Ağ/girdi türünü belirleyen ad: '_noiseaug' soneki ve 'lp40_' öneki atılır."""
+    """Ağ/girdi türünü belirleyen ad: '_noiseaug' soneki, 'lp40_' ve 'effb0_' önekleri atılır."""
+    from .backbone import cache_method
     from .lp40 import PREFIX
-    return base_method(method).removeprefix(PREFIX)
+    return cache_method(base_method(method)).removeprefix(PREFIX)
 
 
 def is_signal(method: str) -> bool:
@@ -152,7 +153,8 @@ def load_inputs(cfg: dict, method: str, seg_ids: list[str], subdir: str = "clean
     if is_signal(method):
         from .phase13 import signal_spec
         return load_signal_inputs(cfg, seg_ids, subdir, signal_spec(method))
-    return load_images(cfg, method, seg_ids, subdir)
+    from .backbone import cache_method
+    return load_images(cfg, cache_method(method), seg_ids, subdir)   # 'effb0_x' -> cache/x (yalnız ağ farklı)
 
 
 def to_input(xb_u8: torch.Tensor) -> torch.Tensor:
@@ -168,6 +170,10 @@ def prep_fn(method: str):
 
 
 def build_net(method: str, n_classes: int, dropout: float, pretrained: bool = True) -> nn.Module:
+    from .backbone import build_efficientnet_b0, is_effb0
+    if is_effb0(base_method(method)):
+        _net_method(method)   # yalnız görüntü yöntemleri (assert)
+        return build_efficientnet_b0(n_classes, dropout, pretrained)
     method = _net_method(method)
     if is_signal(method):
         from .models_1d import build_resnet1d
