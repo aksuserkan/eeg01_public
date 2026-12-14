@@ -313,6 +313,7 @@ Structural stability, training with noise & \texttt{4abbb65} \\
 CHB-MIT evaluation & \texttt{804fd83} \\
 40~Hz low-pass check & \texttt{90ef44a} \\
 Graph features & \texttt{2654480} \\
+Second network (EfficientNet-B0) & \texttt{bf68d98} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -335,7 +336,7 @@ Graph features & \texttt{2654480} \\
 
 \clearpage
 \section*{S8. Post hoc checks on Bonn}
-Table~\ref{tab:lp40} gives the results with the 0.5--40~Hz filter and Table~\ref{tab:graphfeat} those of the graph features.
+Table~\ref{tab:lp40} gives the results with the 0.5--40~Hz filter, Table~\ref{tab:graphfeat} those of the graph features and Table~\ref{tab:effb0} those with EfficientNet-B0 in place of ResNet18.
 
 \begin{table}[!h]
 \centering
@@ -349,5 +350,12 @@ Table~\ref{tab:lp40} gives the results with the 0.5--40~Hz filter and Table~\ref
 \caption{Macro-F1 of the visibility graphs as images (lr-tuned arm) and as 24 network features with a logistic regression (LR, primary) or a random forest (RF); mean $\pm$ s.d. over 15 split-folds.}
 \label{tab:graphfeat}
 \resizebox{\linewidth}{!}{\input{\tabdir/tableS8_graph_features.tex}}
+\end{table}
+
+\begin{table}[!h]
+\centering
+\caption{Macro-F1 on Bonn of the five image inputs with ResNet18 (fixed arm) and with EfficientNet-B0 (same settings, learning rate $10^{-4}$, three seeds; mean $\pm$ s.d. over 15 split-folds). In parentheses, corrected $t$-test $p$ adjusted over the five inputs. The 1D-ResNet has no image input and was not retrained.}
+\label{tab:effb0}
+\resizebox{\linewidth}{!}{\input{\tabdir/tableS9_effb0.tex}}
 \end{table}
 \clearpage

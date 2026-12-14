@@ -105,5 +105,5 @@
 - **S4:** hiçbir görüntünün ortalaması iki baseline'dan da yüksek değil (P3 ve P2).
 - **Gecikme (keşifsel, CNN, batch 1):** CPU tek çekirdek ResNet18 28.7 ms, B0 13.8 ms; GPU 1.1 ms ve 2.4 ms. B0 de 5.5 ms'lik kayıtlı RQ3 sınırının üstünde kalıyor.
 - **Beklenmedik:** B0, görünürlük çizgesi görüntülerinde (NVG/HVG) ortalamada düşük; anlamlı değil, lr 1e-4 sınırı ön-kayıtta yazılıydı.
-- **Makaleye işlenmedi:** Tablo S8 ve metin cümlesi kullanıcı kararı bekliyor.
+- **Makaleye işlendi (kullanıcı onayı 2026-12-14):** Results "Post hoc checks" paragrafı, Methods cümlesi, Discussion maliyet cümlesi (B0 13.8 ms), Ek Tablo S19 (`tableS9_effb0.tex`), ön-kayıt tablosunda `bf68d98`, künye `tan2019` (PMLR sayfasından doğrulandı). Ana metin 4454/4500 sözcük; sayı denetimi 273/273.
 

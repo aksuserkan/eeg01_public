@@ -198,6 +198,14 @@
   \textbf{\bibinfo{volume}{34}}, \bibinfo{pages}{100986}
   (\bibinfo{year}{2026}).
 
+\bibitem{tan2019}
+\bibinfo{author}{Tan, M.} \& \bibinfo{author}{Le, Q.}
+\newblock \bibinfo{title}{{EfficientNet}: Rethinking model scaling for
+  convolutional neural networks}.
+\newblock \bibinfo{howpublished}{In \emph{Proceedings of the 36th International
+  Conference on Machine Learning (ICML)}, PMLR 97, 6105--6114}
+  (\bibinfo{year}{2019}).
+
 \bibitem{wang2022doppelganger}
 \bibinfo{author}{Wang, L.~R.}, \bibinfo{author}{Wong, L.} \&
   \bibinfo{author}{Goh, W. W.~B.}

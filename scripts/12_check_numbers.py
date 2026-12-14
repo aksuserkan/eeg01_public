@@ -439,7 +439,7 @@ def main() -> None:
     lab = dict(re.findall(r"\\newlabel\{((?:tab|fig):[^}]*)\}\{\{([^}]*)\}", aux_f.read_text())) if aux_f.exists() else {}
     want = {"tab:s_effects": "S8", "tab:s_contrasts": "S9", "tab:s_events": "S10", "tab:s_groups": "S11",
             "tab:rep_params": "S12", "tab:hyper": "S13", "tab:prereg": "S14", "tab:noiseaware": "S15",
-            "tab:ablation": "S16", "tab:lp40": "S17", "tab:graphfeat": "S18", "fig:s_band": "S6", "fig:rep_examples": "S10", "fig:resnet": "S11",
+            "tab:ablation": "S16", "tab:lp40": "S17", "tab:graphfeat": "S18", "tab:effb0": "S19", "fig:s_band": "S6", "fig:rep_examples": "S10", "fig:resnet": "S11",
             "fig:protocol": "S12"}
     for k_, v_ in want.items():
         rows.append(dict(check=f"supplementary number {k_}", expected=v_, ok=lab.get(k_) == v_))
@@ -509,6 +509,20 @@ def main() -> None:
     have("lp40 P3 means", f"(STFT ${l4[('P3', 'stft')]:.3f}$, 1D-ResNet ${l4[('P3', 'resnet1d')]:.3f}$, images at most ${l4['P3'][M4].max():.3f}$)")
     rows.append(dict(check="lp40 P3 baselines above images", expected="yes", ok=l4["P3"][["stft", "resnet1d"]].min() > l4["P3"][M4].max()))
     have("lp40 P2 means", f"RP (${l4[('P2', 'rp')]:.3f}$) lay between the 1D-ResNet (${l4[('P2', 'resnet1d')]:.3f}$) and STFT (${l4[('P2', 'stft')]:.3f}$)")
+    eq = json.loads((R / "effb0_decision.json").read_text())
+    e3 = eq["P3"]
+    have("effb0 gap", f"from ${e3['gap_r18']:.3f}$ to ${e3['gap_b0']:.3f}$ (95\\% CI $[{e3['gap_b0_ci'][0]:.3f}, {e3['gap_b0_ci'][1]:.3f}]$), the registered outcome \\emph{{persists}}")
+    have("effb0 change", f"(${e3['change']:.3f}$, $[{e3['change_ci'][0]:.3f}, {e3['change_ci'][1]:.3f}]$, $p={e3['change_p']:.2f}$)")
+    ec = pd.read_csv(R / "effb0_change.csv")
+    rows.append(dict(check="effb0 category, P3 order, adjusted p >= 0.16, no image above both baselines",
+                     expected="GAP_PERSISTS", ok=e3["category"] == "GAP_PERSISTS" and e3["rank_r18"] == e3["rank_b0"]
+                     and round(e3["tau_b"], 6) == 1 and ec.p_holm.min() >= .16
+                     and not eq["P3"]["images_with_higher_mean_than_both_baselines"]
+                     and not eq["P2"]["images_with_higher_mean_than_both_baselines"]))
+    el = pd.read_csv(R / "effb0_latency.csv").set_index("network")
+    have("effb0 latency", f"as did EfficientNet-B0 ({el.loc['efficientnet_b0', 'cnn_cpu1_ms_median']:.1f}~ms on one core)")
+    rows.append(dict(check="effb0 latency above registered bound 5.5 ms", expected="> 5.5",
+                     ok=el.loc["efficientnet_b0", "cnn_cpu1_ms_median"] > 5.5))
     have("band-power LR 40 Hz", f"${bl.loc[('0.5-40', 'P3'), 'mean']:.3f}$ on P3 and ${bl.loc[('0.5-40', 'P2'), 'mean']:.3f}$ on P2")
 
     out = pd.DataFrame(rows)
