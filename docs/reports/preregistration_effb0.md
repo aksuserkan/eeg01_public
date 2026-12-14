@@ -1,6 +1,6 @@
 # Pre-registration — second backbone (EfficientNet-B0) on Bonn (revision, Phase 16)
 
-Written and committed before any model of this control is trained (draft 2026-12-14; approval by the user pending).
+Written and committed before any model of this control is trained (2026-12-14). Approved by the user on 2026-12-14.
 Code: `src/eeg02/backbone.py`, `scripts/57_effb0_run.py`, `scripts/58_effb0_analysis.py`, `tests/test_backbone.py`.
 
 ## 1. What was already known

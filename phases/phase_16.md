@@ -36,7 +36,7 @@
 - [x] R6: NVG/HVG çizge öznitelikleri (kullanıcı onayı 2026-12-11; `preregistration_graph_features.md`, `scripts/56_graph_features.py`)
 - [x] R5: depo hazırlığı (A7'nin yazar kararı gerektirmeyen kısmı), paketler
 - [x] R7: ikinci omurga (EfficientNet-B0, `docs/revise.md` C3) ön-kaydı ve kodu (2026-12-14; `preregistration_effb0.md`, `scripts/57_effb0_run.py`, `scripts/58_effb0_analysis.py`; kuru analiz geçti)
-- [ ] R8: EfficientNet-B0 eğitimi (450 koşu), gecikme ölçümü ve analizi — **kullanıcı onayı bekleniyor**
+- [ ] R8: EfficientNet-B0 eğitimi (450 koşu), gecikme ölçümü ve analizi (kullanıcı onayı 2026-12-14)
 
 ## Kabul / Durdurma
 - Sayı denetimi %100 geçti, tanımsız atıf/referans yok, `[CHECK]` kalmadı (ya da yalnız yazar girdisi bekleyen maddeler listelendi).
