@@ -36,7 +36,7 @@
 - [x] R6: NVG/HVG çizge öznitelikleri (kullanıcı onayı 2026-12-11; `preregistration_graph_features.md`, `scripts/56_graph_features.py`)
 - [x] R5: depo hazırlığı (A7'nin yazar kararı gerektirmeyen kısmı), paketler
 - [x] R7: ikinci omurga (EfficientNet-B0, `docs/revise.md` C3) ön-kaydı ve kodu (2026-12-14; `preregistration_effb0.md`, `scripts/57_effb0_run.py`, `scripts/58_effb0_analysis.py`; kuru analiz geçti)
-- [ ] R8: EfficientNet-B0 eğitimi (450 koşu), gecikme ölçümü ve analizi (kullanıcı onayı 2026-12-14)
+- [x] R8: EfficientNet-B0 eğitimi (450 koşu), gecikme ölçümü ve analizi (kullanıcı onayı 2026-12-14)
 
 ## Kabul / Durdurma
 - Sayı denetimi %100 geçti, tanımsız atıf/referans yok, `[CHECK]` kalmadı (ya da yalnız yazar girdisi bekleyen maddeler listelendi).
@@ -96,3 +96,14 @@
 - **Denetim:** sayı 259/259, test 145/145, yeniden üretim C1–C7 geçti (4084 koşu).
 - **Depo:** README, `requirements.txt` (sürümlü), `CITATION.cff`; eski makale yedekleri çalışma ağacından kaldırıldı (git geçmişinde).
 - **Yapılmayan:** ön-kayıtların özgün hallerinin ek pakete konması (kaldırılan iç deneme adını geri getirirdi; yerine `preregistrations/NOTE.txt` eklendi); `LICENSE` (seçim yazarların).
+
+### İkinci omurga: EfficientNet-B0 (2026-12-14; post hoc, `preregistration_effb0.md`)
+- **Koşular:** 450/450, tümü commit `6800cfe` (temiz ağaç), 2 worker, yaklaşık 56 dk. Çıktılar: `docs/results/effb0_{metrics,change,pairs,decision,latency}.*`, `tables/tableS8_effb0.tex`.
+- **Birincil (P3): GAP_PERSISTS.** STFT − Connectogram farkı: ResNet18'de 0.028, B0'da 0.018. B0'daki farkın %95 GA'sı [−0.011, 0.048]; sıfırı içeriyor. Farktaki değişim −0.009 [−0.040, 0.022], p = 0.54. Kategori sınırda (eşik 0.5 × 0.028 = 0.014).
+- **S1 (yöntem değişimi, Holm):** hiçbiri anlamlı değil. Connectogram +0.007, RP +0.004, STFT −0.002; NVG −0.033 ve HVG −0.036 (P2'de −0.024 ve −0.047), en küçük p_Holm 0.165.
+- **S2 (sıralama):** P3'te beş girdinin sırası birebir aynı (τ_b = 1, bootstrap [0.6, 1]). P2'de τ_b = 0.6 [0.2, 1]: ResNet18'de RP birinci, B0'da STFT > Connectogram > RP; P2'deki ortalamalar 0.01 içinde.
+- **S4:** hiçbir görüntünün ortalaması iki baseline'dan da yüksek değil (P3 ve P2).
+- **Gecikme (keşifsel, CNN, batch 1):** CPU tek çekirdek ResNet18 28.7 ms, B0 13.8 ms; GPU 1.1 ms ve 2.4 ms. B0 de 5.5 ms'lik kayıtlı RQ3 sınırının üstünde kalıyor.
+- **Beklenmedik:** B0, görünürlük çizgesi görüntülerinde (NVG/HVG) ortalamada düşük; anlamlı değil, lr 1e-4 sınırı ön-kayıtta yazılıydı.
+- **Makaleye işlenmedi:** Tablo S8 ve metin cümlesi kullanıcı kararı bekliyor.
+

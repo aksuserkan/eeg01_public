@@ -1,0 +1,96 @@
+{
+ "P3": {
+  "primary": true,
+  "gap_r18": 0.027547966347132545,
+  "gap_b0": 0.01841808669697761,
+  "gap_b0_ci": [
+   -0.01109098467027744,
+   0.04792715806423266
+  ],
+  "change": -0.009129879650154934,
+  "change_ci": [
+   -0.040230929901692664,
+   0.0219711706013828
+  ],
+  "change_p": 0.539087267056252,
+  "category": "GAP_PERSISTS",
+  "tau_b": 0.9999999999999999,
+  "tau_b_boot_ci": [
+   0.6,
+   0.9999999999999999
+  ],
+  "tau_b_boot_nan": 0,
+  "rank_r18": [
+   "stft",
+   "connectogram",
+   "rp",
+   "hvg",
+   "nvg"
+  ],
+  "rank_b0": [
+   "stft",
+   "connectogram",
+   "rp",
+   "hvg",
+   "nvg"
+  ],
+  "images_with_higher_mean_than_both_baselines": [],
+  "best_image_b0": "connectogram",
+  "gap_stft_best_image_b0": 0.01841808669697761,
+  "gap_stft_best_image_b0_ci": [
+   -0.01109098467027744,
+   0.04792715806423266
+  ]
+ },
+ "P2": {
+  "primary": false,
+  "gap_r18": 0.006573144626931941,
+  "gap_b0": 0.007538583391328979,
+  "gap_b0_ci": [
+   -0.0355561021091947,
+   0.050633268891852656
+  ],
+  "change": 0.0009654387643970382,
+  "change_ci": [
+   -0.03934017403495099,
+   0.04127105156374507
+  ],
+  "change_p": 0.959753322474324,
+  "category": "GAP_PERSISTS",
+  "tau_b": 0.6,
+  "tau_b_boot_ci": [
+   0.19999999999999998,
+   0.9999999999999999
+  ],
+  "tau_b_boot_nan": 0,
+  "rank_r18": [
+   "rp",
+   "stft",
+   "connectogram",
+   "hvg",
+   "nvg"
+  ],
+  "rank_b0": [
+   "stft",
+   "connectogram",
+   "rp",
+   "hvg",
+   "nvg"
+  ],
+  "images_with_higher_mean_than_both_baselines": [],
+  "best_image_b0": "connectogram",
+  "gap_stft_best_image_b0": 0.007538583391328979,
+  "gap_stft_best_image_b0_ci": [
+   -0.0355561021091947,
+   0.050633268891852656
+  ]
+ },
+ "dry_run": false,
+ "runs_by_commit": [
+  {
+   "commit": "6800cfe2372b60bca449c823b3ee2f31881b114a",
+   "dirty": false,
+   "n": 450
+  }
+ ]
+}
