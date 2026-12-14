@@ -409,6 +409,7 @@ def main() -> None:
     have("ablation frozen gap", f"narrowed from {f3(ds_['stft'] - ds_['connectogram'])} to {f3(-td['delta'])}")
     ma = json.loads((docs / "reports" / "repro" / "checklist.json").read_text())
     have("audit runs", f"{ma['counts']['C6_runs']} run directories")
+    have("audit runs supplementary", f"all {ma['counts']['C6_runs']} stored Bonn and CHB-MIT runs")
     have("audit dirty", f"{ma['counts']['C6_dirty']} runs were started")
 
     # tables: the .csv twins of the \input tables must agree with results/*.csv

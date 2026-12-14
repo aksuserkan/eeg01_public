@@ -15,7 +15,15 @@ Bonn image comparison with EfficientNet-B0 in place of ResNet18.
 | `docs/results/`, `docs/figures/` | result tables and figures |
 | `docs/reports/preregistration_*.md` | pre-registrations |
 | `docs/reports/paper/` | manuscript (LaTeX) |
-| `CLAUDE.md`, `todo.md`, `phases/` | protocol, plan and phase reports (Turkish) |
+| `CLAUDE.md`, `todo.md`, `phases/` | instructions to the language-model sessions (protocol, rules), plan and phase reports (Turkish) |
+
+## Use of language models
+
+The code, the experiments and drafts of the documents were produced with Claude (Anthropic) through Claude Code, under
+the direction of the authors, who approved each phase; commits made this way carry a `Co-Authored-By: Claude` line.
+`CLAUDE.md`, `todo.md` and `phases/` are the instructions given to these sessions and their phase reports. They are
+kept for transparency; only the name of an unpublished internal project and local paths were redacted (see the
+manuscript's Methods). The checks below are the means by which the output was verified.
 
 ## Setup
 
