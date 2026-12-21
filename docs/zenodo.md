@@ -78,14 +78,11 @@ bakın.
 Zenodo yazarları, başlığı ve lisansı depodaki `CITATION.cff` dosyasından okur. Dosyada şu an şunlar var:
 
 - başlık, tür (`software`)
-- üç yazar: Serkan Aksu, Bayram Akgül, Gökhan Kutluana
+- üç yazar, ORCID ve kurumlarıyla: Serkan Aksu, Bayram Akgül, Gökhan Kutluana (2026-12-21)
 - lisans: MIT
 
-**Eksik olanlar:** yazarların ORCID numaraları, kurumları ve kısa bir özet (`abstract`). Bunlar olmadan da kayıt
-oluşur, ama kayıt daha zayıf görünür ve yazarlar Zenodo'da profillerine bağlanmaz.
-
-**Sizden gereken:** her yazar için ORCID (varsa) ve kurum adı. İletirseniz Claude `CITATION.cff` dosyasını tamamlar,
-geçerliliğini denetler ve gönderir.
+**Yapıldı (2026-12-21):** ORCID numaraları ve kurumlar eklendi. Dosya `cffconvert --validate` ile denetlendi ve
+şema 1.2.0'a göre geçerli. Kayıt bu hâliyle oluşur; isterseniz kısa bir özet (`abstract`) eklenebilir.
 
 > **Dikkat:** `CITATION.cff` içinde hatalı bir alan varsa Zenodo arşivi **oluşturamaz** ve bunu ancak Zenodo'daki
 > GitHub sayfasında hata olarak görürsünüz. Dosya her değiştirildiğinde denetlenmeli.
@@ -180,7 +177,7 @@ değişmez ve yeni sürüme yönlenir; makalede bir şey değiştirmek gerekmez.
 - [x] `aksuserkan/eeg01_public` açık (public) yapıldı (siz)
 - [ ] Zenodo'ya GitHub ile giriş (siz)
 - [ ] `aksuserkan/eeg01_public` anahtarı **On** (siz)
-- [ ] ORCID ve kurum bilgileri iletildi; `CITATION.cff` tamamlandı (siz + Claude)
+- [x] ORCID ve kurum bilgileri iletildi; `CITATION.cff` tamamlandı (siz + Claude)
 - [ ] `v1.0.0` release'i (siz ya da Claude)
 - [ ] Kavram DOI'si alındı ve Claude'a iletildi (siz)
 - [ ] `[CHECK]` dolduruldu, PDF'ler ve paketler yeniden üretildi, denetimler geçti (Claude)
