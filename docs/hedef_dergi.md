@@ -58,8 +58,8 @@ Sayım `scripts/12_check_numbers.py` içinde otomatik yapılır. Kaynak: [R7].
 | Koşul | Sınır | Makale |
 |---|---|---|
 | Başlık | ≤ 20 sözcük | 20 |
-| Özet | ≤ 200 sözcük, yapılandırılmamış, kaynaksız | 185 |
-| Ana metin (Methods hariç) | ≤ 4500 sözcük | ≈ 3300 |
+| Özet | ≤ 200 sözcük, yapılandırılmamış, kaynaksız | 200 (2026-12-21; sınırda) |
+| Ana metin (Methods hariç) | ≤ 4500 sözcük | 4454 (2026-12-21) |
 | Figür + tablo | ≤ 8 | 8 (4 figür + 4 tablo) |
 | Anahtar sözcük | ≤ 6 | 6 |
 | Kaynak | ≤ 60 (esnek) | 42 |
@@ -75,7 +75,8 @@ Sayım `scripts/12_check_numbers.py` içinde otomatik yapılır. Kaynak: [R7].
 - [x] Finansman, çıkar çatışması, yazar katkıları; teşekkür başlığı silindi
 - [x] Etik beyanı (iki açık veri seti için)
 - [x] **Büyük dil modeli kullanım beyanı:** dergi, kullanımın Methods'ta belirtilmesini istiyor [R7]
-- [ ] Depo URL'si / Zenodo DOI
+- [x] Depo URL'si: https://github.com/aksuserkan/eeg01_public (Code availability ve S2, 2026-12-21)
+- [ ] Zenodo DOI (isteğe bağlı; `docs/zenodo.md`)
 - [ ] Kapak mektubu: taslak hazır (`docs/reports/submission/cover_letter.md`); hakem önerileri ve teyitler yazarlardan
 
 ## 8. Kaynaklar (erişim: 2026-12-11)

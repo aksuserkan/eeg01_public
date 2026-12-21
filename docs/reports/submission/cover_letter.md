@@ -1,6 +1,6 @@
 <!-- Draft. Items marked [CHECK] are to be completed by the authors. -->
 
-11 December 2026
+[CHECK: date of submission]
 
 To the Editors, *Scientific Reports*
 

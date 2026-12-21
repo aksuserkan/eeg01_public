@@ -15,16 +15,16 @@ Dosya: `docs/reports/paper/sections/05_statements.tex`
 
 ## 2. Depo adresi / DOI
 
-- [ ] GitHub adresi ve Zenodo DOI:
+- [x] GitHub adresi: https://github.com/aksuserkan/eeg01_public (2026-12-21; Zenodo DOI isteğe bağlı, `docs/zenodo.md`)
   - `docs/reports/paper/sections/05_statements.tex` (Code availability)
   - `docs/reports/paper/sections/06_supplementary.tex` (S2)
-- [ ] Depo şu an özel; yayın için erişime açılması gerekir. Açmadan önce git geçmişindeki eski iç deneme kayıtları için karar verilmeli.
+- [x] Depo açık: eeg01_public, yeniden yazılmış geçmişle (2026-12-21). Ek Tablo S14'teki hash'ler bu depoda bulunuyor.
 
 ## 3. Kapak mektubu
 
 Dosya: `docs/reports/submission/cover_letter.md`
 
-- [x] Tarih: 11 December 2026 (gönderim günü farklıysa güncellenir)
+- [ ] Tarih: gönderim günü yazılır (mektupta `[CHECK]`)
 - [ ] Önerilen hakemler (ad ve iletişim) ve varsa istenmeyen hakemler
 - [x] Teyit: makale yayımlanmadı ve başka yerde değerlendirilmiyor
 - [x] Teyit: tüm yazarlar gönderimi onayladı
