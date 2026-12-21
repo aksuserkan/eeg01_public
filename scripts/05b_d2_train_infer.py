@@ -17,11 +17,11 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 import torch  # noqa: E402
 
-from eeg02 import bench  # noqa: E402
-from eeg02.config import data_root, docs_root, load_config  # noqa: E402
-from eeg02.data import load_signals  # noqa: E402
-from eeg02.reps import transform  # noqa: E402
-from eeg02.train import build_model, run_dir, to_input  # noqa: E402
+from eeg01 import bench  # noqa: E402
+from eeg01.config import data_root, docs_root, load_config  # noqa: E402
+from eeg01.data import load_signals  # noqa: E402
+from eeg01.reps import transform  # noqa: E402
+from eeg01.train import build_model, run_dir, to_input  # noqa: E402
 
 bench.set_single_core()
 torch.set_num_threads(1)

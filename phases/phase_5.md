@@ -5,7 +5,7 @@
 **Modeller yeniden eğitilmez**; Faz 4 checkpoint'leri kullanılır.
 
 ## Görevler
-- [x] `src/eeg02/noise.py`: örnek başına SNR ile beyaz Gaussian, `σ² = P_signal / 10^(SNR/10)`; SNR ∈ {temiz, 30, 20, 10 dB}; **5 gerçekleşme** (tohum = seg_id hash + s). Gürültü **ham sinyale**, sonra aynı ön işleme ve temsil zinciri.
+- [x] `src/eeg01/noise.py`: örnek başına SNR ile beyaz Gaussian, `σ² = P_signal / 10^(SNR/10)`; SNR ∈ {temiz, 30, 20, 10 dB}; **5 gerçekleşme** (tohum = seg_id hash + s). Gürültü **ham sinyale**, sonra aynı ön işleme ve temsil zinciri.
 - [x] **Yalnızca test segmentlerine** ekle (fold'un test listesi); dört yöntem **aynı** gürültü örneklerini görür. Assert: gürültü eklenen seg_id ⊆ test seg_id; eğitim/val'e gürültü yok.
 - [x] Gürültülü önbellek: `cache/{method}/{snr30,snr20,snr10_s{seed}}/` (resumable).
 - [x] Her fold checkpoint'i ile her SNR × gerçekleşme için değerlendirme; Accuracy, Macro-F1, Ictal Recall; gerçekleşmeler ortalanır → `results/d3_noise.csv`.
@@ -22,7 +22,7 @@
 **Tarih:** 2026-11-27 · **Sonuç:** 120 checkpoint × 16 koşul (temiz + 3 SNR × 5 gerçekleşme) değerlendirildi; model yeniden eğitilmedi. Önbellek 223 s, değerlendirme ~1 dk.
 
 ### Yapılanlar
-- `src/eeg02/noise.py`: `σ² = mean(x_raw²)/10^(SNR/10)`, ham kırpılmış sinyale; tohum = `sha256(seg_id)[:4] + s` (protokoldeki gibi SNR'den bağımsız → seviyeler aynı birim-varyanslı çekilişi paylaşır; yöntemler ve fold'lar arasında ortak rastgele sayılar). Ardından aynı 0.5–85 Hz bant geçiren + temsil zinciri. `tests/test_noise.py` (ampirik SNR ±0.3 dB, determinizm, sızıntı assert'i).
+- `src/eeg01/noise.py`: `σ² = mean(x_raw²)/10^(SNR/10)`, ham kırpılmış sinyale; tohum = `sha256(seg_id)[:4] + s` (protokoldeki gibi SNR'den bağımsız → seviyeler aynı birim-varyanslı çekilişi paylaşır; yöntemler ve fold'lar arasında ortak rastgele sayılar). Ardından aynı 0.5–85 Hz bant geçiren + temsil zinciri. `tests/test_noise.py` (ampirik SNR ±0.3 dB, determinizm, sızıntı assert'i).
 - `scripts/06_noise_cache.py`: `cache/{method}/snr{30,20,10}_s{0..4}/` — 60 dizin × 500 PNG (her segment her tekrarda tam bir kez test'tedir, bu yüzden test birleşimi = 500); `cache/noise_manifest.json`.
 - `scripts/07_d3_eval.py`: fold başına `assert_no_leak` + `assert_noise_only_test` (yalnız o fold'un test listesi için gürültülü görüntü yüklenir; eğitim/val'e gürültü yok). Tahminler `runs/.../d3_pred.csv` (resumable).
 - Çıktılar (`results/`): `d3_noise_runs.csv` (koşu × SNR × gerçekleşme), `d3_noise.csv` (gerçekleşmeler ortalanmış + ΔF1/ΔAcc/ΔIctalRecall), `d3_noise_summary.csv` (15 koşu ort./std), `d3_noise_auc.csv`, `d3_sanity.json`. Şekiller: `figures/d3_snr_f1.{png,pdf}`, `figures/d3_noise_grid.{png,pdf}` (S001, a priori kural, gerçekleşme 0).

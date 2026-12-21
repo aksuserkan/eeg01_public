@@ -5,8 +5,8 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from eeg02.config import load_config  # noqa: E402
-from eeg02.train import is_done, run_dir, run_fold  # noqa: E402
+from eeg01.config import load_config  # noqa: E402
+from eeg01.train import is_done, run_dir, run_fold  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--protocols", nargs="+", default=["P3", "P2"])

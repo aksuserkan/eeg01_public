@@ -1,4 +1,4 @@
-"""ResNet18 classifier figure for the paper (architecture as built in src/eeg02/train.py).
+"""ResNet18 classifier figure for the paper (architecture as built in src/eeg01/train.py).
 
 Top: stage-level pipeline with feature-map sizes for a 224x224x3 input (verified with a forward pass at run time).
 Bottom: the two residual block types (identity shortcut; projection shortcut with stride 2) and the replaced head.
@@ -20,7 +20,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch  # noqa: E402
 
-from eeg02.config import docs_root, load_config  # noqa: E402
+from eeg01.config import docs_root, load_config  # noqa: E402
 
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8.5, "mathtext.fontset": "dejavusans"})
 W_IN, H_IN = 12.0, 4.2

@@ -4,10 +4,10 @@
 
 ## Görevler
 - [x] `git init`, `.gitignore` (veri/checkpoint/sonuç hariç), `README.md`, `requirements.txt`.
-- [x] `configs/common.yaml`: `paths.code_root`, `paths.data_root` (`EEG02_DATA_ROOT` ezer), tüm ortak hiperparametreler (todo.md §4), tohumlar.
+- [x] `configs/common.yaml`: `paths.code_root`, `paths.data_root` (`EEG01_DATA_ROOT` ezer), tüm ortak hiperparametreler (todo.md §4), tohumlar.
 - [x] Ortam: Python 3.11, PyTorch+torchvision, ts2vg, numpy, scipy, pywt, scikit-learn, statsmodels, pandas, matplotlib → sürümler `reports/env.txt`; donanım → `reports/hardware.txt`.
 - [x] `scripts/01_download.py`: Z/O/N/F/S zip'leri resmi Bonn sayfasından (ukbonn.de, Lehnertz grubu Downloads) → `bonn/raw/`; SHA-256 kaydet.
-- [x] `src/eeg02/data.py` yükleyici: örnek sayısını kontrol et (4096 mı 4097 mi), **4096'ya kırp**; `meta.csv` (`seg_id`, `set`, `class3`: Z,O→0 N,F→1 S→2; `class2`: N,F→0 S→1, Z,O→hariç).
+- [x] `src/eeg01/data.py` yükleyici: örnek sayısını kontrol et (4096 mı 4097 mi), **4096'ya kırp**; `meta.csv` (`seg_id`, `set`, `class3`: Z,O→0 N,F→1 S→2; `class2`: N,F→0 S→1, Z,O→hariç).
 - [x] Ortak ön işleme: 0.5–85 Hz bant geçiren (4. derece sıfır-fazlı Butterworth veya wavelet; seçileni yaz), örnek başına. Başka ortak işlem yok.
 - [x] L9 duplikat kontrolü (SHA-256 + maks. normalize çapraz-korelasyon) → `bonn/qc/`; eşik üstü çiftler aynı fold'a zorlanır.
 - [x] L10(b) referansı için genlik istatistikleri (std, min, max) + lojistik regresyon *kodu* (çalıştırma Faz 4'de).
@@ -26,7 +26,7 @@
 **Tarih:** 2026-11-26 · **Sonuç:** Faz 1 tamamlandı. L9 duplikat bulgusu bildirildi; kullanıcı "gerçekleştir" dedi ve önerilen seçenek **(a) `--groups qc`** uygulandı.
 
 ### Yapılanlar
-- `git init` (commit yok), `.gitignore`, `README.md`, `requirements.txt`, `configs/common.yaml`, `src/eeg02/{config,data,qc,splits,baseline}.py`, `scripts/{00_env,01_download,01b_meta_qc,02_splits}.py`, `tests/`.
+- `git init` (commit yok), `.gitignore`, `README.md`, `requirements.txt`, `configs/common.yaml`, `src/eeg01/{config,data,qc,splits,baseline}.py`, `scripts/{00_env,01_download,01b_meta_qc,02_splits}.py`, `tests/`.
 - Bonn zip'leri resmi sayfadan indirildi (ukbonn.de `/site/assets/files/…`), SHA-256 → `bonn/sha256.txt`, `bonn/raw/{Z,O,N,F,S}/` salt okunur. Her sette 100 segment, 500 toplam; **hepsi 4097 örnek → 4096'ya kırpılıyor** (yükleyici). Tüm değerler sonlu.
 - `bonn/meta.csv` (seg_id, set, class3, class2, sha256, n_raw): P3=500, P2=300 (N,F,S).
 - Ön işleme: 4. derece Butterworth bant geçiren 0.5–85 Hz, sıfır-fazlı (`sosfiltfilt`), fs=173.61.

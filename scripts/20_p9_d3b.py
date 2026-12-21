@@ -15,12 +15,12 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 import torch  # noqa: E402
 
-from eeg02.config import docs_root, load_config  # noqa: E402
-from eeg02.eval import fold_metrics  # noqa: E402
-from eeg02.noise import N_REALIZATIONS, SNRS_DB, assert_noise_only_test, subdir  # noqa: E402
-from eeg02.phase9 import ARMS, METHODS, SEEDS, arm_dir, load_selection, split_folds  # noqa: E402
-from eeg02.splits import assert_no_leak, load_split  # noqa: E402
-from eeg02.train import build_net, git_info, load_inputs, predict, prep_fn, seed_all  # noqa: E402
+from eeg01.config import docs_root, load_config  # noqa: E402
+from eeg01.eval import fold_metrics  # noqa: E402
+from eeg01.noise import N_REALIZATIONS, SNRS_DB, assert_noise_only_test, subdir  # noqa: E402
+from eeg01.phase9 import ARMS, METHODS, SEEDS, arm_dir, load_selection, split_folds  # noqa: E402
+from eeg01.splits import assert_no_leak, load_split  # noqa: E402
+from eeg01.train import build_net, git_info, load_inputs, predict, prep_fn, seed_all  # noqa: E402
 
 NC = {"P3": 3, "P2": 2}
 CONDS = [("clean", None, None)] + [(f"{snr}", snr, s) for snr in SNRS_DB for s in range(N_REALIZATIONS)]

@@ -15,8 +15,8 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from matplotlib.colors import LinearSegmentedColormap  # noqa: E402
 
-from eeg02.config import docs_root, load_config  # noqa: E402
-from eeg02.phase9 import LABEL, METHODS  # noqa: E402
+from eeg01.config import docs_root, load_config  # noqa: E402
+from eeg01.phase9 import LABEL, METHODS  # noqa: E402
 
 cfg = load_config()
 DOCS = docs_root(cfg)

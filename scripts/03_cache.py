@@ -19,9 +19,9 @@ import numpy as np
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from eeg02.config import data_root, load_config  # noqa: E402
-from eeg02.data import load_signals  # noqa: E402
-from eeg02.reps import METHODS, transform  # noqa: E402
+from eeg01.config import data_root, load_config  # noqa: E402
+from eeg01.data import load_signals  # noqa: E402
+from eeg01.reps import METHODS, transform  # noqa: E402
 
 _ROOT: Path
 

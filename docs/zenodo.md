@@ -1,6 +1,6 @@
 # Zenodo DOI: depoyu arşivleme ve DOI alma
 
-**Tarih:** 2026-12-14 · **Depo:** https://github.com/aksuserkan/eeg02 (açık) · **Durum:** yapılmadı
+**Tarih:** 2026-12-14 · **Depo:** https://github.com/aksuserkan/eeg01 (açık) · **Durum:** yapılmadı
 
 Bu belge, kodun ve sonuçların Zenodo'da arşivlenip kalıcı bir DOI alması için gereken adımları anlatır. Adımların
 bir kısmını yalnız siz yapabilirsiniz, çünkü kendi Zenodo ve GitHub hesaplarınızla giriş gerekiyor. Her adımda kimin
@@ -35,8 +35,8 @@ Zenodo, GitHub'daki bir depoyu izlemeye başlar. Depoda her yeni **release** yay
 
 1. Zenodo'da sağ üstteki hesap menüsünden **GitHub** sayfasına gidin:
    https://zenodo.org/account/settings/github/
-2. Depo listesi boşsa ya da `eeg02` görünmüyorsa **Sync now** düğmesine basın. Liste birkaç saniyede yenilenir.
-3. `aksuserkan/eeg02` satırındaki anahtarı **On** yapın.
+2. Depo listesi boşsa ya da `eeg01` görünmüyorsa **Sync now** düğmesine basın. Liste birkaç saniyede yenilenir.
+3. `aksuserkan/eeg01` satırındaki anahtarı **On** yapın.
 
 > **Sıra önemli.** Anahtar açılmadan önce yapılmış release'ler arşivlenmez. Önce anahtarı açın, sonra release
 > oluşturun.
@@ -71,7 +71,7 @@ gh release create v1.0.0 --target main --title "v1.0.0: code and results as subm
 
 **Elle yapmak için:**
 
-1. https://github.com/aksuserkan/eeg02 → sağdaki **Releases** → **Draft a new release**.
+1. https://github.com/aksuserkan/eeg01 → sağdaki **Releases** → **Draft a new release**.
 2. **Choose a tag** kutusuna `v1.0.0` yazın ve **Create new tag: v1.0.0 on publish** seçin. Hedef dal (**Target**)
    `main` olmalı.
 3. **Release title:** örneğin `v1.0.0: code and results as submitted`.
@@ -126,7 +126,7 @@ değişmez ve yeni sürüme yönlenir; makalede bir şey değiştirmek gerekmez.
 
 - **Zenodo kayıtları silinmez.** Kayıt bilgileri (açıklama, anahtar kelimeler, kurumlar) sonradan Zenodo'da elle
   düzenlenebilir, ama arşivlenen dosyalar değiştirilemez. Release'ten önce deponun istenen hâlde olduğundan emin olun.
-- **Yalnız açık depo arşivlenmeli.** `aksuserkan/eeg02-private` ve eski yerel kopya (`/home/serkan/git/eeg02`)
+- **Yalnız açık depo arşivlenmeli.** `aksuserkan/eeg02-private` ve eski geçmişin yerel yedeği (`/home/serkan/git/eeg02_prerewrite_2026-12-14.bundle`)
   yeniden yazılmamış geçmişi içerir. Bunlar için Zenodo anahtarı açılmamalıdır.
 - **Arşivin içeriği:** kod, dondurulmuş fold dosyaları, koşu başına sonuçlar, ön-kayıtlar, makale kaynakları ve ek
   paket. EEG verisi yok. Arşiv (zip) yaklaşık 50 MB; Zenodo'nun kayıt başına sınırının (50 GB) çok altında.
@@ -145,7 +145,7 @@ değişmez ve yeni sürüme yönlenir; makalede bir şey değiştirmek gerekmez.
 ## Kontrol listesi
 
 - [ ] Zenodo'ya GitHub ile giriş (siz)
-- [ ] `aksuserkan/eeg02` anahtarı **On** (siz)
+- [ ] `aksuserkan/eeg01` anahtarı **On** (siz)
 - [ ] ORCID ve kurum bilgileri iletildi; `CITATION.cff` tamamlandı (siz + Claude)
 - [ ] `v1.0.0` release'i (siz ya da Claude)
 - [ ] Kavram DOI'si alındı ve Claude'a iletildi (siz)

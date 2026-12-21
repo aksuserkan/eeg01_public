@@ -8,7 +8,7 @@ from importlib import metadata
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from eeg02.config import docs_root, load_config  # noqa: E402
+from eeg01.config import docs_root, load_config  # noqa: E402
 
 PKGS = ["numpy", "scipy", "pandas", "scikit-learn", "statsmodels", "PyWavelets", "ts2vg", "matplotlib",
         "pillow", "PyYAML", "requests", "pytest", "torch", "torchvision"]

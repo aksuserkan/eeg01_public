@@ -13,7 +13,7 @@ CODE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(CODE / "src"))
 import pandas as pd  # noqa: E402
 
-from eeg02.config import data_root, docs_root, load_config  # noqa: E402
+from eeg01.config import data_root, docs_root, load_config  # noqa: E402
 
 cfg = load_config()
 root = data_root(cfg)

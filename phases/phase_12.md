@@ -6,7 +6,7 @@
 
 ## Görevler
 - [x] **Ön-kayıt:** tür tanımları, şiddet politikası, tohum kuralı ve analiz `docs/reports/preregistration_phase12.md`'ye yazılır ve sonuçtan önce commit'lenir.
-- [x] `src/eeg02/noise.py` genişlemesi (iç kod referans alınır, birebir kopyalanmaz, test edilir):
+- [x] `src/eeg01/noise.py` genişlemesi (iç kod referans alınır, birebir kopyalanmaz, test edilir):
   - **pink (1/f)** gürültü
   - **50 Hz şebeke** girişimi (sinüs + rastgele faz; fs = 173.61 Hz'de temsil FFT ile doğrulanır)
   - **EMG-benzeri** (band-limited 20–80 Hz, genlik zarflı patlamalar)
@@ -34,7 +34,7 @@
 
 ### Yapılanlar
 - **Kod:**
-  - `src/eeg02/noise.py`: `pink`, `powerline`, `emg_like`, `eog_like`; tam SNR ölçekleme; `type_seed = sha256("seg_id|type")[:4] + s`; `type_subdir`/`parse_subdir`. İç kod referans alındı ama kopyalanmadı. Farklar: EMG bandı 20–80 Hz; EOG < 4 Hz alçak geçirenle sınırlı; P_x = mean(x²) (D3 tanımı); tohum SNR ve fold'dan bağımsız.
+  - `src/eeg01/noise.py`: `pink`, `powerline`, `emg_like`, `eog_like`; tam SNR ölçekleme; `type_seed = sha256("seg_id|type")[:4] + s`; `type_subdir`/`parse_subdir`. İç kod referans alındı ama kopyalanmadı. Farklar: EMG bandı 20–80 Hz; EOG < 4 Hz alçak geçirenle sınırlı; P_x = mean(x²) (D3 tanımı); tohum SNR ve fold'dan bağımsız.
   - `train.load_signal_inputs` artık türlü alt dizinleri tanıyor; AWGN yolu bit-bit değişmedi (test ediliyor).
   - Scriptler: `scripts/27_p12_noise_cache.py` (`--estimate` ile disk tahmini), `28_p12_d3c_eval.py`, `29_p12_stats.py`, `30_p12_figures.py`.
 - **Testler:** `tests/test_noise.py` +23 test. Kapsananlar: tam SNR, tohum kuralı, SNR'ler arası ortak rastgele sayılar, 50 Hz FFT tepe değeri, EMG bant payı > %95, EOG < 4 Hz payı > %99, pink eğimi ≈ −1, alt dizin dönüşümü, AWGN değişmezliği. `pytest tests/` 99/99, `12_check_numbers.py` 165/165.

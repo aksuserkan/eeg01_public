@@ -13,7 +13,7 @@ from pathlib import Path
 import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from eeg02.config import data_root, load_config  # noqa: E402
+from eeg01.config import data_root, load_config  # noqa: E402
 
 
 def sha256(p: Path) -> str:

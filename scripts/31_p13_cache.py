@@ -21,10 +21,10 @@ import numpy as np
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from eeg02 import phase13 as p13  # noqa: E402
-from eeg02.config import data_root, load_config  # noqa: E402
-from eeg02.data import load_signals, preprocess  # noqa: E402
-from eeg02.train import git_info  # noqa: E402
+from eeg01 import phase13 as p13  # noqa: E402
+from eeg01.config import data_root, load_config  # noqa: E402
+from eeg01.data import load_signals, preprocess  # noqa: E402
+from eeg01.train import git_info  # noqa: E402
 
 IMAGE_METHODS = ["connectogram", "nvg", "hvg", "rp", "stft"]
 JOBS = [(m, c) for m in IMAGE_METHODS for c in p13.CIDS[1:]]

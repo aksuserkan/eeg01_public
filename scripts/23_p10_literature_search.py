@@ -3,7 +3,7 @@
 Outputs: docs/reports/literature/search_runs/<UTC date>/{search_counts.csv, screening_candidates.csv,
 new_since_baseline.csv, search_meta.json}; raw API responses under <data_root>/logs/literature/<UTC date>/ (large).
 new_since_baseline.csv = candidates (2023-2026) not among the records of an earlier internal screening list (DOI/title
-match; path in EEG02_LIT_BASELINE).
+match; path in EEG01_LIT_BASELINE).
 """
 import json
 import os
@@ -16,11 +16,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 import pandas as pd  # noqa: E402
 import yaml  # noqa: E402
 
-from eeg02.config import data_root, docs_root, load_config  # noqa: E402
-from eeg02.literature import RECORD_FIELDS, SEARCHERS, dedupe, norm_doi, norm_title, query_text  # noqa: E402
-from eeg02.train import git_info  # noqa: E402
+from eeg01.config import data_root, docs_root, load_config  # noqa: E402
+from eeg01.literature import RECORD_FIELDS, SEARCHERS, dedupe, norm_doi, norm_title, query_text  # noqa: E402
+from eeg01.train import git_info  # noqa: E402
 
-BASELINE = Path(os.environ["EEG02_LIT_BASELINE"])
+BASELINE = Path(os.environ["EEG01_LIT_BASELINE"])
 cfg = load_config()
 code = Path(cfg["paths"]["code_root"])
 lcfg = yaml.safe_load((code / "configs" / "literature.yaml").read_text())

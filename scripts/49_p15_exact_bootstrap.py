@@ -17,10 +17,10 @@ from joblib import Parallel, delayed  # noqa: E402
 from scipy.stats import kendalltau  # noqa: E402
 from sklearn.metrics import average_precision_score as ap_score  # noqa: E402
 
-from eeg02 import chb  # noqa: E402
-from eeg02 import chb_train as ct  # noqa: E402
-from eeg02.config import docs_root, load_config  # noqa: E402
-from eeg02.stats import holm  # noqa: E402
+from eeg01 import chb  # noqa: E402
+from eeg01 import chb_train as ct  # noqa: E402
+from eeg01.config import docs_root, load_config  # noqa: E402
+from eeg01.stats import holm  # noqa: E402
 
 cfg = load_config()
 C, M, ARMS, RES = cfg["chbmit"], chb.METHODS, chb.ARMS, docs_root(cfg) / "results"

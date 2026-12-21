@@ -21,10 +21,10 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
-from eeg02 import bench  # noqa: E402
-from eeg02.config import data_root, docs_root, load_config  # noqa: E402
-from eeg02.data import load_signals  # noqa: E402
-from eeg02.reps import METHODS  # noqa: E402
+from eeg01 import bench  # noqa: E402
+from eeg01.config import data_root, docs_root, load_config  # noqa: E402
+from eeg01.data import load_signals  # noqa: E402
+from eeg01.reps import METHODS  # noqa: E402
 
 LABEL = {"connectogram": "Connectogram", "nvg": "NVG", "hvg": "HVG", "rp": "RP"}
 

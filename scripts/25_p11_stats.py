@@ -13,12 +13,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
-from eeg02.config import data_root, docs_root, load_config  # noqa: E402
-from eeg02.phase9 import ARMS, METHODS, PAIRS, SEEDS, arm_dir, load_selection, nb_ratio, percentile_ci, split_folds  # noqa: E402,E501
-from eeg02.phase11 import (METRICS_P2, METRICS_P3, brier_multiclass, cluster_index, corrected_ci,  # noqa: E402
+from eeg01.config import data_root, docs_root, load_config  # noqa: E402
+from eeg01.phase9 import ARMS, METHODS, PAIRS, SEEDS, arm_dir, load_selection, nb_ratio, percentile_ci, split_folds  # noqa: E402,E501
+from eeg01.phase11 import (METRICS_P2, METRICS_P3, brier_multiclass, cluster_index, corrected_ci,  # noqa: E402
                            corrected_tost, ece, grouped_weights, reliability_bins, run_metrics)
-from eeg02.splits import assert_no_leak, load_split  # noqa: E402
-from eeg02.stats import corrected_resampled_ttest, holm  # noqa: E402
+from eeg01.splits import assert_no_leak, load_split  # noqa: E402
+from eeg01.stats import corrected_resampled_ttest, holm  # noqa: E402
 
 B, MARGIN = 10_000, 0.02
 PROTOCOLS = ("P3", "P2")

@@ -3,7 +3,7 @@ import numpy as np
 import pytest
 import scipy.sparse as sp
 
-from eeg02.graph_features import NAMES, features, graph_features
+from eeg01.graph_features import NAMES, features, graph_features
 
 
 def test_against_networkx():

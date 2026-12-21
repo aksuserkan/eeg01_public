@@ -12,7 +12,7 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 
-UA = {"User-Agent": "eeg02-literature-search/1.0 (academic research script)"}
+UA = {"User-Agent": "eeg01-literature-search/1.0 (academic research script)"}
 RECORD_FIELDS = ["database", "query_id", "rank", "year", "title", "doi", "venue", "db_id"]
 
 

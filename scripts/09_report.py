@@ -29,10 +29,10 @@ import matplotlib.ticker  # noqa: E402,F401
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
-from eeg02.config import data_root, docs_root, load_config  # noqa: E402
-from eeg02.splits import load_split  # noqa: E402
-from eeg02.stats import corrected_resampled_ttest, friedman_posthoc, holm, mcnemar_exact  # noqa: E402
-from eeg02.train import run_dir  # noqa: E402
+from eeg01.config import data_root, docs_root, load_config  # noqa: E402
+from eeg01.splits import load_split  # noqa: E402
+from eeg01.stats import corrected_resampled_ttest, friedman_posthoc, holm, mcnemar_exact  # noqa: E402
+from eeg01.train import run_dir  # noqa: E402
 
 cfg = load_config()
 root = data_root(cfg)

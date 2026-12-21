@@ -16,9 +16,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 import numpy as np  # noqa: E402
 from PIL import Image  # noqa: E402
 
-from eeg02 import lp40  # noqa: E402
-from eeg02.config import data_root, load_config  # noqa: E402
-from eeg02.data import load_signals  # noqa: E402
+from eeg01 import lp40  # noqa: E402
+from eeg01.config import data_root, load_config  # noqa: E402
+from eeg01.data import load_signals  # noqa: E402
 
 IMG = [m for m in lp40.METHODS if m != "resnet1d"]
 CFG = load_config()
@@ -54,7 +54,7 @@ if a.cache:
         assert len(list((data_root(CFG) / "cache" / f"lp40_{m}" / "clean").glob("*.png"))) == len(ids), m
     sys.exit()
 
-from eeg02.train import is_done, run_dir, run_fold  # noqa: E402
+from eeg01.train import is_done, run_dir, run_fold  # noqa: E402
 
 jobs = [(P, f"{lp40.PREFIX}{m}", r, k, t) for t in (0, 1, 2) for r in (0, 1, 2) for P in ("P3", "P2")
         for m in lp40.METHODS for k in range(5)]

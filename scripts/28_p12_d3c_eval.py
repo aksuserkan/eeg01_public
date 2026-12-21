@@ -21,13 +21,13 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 import torch  # noqa: E402
 
-from eeg02 import train as T  # noqa: E402
-from eeg02.config import docs_root, load_config  # noqa: E402
-from eeg02.eval import fold_metrics  # noqa: E402
-from eeg02.noise import N_REALIZATIONS, SNRS_DB, TYPES, assert_noise_only_test, type_subdir  # noqa: E402
-from eeg02.phase9 import ARMS, METHODS, SEEDS, arm_dir, load_selection, split_folds  # noqa: E402
-from eeg02.phase11 import brier_multiclass, ece  # noqa: E402
-from eeg02.splits import assert_no_leak, load_split  # noqa: E402
+from eeg01 import train as T  # noqa: E402
+from eeg01.config import docs_root, load_config  # noqa: E402
+from eeg01.eval import fold_metrics  # noqa: E402
+from eeg01.noise import N_REALIZATIONS, SNRS_DB, TYPES, assert_noise_only_test, type_subdir  # noqa: E402
+from eeg01.phase9 import ARMS, METHODS, SEEDS, arm_dir, load_selection, split_folds  # noqa: E402
+from eeg01.phase11 import brier_multiclass, ece  # noqa: E402
+from eeg01.splits import assert_no_leak, load_split  # noqa: E402
 
 NC = {"P3": 3, "P2": 2}
 CONDS = [("clean", "clean", None, None)] + [(k, str(snr), snr, s) for k in TYPES for snr in SNRS_DB

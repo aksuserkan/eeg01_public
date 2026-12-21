@@ -20,11 +20,11 @@ import numpy as np
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from eeg02.config import data_root, load_config  # noqa: E402
-from eeg02.data import load_signals, preprocess  # noqa: E402
-from eeg02.noise import BAND_CENTERS_HZ, BAND_REALIZATIONS, BAND_SNR_DB, band_perturbed, band_subdir  # noqa: E402
-from eeg02.reps import transform  # noqa: E402
-from eeg02.train import git_info  # noqa: E402
+from eeg01.config import data_root, load_config  # noqa: E402
+from eeg01.data import load_signals, preprocess  # noqa: E402
+from eeg01.noise import BAND_CENTERS_HZ, BAND_REALIZATIONS, BAND_SNR_DB, band_perturbed, band_subdir  # noqa: E402
+from eeg01.reps import transform  # noqa: E402
+from eeg01.train import git_info  # noqa: E402
 
 METHODS = ["connectogram", "nvg", "hvg", "rp", "stft"]
 _ROOT: Path

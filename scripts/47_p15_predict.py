@@ -20,10 +20,10 @@ import torch
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from eeg02 import chb  # noqa: E402
-from eeg02 import chb_train as ct  # noqa: E402
-from eeg02.config import docs_root, load_config  # noqa: E402
-from eeg02.train import git_info, predict  # noqa: E402
+from eeg01 import chb  # noqa: E402
+from eeg01 import chb_train as ct  # noqa: E402
+from eeg01.config import docs_root, load_config  # noqa: E402
+from eeg01.train import git_info, predict  # noqa: E402
 
 cfg = load_config()
 K = cfg["chbmit"]["n_folds"]

@@ -34,10 +34,10 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from eeg02.config import data_root, docs_root, load_config  # noqa: E402
-from eeg02.noise import N_REALIZATIONS, SNRS_DB, subdir  # noqa: E402
-from eeg02.reps import METHODS  # noqa: E402
-from eeg02.splits import assert_no_leak, load_split, protocol_frame, split_path  # noqa: E402
+from eeg01.config import data_root, docs_root, load_config  # noqa: E402
+from eeg01.noise import N_REALIZATIONS, SNRS_DB, subdir  # noqa: E402
+from eeg01.reps import METHODS  # noqa: E402
+from eeg01.splits import assert_no_leak, load_split, protocol_frame, split_path  # noqa: E402
 
 PROTOCOLS = ("P3", "P2")
 
@@ -173,8 +173,8 @@ def main() -> None:
         fails["C5"].append("run train config differs from current configs/common.yaml")
 
     # C1: runs flagged dirty (untracked eval scripts during Phase 4) -> training code must equal the run commit
-    train_paths = ["src/eeg02/train.py", "src/eeg02/data.py", "src/eeg02/reps", "src/eeg02/splits.py",
-                   "src/eeg02/config.py", "configs", "scripts/03_cache.py", "scripts/04_train.py"]
+    train_paths = ["src/eeg01/train.py", "src/eeg01/data.py", "src/eeg01/reps", "src/eeg01/splits.py",
+                   "src/eeg01/config.py", "configs", "scripts/03_cache.py", "scripts/04_train.py"]
     code = Path(cfg["paths"]["code_root"])
     # Runs record the commit of the private history; the released history was rewritten (Methods). The map
     # docs/reports/repro/commit_map.csv translates recorded hashes to released ones (identity if absent).

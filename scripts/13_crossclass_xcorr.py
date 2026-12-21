@@ -17,9 +17,9 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from eeg02.config import docs_root, load_config  # noqa: E402
-from eeg02.data import load_signals  # noqa: E402
-from eeg02.qc import max_norm_xcorr  # noqa: E402
+from eeg01.config import docs_root, load_config  # noqa: E402
+from eeg01.data import load_signals  # noqa: E402
+from eeg01.qc import max_norm_xcorr  # noqa: E402
 
 BLOCKS = {
     "interictal(N,F)_vs_ictal(S)": ("NF", "S"),

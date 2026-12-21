@@ -14,8 +14,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from eeg02.config import docs_root, load_config  # noqa: E402
-from eeg02.train import LR_GRID, backfill_val_loss, git_info, is_trained, predict_test, run_dir  # noqa: E402
+from eeg01.config import docs_root, load_config  # noqa: E402
+from eeg01.train import LR_GRID, backfill_val_loss, git_info, is_trained, predict_test, run_dir  # noqa: E402
 
 METHODS = ["connectogram", "nvg", "hvg", "rp", "stft", "resnet1d"]
 cfg = load_config()

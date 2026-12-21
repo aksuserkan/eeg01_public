@@ -12,7 +12,7 @@
   "n_unique": 1301,
   "n_new_vs_baseline": 484,
   "baseline": "internal screening list of 2026-10-27",
-  "raw_dir": "/mnt/data/datasets/eeg02/logs/literature/20261207",
+  "raw_dir": "/mnt/data/datasets/eeg01/logs/literature/20261207",
   "not_queried": {
     "Scopus": "subscription required",
     "Web of Science": "subscription required",

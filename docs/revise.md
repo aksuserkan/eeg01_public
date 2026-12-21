@@ -59,7 +59,7 @@ Ana sonuç ("görüntülerin üstünlüğü gösterilemedi") bunların hiçbiriy
 ### A2. Özetteki güven aralığı fazla dar
 
 **Sorun.** Özet "0.032 (95% CI 0.024–0.042)" diyor. Bu aralık iki nedenle dar:
-- Bootstrap her fold'da bağımsız örnekliyor ([phase9.py:67](../src/eeg02/phase9.py#L67)). Her segment üç tekrarda da test edildiğinden 500 segment 1500 bağımsız gözlem gibi sayılıyor.
+- Bootstrap her fold'da bağımsız örnekliyor ([phase9.py:67](../src/eeg01/phase9.py#L67)). Her segment üç tekrarda da test edildiğinden 500 segment 1500 bağımsız gözlem gibi sayılıyor.
 - Eğitim kümesi değişimi hesaba katılmıyor.
 
 | Aralık | Connectogram − STFT, P3 |
@@ -125,7 +125,7 @@ Okur özette dar bir aralıkla *p* = 0.060'ı yan yana görünce çelişki sanı
 ### A6. Metindeki hatalı veya eksik ifadeler
 
 - [x] **Genlik değişmezliği** (Tartışma): "All four images are amplitude-invariant" doğru ama eksik. STFT (min–max) ve 1D-ResNet (z-skor) de genlikten bağımsız. Bu haliyle görüntüler özel olarak dezavantajlıymış gibi okunuyor.
-- [x] **SNR tanımı:** gürültü gücü, DC kayması çıkarılmadan hesaplanıyor ([noise.py:31](../src/eeg02/noise.py#L31)). Filtre sonrası etkin SNR medyanda 0–0.9 dB, uçta 13 dB daha düşük; sapma S setinde çok az [T]. Yani gürültü **sınıfa göre değişiyor**. Metinde yalnız gürültü türleri arasındaki fark anlatılıyor. En az sınırlılık olarak yaz; tercihen DC çıkarılmış kontrol yap. *(Sınırlılık yazıldı; DC çıkarılmış kontrol yapılmadı.)*
+- [x] **SNR tanımı:** gürültü gücü, DC kayması çıkarılmadan hesaplanıyor ([noise.py:31](../src/eeg01/noise.py#L31)). Filtre sonrası etkin SNR medyanda 0–0.9 dB, uçta 13 dB daha düşük; sapma S setinde çok az [T]. Yani gürültü **sınıfa göre değişiyor**. Metinde yalnız gürültü türleri arasındaki fark anlatılıyor. En az sınırlılık olarak yaz; tercihen DC çıkarılmış kontrol yap. *(Sınırlılık yazıldı; DC çıkarılmış kontrol yapılmadı.)*
 - [x] **lr seçimi:** "lr-tuned" birincil kol, ama iç validation çok küçük. P2 hücrelerinin %86'sında, P3'ün %35'inde val F1 eşitliği var [T]; seçimi çoğu kez val kaybı belirliyor. Connectogram P2'de ayarla kötüleşti (0.956 → 0.945). Sınırlılıklara ekle.
 - [x] **Connectogram sürümü:** birincil kolda dizi görünümü yan etkisi olan referans kod kullanılmış. Hakem "neden hatalı sürüm?" diye sorar; gerekçeyi ve iki sürümün yakın sonucunu (0.942 ve 0.948) yaz. Tasarımlar tam aynı değil (üç tohum, tek tohum).
 - [x] **50 Hz'de STFT** monoton değil (20 dB 0.760, 10 dB 0.772). Bir cümleyle açıkla veya açıklanamadığını yaz.

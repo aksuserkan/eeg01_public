@@ -4,7 +4,7 @@
 
 ## Görevler
 - [x] `scripts/03_cache.py`: her yöntem için tüm segmentlerin temiz temsilini `cache/{method}/clean/` altına üret (PNG/uint8; `seg_id` ile adlandır). Resumable: var olanı atla. Not: önbellek bölmeden bağımsız, örnek başı üretilir; RP τ eğitim fold'una bağlıysa τ'yu fold bazında önbellekle.
-- [x] `src/eeg02/bench.py` — **tek çekirdek CPU** (`OMP_NUM_THREADS=1`), `time.perf_counter_ns`, 10 ısınma + 100 ölçüm, medyan + IQR. Yöntem başına:
+- [x] `src/eeg01/bench.py` — **tek çekirdek CPU** (`OMP_NUM_THREADS=1`), `time.perf_counter_ns`, 10 ısınma + 100 ölçüm, medyan + IQR. Yöntem başına:
   1. sinyal → graf/matris (ms/segment)
   2. matris → 224×224 (ms/segment) ve 1+2 toplamı
   3. ham temsil bellek boyutu ve tepe RAM (`tracemalloc`)
@@ -24,8 +24,8 @@
 
 ### Yapılanlar
 - `scripts/03_cache.py` (resumable, 6 işçi, her işçi tek iş parçacığı): `cache/{method}/clean/{seg_id}.png`, 224×224×3 uint8 RGB. RP τ=1 a priori olduğundan fold bazlı önbellek gerekmedi (önbellek bölmeden bağımsız). Script şekil/dtype/boş-görüntü/NaN kontrolü yapar, hatada çıkar.
-- `src/eeg02/bench.py` + `scripts/03b_bench.py`: tek çekirdek (`sched_setaffinity` + `OMP_NUM_THREADS=1` + threadpoolctl), `perf_counter_ns`, 10 ısınma + 100 ölçüm, medyan + IQR. Ölçüm segmentleri a priori: her 5. segment (sınıf dengeli, 100 adet); ısınma: indeks 2,7,…,47. Ön işleme (bant geçiren) süreye dahil değil (yöntemden bağımsız).
-- Çıktılar (`/mnt/data/datasets/eeg02/`): `results/d2_transform.csv`, `results/d2_impl_language.json`, `figures/d2_transform.{png,pdf}` (log ölçek, 300 dpi).
+- `src/eeg01/bench.py` + `scripts/03b_bench.py`: tek çekirdek (`sched_setaffinity` + `OMP_NUM_THREADS=1` + threadpoolctl), `perf_counter_ns`, 10 ısınma + 100 ölçüm, medyan + IQR. Ölçüm segmentleri a priori: her 5. segment (sınıf dengeli, 100 adet); ısınma: indeks 2,7,…,47. Ön işleme (bant geçiren) süreye dahil değil (yöntemden bağımsız).
+- Çıktılar (`/mnt/data/datasets/eeg01/`): `results/d2_transform.csv`, `results/d2_impl_language.json`, `figures/d2_transform.{png,pdf}` (log ölçek, 300 dpi).
 
 ### D2 sonuçları (ms/segment, medyan [IQR])
 | Yöntem | 1) sinyal→graf/matris | 2) matris→224² | Toplam | Ham bellek (yerel) | Ham (yoğun, 1 B/hücre) | Tepe RAM (tracemalloc) | PNG ort. | PNG toplam (500) |

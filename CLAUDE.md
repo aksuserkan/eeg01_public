@@ -2,13 +2,13 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-# EEG02: Graf ve Rekürans Tabanlı EEG Görüntü Temsillerinin Güçlü Baseline'larla Karşılaştırılması
+# EEG01: Graf ve Rekürans Tabanlı EEG Görüntü Temsillerinin Güçlü Baseline'larla Karşılaştırılması
 
 Bu dosya, bu projede çalışan Claude oturumları için kalıcı kurallardır. Ayrıntılı plan: `todo.md` (indeks + ortak kurallar), faz işleri `phases/`.
 
 ## Mevcut durum
 
-- Kod, testler ve scriptler mevcut (`src/eeg02/`, `scripts/NN_*.py` numara sırasıyla, `tests/`). Testler: `pytest tests/`, tek test: `pytest tests/<dosya>::<test>`. Makale sayı denetimi: `python scripts/12_check_numbers.py`; makale tabloları `scripts/09_report.py` ve `scripts/24_p10_paper_tables.py` ile üretilir.
+- Kod, testler ve scriptler mevcut (`src/eeg01/`, `scripts/NN_*.py` numara sırasıyla, `tests/`). Testler: `pytest tests/`, tek test: `pytest tests/<dosya>::<test>`. Makale sayı denetimi: `python scripts/12_check_numbers.py`; makale tabloları `scripts/09_report.py` ve `scripts/24_p10_paper_tables.py` ile üretilir.
 - Faz 1–15 tamamlandı (Faz 9: Senaryo C; Faz 10: başlık T1-C, makale çerçevesi yeniden yazıldı, 3 yazar maddesi Faz 16'ya devredildi; Faz 12: renkli gürültü/artefakt, ön-kayıtlı kural hiçbir türde sağlanmadı). Faz 13: eşit bütçeli (K=7) val-only ablasyon; `tuned` kol dondurulmuş sonuçlardan anlamlı farklı değil, sıralama değişmedi. Faz 14: H1 (yüksek frekans → Healthy kayması) 6/6 desteklendi, H2 desteklenmedi, H3 = REP_DIFF_PERSISTS (gürültüyle eğitim her yöntemi iyileştirdi ama yöntem farkı sürdü). Faz 15 (CHB-MIT): Bonn sıralaması korunmadı (R1 τ_b = −0.07); hiçbir temsil STFT'den anlamlı iyi değil. Faz 16 (makale) devam ediyor; revizyonda (2026-12-11, post hoc) 40 Hz kontrolü GAP_SHRINKS (fark 0.028 → 0.012, değişim anlamsız), NVG/HVG çizge öznitelikleri UNRESOLVED; makaledeki iddia "görünürlük çizgesi *görüntüleri*" ile sınırlı. İkinci omurga (EfficientNet-B0, 2026-12-14, post hoc, 450 koşu): P3 GAP_PERSISTS (0.028 → 0.018, değişim anlamsız), beş görüntü girdisinin P3 sırası aynı; makalede post hoc kontrol olarak (Ek Tablo S19). Faz görevleri `phases/phase_<N>.md` içindedir; sızıntı gerekçeleri (L1–L12), ortak hiperparametreler (§4), kontrol listesi (§9) ve kaynaklar (§10) `todo.md` içindedir.
 
 ## Proje
@@ -16,7 +16,7 @@ Bu dosya, bu projede çalışan Claude oturumları için kalıcı kurallardır. 
 - Makale: *Connectogram, Visibility Graph and Recurrence Plot Images of EEG versus Spectral and Raw-Signal Baselines for Seizure Classification: A Pre-Registered, Leakage-Controlled Comparison* (Scientific Reports biçiminde 20 sözcüklük sürüm: *Connectogram, visibility graph and recurrence plot EEG images versus spectral and raw-signal baselines for seizure classification: a pre-registered, leakage-controlled comparison*; başlık T1-C, Faz 10'da 2026-12-09 kullanıcı onayıyla: dört yöntem adıyla, Connectogram ilk sırada; Senaryo C-ii çerçevesi. Önceki adaylar: T1 *Do Graph- and Recurrence-Based Image Representations of EEG Improve Seizure Classification? A Pre-Registered, Leakage-Controlled Comparison with Spectral and Raw-Signal Baselines* (2026-12-08); ilk başlık: *A Comparative Evaluation of Graph-Based EEG Representations for Epileptic Seizure Classification*).
 - Temel: Aksu, Akgül, Dinç (2025) Connectogram bildirisi; Türker & Aksu (2022) Appl. Acoust.
 - Karşılaştırılan temsiller: **Connectogram, NVG, HVG, RP**. Veri seti: **Bonn** (Z, O, N, F, S).
-- **Bağımsız çalışma (kullanıcı kararı, 2026-12-08; izler 2026-12-11'de kaldırıldı):** eeg02 bağımsız bir çalışmadır. Yayımlanmış tek önceki çalışma ICADA 2025 bildirisidir (`aksu2025`). Yayımlanmamış iç denemelerin adı depoda, makalede, ek materyalde ve kapak mektubunda geçmez; sonuçları eeg02 bulgusu ya da kanıtı olarak kullanılmaz. Ön-kayıtlar için "hiçbir sonuç bilinmeden yazıldı" (blind) iddiası yazılmaz; Methods'taki pilot deney cümlesi (kullanıcı onayı 2026-12-11) kaldırılmaz.
+- **Bağımsız çalışma (kullanıcı kararı, 2026-12-08; izler 2026-12-11'de kaldırıldı):** eeg01 bağımsız bir çalışmadır. Yayımlanmış tek önceki çalışma ICADA 2025 bildirisidir (`aksu2025`). Yayımlanmamış iç denemelerin adı depoda, makalede, ek materyalde ve kapak mektubunda geçmez; sonuçları eeg01 bulgusu ya da kanıtı olarak kullanılmaz. Ön-kayıtlar için "hiçbir sonuç bilinmeden yazıldı" (blind) iddiası yazılmaz; Methods'taki pilot deney cümlesi (kullanıcı onayı 2026-12-11) kaldırılmaz.
 - Kullanıcıyla iletişim **Türkçe**. Kod, yorumlar, figür etiketleri ve makale metni **İngilizce**.
 
 ## Çalışma kuralları
@@ -27,20 +27,20 @@ Bu dosya, bu projede çalışan Claude oturumları için kalıcı kurallardır. 
 4. Sonuçları olduğu gibi raporla. Beklenenden düşük skorları "düzeltmek" için test verisine bakarak ayar yapma.
 5. `bonn/raw/` salt okunurdur. Hiçbir dosyayı değiştirme veya silme.
 6. **Her görev adımından sonra:** faz dosyasındaki ilgili görev kutusunu işaretle (`- [ ]` → `- [x]`), değişiklikleri faz dalında (`phase-N`) commit'le ve `main`'e merge et. Faz sonunda tüm kutuların işaretli, `main`'in güncel olduğunu doğrula. (Push yalnız kullanıcı isteyince.)
-7. **Raporlar ve dökümanlar `docs/` altında oluşturulur** (kod deposu içinde, git ile izlenir): ilerleme raporları, `results/` tabloları, `figures/`, makale (`docs/reports/paper/`), ortam/donanım bilgisi, denetim çıktıları ve ek materyal paketi. Veri kökü `/mnt/data/datasets/eeg02/`'ye rapor/döküman yazılmaz; orada yalnız büyük veri durur (ham veri, önbellek, checkpoint'li `runs/`, eğitim logları). Kodda yol `docs_root(cfg)` ile alınır.
+7. **Raporlar ve dökümanlar `docs/` altında oluşturulur** (kod deposu içinde, git ile izlenir): ilerleme raporları, `results/` tabloları, `figures/`, makale (`docs/reports/paper/`), ortam/donanım bilgisi, denetim çıktıları ve ek materyal paketi. Veri kökü `/mnt/data/datasets/eeg01/`'ye rapor/döküman yazılmaz; orada yalnız büyük veri durur (ham veri, önbellek, checkpoint'li `runs/`, eğitim logları). Kodda yol `docs_root(cfg)` ile alınır.
 
 ## Dizinler
 
 İki ayrı kök vardır: kod + dökümanlar (git) ve büyük veri. İkisini karıştırma.
 
-**Kod (git deposu):** `/home/serkan/git/eeg02/` — CLAUDE.md ve todo.md depo kökünde durur. Scriptler buradan çalıştırılır.
+**Kod (git deposu):** `/home/serkan/git/eeg01/` — CLAUDE.md ve todo.md depo kökünde durur. Scriptler buradan çalıştırılır.
 
 ```
-/home/serkan/git/eeg02/
+/home/serkan/git/eeg01/
 ├── CLAUDE.md  todo.md  README.md  requirements.txt
 ├── phases/phase_{1..8}.md     # faz görevleri + sonunda Rapor
 ├── configs/common.yaml        # ortak hiperparametreler, yollar
-├── src/eeg02/
+├── src/eeg01/
 │   ├── reps/{connectogram,nvg,hvg,rp}.py
 │   └── data.py splits.py noise.py train.py eval.py bench.py stats.py
 ├── scripts/                   # 01_download.py, 02_splits.py, 03_cache.py, 04_train.py, ...
@@ -51,10 +51,10 @@ Bu dosya, bu projede çalışan Claude oturumları için kalıcı kurallardır. 
     └── reports/               # progress_report.md, env.txt, hardware.txt, paper/, repro/, supplementary_package/
 ```
 
-**Büyük veri ve modeller:** `/mnt/data/datasets/eeg02/` — yalnız büyük dosyalar; kod deposuna ham veri, önbellek veya checkpoint yazılmaz (`.gitignore`).
+**Büyük veri ve modeller:** `/mnt/data/datasets/eeg01/` — yalnız büyük dosyalar; kod deposuna ham veri, önbellek veya checkpoint yazılmaz (`.gitignore`).
 
 ```
-/mnt/data/datasets/eeg02/
+/mnt/data/datasets/eeg01/
 ├── bonn/raw/{Z,O,N,F,S}/   ham veri (salt okunur)   bonn/meta.csv   bonn/qc/
 ├── splits/{P3,P2}/         rep{r}_fold{k}.json (dondurulmuş, gruplu: --groups qc)
 ├── cache/{method}/{clean,snr30,snr20,snr10_s{seed}}/
@@ -62,7 +62,7 @@ Bu dosya, bu projede çalışan Claude oturumları için kalıcı kurallardır. 
 └── logs/                   eğitim logları
 ```
 
-- Yollar kodda sabit yazılmaz. `configs/common.yaml` içindeki `paths.code_root`, `paths.data_root` ve `paths.docs_root` değerleri kullanılır (`config.data_root(cfg)`, `config.docs_root(cfg)`); `EEG02_DATA_ROOT` / `EEG02_DOCS_ROOT` ortam değişkenleri bunları ezebilir.
+- Yollar kodda sabit yazılmaz. `configs/common.yaml` içindeki `paths.code_root`, `paths.data_root` ve `paths.docs_root` değerleri kullanılır (`config.data_root(cfg)`, `config.docs_root(cfg)`); `EEG01_DATA_ROOT` / `EEG01_DOCS_ROOT` ortam değişkenleri bunları ezebilir.
 - Her çalıştırma, kod deposunun commit hash'ini `runs/.../` altına kaydeder. Commit edilmemiş değişiklikle deney çalıştırılırsa bu durum logda uyarı olarak belirtilir.
 
 ## Veri

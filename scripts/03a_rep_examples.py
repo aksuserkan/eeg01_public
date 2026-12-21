@@ -19,9 +19,9 @@ import matplotlib  # noqa: E402
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-from eeg02.config import data_root, docs_root, load_config  # noqa: E402
-from eeg02.data import crop, list_segments, load_raw, preprocess  # noqa: E402
-from eeg02.reps import METHODS, connectogram  # noqa: E402
+from eeg01.config import data_root, docs_root, load_config  # noqa: E402
+from eeg01.data import crop, list_segments, load_raw, preprocess  # noqa: E402
+from eeg01.reps import METHODS, connectogram  # noqa: E402
 
 ORIGINAL = Path("/mnt/data/yedek/Dropbox_2025_10_08/Python/graph/graphGramSlice.py")
 EXAMPLES = [("Healthy (Z001)", "Z001"), ("Interictal (N001)", "N001"), ("Ictal (S001)", "S001")]

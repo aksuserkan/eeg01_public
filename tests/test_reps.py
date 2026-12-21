@@ -7,9 +7,9 @@ import cv2
 import numpy as np
 import pytest
 
-from eeg02.reps import METHODS, connectogram as cg, rp
-from eeg02.reps._visibility import adjacency
-from eeg02.reps.common import area_matrix, area_resize
+from eeg01.reps import METHODS, connectogram as cg, rp
+from eeg01.reps._visibility import adjacency
+from eeg01.reps.common import area_matrix, area_resize
 
 ORIGINAL = Path("/mnt/data/yedek/Dropbox_2025_10_08/Python/graph/graphGramSlice.py")
 

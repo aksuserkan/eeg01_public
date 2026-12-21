@@ -3,9 +3,9 @@ import numpy as np
 import pytest
 import torch
 
-from eeg02 import phase13 as p13
-from eeg02.models_1d import build_resnet1d
-from eeg02.reps import transform as frozen_transform
+from eeg01 import phase13 as p13
+from eeg01.models_1d import build_resnet1d
+from eeg01.reps import transform as frozen_transform
 
 
 @pytest.fixture(scope="module")

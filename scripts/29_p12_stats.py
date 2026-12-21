@@ -15,13 +15,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
-from eeg02.config import data_root, docs_root, load_config  # noqa: E402
-from eeg02.noise import SNRS_DB, TYPES  # noqa: E402
-from eeg02.phase9 import ARMS, BASES, METHODS, REPS_M, SEEDS, arm_dir, load_selection, nb_ratio, percentile_ci, split_folds  # noqa: E402,E501
-from eeg02.phase11 import cluster_index, corrected_ci, grouped_weights, run_metrics  # noqa: E402
-from eeg02.splits import assert_no_leak, load_split  # noqa: E402
-from eeg02.stats import corrected_resampled_ttest, holm  # noqa: E402
-from eeg02.train import git_info  # noqa: E402
+from eeg01.config import data_root, docs_root, load_config  # noqa: E402
+from eeg01.noise import SNRS_DB, TYPES  # noqa: E402
+from eeg01.phase9 import ARMS, BASES, METHODS, REPS_M, SEEDS, arm_dir, load_selection, nb_ratio, percentile_ci, split_folds  # noqa: E402,E501
+from eeg01.phase11 import cluster_index, corrected_ci, grouped_weights, run_metrics  # noqa: E402
+from eeg01.splits import assert_no_leak, load_split  # noqa: E402
+from eeg01.stats import corrected_resampled_ttest, holm  # noqa: E402
+from eeg01.train import git_info  # noqa: E402
 
 B = 10_000
 METRICS = ("macro_f1", "ictal_recall")

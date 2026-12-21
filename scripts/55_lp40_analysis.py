@@ -10,14 +10,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
-from eeg02 import lp40  # noqa: E402
-from eeg02.config import docs_root, load_config  # noqa: E402
-from eeg02.eval import fold_metrics  # noqa: E402
-from eeg02.phase11 import corrected_ci  # noqa: E402
-from eeg02.phase9 import BASES, METHODS, PAIRS, REPS_M, SEEDS, nb_ratio, split_folds  # noqa: E402
-from eeg02.splits import load_split  # noqa: E402
-from eeg02.stats import corrected_resampled_ttest, holm  # noqa: E402
-from eeg02.train import is_done, run_dir  # noqa: E402
+from eeg01 import lp40  # noqa: E402
+from eeg01.config import docs_root, load_config  # noqa: E402
+from eeg01.eval import fold_metrics  # noqa: E402
+from eeg01.phase11 import corrected_ci  # noqa: E402
+from eeg01.phase9 import BASES, METHODS, PAIRS, REPS_M, SEEDS, nb_ratio, split_folds  # noqa: E402
+from eeg01.splits import load_split  # noqa: E402
+from eeg01.stats import corrected_resampled_ttest, holm  # noqa: E402
+from eeg01.train import is_done, run_dir  # noqa: E402
 
 cfg = load_config()
 RES = docs_root(cfg) / "results"

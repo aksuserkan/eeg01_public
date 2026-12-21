@@ -31,7 +31,7 @@
 **Tarih:** 2026-12-09 · **Dal:** `phase-11` → `main` · **Ön-kayıt:** `docs/reports/preregistration_phase11.md`, commit `4c72f8b` (analizden önce). Eğitim yapılmadı; 1080 Faz 9 koşusunun (6 yöntem × 2 kol × 2 protokol × 15 split-fold × 3 tohum) `oof_pred.csv`, `d3b_pred.csv` ve `log.csv` dosyaları okundu.
 
 ### Yapılanlar ve çıktılar
-- Kod: `src/eeg02/phase11.py` (ağırlıklı karışıklık matrisinden metrikler, ağırlıklı AUC, kümeli bootstrap, NB CI ve TOST, Brier/ECE), `tests/test_phase11.py` (6 test; birim ağırlıkta sklearn ile birebir, tamsayı ağırlık = segment çoğaltma), `scripts/25_p11_stats.py`, `scripts/26_p11_figures.py`, `scripts/12_check_numbers.py` (+13 kontrol).
+- Kod: `src/eeg01/phase11.py` (ağırlıklı karışıklık matrisinden metrikler, ağırlıklı AUC, kümeli bootstrap, NB CI ve TOST, Brier/ECE), `tests/test_phase11.py` (6 test; birim ağırlıkta sklearn ile birebir, tamsayı ağırlık = segment çoğaltma), `scripts/25_p11_stats.py`, `scripts/26_p11_figures.py`, `scripts/12_check_numbers.py` (+13 kontrol).
 - Sonuçlar (`docs/results/`): `stats_bootstrap_d1c.csv`, `stats_effects_d1c.csv`, `stats_tost_d1c.csv`, `calibration.csv`, `calibration_reliability.csv`, `error_by_set.csv`, `error_missed_ictal.csv`, `error_overlap.csv`, `error_neardup.csv`, `error_shift_10db.csv`, `learning_curves.csv`.
 - Figürler (`docs/figures/`, png + pdf, 300 dpi): `reliability`, `learning_curves`, `learning_curves_p2`, `error_by_set`.
 - Denetimler: tüm assert'ler geçti (nokta tahminleri = `d1b_summary`, NB p = `stats_ttest_d1b`, `d3b_pred` temiz satırları = OOF, yakın-duplikat grubu fold sınırını geçmiyor). İki ardışık çalıştırmada 11 CSV bit-bit aynı. `pytest tests/` 76/76, `12_check_numbers.py` 165/165.

@@ -27,13 +27,13 @@ import pandas as pd
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from eeg02 import phase14 as p14  # noqa: E402
-from eeg02.config import data_root, docs_root, load_config  # noqa: E402
-from eeg02.data import load_signals, preprocess  # noqa: E402
-from eeg02.noise import (BAND_CENTERS_HZ, N_REALIZATIONS, SNRS_DB, TYPES, band_subdir, perturbed_signal,  # noqa: E402
+from eeg01 import phase14 as p14  # noqa: E402
+from eeg01.config import data_root, docs_root, load_config  # noqa: E402
+from eeg01.data import load_signals, preprocess  # noqa: E402
+from eeg01.noise import (BAND_CENTERS_HZ, N_REALIZATIONS, SNRS_DB, TYPES, band_subdir, perturbed_signal,  # noqa: E402
                          subdir, type_subdir)
-from eeg02.reps import transform  # noqa: E402
-from eeg02.train import git_info  # noqa: E402
+from eeg01.reps import transform  # noqa: E402
+from eeg01.train import git_info  # noqa: E402
 
 IMG = ["connectogram", "nvg", "hvg", "rp", "stft"]
 ALL = IMG + ["resnet1d"]

@@ -115,4 +115,4 @@ En sık seçilen adayın payı P3'te 0.27–0.53, P2'de 0.27–0.40. Val F1 eşi
 ### Çıktılar
 - `docs/results/`: `ablation_trials.csv`, `ablation_selected.json` (+ `.sha256`), `ablation_tables.csv`, `ablation_stability.csv`, `ablation_noise_floor.json`, `d1_tuned_metrics.csv`, `d1_tuned_summary.csv`, `d1_tuned_decision.json`, `stats_ttest_d1_tuned.csv`, `d2_tuned.csv`
 - `docs/figures/`: `ablation_candidates(_p2)`, `ablation_selection`, `ablation_tuned_vs_frozen` (png + pdf)
-- Kod: `src/eeg02/phase13.py`, `scripts/31_p13_cache.py` … `36_p13_d2.py`, `tests/test_phase13.py`
+- Kod: `src/eeg01/phase13.py`, `scripts/31_p13_cache.py` … `36_p13_d2.py`, `tests/test_phase13.py`

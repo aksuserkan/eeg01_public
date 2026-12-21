@@ -3,8 +3,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from eeg02 import chb
-from eeg02.config import load_config
+from eeg01 import chb
+from eeg01.config import load_config
 
 cfg = load_config()
 
@@ -131,7 +131,7 @@ def test_wfdb_and_summary(tmp_path):
 
 @pytest.mark.skipif(not (chb.chb_root(cfg) / "windows.csv.gz").exists(), reason="CHB-MIT windows not prepared")
 def test_real_folds_frozen_and_leak_free():
-    from eeg02 import chb_train as ct
+    from eeg01 import chb_train as ct
     win = ct.windows(cfg)
     seen = []
     for k in range(cfg["chbmit"]["n_folds"]):

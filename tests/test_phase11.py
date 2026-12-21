@@ -3,10 +3,10 @@ import numpy as np
 import pytest
 from sklearn.metrics import roc_auc_score
 
-from eeg02.eval import fold_metrics
-from eeg02.phase11 import (brier_multiclass, cluster_index, corrected_ci, corrected_tost, ece, grouped_weights,
+from eeg01.eval import fold_metrics
+from eeg01.phase11 import (brier_multiclass, cluster_index, corrected_ci, corrected_tost, ece, grouped_weights,
                            run_metrics)
-from eeg02.stats import corrected_resampled_ttest
+from eeg01.stats import corrected_resampled_ttest
 
 
 @pytest.mark.parametrize("P,C", [("P3", 3), ("P2", 2)])

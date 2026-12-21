@@ -5,7 +5,7 @@
 Deney yok. Çerçeve Faz 9 senaryosuna göre kurulur.
 
 ## Görevler
-- [x] **Kayıtlı literatür taraması:** önceki iç tarama başlangıç alınır, güncellenip eeg02'ye taşınır → `docs/reports/literature/{search_log.md, evidence_matrix.csv}`. Her sorgu için tarih, veri tabanı, sorgu metni ve sonuç sayısı kaydedilir. PubMed + Google Scholar/Crossref erişimle yapılır; Scopus, WoS ve IEEE Xplore erişimi yoksa açık madde olarak bırakılır. PRISMA şartları karşılanmadan "systematic review" denmez.
+- [x] **Kayıtlı literatür taraması:** önceki iç tarama başlangıç alınır, güncellenip eeg01'ye taşınır → `docs/reports/literature/{search_log.md, evidence_matrix.csv}`. Her sorgu için tarih, veri tabanı, sorgu metni ve sonuç sayısı kaydedilir. PubMed + Google Scholar/Crossref erişimle yapılır; Scopus, WoS ve IEEE Xplore erişimi yoksa açık madde olarak bırakılır. PRISMA şartları karşılanmadan "systematic review" denmez.
 - [ ] **En yakın rakip** *(kısmen: künye doğrulandı, `refs.bib`'e eklendi, Related Work'te özete dayalı fark yazıldı; tam metin okunmadı — kapalı erişim, yazardan istenir → Faz 16)*: Sönmez 2026 (Comput. Biol. Med.; Bonn, sızıntı kontrollü, 7 görüntü kodlaması × 10 omurga, Holm) künyesi doğrulanır, tam metin okunur (kapalı erişimse kullanıcıdan istenir). GroupKFold grubu, gürültü/maliyet raporu olup olmadığı ve VG/RP içerip içermediği matrise yazılır. `refs.bib`'e eklenir, Related Work'te fark açıklanır.
 - [x] 2025–2026 VG/RP/görüntü dönüşümü + EEG nöbet çalışmaları ve STFT/1D-CNN Bonn sonuçları taranır. Faz 9 baseline'ları için literatür bağlamı (tipik Bonn spektrogram/1D-CNN skorları, protokol farkıyla) yazılır.
 - [x] **Yenilik iddiaları:** "first", "novel" vb. ifadeler taramaya göre sınırlanır. En fazla 3 test edilebilir boşluk. Katkı listesi Faz 9 senaryosuna göre yeniden yazılır.
@@ -57,7 +57,7 @@ Deney yok. Çerçeve Faz 9 senaryosuna göre kurulur.
   - İşlendiği yerler: CLAUDE.md, `todo.md`, `main.tex` (başlık + kısa başlık), `supplementary.tex`. PDF'ler yeniden derlendi.
   - **Güncelleme 2026-12-09 — Başlık = T1-C** (kullanıcı kararı): *Connectogram, Visibility Graph and Recurrence Plot Images of EEG versus Spectral and Raw-Signal Baselines for Seizure Classification: A Pre-Registered, Leakage-Controlled Comparison*. Gerekçe: Connectogram (ICADA 2025'te önerilen yöntem) başlıkta görünür, ama dört yöntem eşit adlandırıldığı için "önerilen yöntem kazandı" izlenimi verilmez; "Graph-based" aile adı kalktığından RP sorunu da çözülür. Kısa başlık: *Connectogram, VG and RP EEG Images vs. Strong Baselines*. Metinde Connectogram'ın ICADA 2025'te önerildiği açıkça yazılır; bu makalede yeni yöntem olarak sunulmaz.
   - Özet ve metin henüz eski çerçevede. Çerçeve Faz 16'da yeniden yazılacak.
-- **İç deneme:** yayımlanmamış, deneme olarak yapılmış ve sonlandırılmış bir çalışma. **eeg02 bağımsız bir çalışma.**
+- **İç deneme:** yayımlanmamış, deneme olarak yapılmış ve sonlandırılmış bir çalışma. **eeg01 bağımsız bir çalışma.**
   - Yayımlanmamış iç denemeye atıf ya da gönderme yapılmaz; yayımlanmamış iç deneme sonuçları kanıt olarak kullanılmaz. Kural CLAUDE.md'ye eklendi.
   - Bölünmüş yayın riski yok; `reviewer_risks.md` R14 "Low" olarak güncellendi.
   - Makale metninde zaten yayımlanmamış iç deneme göndermesi yoktu (grep ile kontrol edildi).

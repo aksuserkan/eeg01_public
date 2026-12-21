@@ -1,4 +1,4 @@
-"""Config yükleme. Yollar configs/common.yaml'dan gelir; EEG02_CODE_ROOT, EEG02_DATA_ROOT ve EEG02_DOCS_ROOT ezer."""
+"""Config yükleme. Yollar configs/common.yaml'dan gelir; EEG01_CODE_ROOT, EEG01_DATA_ROOT ve EEG01_DOCS_ROOT ezer."""
 from __future__ import annotations
 
 import os
@@ -13,13 +13,13 @@ def load_config(path: str | os.PathLike | None = None) -> dict:
     path = Path(path) if path else _CODE_ROOT / "configs" / "common.yaml"
     with open(path, encoding="utf-8") as f:
         cfg = yaml.safe_load(f)
-    env = os.environ.get("EEG02_DATA_ROOT")
+    env = os.environ.get("EEG01_DATA_ROOT")
     if env:
         cfg["paths"]["data_root"] = env
-    env_code = os.environ.get("EEG02_CODE_ROOT")
+    env_code = os.environ.get("EEG01_CODE_ROOT")
     if env_code:
         cfg["paths"]["code_root"] = env_code
-    env_docs = os.environ.get("EEG02_DOCS_ROOT")
+    env_docs = os.environ.get("EEG01_DOCS_ROOT")
     if env_docs:
         cfg["paths"]["docs_root"] = env_docs
     return cfg

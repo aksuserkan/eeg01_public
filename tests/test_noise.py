@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from eeg02.noise import add_awgn, assert_noise_only_test, noise_seed, noisy_signal, subdir
+from eeg01.noise import add_awgn, assert_noise_only_test, noise_seed, noisy_signal, subdir
 
 
 @pytest.mark.parametrize("snr", [30, 20, 10])
@@ -36,7 +36,7 @@ def test_assert_noise_only_test():
 # ---------------------------------------------------------------- Phase 12 (D3c)
 from scipy.signal import welch  # noqa: E402
 
-from eeg02.noise import (FS, TYPES, parse_subdir, perturbation, perturbed_signal, measured_snr_db,  # noqa: E402
+from eeg01.noise import (FS, TYPES, parse_subdir, perturbation, perturbed_signal, measured_snr_db,  # noqa: E402
                          raw_perturbation, spectral_peak_hz, type_seed, type_subdir)
 
 

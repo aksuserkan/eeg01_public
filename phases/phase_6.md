@@ -3,7 +3,7 @@
 **Durum:** TAMAMLANDI · **Önkoşul:** Faz 5 raporu onaylandı · **Okunacaklar:** CLAUDE.md (D1 istatistik), `results/*.csv`
 
 ## Görevler
-- [x] `src/eeg02/stats.py`:
+- [x] `src/eeg01/stats.py`:
   - Ana: **düzeltilmiş tekrarlı k-fold t-testi** (Nadeau & Bengio 2003; Bouckaert & Frank 2004), Macro-F1, 6 yöntem çifti, **Holm**.
   - Destek: OOF üzerinde segment-düzeyi **McNemar**, her tekrar için.
   - Sıralama: **Friedman + Nemenyi/Holm post-hoc**, kritik fark diyagramı.
@@ -22,7 +22,7 @@
 **Tarih:** 2026-11-27 · **Sonuç:** Tüm istatistik, tablo ve figürler tek komutla üretiliyor: `python scripts/09_report.py` (~20 s; yalnız `results/` + `runs/*/oof_pred.csv` okur, elle sayı yok). `results/stats_summary.json` commit `ab167e7`, dirty=False kaydetti. `pytest tests` 55/55 geçti.
 
 ### Yapılanlar
-- `src/eeg02/stats.py`: düzeltilmiş tekrarlı k-fold t-testi (Nadeau-Bengio / Bouckaert-Frank; `t = d̄ / sqrt((1/n + n_test/n_train)·s²)`, df = 14, n_test/n_train = 100/400 = 60/240 = 0.25, n_train = dış eğitim kısmı train+val), Holm, kesin (binom) McNemar, Friedman + Iman-Davenport + Nemenyi CD (q₀.₀₅(k=4) = 2.569 → CD = 1.21) + Holm z post-hoc (Demšar 2006). `tests/test_stats.py` (5 test).
+- `src/eeg01/stats.py`: düzeltilmiş tekrarlı k-fold t-testi (Nadeau-Bengio / Bouckaert-Frank; `t = d̄ / sqrt((1/n + n_test/n_train)·s²)`, df = 14, n_test/n_train = 100/400 = 60/240 = 0.25, n_train = dış eğitim kısmı train+val), Holm, kesin (binom) McNemar, Friedman + Iman-Davenport + Nemenyi CD (q₀.₀₅(k=4) = 2.569 → CD = 1.21) + Holm z post-hoc (Demšar 2006). `tests/test_stats.py` (5 test).
 - `scripts/09_report.py` (`06_*` adı Faz 5'te alındığı için 09). Holm her zaman 6 yöntem çifti üzerinde: protokol × metrik (D1), protokol × tekrar (McNemar), protokol × SNR × metrik (D3).
 - İstatistik (`results/`): `stats_ttest_d1.csv` (Macro-F1 = birincil; Acc, Ictal Recall, P2 AUC ikincil), `stats_mcnemar_d1.csv`, `stats_friedman_d1.csv`, `stats_friedman_posthoc_d1.csv`, `stats_ttest_d3.csv`, `stats_summary.json`.
 - Tablolar (`results/tables/*.csv` + `.tex`, booktabs, en iyi ortalama kalın): `table3_p3`, `table4_p2`, `table5_d2_cost`, `table6_d3`, `table7_ttest_macro_f1`, `table8_ttest_d3.csv`, `tableS1_fold_level_{P3,P2}.csv`.

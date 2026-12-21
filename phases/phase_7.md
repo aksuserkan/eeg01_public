@@ -25,7 +25,7 @@ Metin **İngilizce**, taslak `reports/paper/` altında. Başlık: *A Comparative
 ## Rapor
 **Tarih:** 2026-11-27 · **Sonuç:** Tüm bölümler (Abstract–6 Conclusion + Ek materyal) İngilizce LaTeX taslağı olarak yazıldı; `pdflatex` + `bibtex` hatasız derleniyor (23 sayfa, tanımsız atıf/referans yok, ~7 800 kelime). Protokol, deney veya sonuç değişmedi; yeni eğitim/değerlendirme çalıştırılmadı.
 
-### Çıktılar (`/mnt/data/datasets/eeg02/reports/paper/`)
+### Çıktılar (`/mnt/data/datasets/eeg01/reports/paper/`)
 - `main.tex` (genel `article` sınıfı; dergi şablonu Faz 8'de), `sections/00_abstract … 07_supplementary.tex`, `refs.bib` (37 künye, her birinin üstünde doğrulama notu), `numbers.md` (metindeki her sayının `results/` kaynağı), `main.pdf`.
 - Tablolar `\input{../../results/tables/*.tex}` ile doğrudan otomatik üretilen dosyalardan alınıyor (Tablo 3–7, 5, 6, S1–S2); elle sayı yazılmadı. Figürler `figures/*.pdf`. Yeni figür: protokol şeması (TikZ, Fig. 2). Elle yazılan tablolar yalnız parametreler: temsil parametreleri (Tablo 1) ve hiperparametreler (Tablo 2).
 - Not: taslak CLAUDE.md dizin düzenine uygun olarak veri kökünde, **git dışında**. Sürüm takibi isterseniz depoya (ör. `paper/`) taşınabilir.

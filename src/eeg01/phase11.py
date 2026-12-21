@@ -1,6 +1,6 @@
 """Phase 11 helpers: weighted (bootstrap) metrics, grouped resampling, calibration, NB CI and TOST.
 
-Pre-registration: docs/reports/preregistration_phase11.md. Metric definitions match eeg02.eval.fold_metrics
+Pre-registration: docs/reports/preregistration_phase11.md. Metric definitions match eeg01.eval.fold_metrics
 (sklearn) when all weights are 1; tests/test_phase11.py checks this.
 """
 from __future__ import annotations

@@ -8,9 +8,9 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from eeg02.config import data_root, load_config  # noqa: E402
-from eeg02.data import build_meta, load_signals  # noqa: E402
-from eeg02.qc import find_duplicates  # noqa: E402
+from eeg01.config import data_root, load_config  # noqa: E402
+from eeg01.data import build_meta, load_signals  # noqa: E402
+from eeg01.qc import find_duplicates  # noqa: E402
 
 
 def main() -> None:

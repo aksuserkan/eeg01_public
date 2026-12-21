@@ -21,7 +21,7 @@
   6. ablasyon
 - [x] **Methods:** baseline tanımları, lr bütçesi, seed/split tasarımı, yeni gürültü türleri, ablasyon arama uzayı ve ön-kayıtlar (commit hash'leriyle).
 - [x] **Discussion/Limitations:** desteklenen ilişkiler ile hipotezler ayrılır. 1D-ResNet'in ImageNet ön-eğitimsiz olduğu, Bonn segment-düzeyi değerlendirmenin iyimserliği, CHB-MIT tek kanal sınırı ve negatif bulgular yazılır.
-- [x] Önceki bildiri (%91, ResNet50; `aksu2025`) ile ilişki ve bu çalışmanın ona göre genişlemesi yazılır. Yayımlanmamış iç denemeye atıf ya da gönderme yapılmaz (Faz 10 kararı: eeg02 bağımsız çalışma; CLAUDE.md).
+- [x] Önceki bildiri (%91, ResNet50; `aksu2025`) ile ilişki ve bu çalışmanın ona göre genişlemesi yazılır. Yayımlanmamış iç denemeye atıf ya da gönderme yapılmaz (Faz 10 kararı: eeg01 bağımsız çalışma; CLAUDE.md).
 - [x] `scripts/12_check_numbers.py` ve `11_repro_check.py` tüm yeni tablolara genişletilir. Tablolar ve figürler yalnız script çıktısından alınır.
 - [x] Ek materyal paketi güncellenir: tüm config'ler, fold/hasta manifestleri, ön-kayıt dosyaları, ek figürler, `env.txt`.
 - [ ] *(şablon ve sınırlar tamam; beyanlar, arşiv ve DOI yazardan bekleniyor)* Dergi şablonu (Faz 10'da seçilen), kelime/özet sınırları, beyanlar (yalnız kullanıcı girdisiyle), Zenodo arşivi ve DOI.
@@ -110,6 +110,6 @@
 ### Yayın hazırlığı, A7 (2026-12-14)
 - Lisans: kod MIT (`LICENSE`), belgeler CC BY 4.0 (`LICENSE-docs`); `CITATION.cff` lisanslı; README güncel.
 - Git geçmişi (kullanıcı kararı: temizle, hash'leri güncelle): `git filter-repo` ile yayımlanmamış iç proje adı ve yerel yollar `[redacted: …]` ile değiştirildi, bir iç karşılaştırma notu silindi; 160 → 158 commit (yalnız o notu içeren iki commit düştü). Son hâl orijinalle birebir aynı ağaç. Ön-kayıtların kayıtlı metinleri yalnız karartma kadar farklı (Faz 9 ve 15'te birer satır).
-- Tablo S14 yeni hash'lerle; Methods'a yeniden yazım açıklaması; `docs/reports/repro/commit_map.csv` eski → yeni; `11_repro_check.py` eşlemeyi kullanıyor (C1–C7 geçti, 4534 koşu). `EEG02_CODE_ROOT` ortam değişkeni eklendi.
+- Tablo S14 yeni hash'lerle; Methods'a yeniden yazım açıklaması; `docs/reports/repro/commit_map.csv` eski → yeni; `11_repro_check.py` eşlemeyi kullanıyor (C1–C7 geçti, 4534 koşu). `EEG01_CODE_ROOT` ortam değişkeni eklendi.
 - Özel depo ve eski yerel kopya değiştirilmedi. Açık: GitHub'da yeni açık depo, Zenodo DOI, `[CHECK]` adresi, hakem önerileri, yazar katkısı uyumu.
 

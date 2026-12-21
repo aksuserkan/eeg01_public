@@ -1,4 +1,4 @@
-# Novelty positioning (eeg02, Phase 10)
+# Novelty positioning (eeg01, Phase 10)
 
 Evidence IDs (E..) refer to `evidence_matrix.csv`; the search is described in `search_log.md` (update run 2026-12-07).
 Statements are limited to what each entry's access level allows. Framing follows the Phase 9 outcome: **scenario C**
@@ -114,7 +114,7 @@ state that the spectral and raw-signal baselines scored higher on clean data.
 
 ## 7. Relation to earlier work by the authors
 
-Decision 2026-12-08: eeg02 is an **independent study**. The authors' only published earlier work is the ICADA 2025
+Decision 2026-12-08: eeg01 is an **independent study**. The authors' only published earlier work is the ICADA 2025
 conference paper (`aksu2025`), which applied the Connectogram to Bonn with an image-level split. Unpublished
 internal trials are not cited and their results are not used as evidence.
 

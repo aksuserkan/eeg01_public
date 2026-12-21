@@ -19,13 +19,13 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
-from eeg02 import phase13 as p13  # noqa: E402
-from eeg02.config import docs_root, load_config  # noqa: E402
-from eeg02.eval import fold_metrics  # noqa: E402
-from eeg02.phase9 import LABEL, nb_ratio, split_folds  # noqa: E402
-from eeg02.splits import load_split  # noqa: E402
-from eeg02.stats import corrected_resampled_ttest, holm  # noqa: E402
-from eeg02.train import run_dir  # noqa: E402
+from eeg01 import phase13 as p13  # noqa: E402
+from eeg01.config import docs_root, load_config  # noqa: E402
+from eeg01.eval import fold_metrics  # noqa: E402
+from eeg01.phase9 import LABEL, nb_ratio, split_folds  # noqa: E402
+from eeg01.splits import load_split  # noqa: E402
+from eeg01.stats import corrected_resampled_ttest, holm  # noqa: E402
+from eeg01.train import run_dir  # noqa: E402
 
 cfg = load_config()
 DOCS = docs_root(cfg)

@@ -1,7 +1,7 @@
 # TODO — Connectogram, Visibility Graph and Recurrence Plot Images of EEG versus Spectral and Raw-Signal Baselines for Seizure Classification: A Pre-Registered, Leakage-Controlled Comparison
 
 > Kaynak çalışma: Aksu, Akgül, Dinç (2025), *Connectogram: A Novel Time-Aware Graph Representation for EEG-Based Epileptic Seizure Detection* (bildiri).
-> Kod: `/home/serkan/git/eeg02/`  ·  Modeller/sonuçlar: `/mnt/data/datasets/eeg02/`  ·  Veri: `/mnt/data/datasets/eeg02/bonn/`
+> Kod: `/home/serkan/git/eeg01/`  ·  Modeller/sonuçlar: `/mnt/data/datasets/eeg01/`  ·  Veri: `/mnt/data/datasets/eeg01/bonn/`
 > Durum: **TASLAK. Onay verilmeden deney başlatılmayacak.**
 
 ---
@@ -21,23 +21,23 @@
 
 İki ayrı kök vardır. Kod ile veri/sonuçları karıştırma.
 
-**Kod (git deposu):** `/home/serkan/git/eeg02/` — CLAUDE.md ve todo.md depo kökünde durur. Scriptler buradan çalıştırılır.
+**Kod (git deposu):** `/home/serkan/git/eeg01/` — CLAUDE.md ve todo.md depo kökünde durur. Scriptler buradan çalıştırılır.
 
 ```
-/home/serkan/git/eeg02/
+/home/serkan/git/eeg01/
 ├── CLAUDE.md  todo.md  README.md  requirements.txt
 ├── configs/common.yaml        # ortak hiperparametreler, yollar
-├── src/eeg02/
+├── src/eeg01/
 │   ├── reps/{connectogram,nvg,hvg,rp}.py
 │   └── data.py splits.py noise.py train.py eval.py bench.py stats.py
 ├── scripts/                   # 01_download.py, 02_splits.py, 03_cache.py, 04_train.py, ...
 └── tests/                     # birim testleri + sızıntı assert'leri
 ```
 
-**Veri, modeller, sonuçlar:** `/mnt/data/datasets/eeg02/` — kod deposuna veri, checkpoint veya sonuç yazılmaz (`.gitignore`).
+**Veri, modeller, sonuçlar:** `/mnt/data/datasets/eeg01/` — kod deposuna veri, checkpoint veya sonuç yazılmaz (`.gitignore`).
 
 ```
-/mnt/data/datasets/eeg02/
+/mnt/data/datasets/eeg01/
 ├── bonn/raw/{Z,O,N,F,S}/   ham veri (salt okunur)   bonn/meta.csv   bonn/qc/
 ├── splits/{P3,P2}/         rep{r}_fold{k}.json (dondurulmuş, gruplu: --groups qc)
 ├── cache/{method}/{clean,snr30,snr20,snr10_s{seed}}/
@@ -46,7 +46,7 @@
 └── reports/                env.txt, hardware.txt, paper/   (faz raporları: kod deposunda phases/phase_<N>.md sonunda)
 ```
 
-- Yollar kodda sabit yazılmaz. `configs/common.yaml` içindeki `paths.code_root` ve `paths.data_root` değerleri kullanılır; `EEG02_DATA_ROOT` ortam değişkeni bunları ezebilir.
+- Yollar kodda sabit yazılmaz. `configs/common.yaml` içindeki `paths.code_root` ve `paths.data_root` değerleri kullanılır; `EEG01_DATA_ROOT` ortam değişkeni bunları ezebilir.
 - Her çalıştırma, kod deposunun commit hash'ini `runs/.../` altına kaydeder. Commit edilmemiş değişiklikle deney çalıştırılırsa bu durum logda uyarı olarak belirtilir.
 
 - [ ] `configs/common.yaml` içinde tüm ortak hiperparametreler (§4) ve tohumlar.

@@ -1,9 +1,9 @@
 import numpy as np
 
-from eeg02 import lp40
-from eeg02.config import load_config
-from eeg02.data import preprocess
-from eeg02.train import _net_method, is_signal, load_inputs
+from eeg01 import lp40
+from eeg01.config import load_config
+from eeg01.data import preprocess
+from eeg01.train import _net_method, is_signal, load_inputs
 
 
 def test_filter_only_difference_and_effect():

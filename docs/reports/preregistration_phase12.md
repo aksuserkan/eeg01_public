@@ -42,7 +42,7 @@ fs = 173.61 Hz, n = 4096 samples. Every perturbation n is generated unscaled, th
    (sets N, F, S) EOG is physiologically implausible; this type only probes low-frequency transients.
 
 The type parameters are chosen a priori (from the general artifact literature and the internal reference code),
-not from any eeg02 test result, and are frozen in `src/eeg02/noise.py` (`TYPE_PARAMS`).
+not from any eeg01 test result, and are frozen in `src/eeg01/noise.py` (`TYPE_PARAMS`).
 
 ## 3. Severity, realizations, seeds
 - **SNR definition (same as D3):** SNR_dB = 10·log10(P_x / P_n), P_x = mean(x²) of the raw cropped segment,

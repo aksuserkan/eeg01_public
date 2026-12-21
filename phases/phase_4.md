@@ -22,8 +22,8 @@ Toplam: 4 yöntem × 2 protokol (P3, P2) × 3 tekrar × 5 fold = **120 eğitim**
 **Tarih:** 2026-11-26 · **Sonuç:** 120/120 koşu tamamlandı (toplam ~8 dk, RTX 5060 Ti), NaN/çökme/anormal %100 yok; assert'ler (train/val/test kesişimi boş) her koşuda geçti. En uzun koşu 29 epoch.
 
 ### Yapılanlar
-- `src/eeg02/train.py`, `scripts/04_train.py` (resumable; `DONE` işareti), `src/eeg02/eval.py`, `scripts/05_eval.py`, `scripts/05b_d2_train_infer.py`. Protokol aynen: ResNet18 ImageNet, dropout 0.25, AdamW 1e-4/1e-4, 1 epoch warm-up + cosine (adım bazlı), batch 32, ≤60 epoch, sabır 10 (iç val macro-F1), sınıf ağırlıkları yalnız eğitimden, augmentation yok, AMP + deterministik, tohum 42+r. Test fold'u yalnız en iyi (iç val) checkpoint ile son tahmin için kullanıldı.
-- Çıktılar (`/mnt/data/datasets/eeg02/`): `runs/{P3,P2}/{method}/rep{r}_fold{k}/` (best.pt, log.csv, config.json, common.yaml, summary.json, oof_pred.csv), `results/d1_metrics.csv` (koşu başına), `d1_summary.csv`, `d1_confusion_oof.csv`, `d2_train_infer.csv`, `logs/train_d1.log`.
+- `src/eeg01/train.py`, `scripts/04_train.py` (resumable; `DONE` işareti), `src/eeg01/eval.py`, `scripts/05_eval.py`, `scripts/05b_d2_train_infer.py`. Protokol aynen: ResNet18 ImageNet, dropout 0.25, AdamW 1e-4/1e-4, 1 epoch warm-up + cosine (adım bazlı), batch 32, ≤60 epoch, sabır 10 (iç val macro-F1), sınıf ağırlıkları yalnız eğitimden, augmentation yok, AMP + deterministik, tohum 42+r. Test fold'u yalnız en iyi (iç val) checkpoint ile son tahmin için kullanıldı.
+- Çıktılar (`/mnt/data/datasets/eeg01/`): `runs/{P3,P2}/{method}/rep{r}_fold{k}/` (best.pt, log.csv, config.json, common.yaml, summary.json, oof_pred.csv), `results/d1_metrics.csv` (koşu başına), `d1_summary.csv`, `d1_confusion_oof.csv`, `d2_train_infer.csv`, `logs/train_d1.log`.
 - L10(b): genlik LR (std, min, max; ham sinyal; dış eğitim kısmı = train+val), aynı 15 fold.
 
 ### Ana sonuçlar (15 koşu, ort. ± std)

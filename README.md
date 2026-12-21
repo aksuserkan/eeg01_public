@@ -1,4 +1,4 @@
-# EEG02
+# EEG01
 
 Code, results and manuscript for *Connectogram, visibility graph and recurrence plot EEG images versus spectral and
 raw-signal baselines for seizure classification: a pre-registered, leakage-controlled comparison*.
@@ -9,7 +9,7 @@ Bonn image comparison with EfficientNet-B0 in place of ResNet18.
 
 | Where | What |
 |---|---|
-| `src/eeg02/` | representations, splits, training, evaluation, statistics |
+| `src/eeg01/` | representations, splits, training, evaluation, statistics |
 | `scripts/NN_*.py` | pipeline, in numerical order; each script states its inputs and outputs |
 | `configs/common.yaml` | all hyper-parameters and paths |
 | `docs/results/`, `docs/figures/` | result tables and figures |
@@ -29,12 +29,12 @@ manuscript's Methods). The checks below are the means by which the output was ve
 
 ```
 pip install -r requirements.txt          # Python 3.11
-export EEG02_DATA_ROOT=/path/to/data     # raw data, caches and checkpoints (large; not in git)
+export EEG01_DATA_ROOT=/path/to/data     # raw data, caches and checkpoints (large; not in git)
 python scripts/01_download.py            # Bonn; CHB-MIT 1.0.0 comes from PhysioNet (https://doi.org/10.13026/C2K01R)
 ```
 
 Set `paths.code_root` and `paths.docs_root` in `configs/common.yaml` to your clone (or the environment variables
-`EEG02_CODE_ROOT` and `EEG02_DOCS_ROOT`).
+`EEG01_CODE_ROOT` and `EEG01_DOCS_ROOT`).
 
 Runs record the commit hash of the history in which they were made. That history was rewritten before release
 (see Methods); `docs/reports/repro/commit_map.csv` maps every recorded hash to the released one.

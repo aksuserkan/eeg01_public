@@ -2,10 +2,10 @@
 import numpy as np
 import pytest
 
-from eeg02 import phase14 as p14
-from eeg02.noise import (BAND_CENTERS_HZ, band_edges, band_perturbed, band_subdir, measured_snr_db, parse_subdir,
+from eeg01 import phase14 as p14
+from eeg01.noise import (BAND_CENTERS_HZ, band_edges, band_perturbed, band_subdir, measured_snr_db, parse_subdir,
                          perturbed_signal, spectral_peak_hz)
-from eeg02.train import base_method, is_signal
+from eeg01.train import base_method, is_signal
 
 
 @pytest.fixture(scope="module")

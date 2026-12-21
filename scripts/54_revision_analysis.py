@@ -15,13 +15,13 @@ from sklearn.linear_model import LogisticRegression  # noqa: E402
 from sklearn.pipeline import make_pipeline  # noqa: E402
 from sklearn.preprocessing import StandardScaler  # noqa: E402
 
-from eeg02 import chb, chb_train as ct  # noqa: E402
-from eeg02.config import data_root, docs_root, load_config  # noqa: E402
-from eeg02.data import load_signals, preprocess  # noqa: E402
-from eeg02.eval import fold_metrics  # noqa: E402
-from eeg02.phase11 import metrics_from_confusion, weighted_confusion  # noqa: E402
-from eeg02.phase9 import METHODS, PAIRS, SEEDS, arm_dir, load_selection, percentile_ci, split_folds  # noqa: E402
-from eeg02.splits import load_split  # noqa: E402
+from eeg01 import chb, chb_train as ct  # noqa: E402
+from eeg01.config import data_root, docs_root, load_config  # noqa: E402
+from eeg01.data import load_signals, preprocess  # noqa: E402
+from eeg01.eval import fold_metrics  # noqa: E402
+from eeg01.phase11 import metrics_from_confusion, weighted_confusion  # noqa: E402
+from eeg01.phase9 import METHODS, PAIRS, SEEDS, arm_dir, load_selection, percentile_ci, split_folds  # noqa: E402
+from eeg01.splits import load_split  # noqa: E402
 
 cfg = load_config()
 RES = docs_root(cfg) / "results"

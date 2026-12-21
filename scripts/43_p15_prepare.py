@@ -24,9 +24,9 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from eeg02 import chb  # noqa: E402
-from eeg02.config import docs_root, load_config  # noqa: E402
-from eeg02.data import preprocess  # noqa: E402
+from eeg01 import chb  # noqa: E402
+from eeg01.config import docs_root, load_config  # noqa: E402
+from eeg01.data import preprocess  # noqa: E402
 
 cfg = load_config()
 C = cfg["chbmit"]
@@ -269,7 +269,7 @@ def audit(win, ft, R, S):
 if __name__ == "__main__":
     ROOT.mkdir(parents=True, exist_ok=True)
     if not RAW.exists():
-        RAW.symlink_to(C["source_raw"] or os.environ["EEG02_CHBMIT_SOURCE"], target_is_directory=True)
+        RAW.symlink_to(C["source_raw"] or os.environ["EEG01_CHBMIT_SOURCE"], target_is_directory=True)
     print("[1/5] checksums"); verify()
     print("[2/5] inventory"); R, S = inventory()
     print("[3/5] folds"); ft = folds(R, S)

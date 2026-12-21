@@ -6,12 +6,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
-from eeg02 import baseline  # noqa: E402
-from eeg02.config import data_root, docs_root, load_config  # noqa: E402
-from eeg02.data import load_signals  # noqa: E402
-from eeg02.eval import fold_metrics, oof_confusion, summarize  # noqa: E402
-from eeg02.splits import load_split  # noqa: E402
-from eeg02.train import run_dir  # noqa: E402
+from eeg01 import baseline  # noqa: E402
+from eeg01.config import data_root, docs_root, load_config  # noqa: E402
+from eeg01.data import load_signals  # noqa: E402
+from eeg01.eval import fold_metrics, oof_confusion, summarize  # noqa: E402
+from eeg01.splits import load_split  # noqa: E402
+from eeg01.train import run_dir  # noqa: E402
 
 cfg = load_config(); root = data_root(cfg)
 

@@ -24,10 +24,10 @@ from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Rectangle  # noq
 from numpy.lib.stride_tricks import sliding_window_view  # noqa: E402
 from scipy.spatial.distance import pdist, squareform  # noqa: E402
 
-from eeg02.config import docs_root, load_config  # noqa: E402
-from eeg02.data import crop, list_segments, load_raw, preprocess  # noqa: E402
-from eeg02.reps import METHODS, connectogram  # noqa: E402
-from eeg02.reps._visibility import adjacency  # noqa: E402
+from eeg01.config import docs_root, load_config  # noqa: E402
+from eeg01.data import crop, list_segments, load_raw, preprocess  # noqa: E402
+from eeg01.reps import METHODS, connectogram  # noqa: E402
+from eeg01.reps._visibility import adjacency  # noqa: E402
 
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8.5, "mathtext.fontset": "dejavusans"})
 
@@ -226,7 +226,7 @@ def main() -> None:
     # (e) recurrence plot
     name = "rp"
     px = xs[3]
-    from eeg02.reps import rp
+    from eeg01.reps import rp
     seg = x[RP_START:RP_START + RP_LEN]
     v = rp.embed(seg, 3, 1)
     d = pdist(v)

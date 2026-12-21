@@ -1,4 +1,4 @@
-# Literature search log (eeg02, Phase 10)
+# Literature search log (eeg01, Phase 10)
 
 This is a **structured, logged search**, not a systematic review (single screener, no registered protocol, no
 risk-of-bias assessment, three databases not queried). The paper must not call it a systematic review.

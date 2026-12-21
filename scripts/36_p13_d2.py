@@ -23,11 +23,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
-from eeg02 import bench  # noqa: E402
-from eeg02 import phase13 as p13  # noqa: E402
-from eeg02.config import data_root, docs_root, load_config  # noqa: E402
-from eeg02.data import load_signals, preprocess  # noqa: E402
-from eeg02.models_1d import zscore  # noqa: E402
+from eeg01 import bench  # noqa: E402
+from eeg01 import phase13 as p13  # noqa: E402
+from eeg01.config import data_root, docs_root, load_config  # noqa: E402
+from eeg01.data import load_signals, preprocess  # noqa: E402
+from eeg01.models_1d import zscore  # noqa: E402
 
 
 def fn(m, cid):

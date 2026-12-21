@@ -16,9 +16,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 import numpy as np  # noqa: E402
 
-from eeg02 import phase14 as p14  # noqa: E402
-from eeg02.config import data_root, load_config  # noqa: E402
-from eeg02.data import load_signals  # noqa: E402
+from eeg01 import phase14 as p14  # noqa: E402
+from eeg01.config import data_root, load_config  # noqa: E402
+from eeg01.data import load_signals  # noqa: E402
 
 METHODS = ["rp", "connectogram", "nvg", "hvg", "stft", "resnet1d"]   # RP first: slowest per epoch
 
@@ -35,8 +35,8 @@ def main():
     a = ap.parse_args()
     pool = mp.get_context("spawn").Pool(a.procs)       # before any CUDA initialisation
     import torch
-    from eeg02.splits import load_split
-    from eeg02.train import AUG_SUFFIX, is_done, run_dir, run_fold
+    from eeg01.splits import load_split
+    from eeg01.train import AUG_SUFFIX, is_done, run_dir, run_fold
 
     cfg = load_config()
     LR = cfg["train"]["lr"]

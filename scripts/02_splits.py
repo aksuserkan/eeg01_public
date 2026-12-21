@@ -14,8 +14,8 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from eeg02.config import data_root, load_config  # noqa: E402
-from eeg02.splits import assert_no_leak, make_protocol_splits, split_path  # noqa: E402
+from eeg01.config import data_root, load_config  # noqa: E402
+from eeg01.splits import assert_no_leak, make_protocol_splits, split_path  # noqa: E402
 
 
 def main() -> None:

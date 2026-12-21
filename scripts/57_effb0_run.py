@@ -15,8 +15,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 import numpy as np  # noqa: E402
 
-from eeg02 import backbone  # noqa: E402
-from eeg02.config import docs_root, load_config  # noqa: E402
+from eeg01 import backbone  # noqa: E402
+from eeg01.config import docs_root, load_config  # noqa: E402
 
 CFG = load_config()
 ap = argparse.ArgumentParser()
@@ -34,8 +34,8 @@ if a.latency:
     import pandas as pd
     import torch
 
-    from eeg02 import bench
-    from eeg02.train import build_model, to_input
+    from eeg01 import bench
+    from eeg01.train import build_model, to_input
 
     bench.set_single_core()
     torch.set_num_threads(1)
@@ -76,7 +76,7 @@ if a.latency:
     pd.DataFrame(rows).to_csv(docs_root(CFG) / "results" / "effb0_latency.csv", index=False)
     sys.exit()
 
-from eeg02.train import is_done, run_dir, run_fold  # noqa: E402
+from eeg01.train import is_done, run_dir, run_fold  # noqa: E402
 
 jobs = [(P, backbone.PREFIX + m, r, k, t) for t in (0, 1, 2) for r in (0, 1, 2) for P in ("P3", "P2")
         for m in backbone.METHODS for k in range(5)]

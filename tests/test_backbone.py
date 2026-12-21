@@ -2,9 +2,9 @@ import numpy as np
 import pytest
 import torch
 
-from eeg02 import backbone
-from eeg02.config import load_config
-from eeg02.train import build_net, is_signal, load_inputs, prep_fn, to_input
+from eeg01 import backbone
+from eeg01.config import load_config
+from eeg01.train import build_net, is_signal, load_inputs, prep_fn, to_input
 
 
 def test_names_route_to_unchanged_image_cache():

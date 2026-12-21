@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from eeg02.config import data_root, docs_root, load_config  # noqa: E402
+from eeg01.config import data_root, docs_root, load_config  # noqa: E402
 
 cfg = load_config()
 docs, root = docs_root(cfg), data_root(cfg)

@@ -13,7 +13,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 import pandas as pd  # noqa: E402
 
-from eeg02.config import docs_root, load_config  # noqa: E402
+from eeg01.config import docs_root, load_config  # noqa: E402
 
 ORDER = ["connectogram", "nvg", "hvg", "rp", "stft", "resnet1d"]
 LABEL = {"connectogram": "Connectogram", "nvg": "NVG", "hvg": "HVG", "rp": "RP",

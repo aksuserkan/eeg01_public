@@ -1,8 +1,8 @@
 # Ortak hiperparametreler ve yollar. Protokol değişikliği için önce kullanıcıya sor.
 paths:
-  code_root: /home/serkan/git/eeg02
-  data_root: /mnt/data/datasets/eeg02   # EEG02_DATA_ROOT ortam değişkeni ezer; yalnız büyük veri (ham veri, önbellek, runs/checkpoint)
-  docs_root: /home/serkan/git/eeg02/docs # raporlar, results/, figures/, makale (git içinde); EEG02_DOCS_ROOT ezer
+  code_root: /home/serkan/git/eeg01
+  data_root: /mnt/data/datasets/eeg01   # EEG01_DATA_ROOT ortam değişkeni ezer; yalnız büyük veri (ham veri, önbellek, runs/checkpoint)
+  docs_root: /home/serkan/git/eeg01/docs # raporlar, results/, figures/, makale (git içinde); EEG01_DOCS_ROOT ezer
 
 data:
   fs: 173.61
@@ -71,7 +71,7 @@ reps:
 
 # Faz 15: CHB-MIT (docs/reports/preregistration_phase15.md). Değiştirmeden önce kullanıcıya sor.
 chbmit:
-  source_raw: null          # salt okunur kaynak: EEG02_CHBMIT_SOURCE ortam değişkeni; data_root/chbmit/raw -> bağlantı
+  source_raw: null          # salt okunur kaynak: EEG01_CHBMIT_SOURCE ortam değişkeni; data_root/chbmit/raw -> bağlantı
   source_manifest: null     # null: yalnız resmi SHA256SUMS.txt ile karşılaştırılır
   same_subject: {chb21: chb01}
   channel: F7-T7

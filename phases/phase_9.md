@@ -2,7 +2,7 @@
 
 **Durum:** TAMAMLANDI (2026-12-08; Senaryo C, kullanıcı kararı ii + iii) · **Önkoşul:** Faz 8 tamam + **bu faz için açık onay** (protokol genişlemesi: yeni yöntemler, yeni eğitimler) · **Okunacaklar:** CLAUDE.md (Sızıntı, Ortak hiperparametreler), `todo.md` §2.2 (L5–L8), §4, iç değerlendirme notu
 
-**Neden ilk faz:** Yayımlanmamış bir iç denemede, temiz Bonn verisinde STFT spektrogram + ResNet18 (macro-F1 0.973) ve ham sinyal 1D-ResNet (0.957) dört temsilin hepsini geçti; farkların çoğu Holm sonrası anlamlıydı. eeg02 bu baseline'ları içermiyor. Hakemin "temsile neden gerek var?" sorusu şu an yanıtsız. Bu fazın sonucu makalenin çerçevesini, başlığını (Faz 10) ve sonraki fazların önceliğini belirler. Bu yüzden diğer fazlardan önce yapılır.
+**Neden ilk faz:** Yayımlanmamış bir iç denemede, temiz Bonn verisinde STFT spektrogram + ResNet18 (macro-F1 0.973) ve ham sinyal 1D-ResNet (0.957) dört temsilin hepsini geçti; farkların çoğu Holm sonrası anlamlıydı. eeg01 bu baseline'ları içermiyor. Hakemin "temsile neden gerek var?" sorusu şu an yanıtsız. Bu fazın sonucu makalenin çerçevesini, başlığını (Faz 10) ve sonraki fazların önceliğini belirler. Bu yüzden diğer fazlardan önce yapılır.
 
 **Değişmeyenler:** dondurulmuş 30 split (`splits/{P3,P2}/`, gruplu), iç validation (%15), ağırlıklı CE (ağırlıklar eğitim fold'undan), augmentation yok, D3 gürültü üreteci ve tohumları. Mevcut 120 D1 koşusu ve D1–D3 sonuç dosyaları **üzerine yazılmaz**. Yeni sonuçlar ayrı dosyalara yazılır.
 
@@ -13,8 +13,8 @@
 - [x] `docs/reports/preregistration_phase9.md`: yöntem tanımları, hiperparametreler, ayar bütçesi, birincil sonlanım (P3 macro-F1), istatistik planı ve **karar kuralı (§4)**. Bu dosyanın commit hash'i Rapor'a yazılır. Sonuç görüldükten sonra yapılan her değişiklik *exploratory* diye etiketlenir.
 
 ## 2. Baseline yöntemleri
-- [x] **B1 — STFT spektrogram + ResNet18** (`src/eeg02/reps/stft.py`, `transform(x) -> uint8[224,224,3]`; mevcut arayüzle aynı). Aynı 0.5–85 Hz ön işleme. Hann penceresi 256 örnek (≈1.47 s), hop 32, log-genlik (dB), 0–85 Hz bandı, örnek başına min-max → [0,1], alan havuzlama → 224×224, 3 kanala kopya. Parametreler **a priori** sabitlenir (temsiller de a priori, eşit bütçe). STFT parametre ayarı ancak Faz 13'te, temsillerle aynı bütçeyle yapılır. Önbellek: `cache/stft/clean/`.
-- [x] **B2 — Ham sinyal 1D-ResNet** (`src/eeg02/models_1d.py`). 4096 örneklik, ön işlenmiş, örnek başına z-skorlu sinyal. ResNet18'in 1D karşılığı (4 aşama [2,2,2,2], kanal 64→512, global average pooling, dropout 0.25). Sıfırdan eğitim (ImageNet ağırlığı yok; bu fark makalede yazılır). Diğer her şey ortak: AdamW, wd 1e-4, cosine + warm-up, batch 32, ≤60 epoch, sabır 10 (val macro-F1), AMP, deterministik.
+- [x] **B1 — STFT spektrogram + ResNet18** (`src/eeg01/reps/stft.py`, `transform(x) -> uint8[224,224,3]`; mevcut arayüzle aynı). Aynı 0.5–85 Hz ön işleme. Hann penceresi 256 örnek (≈1.47 s), hop 32, log-genlik (dB), 0–85 Hz bandı, örnek başına min-max → [0,1], alan havuzlama → 224×224, 3 kanala kopya. Parametreler **a priori** sabitlenir (temsiller de a priori, eşit bütçe). STFT parametre ayarı ancak Faz 13'te, temsillerle aynı bütçeyle yapılır. Önbellek: `cache/stft/clean/`.
+- [x] **B2 — Ham sinyal 1D-ResNet** (`src/eeg01/models_1d.py`). 4096 örneklik, ön işlenmiş, örnek başına z-skorlu sinyal. ResNet18'in 1D karşılığı (4 aşama [2,2,2,2], kanal 64→512, global average pooling, dropout 0.25). Sıfırdan eğitim (ImageNet ağırlığı yok; bu fark makalede yazılır). Diğer her şey ortak: AdamW, wd 1e-4, cosine + warm-up, batch 32, ≤60 epoch, sabır 10 (val macro-F1), AMP, deterministik.
 - [x] (Ref.) Genlik-LR mevcut; tablolarda kısayol referansı olarak kalır.
 
 ## 3. Eğitim tasarımı
@@ -53,7 +53,7 @@
 
 ### Yapılanlar
 - §0(a): Connectogram v2 (gGram uyumlu, 500/500 bit-eşit; `9ec5e72`). v1 önbellek ve koşular `connectogram_v1` adıyla arşivlendi; Faz 2–8 sonuç dosyaları değişmedi.
-- B1 STFT (`src/eeg02/reps/stft.py`) ve B2 1D-ResNet (`src/eeg02/models_1d.py`, 3.85 M parametre, sıfırdan) eklendi.
+- B1 STFT (`src/eeg01/reps/stft.py`) ve B2 1D-ResNet (`src/eeg01/models_1d.py`, 3.85 M parametre, sıfırdan) eklendi.
 - Eğitim ızgarası **1620/1620** (6 yöntem × P3/P2 × 3 lr × 15 split-fold × 3 tohum; 90 Faz 4 koşusu yeniden kullanıldı). Ölçülen süre ≈ 95 dk (3 paralel işçi). t ∈ {0,1,2} sınırlaması gerekmedi.
 - Çökme, NaN veya val F1 < 0.33 yok; 1D-ResNet'in en düşük val macro-F1'i 0.911.
 - lr seçimi yalnız iç validation ile yapıldı (`docs/results/lr_selection.json`, sha256 `35e36743…de4f6`). Dosya yazıldıktan **sonra** 973 koşunun test tahmini üretildi ve her koşu bu hash'i `test_pred.json` içine kaydetti. 540 hücrenin 325'inde val F1 eşitliği vardı; eşitlikler ön-kayıtlı kurala göre val CE ile çözüldü. Sıfırdan eğitilen 1D-ResNet ve STFT çoğunlukla lr = 1e-3 seçti; HVG/NVG çoğunlukla 1e-4.

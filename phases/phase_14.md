@@ -35,7 +35,7 @@ Amaç: Tartışmadaki test edilmemiş hipotezleri sınamak. (H1) 10 dB'de Health
 **Tarih:** 2026-12-10 · **Ön-kayıt commit'i:** `4abbb65` (`docs/reports/preregistration_phase14.md`, analizden ve eğitimden önce) · Tüm hipotezler Faz 5/9/12 sonuçları görüldükten sonra kuruldu → *exploratory*; mekanizma ifadeleri "destekleyen ilişki" düzeyinde.
 
 ### Yapılanlar
-- **Kod:** `src/eeg02/phase14.py` (yapısal metrikler, SSIM, eğitim gürültüsü), `noise.py`'ye bant taraması üreteci, `train.py`'ye `_noiseaug` adlandırması ve epoch başına artırma kancası (varsayılan davranış değişmedi). Scriptler `37`–`42`. Testler: **127/127** (`tests/test_phase14.py` dahil).
+- **Kod:** `src/eeg01/phase14.py` (yapısal metrikler, SSIM, eğitim gürültüsü), `noise.py`'ye bant taraması üreteci, `train.py`'ye `_noiseaug` adlandırması ve epoch başına artırma kancası (varsayılan davranış değişmedi). Scriptler `37`–`42`. Testler: **127/127** (`tests/test_phase14.py` dahil).
 - **A1 bant önbelleği:** 5 görüntü yöntemi × 8 merkez (1–80 Hz, 1 oktav) × 2 gerçekleşme × 500 segment = 40 000 PNG, 10 dB.
 - **A2 bant değerlendirmesi:** Faz 9 `lr_tuned` kolu, 540 checkpoint (3 tohum), yeniden eğitim yok. Temiz etiketler `oof_pred.csv` ile aynı (fark 0).
 - **A3 yapısal metrikler:** 500 segment × 83 koşul × 6 yöntem = 249 000 çift. **Sanity bit-bit:** 2500 temiz ve 20 750 gürültülü görüntü yeniden üretildi, önbellekle uyuşmazlık **0** (`structural_sanity.json`).

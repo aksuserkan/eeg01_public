@@ -23,9 +23,9 @@ import numpy as np
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from eeg02 import chb_train as ct  # noqa: E402
-from eeg02 import phase13 as p13  # noqa: E402
-from eeg02.config import docs_root, load_config  # noqa: E402
+from eeg01 import chb_train as ct  # noqa: E402
+from eeg01 import phase13 as p13  # noqa: E402
+from eeg01.config import docs_root, load_config  # noqa: E402
 
 IMAGE_METHODS = ["connectogram", "nvg", "hvg", "rp", "stft"]
 cfg = load_config()

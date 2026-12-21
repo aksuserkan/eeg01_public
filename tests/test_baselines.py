@@ -5,10 +5,10 @@ import numpy as np
 import pytest
 import torch
 
-from eeg02.config import load_config
-from eeg02.models_1d import build_resnet1d, signal_tensor, zscore
-from eeg02.reps import stft
-from eeg02.train import LR_GRID, run_dir, train_seed
+from eeg01.config import load_config
+from eeg01.models_1d import build_resnet1d, signal_tensor, zscore
+from eeg01.reps import stft
+from eeg01.train import LR_GRID, run_dir, train_seed
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -102,7 +102,7 @@ def test_lr_selection_uses_validation_only():
 # ---------- Phase 9 statistics helpers ----------
 def test_macro_f1_batch_matches_sklearn():
     from sklearn.metrics import f1_score
-    from eeg02.phase9 import macro_f1_batch
+    from eeg01.phase9 import macro_f1_batch
     rng = np.random.default_rng(0)
     y, p = rng.integers(0, 3, (50, 40)), rng.integers(0, 3, (50, 40))
     ref = [f1_score(a, b, average="macro", labels=[0, 1, 2], zero_division=0) for a, b in zip(y, p)]
@@ -110,7 +110,7 @@ def test_macro_f1_batch_matches_sklearn():
 
 
 def test_bootstrap_identical_methods_zero_diff():
-    from eeg02.phase9 import bootstrap_f1
+    from eeg01.phase9 import bootstrap_f1
     rng = np.random.default_rng(1)
     folds = [dict(y=(y := rng.integers(0, 3, 60)), pred={"a": np.stack([y] * 3), "b": np.stack([y] * 3)})
              for _ in range(4)]
@@ -120,7 +120,7 @@ def test_bootstrap_identical_methods_zero_diff():
 
 def test_variance_components():
     import pandas as pd
-    from eeg02.phase9 import variance_components
+    from eeg01.phase9 import variance_components
     rng = np.random.default_rng(2)
     rows = [dict(rep=r, fold=k, t=t, v=r * 0.1 + k * 0.05 + rng.normal(0, 0.01)) for r in range(3)
             for k in range(5) for t in range(3)]

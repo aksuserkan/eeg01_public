@@ -1,4 +1,4 @@
-# EEG02 — Eğitim Sonuçları Özeti
+# EEG01 — Eğitim Sonuçları Özeti
 
 **Tarih:** 2026-11-27 · **Durum:** Faz 1–8 tamamlandı; tüm deneyler (D1, D2, D3) bitti.
 **Kaynak:** `docs/results/` altındaki CSV/JSON dosyaları (`scripts/09_report.py` ile üretildi). Bu dosyadaki sayılar elle hesaplanmadı, bu dosyalardan aktarıldı.
@@ -143,4 +143,4 @@ Ana mesaj: Connectogram, düşük maliyetle en yüksek veya ona yakın doğrulu�
 - Maliyet: `docs/results/d2_transform.csv`, `d2_train_infer.csv`.
 - Gürültü: `docs/results/d3_noise*.csv`, `d3_sanity.json`.
 - Makale tabloları: `docs/results/tables/table3–8, tableS1`.
-- Checkpoint ve loglar: `/mnt/data/datasets/eeg02/runs/{P3,P2}/{method}/rep{r}_fold{k}/`.
+- Checkpoint ve loglar: `/mnt/data/datasets/eeg01/runs/{P3,P2}/{method}/rep{r}_fold{k}/`.

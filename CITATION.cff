@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: If you use this code, please cite it as below.
-title: "EEG02: code for 'Connectogram, visibility graph and recurrence plot EEG images versus spectral and raw-signal baselines for seizure classification'"
+title: "EEG01: code for 'Connectogram, visibility graph and recurrence plot EEG images versus spectral and raw-signal baselines for seizure classification'"
 type: software
 authors:
   - {family-names: Aksu, given-names: Serkan}

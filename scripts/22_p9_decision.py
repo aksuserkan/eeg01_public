@@ -16,12 +16,12 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
-from eeg02.config import docs_root, load_config  # noqa: E402
-from eeg02.data import crop, list_segments, load_raw, preprocess  # noqa: E402
-from eeg02.phase9 import BASES, LABEL, METHODS, REPS_M, nb_ratio  # noqa: E402
-from eeg02.reps import IMAGE_METHODS  # noqa: E402
-from eeg02.stats import corrected_resampled_ttest, holm  # noqa: E402
-from eeg02.train import git_info  # noqa: E402
+from eeg01.config import docs_root, load_config  # noqa: E402
+from eeg01.data import crop, list_segments, load_raw, preprocess  # noqa: E402
+from eeg01.phase9 import BASES, LABEL, METHODS, REPS_M, nb_ratio  # noqa: E402
+from eeg01.reps import IMAGE_METHODS  # noqa: E402
+from eeg01.stats import corrected_resampled_ttest, holm  # noqa: E402
+from eeg01.train import git_info  # noqa: E402
 
 cfg = load_config()
 DOCS = docs_root(cfg)

@@ -19,13 +19,13 @@ import pandas as pd  # noqa: E402
 import torch  # noqa: E402
 from torch.utils.flop_counter import FlopCounterMode  # noqa: E402
 
-from eeg02 import bench  # noqa: E402
-from eeg02.config import docs_root, load_config  # noqa: E402
-from eeg02.data import load_signals  # noqa: E402
-from eeg02.models_1d import signal_tensor  # noqa: E402
-from eeg02.phase9 import METHODS  # noqa: E402
-from eeg02.reps import transform  # noqa: E402
-from eeg02.train import SIGNAL_METHODS, build_net, prep_fn, run_dir  # noqa: E402
+from eeg01 import bench  # noqa: E402
+from eeg01.config import docs_root, load_config  # noqa: E402
+from eeg01.data import load_signals  # noqa: E402
+from eeg01.models_1d import signal_tensor  # noqa: E402
+from eeg01.phase9 import METHODS  # noqa: E402
+from eeg01.reps import transform  # noqa: E402
+from eeg01.train import SIGNAL_METHODS, build_net, prep_fn, run_dir  # noqa: E402
 
 bench.set_single_core()
 torch.set_num_threads(1)

@@ -21,11 +21,11 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from scipy.stats import friedmanchisquare, rankdata, spearmanr  # noqa: E402
 
-from eeg02 import phase14 as p14  # noqa: E402
-from eeg02.config import data_root, docs_root, load_config  # noqa: E402
-from eeg02.noise import BAND_CENTERS_HZ, TYPES  # noqa: E402
-from eeg02.phase9 import LABEL, METHODS, arm_dir, load_selection, nb_ratio, split_folds  # noqa: E402
-from eeg02.stats import corrected_resampled_ttest, holm  # noqa: E402
+from eeg01 import phase14 as p14  # noqa: E402
+from eeg01.config import data_root, docs_root, load_config  # noqa: E402
+from eeg01.noise import BAND_CENTERS_HZ, TYPES  # noqa: E402
+from eeg01.phase9 import LABEL, METHODS, arm_dir, load_selection, nb_ratio, split_folds  # noqa: E402
+from eeg01.stats import corrected_resampled_ttest, holm  # noqa: E402
 
 cfg = load_config()
 RES, FIG = docs_root(cfg) / "results", docs_root(cfg) / "figures"
@@ -244,7 +244,7 @@ for P in ("P3", "P2"):
 tests = pd.DataFrame(tests)
 tests.to_csv(RES / "noise_aware_tests.csv", index=False)
 aug_share = []
-from eeg02.train import AUG_SUFFIX, run_dir  # noqa: E402
+from eeg01.train import AUG_SUFFIX, run_dir  # noqa: E402
 n_dirty = 0
 for P in ("P3", "P2"):
     for m in METHODS:

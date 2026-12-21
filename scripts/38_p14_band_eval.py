@@ -14,12 +14,12 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 import torch  # noqa: E402
 
-from eeg02 import train as T  # noqa: E402
-from eeg02.config import docs_root, load_config  # noqa: E402
-from eeg02.eval import fold_metrics  # noqa: E402
-from eeg02.noise import BAND_CENTERS_HZ, BAND_REALIZATIONS, assert_noise_only_test, band_subdir  # noqa: E402
-from eeg02.phase9 import METHODS, SEEDS, arm_dir, load_selection, split_folds  # noqa: E402
-from eeg02.splits import assert_no_leak, load_split  # noqa: E402
+from eeg01 import train as T  # noqa: E402
+from eeg01.config import docs_root, load_config  # noqa: E402
+from eeg01.eval import fold_metrics  # noqa: E402
+from eeg01.noise import BAND_CENTERS_HZ, BAND_REALIZATIONS, assert_noise_only_test, band_subdir  # noqa: E402
+from eeg01.phase9 import METHODS, SEEDS, arm_dir, load_selection, split_folds  # noqa: E402
+from eeg01.splits import assert_no_leak, load_split  # noqa: E402
 
 NC = {"P3": 3, "P2": 2}
 CONDS = [("clean", None, None)] + [(f"{fc:.2f}", fc, s) for fc in BAND_CENTERS_HZ for s in range(BAND_REALIZATIONS)]

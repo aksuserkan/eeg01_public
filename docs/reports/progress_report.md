@@ -1,6 +1,6 @@
-# EEG02 — İlerleme Raporu (Faz 1–8)
+# EEG01 — İlerleme Raporu (Faz 1–8)
 
-**Tarih:** 2026-11-27 · **Depo:** `/home/serkan/git/eeg02` (`main`) · **Dökümanlar:** `docs/` (bu dosya: `docs/reports/progress_report.md`; `results/`, `figures/` ve `reports/` yolları `docs/`a göredir) · **Büyük veri:** `/mnt/data/datasets/eeg02` (`bonn/`, `splits/`, `cache/`, `runs/`, `logs/`)
+**Tarih:** 2026-11-27 · **Depo:** `/home/serkan/git/eeg01` (`main`) · **Dökümanlar:** `docs/` (bu dosya: `docs/reports/progress_report.md`; `results/`, `figures/` ve `reports/` yolları `docs/`a göredir) · **Büyük veri:** `/mnt/data/datasets/eeg01` (`bonn/`, `splits/`, `cache/`, `runs/`, `logs/`)
 **Makale:** *A Comparative Evaluation of Graph-Based EEG Representations for Epileptic Seizure Classification*
 
 ## 1. Yönetici özeti
@@ -18,7 +18,7 @@
 | Faz | İş | Durum | Ana çıktı |
 |---|---|---|---|
 | 1 | Ortam, veri, QC, bölmeler | ✔ | `bonn/meta.csv`, `bonn/qc/`, `splits/{P3,P2}/` (30 dosya, gruplu) |
-| 2 | Dört temsil + testler | ✔ (opsiyonel çok ölçekli RGB ablasyonu yapılmadı) | `src/eeg02/reps/`, `figures/rep_examples` |
+| 2 | Dört temsil + testler | ✔ (opsiyonel çok ölçekli RGB ablasyonu yapılmadı) | `src/eeg01/reps/`, `figures/rep_examples` |
 | 3 | Temiz önbellek + D2 dönüşüm | ✔ | `cache/*/clean/` (2000 PNG), `results/d2_transform.csv` |
 | 4 | D1 eğitim (120) + D2 eğitim/inference | ✔ | `runs/`, `results/d1_*.csv`, `d2_train_infer.csv` |
 | 5 | D3 gürültü | ✔ (opsiyonel eğitim-zamanı gürültü ablasyonu yapılmadı) | `cache/*/snr*_s*/`, `results/d3_*.csv` |

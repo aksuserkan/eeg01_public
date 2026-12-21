@@ -2,9 +2,9 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from eeg02.config import load_config
-from eeg02.data import crop, list_segments, preprocess
-from eeg02.splits import assert_no_leak, make_protocol_splits, protocol_frame
+from eeg01.config import load_config
+from eeg01.data import crop, list_segments, preprocess
+from eeg01.splits import assert_no_leak, make_protocol_splits, protocol_frame
 
 CFG = load_config()
 

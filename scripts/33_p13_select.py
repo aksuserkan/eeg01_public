@@ -17,9 +17,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 import pandas as pd  # noqa: E402
 
-from eeg02 import phase13 as p13  # noqa: E402
-from eeg02.config import docs_root, load_config  # noqa: E402
-from eeg02.train import backfill_val_loss, git_info, is_trained, run_dir  # noqa: E402
+from eeg01 import phase13 as p13  # noqa: E402
+from eeg01.config import docs_root, load_config  # noqa: E402
+from eeg01.train import backfill_val_loss, git_info, is_trained, run_dir  # noqa: E402
 
 cfg = load_config()
 LR = cfg["train"]["lr"]

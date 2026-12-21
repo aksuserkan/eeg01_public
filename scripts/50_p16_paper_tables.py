@@ -9,7 +9,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 import pandas as pd  # noqa: E402
 
-from eeg02.config import docs_root, load_config  # noqa: E402
+from eeg01.config import docs_root, load_config  # noqa: E402
 
 M = ["connectogram", "nvg", "hvg", "rp", "stft", "resnet1d"]
 LAB = dict(zip(M, ["Connectogram", "NVG", "HVG", "RP", "STFT + ResNet18", "1D-ResNet"]))

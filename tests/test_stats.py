@@ -3,7 +3,7 @@ import pandas as pd
 import pytest
 from scipy import stats
 
-from eeg02.stats import corrected_resampled_ttest, friedman_posthoc, holm, mcnemar_exact
+from eeg01.stats import corrected_resampled_ttest, friedman_posthoc, holm, mcnemar_exact
 
 
 def test_corrected_ttest_matches_formula_and_is_conservative():
