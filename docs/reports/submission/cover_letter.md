@@ -22,5 +22,5 @@ Reviewers to exclude: [CHECK: names, or "none"]
 Sincerely,
 
 Serkan Aksu (corresponding author), on behalf of all authors
-Department of Computer Technologies, Vocational School, Bartın University, Bartın, Türkiye
+Department of Computer Technologies, Bartın Vocational School, Bartın University, Bartın, Türkiye
 aksu@bartin.edu.tr
