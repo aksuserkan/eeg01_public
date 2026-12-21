@@ -1,6 +1,7 @@
 # Zenodo DOI: depoyu arşivleme ve DOI alma
 
-**Tarih:** 2026-12-14 · **Depo:** https://github.com/aksuserkan/eeg01 (açık) · **Durum:** yapılmadı
+**Tarih:** 2026-12-14, güncelleme 2026-12-21 · **Depo:** https://github.com/aksuserkan/eeg01_public (açık) ·
+**Durum:** yapılmadı
 
 Bu belge, kodun ve sonuçların Zenodo'da arşivlenip kalıcı bir DOI alması için gereken adımları anlatır. Adımların
 bir kısmını yalnız siz yapabilirsiniz, çünkü kendi Zenodo ve GitHub hesaplarınızla giriş gerekiyor. Her adımda kimin
@@ -21,7 +22,35 @@ katkısı şunlar:
 Zenodo, GitHub'daki bir depoyu izlemeye başlar. Depoda her yeni **release** yayımlandığında, deponun o anki kopyasını
 (zip) arşivler ve ona bir DOI verir. Release olmadan arşiv oluşmaz; yalnız commit veya push yetmez.
 
+**Hangi depo?** Arşivlenecek depo **`aksuserkan/eeg01_public`**. Bu depo 2026-12-21'de oluşturuldu ve çalışma deposu
+`aksuserkan/eeg01`'in yeniden yazılmış `main` geçmişinin tamamını içerir. Böylece Ek Tablo S14'teki ön-kayıt
+hash'leri bu depoda bulunur. `aksuserkan/eeg01` çalışma deposu olarak özel kalır ve Zenodo'ya bağlanmaz.
+
+Yerel klonun `origin`'i hâlâ `aksuserkan/eeg01`'i gösterir. eeg01_public'e gönderim adresle yapılır:
+
+```
+git push https://github.com/aksuserkan/eeg01_public.git main:main
+```
+
+eeg01_public'te olmayan bir commit release'e girmez. Her release'ten önce iki deponun `main`'i karşılaştırılmalıdır.
+
 ---
+
+## Adım 0. Depoyu açmak (siz)
+
+**Yapıldı (2026-12-21):** `aksuserkan/eeg01_public` açık (public). Aşağıdaki adımlar kayıt için duruyor. Zenodo yalnız açık depoları arşivler. Ayrıca makaledeki adres
+okuyucular için ancak depo açıkken çalışır.
+
+1. https://github.com/aksuserkan/eeg01_public → **Settings** → en altta **Danger Zone** → **Change repository
+   visibility** → **Make public**.
+2. Açmadan önce depoyu son bir kez gözden geçirin. Açık depo hemen yayımlanmış sayılır; kopyalanmış veya önbelleğe
+   alınmış içerik sonradan geri alınamaz.
+
+Komut satırından da yapılabilir:
+
+```
+gh repo edit aksuserkan/eeg01_public --visibility public --accept-visibility-change-consequences
+```
 
 ## Adım 1. Zenodo'ya GitHub ile giriş (siz, bir kez)
 
@@ -35,8 +64,8 @@ Zenodo, GitHub'daki bir depoyu izlemeye başlar. Depoda her yeni **release** yay
 
 1. Zenodo'da sağ üstteki hesap menüsünden **GitHub** sayfasına gidin:
    https://zenodo.org/account/settings/github/
-2. Depo listesi boşsa ya da `eeg01` görünmüyorsa **Sync now** düğmesine basın. Liste birkaç saniyede yenilenir.
-3. `aksuserkan/eeg01` satırındaki anahtarı **On** yapın.
+2. Depo listesi boşsa ya da `eeg01_public` görünmüyorsa **Sync now** düğmesine basın. Liste birkaç saniyede yenilenir.
+3. `aksuserkan/eeg01_public` satırındaki anahtarı **On** yapın. `aksuserkan/eeg01` listede görünürse onu açmayın.
 
 > **Sıra önemli.** Anahtar açılmadan önce yapılmış release'ler arşivlenmez. Önce anahtarı açın, sonra release
 > oluşturun.
@@ -63,15 +92,17 @@ geçerliliğini denetler ve gönderir.
 
 ## Adım 4. İlk release: `v1.0.0` (siz ya da Claude)
 
-**Claude yaparsa:** temiz kopyada şu komutu çalıştırır.
+**Claude yaparsa:** önce yerel `main`'in eeg01_public'teki `main` ile aynı olduğunu denetler, sonra şu komutu
+çalıştırır. `--repo` gereklidir, çünkü yerel klonun `origin`'i `aksuserkan/eeg01`'dir.
 
 ```
-gh release create v1.0.0 --target main --title "v1.0.0: code and results as submitted" --notes "..."
+gh release create v1.0.0 --repo aksuserkan/eeg01_public --target main \
+  --title "v1.0.0: code and results as submitted" --notes "..."
 ```
 
 **Elle yapmak için:**
 
-1. https://github.com/aksuserkan/eeg01 → sağdaki **Releases** → **Draft a new release**.
+1. https://github.com/aksuserkan/eeg01_public → sağdaki **Releases** → **Draft a new release**.
 2. **Choose a tag** kutusuna `v1.0.0` yazın ve **Create new tag: v1.0.0 on publish** seçin. Hedef dal (**Target**)
    `main` olmalı.
 3. **Release title:** örneğin `v1.0.0: code and results as submitted`.
@@ -109,7 +140,8 @@ makalede adres hâlâ `[CHECK]` olarak kalır.
    - `python scripts/52_p16_submission.py`
    - `python scripts/51_p16_supplementary_package.py`
    - `python scripts/12_check_numbers.py`
-4. Commit'ler ve açık depoya gönderir (sizin onayınızla).
+4. Commit'ler ve `aksuserkan/eeg01_public`'e gönderir (sizin onayınızla). İsterseniz aynı commit'ler `aksuserkan/eeg01`'e de
+   gönderilir.
 5. `v1.0.1` release'i yapılır. Bu arşiv, dergiye gönderilen makaleyle birebir aynı olur. Makaledeki kavram DOI'si
    otomatik olarak `v1.0.1`'e yönlenir.
 
@@ -126,7 +158,8 @@ değişmez ve yeni sürüme yönlenir; makalede bir şey değiştirmek gerekmez.
 
 - **Zenodo kayıtları silinmez.** Kayıt bilgileri (açıklama, anahtar kelimeler, kurumlar) sonradan Zenodo'da elle
   düzenlenebilir, ama arşivlenen dosyalar değiştirilemez. Release'ten önce deponun istenen hâlde olduğundan emin olun.
-- **Yalnız açık depo arşivlenmeli.** `aksuserkan/eeg02-private` ve eski geçmişin yerel yedeği (`/home/serkan/git/eeg02_prerewrite_2026-12-14.bundle`)
+- **Yalnız `aksuserkan/eeg01_public` arşivlenmeli.** `aksuserkan/eeg01` çalışma deposudur ve özel kalır.
+  `aksuserkan/eeg02-private` ve eski geçmişin yerel yedeği (`/home/serkan/git/eeg02_prerewrite_2026-12-14.bundle`)
   yeniden yazılmamış geçmişi içerir. Bunlar için Zenodo anahtarı açılmamalıdır.
 - **Arşivin içeriği:** kod, dondurulmuş fold dosyaları, koşu başına sonuçlar, ön-kayıtlar, makale kaynakları ve ek
   paket. EEG verisi yok. Arşiv (zip) yaklaşık 50 MB; Zenodo'nun kayıt başına sınırının (50 GB) çok altında.
@@ -139,13 +172,14 @@ değişmez ve yeni sürüme yönlenir; makalede bir şey değiştirmek gerekmez.
 |---|---|---|
 | Release yapıldı ama Zenodo'da kayıt yok | Anahtar release'ten sonra açıldı | Anahtarın açık olduğunu kontrol edin, yeni bir release yapın (`v1.0.1`) |
 | Zenodo'daki GitHub sayfasında hata | `CITATION.cff` içinde geçersiz alan | Hata mesajını Claude'a iletin; dosya düzeltilip yeni release yapılır |
-| Depo listede yok | Liste güncel değil | **Sync now**; olmazsa çıkış yapıp yeniden GitHub ile girin |
+| Depo listede yok | Depo hâlâ özel ya da liste güncel değil | Depo açık mı bakın (Adım 0); sonra **Sync now**; olmazsa çıkış yapıp yeniden GitHub ile girin |
 | Yazar adları yanlış ya da eksik | `CITATION.cff` eksik | Zenodo'da kaydı elle düzenleyin ve dosyayı da düzeltin |
 
 ## Kontrol listesi
 
+- [x] `aksuserkan/eeg01_public` açık (public) yapıldı (siz)
 - [ ] Zenodo'ya GitHub ile giriş (siz)
-- [ ] `aksuserkan/eeg01` anahtarı **On** (siz)
+- [ ] `aksuserkan/eeg01_public` anahtarı **On** (siz)
 - [ ] ORCID ve kurum bilgileri iletildi; `CITATION.cff` tamamlandı (siz + Claude)
 - [ ] `v1.0.0` release'i (siz ya da Claude)
 - [ ] Kavram DOI'si alındı ve Claude'a iletildi (siz)
